@@ -1,1875 +1,695 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-
-    <meta charset="UTF-8">
-
-    <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1.0"
-    >
-
-    <meta
-        name="description"
-        content="Masuk ke FJIS Academy — Student Learner"
-    >
-
-    <title>Masuk — FJIS Academy</title>
-
-    <link
-        rel="stylesheet"
-        href="../css/style.css"
-    >
-
-    <link
-        rel="stylesheet"
-        href="../css/components.css"
-    >
-
-    <link
-        rel="stylesheet"
-        href="../css/responsive.css"
-    >
-
-
-    <style>
-
-        :root {
-            --login-bg: #f5f3ed;
-            --login-white: #ffffff;
-            --login-sage: #718176;
-            --login-sage-dark: #53635a;
-            --login-sage-soft: #e7ebe5;
-            --login-text: #29332e;
-            --login-muted: #7c8580;
-            --login-border: rgba(63, 76, 68, .12);
-        }
-
-
-        * {
-            box-sizing: border-box;
-        }
-
-
-        html,
-        body {
-            width: 100%;
-            min-height: 100%;
-        }
-
-
-        body {
-            margin: 0;
-
-            min-height: 100vh;
-
-            background:
-                var(--login-bg);
-
-            color:
-                var(--login-text);
-
-            font-family:
-                Inter,
-                -apple-system,
-                BlinkMacSystemFont,
-                "Segoe UI",
-                sans-serif;
-        }
-
-
-        a {
-            color: inherit;
-            text-decoration: none;
-        }
-
-
-        button,
-        input {
-            font: inherit;
-        }
-
-
-        /* =====================================================
-           PAGE
-        ====================================================== */
-
-        .login-page {
-
-            min-height: 100vh;
-
-            display: grid;
-
-            grid-template-columns:
-                1fr 1fr;
-
-        }
-
-
-        /* =====================================================
-           LEFT SIDE
-        ====================================================== */
-
-        .login-intro {
-
-            min-height: 100vh;
-
-            padding:
-                40px 8%;
-
-            display: flex;
-
-            flex-direction: column;
-
-            justify-content: space-between;
-
-            background:
-                #ebece7;
-
-            border-right:
-                1px solid
-                var(--login-border);
-
-        }
-
-
-        .login-brand {
-
-            display: flex;
-
-            align-items: center;
-
-            gap: 11px;
-
-        }
-
-
-        .login-brand-logo {
-
-            width: 43px;
-            height: 43px;
-
-            display: flex;
-
-            align-items: center;
-            justify-content: center;
-
-            border-radius: 13px;
-
-            background:
-                rgba(255,255,255,.7);
-
-            font-size: 21px;
-
-        }
-
-
-        .login-brand-copy strong {
-
-            display: block;
-
-            font-size: 15px;
-
-            line-height: 1.2;
-
-        }
-
-
-        .login-brand-copy span {
-
-            display: block;
-
-            margin-top: 3px;
-
-            color:
-                var(--login-muted);
-
-            font-size: 10px;
-
-        }
-
-
-        .intro-content {
-
-            max-width: 510px;
-
-        }
-
-
-        .intro-kicker {
-
-            color:
-                var(--login-sage);
-
-            font-size: 10px;
-
-            font-weight: 700;
-
-            letter-spacing: .1em;
-
-            text-transform: uppercase;
-
-        }
-
-
-        .intro-content h1 {
-
-            margin:
-                13px 0 0;
-
-            font-size:
-                clamp(36px, 4.5vw, 57px);
-
-            line-height: 1.06;
-
-            letter-spacing:
-                -2px;
-
-        }
-
-
-        .intro-content h1 em {
-
-            font-style: normal;
-
-            color:
-                var(--login-sage);
-
-        }
-
-
-        .intro-content p {
-
-            max-width: 490px;
-
-            margin:
-                18px 0 0;
-
-            color:
-                var(--login-muted);
-
-            font-size: 13px;
-
-            line-height: 1.8;
-
-        }
-
-
-        .intro-principles {
-
-            display: flex;
-
-            flex-wrap: wrap;
-
-            gap: 8px;
-
-            margin-top: 23px;
-
-        }
-
-
-        .intro-pill {
-
-            padding:
-                7px 10px;
-
-            border:
-                1px solid
-                var(--login-border);
-
-            border-radius: 20px;
-
-            background:
-                rgba(255,255,255,.45);
-
-            color:
-                #68736c;
-
-            font-size: 9px;
-
-        }
-
-
-        .intro-bottom {
-
-            color:
-                #969d99;
-
-            font-size: 9px;
-
-            line-height: 1.6;
-
-        }
-
-
-        /* =====================================================
-           BOOK VISUAL
-        ====================================================== */
-
-        .login-books {
-
-            width: 185px;
-            height: 155px;
-
-            position: relative;
-
-            margin-top: 35px;
-
-        }
-
-
-        .login-book {
-
-            position: absolute;
-
-            left: 8px;
-
-            width: 165px;
-            height: 39px;
-
-            border-radius:
-                6px 9px 9px 6px;
-
-            border:
-                1px solid
-                rgba(70,80,74,.12);
-
-            box-shadow:
-                0 8px 15px
-                rgba(40,50,45,.07);
-
-        }
-
-
-        .login-book:nth-child(1) {
-
-            bottom: 8px;
-
-            transform:
-                rotate(-5deg);
-
-            background:
-                #d9ddd4;
-
-        }
-
-
-        .login-book:nth-child(2) {
-
-            bottom: 42px;
-
-            transform:
-                rotate(4deg);
-
-            background:
-                #ede9dd;
-
-        }
-
-
-        .login-book:nth-child(3) {
-
-            bottom: 76px;
-
-            transform:
-                rotate(-2deg);
-
-            background:
-                #cfd8cf;
-
-        }
-
-
-        .login-book:nth-child(4) {
-
-            bottom: 110px;
-
-            transform:
-                rotate(5deg);
-
-            background:
-                #f1eee7;
-
-        }
-
-
-        /* =====================================================
-           RIGHT SIDE
-        ====================================================== */
-
-        .login-area {
-
-            min-height: 100vh;
-
-            padding:
-                35px 7%;
-
-            display: flex;
-
-            align-items: center;
-
-            justify-content: center;
-
-            position: relative;
-
-        }
-
-
-        .back-home {
-
-            position: absolute;
-
-            top: 28px;
-
-            left: 35px;
-
-            display: inline-flex;
-
-            align-items: center;
-
-            gap: 6px;
-
-            color:
-                var(--login-muted);
-
-            font-size: 10px;
-
-            transition:
-                color .2s ease;
-
-        }
-
-
-        .back-home:hover {
-
-            color:
-                var(--login-sage-dark);
-
-        }
-
-
-        /* =====================================================
-           LOGIN CARD
-        ====================================================== */
-
-        .login-card {
-
-            width:
-                min(410px, 100%);
-
-            padding:
-                31px;
-
-            border:
-                1px solid
-                rgba(255,255,255,.8);
-
-            border-radius:
-                23px;
-
-            background:
-                rgba(255,255,255,.76);
-
-            box-shadow:
-                0 25px 70px
-                rgba(45,55,49,.08);
-
-            backdrop-filter:
-                blur(18px);
-
-            -webkit-backdrop-filter:
-                blur(18px);
-
-        }
-
-
-        .login-heading {
-
-            margin-bottom: 25px;
-
-        }
-
-
-        .login-heading .small {
-
-            color:
-                var(--login-sage);
-
-            font-size: 9px;
-
-            font-weight: 700;
-
-            letter-spacing: .1em;
-
-            text-transform: uppercase;
-
-        }
-
-
-        .login-heading h2 {
-
-            margin:
-                9px 0 0;
-
-            font-size: 25px;
-
-            letter-spacing:
-                -.6px;
-
-        }
-
-
-        .login-heading p {
-
-            margin:
-                7px 0 0;
-
-            color:
-                var(--login-muted);
-
-            font-size: 10px;
-
-            line-height: 1.6;
-
-        }
-
-
-        /* =====================================================
-           FORM
-        ====================================================== */
-
-        .form-group {
-
-            margin-top: 16px;
-
-        }
-
-
-        .form-group label {
-
-            display: block;
-
-            margin-bottom: 6px;
-
-            color:
-                #66716a;
-
-            font-size: 9px;
-
-            font-weight: 600;
-
-        }
-
-
-        .input-wrapper {
-
-            position: relative;
-
-        }
-
-
-        .input-icon {
-
-            position: absolute;
-
-            left: 12px;
-
-            top: 50%;
-
-            transform:
-                translateY(-50%);
-
-            color:
-                #9aa19d;
-
-            font-size: 12px;
-
-            pointer-events: none;
-
-        }
-
-
-        .form-group input {
-
-            width: 100%;
-
-            height: 42px;
-
-            padding:
-                0 12px 0 34px;
-
-            border:
-                1px solid
-                var(--login-border);
-
-            border-radius: 10px;
-
-            outline: none;
-
-            background:
-                rgba(250,250,247,.85);
-
-            color:
-                var(--login-text);
-
-            font-size: 11px;
-
-            transition:
-                border-color .2s ease,
-                box-shadow .2s ease;
-
-        }
-
-
-        .form-group input:focus {
-
-            border-color:
-                rgba(111,129,117,.45);
-
-            box-shadow:
-                0 0 0 3px
-                rgba(111,129,117,.07);
-
-        }
-
-
-        .form-group input::placeholder {
-
-            color:
-                #a3a9a5;
-
-        }
-
-
-        /* =====================================================
-           PASSWORD
-        ====================================================== */
-
-        .password-toggle {
-
-            position: absolute;
-
-            right: 9px;
-
-            top: 50%;
-
-            transform:
-                translateY(-50%);
-
-            border: 0;
-
-            background: transparent;
-
-            color:
-                #929a95;
-
-            cursor: pointer;
-
-            font-size: 11px;
-
-            padding: 5px;
-
-        }
-
-
-        /* =====================================================
-           OPTIONS
-        ====================================================== */
-
-        .form-options {
-
-            display: flex;
-
-            align-items: center;
-
-            justify-content: space-between;
-
-            margin-top: 12px;
-
-        }
-
-
-        .remember {
-
-            display: flex;
-
-            align-items: center;
-
-            gap: 6px;
-
-            color:
-                var(--login-muted);
-
-            font-size: 9px;
-
-        }
-
-
-        .remember input {
-
-            width: 12px;
-            height: 12px;
-
-            accent-color:
-                var(--login-sage);
-
-        }
-
-
-        .forgot {
-
-            color:
-                var(--login-sage-dark);
-
-            font-size: 9px;
-
-        }
-
-
-        /* =====================================================
-           ERROR
-        ====================================================== */
-
-        .login-message {
-
-            display: none;
-
-            margin-top: 13px;
-
-            padding:
-                9px 10px;
-
-            border-radius: 9px;
-
-            background:
-                #f3e9e5;
-
-            color:
-                #8a6256;
-
-            font-size: 9px;
-
-            line-height: 1.5;
-
-        }
-
-
-        .login-message.show {
-
-            display: block;
-
-        }
-
-
-        /* =====================================================
-           BUTTON
-        ====================================================== */
-
-        .login-submit {
-
-            width: 100%;
-
-            height: 43px;
-
-            margin-top: 19px;
-
-            border: 0;
-
-            border-radius: 10px;
-
-            background:
-                var(--login-sage);
-
-            color:
-                #fff;
-
-            font-size: 11px;
-
-            font-weight: 600;
-
-            cursor: pointer;
-
-            transition:
-                background .2s ease,
-                transform .2s ease;
-
-        }
-
-
-        .login-submit:hover {
-
-            background:
-                var(--login-sage-dark);
-
-            transform:
-                translateY(-1px);
-
-        }
-
-
-        .login-submit:disabled {
-
-            opacity: .6;
-
-            cursor: wait;
-
-            transform: none;
-
-        }
-
-
-        /* =====================================================
-           DIVIDER
-        ====================================================== */
-
-        .divider {
-
-            display: flex;
-
-            align-items: center;
-
-            gap: 10px;
-
-            margin:
-                22px 0;
-
-            color:
-                #a0a6a2;
-
-            font-size: 8px;
-
-        }
-
-
-        .divider::before,
-        .divider::after {
-
-            content: "";
-
-            flex: 1;
-
-            height: 1px;
-
-            background:
-                var(--login-border);
-
-        }
-
-
-        /* =====================================================
-           REGISTER
-        ====================================================== */
-
-        .register-text {
-
-            text-align: center;
-
-            color:
-                var(--login-muted);
-
-            font-size: 9px;
-
-        }
-
-
-        .register-text a {
-
-            color:
-                var(--login-sage-dark);
-
-            font-weight: 700;
-
-        }
-
-
-        .login-note {
-
-            margin-top: 20px;
-
-            padding-top: 16px;
-
-            border-top:
-                1px solid
-                var(--login-border);
-
-            color:
-                #9a9f9b;
-
-            font-size: 8px;
-
-            line-height: 1.6;
-
-            text-align: center;
-
-        }
-
-
-        /* =====================================================
-           MOBILE
-        ====================================================== */
-
-        @media (max-width: 800px) {
-
-            .login-page {
-
-                grid-template-columns: 1fr;
-
-            }
-
-
-            .login-intro {
-
-                min-height: auto;
-
-                padding:
-                    24px 22px 35px;
-
-                border-right: 0;
-
-                border-bottom:
-                    1px solid
-                    var(--login-border);
-
-            }
-
-
-            .intro-content {
-
-                margin-top: 55px;
-
-            }
-
-
-            .intro-content h1 {
-
-                font-size: 38px;
-
-            }
-
-
-            .login-books {
-
-                display: none;
-
-            }
-
-
-            .intro-bottom {
-
-                margin-top: 40px;
-
-            }
-
-
-            .login-area {
-
-                min-height: auto;
-
-                padding:
-                    45px 18px;
-
-            }
-
-
-            .back-home {
-
-                top: 17px;
-
-                left: 18px;
-
-            }
-
-        }
-
-
-        @media (max-width: 450px) {
-
-            .login-card {
-
-                padding: 24px 19px;
-
-                border-radius: 18px;
-
-            }
-
-        }
-
-    </style>
-
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Masuk ke FJIS Academy — Student Learner">
+<title>Masuk — FJIS Academy</title>
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/components.css">
+<link rel="stylesheet" href="../css/responsive.css">
+<style>
+:root {
+  --login-bg: #f5f3ed;
+  --login-white: #ffffff;
+  --login-sage: #718176;
+  --login-sage-dark: #53635a;
+  --login-sage-soft: #e7ebe5;
+  --login-text: #29332e;
+  --login-muted: #7c8580;
+  --login-border: rgba(63, 76, 68, .12);
+}
+* { box-sizing: border-box; }
+html, body { width: 100%; min-height: 100%; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--login-bg);
+  color: var(--login-text);
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+a { color: inherit; text-decoration: none; }
+button, input { font: inherit; }
+
+.login-page {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+.login-intro {
+  min-height: 100vh;
+  padding: 40px 8%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: #ebece7;
+  border-right: 1px solid var(--login-border);
+}
+.login-brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+.login-brand-logo {
+  width: 43px;
+  height: 43px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 13px;
+  background: rgba(255,255,255,.7);
+  font-size: 21px;
+}
+.login-brand-copy strong { display: block; font-size: 15px; line-height: 1.2; }
+.login-brand-copy span {
+  display: block;
+  margin-top: 3px;
+  color: var(--login-muted);
+  font-size: 10px;
+}
+.intro-content { max-width: 510px; }
+.intro-kicker {
+  color: var(--login-sage);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+.intro-content h1 {
+  margin: 13px 0 0;
+  font-size: clamp(36px, 4.5vw, 57px);
+  line-height: 1.06;
+  letter-spacing: -2px;
+}
+.intro-content h1 em { font-style: normal; color: var(--login-sage); }
+.intro-content p {
+  max-width: 490px;
+  margin: 18px 0 0;
+  color: var(--login-muted);
+  font-size: 13px;
+  line-height: 1.8;
+}
+.intro-principles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 23px;
+}
+.intro-pill {
+  padding: 7px 10px;
+  border: 1px solid var(--login-border);
+  border-radius: 20px;
+  background: rgba(255,255,255,.45);
+  color: #68736c;
+  font-size: 9px;
+}
+.intro-bottom { color: #969d99; font-size: 9px; line-height: 1.6; }
+
+.login-books {
+  width: 185px;
+  height: 155px;
+  position: relative;
+  margin-top: 35px;
+}
+.login-book {
+  position: absolute;
+  left: 8px;
+  width: 165px;
+  height: 39px;
+  border-radius: 6px 9px 9px 6px;
+  border: 1px solid rgba(70,80,74,.12);
+  box-shadow: 0 8px 15px rgba(40,50,45,.07);
+}
+.login-book:nth-child(1) { bottom: 8px; transform: rotate(-5deg); background: #d9ddd4; }
+.login-book:nth-child(2) { bottom: 42px; transform: rotate(4deg); background: #ede9dd; }
+.login-book:nth-child(3) { bottom: 76px; transform: rotate(-2deg); background: #cfd8cf; }
+.login-book:nth-child(4) { bottom: 110px; transform: rotate(5deg); background: #f1eee7; }
+
+.login-area {
+  min-height: 100vh;
+  padding: 35px 7%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+.back-home {
+  position: absolute;
+  top: 28px;
+  left: 35px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--login-muted);
+  font-size: 10px;
+  transition: color .2s ease;
+}
+.back-home:hover { color: var(--login-sage-dark); }
+
+.login-card {
+  width: min(410px, 100%);
+  padding: 31px;
+  border: 1px solid rgba(255,255,255,.8);
+  border-radius: 23px;
+  background: rgba(255,255,255,.76);
+  box-shadow: 0 25px 70px rgba(45,55,49,.08);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+.login-heading { margin-bottom: 25px; }
+.login-heading .small {
+  color: var(--login-sage);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+.login-heading h2 { margin: 9px 0 0; font-size: 25px; letter-spacing: -.6px; }
+.login-heading p {
+  margin: 7px 0 0;
+  color: var(--login-muted);
+  font-size: 10px;
+  line-height: 1.6;
+}
+.form-group { margin-top: 16px; }
+.form-group label {
+  display: block;
+  margin-bottom: 6px;
+  color: #66716a;
+  font-size: 9px;
+  font-weight: 600;
+}
+.input-wrapper { position: relative; }
+.input-icon {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #9aa19d;
+  font-size: 12px;
+  pointer-events: none;
+}
+.form-group input {
+  width: 100%;
+  height: 42px;
+  padding: 0 12px 0 34px;
+  border: 1px solid var(--login-border);
+  border-radius: 10px;
+  outline: none;
+  background: rgba(250,250,247,.85);
+  color: var(--login-text);
+  font-size: 11px;
+  transition: border-color .2s ease, box-shadow .2s ease;
+}
+.form-group input:focus {
+  border-color: rgba(111,129,117,.45);
+  box-shadow: 0 0 0 3px rgba(111,129,117,.07);
+}
+.form-group input::placeholder { color: #a3a9a5; }
+.password-toggle {
+  position: absolute;
+  right: 9px;
+  top: 50%;
+  transform: translateY(-50%);
+  border: 0;
+  background: transparent;
+  color: #929a95;
+  cursor: pointer;
+  font-size: 11px;
+  padding: 5px;
+}
+.form-options {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 12px;
+}
+.remember {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--login-muted);
+  font-size: 9px;
+}
+.remember input { width: 12px; height: 12px; accent-color: var(--login-sage); }
+.forgot { color: var(--login-sage-dark); font-size: 9px; }
+.login-message {
+  display: none;
+  margin-top: 13px;
+  padding: 9px 10px;
+  border-radius: 9px;
+  background: #f3e9e5;
+  color: #8a6256;
+  font-size: 9px;
+  line-height: 1.5;
+}
+.login-message.show { display: block; }
+.login-submit {
+  width: 100%;
+  height: 43px;
+  margin-top: 19px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--login-sage);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background .2s ease, transform .2s ease;
+}
+.login-submit:hover { background: var(--login-sage-dark); transform: translateY(-1px); }
+.login-submit:disabled { opacity: .6; cursor: wait; transform: none; }
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 22px 0;
+  color: #a0a6a2;
+  font-size: 8px;
+}
+.divider::before, .divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--login-border);
+}
+.register-text { text-align: center; color: var(--login-muted); font-size: 9px; }
+.register-text a { color: var(--login-sage-dark); font-weight: 700; }
+.login-note {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--login-border);
+  color: #9a9f9b;
+  font-size: 8px;
+  line-height: 1.6;
+  text-align: center;
+}
+
+@media (max-width: 800px) {
+  .login-page { grid-template-columns: 1fr; }
+  .login-intro {
+    min-height: auto;
+    padding: 24px 22px 35px;
+    border-right: 0;
+    border-bottom: 1px solid var(--login-border);
+  }
+  .intro-content { margin-top: 55px; }
+  .intro-content h1 { font-size: 38px; }
+  .login-books { display: none; }
+  .intro-bottom { margin-top: 40px; }
+  .login-area { min-height: auto; padding: 45px 18px; }
+  .back-home { top: 17px; left: 18px; }
+}
+@media (max-width: 450px) {
+  .login-card { padding: 24px 19px; border-radius: 18px; }
+}
+
+/* Refined responsive login layout */
+:root {
+  --login-bg: #f5f3ed;
+  --login-ink: #29332e;
+  --login-muted: #77817b;
+  --login-sage: #718176;
+  --login-line: #e4e8e2;
+}
+html, body { min-height: 100%; margin: 0; }
+body {
+  background: var(--login-bg) !important;
+  color: var(--login-ink) !important;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif !important;
+  font-size: 15px !important;
+}
+.login-page {
+  min-height: 100vh !important;
+  display: grid !important;
+  grid-template-columns: minmax(0,1fr) minmax(420px, .9fr) !important;
+}
+.login-intro {
+  min-height: 100vh !important;
+  padding: clamp(28px,5vw,72px) clamp(28px,7vw,100px) !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: space-between !important;
+  background: linear-gradient(145deg,#edf0e9 0%,#e6e9e2 100%) !important;
+  border-right: 1px solid var(--login-line) !important;
+}
+.login-brand { display: flex !important; align-items: center !important; gap: 12px !important; font-size: 14px !important; }
+.intro-content { width: min(100%,560px) !important; margin: auto 0 !important; }
+.intro-content h1 {
+  margin: 14px 0 0 !important;
+  font-family: Georgia,"Times New Roman",serif !important;
+  font-size: clamp(42px,5.3vw,72px) !important;
+  line-height: 1.04 !important;
+  letter-spacing: -2px !important;
+}
+.intro-content p { max-width: 470px !important; margin-top: 22px !important; color: #68736c !important; font-size: 15px !important; line-height: 1.8 !important; }
+.intro-principles { display: flex !important; flex-wrap: wrap !important; gap: 10px !important; margin-top: 26px !important; }
+.intro-pill { padding: 9px 13px !important; border: 1px solid #d9dfd8 !important; border-radius: 999px !important; background: #ffffff99 !important; color: #56645a !important; font-size: 12px !important; }
+.login-books { margin: 28px 0 0 !important; }
+.intro-bottom { color: #77817b !important; font-size: 12px !important; }
+.login-area { min-height: 100vh !important; padding: 72px 32px !important; display: flex !important; align-items: center !important; justify-content: center !important; position: relative !important; }
+.back-home { position: absolute !important; top: 28px !important; left: 32px !important; color: #657169 !important; font-size: 13px !important; }
+.login-card { width: min(100%,440px) !important; padding: clamp(28px,4vw,44px) !important; border: 1px solid #fff !important; border-radius: 24px !important; background: rgba(255,255,255,.86) !important; box-shadow: 0 24px 70px #29332e14 !important; backdrop-filter: blur(16px) !important; }
+.login-heading { margin-bottom: 28px !important; }
+.login-heading .small { color: var(--login-sage) !important; font-size: 11px !important; font-weight: 700 !important; letter-spacing: .12em !important; text-transform: uppercase !important; }
+.login-heading h2 { margin: 10px 0 0 !important; font-family: Georgia,"Times New Roman",serif !important; font-size: 34px !important; line-height: 1.15 !important; }
+.login-heading p { margin: 9px 0 0 !important; color: var(--login-muted) !important; font-size: 14px !important; line-height: 1.6 !important; }
+.form-group { margin-top: 20px !important; }
+.form-group label { display: block !important; margin-bottom: 8px !important; color: #536057 !important; font-size: 13px !important; font-weight: 600 !important; }
+.input-wrapper { position: relative !important; }
+.form-group input { width: 100% !important; height: 50px !important; padding: 0 44px 0 42px !important; border: 1px solid #dce2dc !important; border-radius: 12px !important; outline: none !important; background: #fbfcfa !important; color: var(--login-ink) !important; font: 400 14px/1.4 Inter,ui-sans-serif,system-ui,sans-serif !important; box-shadow: none !important; }
+.form-group input:focus { border-color: #829387 !important; box-shadow: 0 0 0 4px #7181761c !important; }
+.input-icon { position: absolute !important; left: 14px !important; top: 50% !important; transform: translateY(-50%) !important; color: #89948c !important; font-size: 16px !important; pointer-events: none !important; }
+.password-toggle { position: absolute !important; right: 10px !important; top: 50% !important; transform: translateY(-50%) !important; padding: 7px !important; border: 0 !important; background: transparent !important; color: #77817b !important; cursor: pointer !important; }
+.form-options { display: flex !important; align-items: center !important; justify-content: space-between !important; gap: 12px !important; margin-top: 18px !important; }
+.remember { display: flex !important; align-items: center !important; gap: 8px !important; color: #68736c !important; font-size: 13px !important; }
+.remember input { accent-color: var(--login-sage) !important; }
+.forgot { color: #53675a !important; font-size: 13px !important; }
+.login-message { margin-top: 16px !important; padding: 12px 14px !important; border-radius: 10px !important; background: #f9ece8 !important; color: #835d52 !important; font-size: 13px !important; line-height: 1.5 !important; }
+.login-submit, #loginSubmit, .submit { width: 100% !important; min-height: 50px !important; margin-top: 22px !important; border: 0 !important; border-radius: 12px !important; background: #607468 !important; color: white !important; font-size: 14px !important; font-weight: 700 !important; cursor: pointer !important; box-shadow: 0 8px 18px #6074682b !important; }
+.login-submit:hover, #loginSubmit:hover, .submit:hover { background: #4f6256 !important; }
+.login-divider, .divider { margin: 22px 0 !important; color: #8a938d !important; text-align: center !important; font-size: 12px !important; }
+.login-register, .register-text { text-align: center !important; color: #68736c !important; font-size: 13px !important; }
+.login-register a, #registerLink { color: #53675a !important; font-weight: 700 !important; }
+.login-note { margin-top: 22px !important; color: #8a938d !important; text-align: center !important; font-size: 11px !important; line-height: 1.6 !important; }
+@media (max-width: 900px) {
+  .login-page { grid-template-columns: 1fr !important; }
+  .login-intro { min-height: auto !important; padding: 28px 7vw 24px !important; }
+  .intro-content { margin: 48px auto 18px !important; }
+  .intro-content h1 { font-size: clamp(38px,9vw,58px) !important; }
+  .intro-content p { font-size: 14px !important; }
+  .login-books { display: none !important; }
+  .intro-bottom { display: none !important; }
+  .login-area { min-height: auto !important; padding: 30px 20px 48px !important; }
+  .back-home { top: 14px !important; left: 20px !important; }
+  .login-card { margin-top: 20px !important; }
+}
+@media (max-width: 480px) {
+  .login-intro { padding: 24px 22px 18px !important; }
+  .intro-content { margin: 34px auto 10px !important; }
+  .intro-content h1 { letter-spacing: -1px !important; }
+  .login-area { padding: 26px 16px 36px !important; }
+  .login-card { padding: 26px 22px !important; border-radius: 20px !important; }
+  .login-heading h2 { font-size: 30px !important; }
+}
+</style>
 </head>
-
-
 <body>
-
-
 <div class="login-page">
-
-
-    <!-- =====================================================
-         INTRO
-    ====================================================== -->
-
-    <section class="login-intro">
-
-
-        <a
-            href="../index.html"
-            class="login-brand"
-        >
-
-            <div class="login-brand-logo">
-                📚
-            </div>
-
-            <div class="login-brand-copy">
-
-                <strong>
-                    FJIS Academy
-                </strong>
-
-                <span>
-                    Student Learner
-                </span>
-
-            </div>
-
-        </a>
-
-
-        <div class="intro-content">
-
-            <div class="intro-kicker">
-                Student Learner
-            </div>
-
-
-            <h1>
-                Selamat datang
-                kembali di
-                <em>ruang belajar.</em>
-            </h1>
-
-
-            <p>
-                Masuk untuk melanjutkan perjalananmu
-                di FJIS Academy — memahami materi,
-                berlatih, bertumbuh, dan mempersiapkan
-                langkah berikutnya.
-            </p>
-
-
-            <div class="intro-principles">
-
-                <span class="intro-pill">
-                    Belajar
-                </span>
-
-                <span class="intro-pill">
-                    Bertumbuh
-                </span>
-
-                <span class="intro-pill">
-                    Berbagi
-                </span>
-
-                <span class="intro-pill">
-                    Persiapan
-                </span>
-
-            </div>
-
-
-            <div class="login-books">
-
-                <div class="login-book"></div>
-                <div class="login-book"></div>
-                <div class="login-book"></div>
-                <div class="login-book"></div>
-
-            </div>
-
-        </div>
-
-
-        <div class="intro-bottom">
-
-            FJIS Academy · Student Learner
-
-        </div>
-
-    </section>
-
-
-
-    <!-- =====================================================
-         LOGIN AREA
-    ====================================================== -->
-
-    <section class="login-area">
-
-
-        <a
-            href="../index.html"
-            class="back-home"
-        >
-            ← Kembali ke beranda
-        </a>
-
-
-        <div class="login-card">
-
-
-            <div class="login-heading">
-
-                <div class="small">
-                    FJIS Academy
-                </div>
-
-                <h2>
-                    Masuk
-                </h2>
-
-                <p>
-                    Masukkan data kamu untuk melanjutkan
-                    ke dashboard.
-                </p>
-
-            </div>
-
-
-            <!-- =================================================
-                 FORM
-            ================================================== -->
-
-            <form
-                id="loginForm"
-                novalidate
-            >
-
-
-                <!-- NAMA -->
-
-                <div class="form-group">
-
-                    <label for="loginName">
-                        Nama
-                    </label>
-
-                    <div class="input-wrapper">
-
-                        <span class="input-icon">
-                            ◯
-                        </span>
-
-                        <input
-                            type="text"
-                            id="loginName"
-                            name="name"
-                            placeholder="Masukkan nama kamu"
-                            autocomplete="name"
-                            maxlength="60"
-                            required
-                        >
-
-                    </div>
-
-                </div>
-
-
-                <!-- EMAIL -->
-
-                <div class="form-group">
-
-                    <label for="loginEmail">
-                        Email
-                    </label>
-
-                    <div class="input-wrapper">
-
-                        <span class="input-icon">
-                            @
-                        </span>
-
-                        <input
-                            type="email"
-                            id="loginEmail"
-                            name="email"
-                            placeholder="nama@email.com"
-                            autocomplete="email"
-                            maxlength="100"
-                            required
-                        >
-
-                    </div>
-
-                </div>
-
-
-                <!-- PASSWORD -->
-
-                <div class="form-group">
-
-                    <label for="loginPassword">
-                        Password
-                    </label>
-
-                    <div class="input-wrapper">
-
-                        <span class="input-icon">
-                            •
-                        </span>
-
-                        <input
-                            type="password"
-                            id="loginPassword"
-                            name="password"
-                            placeholder="Masukkan password"
-                            autocomplete="current-password"
-                            maxlength="100"
-                            required
-                        >
-
-                        <button
-                            type="button"
-                            class="password-toggle"
-                            id="passwordToggle"
-                            aria-label="Tampilkan password"
-                        >
-                            ◉
-                        </button>
-
-                    </div>
-
-                </div>
-
-
-                <!-- OPTIONS -->
-
-                <div class="form-options">
-
-                    <label class="remember">
-
-                        <input
-                            type="checkbox"
-                            id="rememberMe"
-                        >
-
-                        <span>
-                            Ingat saya
-                        </span>
-
-                    </label>
-
-
-                    <a
-                        href="#"
-                        class="forgot"
-                        id="forgotPassword"
-                    >
-                        Lupa password?
-                    </a>
-
-                </div>
-
-
-                <!-- MESSAGE -->
-
-                <div
-                    class="login-message"
-                    id="loginMessage"
-                ></div>
-
-
-                <!-- SUBMIT -->
-
-                <button
-                    type="submit"
-                    class="login-submit"
-                    id="loginSubmit"
-                >
-                    Masuk ke FJIS Academy
-                </button>
-
-
-            </form>
-
-
-            <div class="divider">
-                atau
-            </div>
-
-
-            <div class="register-text">
-
-                Belum punya akun?
-
-                <a
-                    href="#"
-                    id="registerLink"
-                >
-                    Daftar
-                </a>
-
-            </div>
-
-
-            <div class="login-note">
-
-                Sistem akun pada tahap ini menggunakan
-                penyimpanan lokal browser untuk kebutuhan
-                pengembangan FJIS Academy.
-
-            </div>
-
-
-        </div>
-
-    </section>
-
+<section class="login-intro">
+<a href="../index.html" class="login-brand">
+<div class="login-brand-logo">📚</div>
+<div class="login-brand-copy">
+<strong>FJIS Academy</strong>
+<span>Student Learner</span>
+</div>
+</a>
+<div class="intro-content">
+<div class="intro-kicker">Student Learner</div>
+<h1>Selamat datang kembali di <em>ruang belajar.</em></h1>
+<p>Masuk untuk melanjutkan perjalananmu di FJIS Academy — memahami materi, berlatih, bertumbuh, dan mempersiapkan langkah berikutnya.</p>
+<div class="intro-principles">
+<span class="intro-pill">Belajar</span>
+<span class="intro-pill">Bertumbuh</span>
+<span class="intro-pill">Berbagi</span>
+<span class="intro-pill">Persiapan</span>
+</div>
+<div class="login-books">
+<div class="login-book"></div>
+<div class="login-book"></div>
+<div class="login-book"></div>
+<div class="login-book"></div>
+</div>
+</div>
+<div class="intro-bottom">FJIS Academy · Student Learner</div>
+</section>
+
+<section class="login-area">
+<a href="../index.html" class="back-home">← Kembali ke beranda</a>
+<div class="login-card">
+<div class="login-heading">
+<div class="small">FJIS Academy</div>
+<h2>Masuk</h2>
+<p>Masukkan data kamu untuk melanjutkan ke dashboard.</p>
 </div>
 
+<form id="loginForm" novalidate>
+<div class="form-group">
+<label for="loginName">Nama</label>
+<div class="input-wrapper">
+<span class="input-icon">◯</span>
+<input type="text" id="loginName" name="name" placeholder="Masukkan nama kamu" autocomplete="name" maxlength="60" required>
+</div>
+</div>
+<div class="form-group">
+<label for="loginEmail">Email</label>
+<div class="input-wrapper">
+<span class="input-icon">@</span>
+<input type="email" id="loginEmail" name="email" placeholder="nama@email.com" autocomplete="email" maxlength="100" required>
+</div>
+</div>
+<div class="form-group">
+<label for="loginPassword">Password</label>
+<div class="input-wrapper">
+<span class="input-icon">•</span>
+<input type="password" id="loginPassword" name="password" placeholder="Masukkan password" autocomplete="current-password" maxlength="100" required>
+<button type="button" class="password-toggle" id="passwordToggle" aria-label="Tampilkan password">◉</button>
+</div>
+</div>
 
+<div class="form-options">
+<label class="remember">
+<input type="checkbox" id="rememberMe">
+<span>Ingat saya</span>
+</label>
+<a href="#" class="forgot" id="forgotPassword">Lupa password?</a>
+</div>
+<div class="login-message" id="loginMessage"></div>
+<button type="submit" class="login-submit" id="loginSubmit">Masuk ke FJIS Academy</button>
+</form>
 
-<!-- =========================================================
-     JAVASCRIPT
-========================================================== -->
+<div class="divider">atau</div>
+<div class="register-text">
+Belum punya akun?
+<a href="#" id="registerLink">Daftar</a>
+</div>
+<div class="login-note">Akun dikelola melalui Firebase. Data profil tertentu disimpan di browser untuk menjaga kompatibilitas fitur FJIS.</div>
+</div>
+</section>
+</div>
 
-<script>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.4.0/firebase-app.js";
+import {
+  getAuth,
+  signInWithEmailAndPassword,
+  sendPasswordResetEmail,
+  setPersistence,
+  browserLocalPersistence,
+  browserSessionPersistence
+} from "https://www.gstatic.com/firebasejs/12.4.0/firebase-auth.js";
+import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/12.4.0/firebase-firestore.js";
 
-    /* =====================================================
-       ELEMENTS
-    ====================================================== */
+const firebaseConfig = {
+  apiKey: "AIzaSyDH4Gdhb1ICZ-vne842Gn5Xp-m0ZHOMkgw",
+  authDomain: "academy-fjis.firebaseapp.com",
+  projectId: "academy-fjis",
+  storageBucket: "academy-fjis.firebasestorage.app",
+  messagingSenderId: "176549388983",
+  appId: "1:176549388983:web:e4145fe81c0d1d01b7a332",
+  measurementId: "G-Y10GNJ9LNM"
+};
 
-    const loginForm =
-        document.getElementById(
-            "loginForm"
-        );
+const firebaseApp = initializeApp(firebaseConfig);
+const firebaseAuth = getAuth(firebaseApp);
+const firebaseDb = getFirestore(firebaseApp);
 
+const loginForm = document.getElementById("loginForm");
+const loginName = document.getElementById("loginName");
+const loginEmail = document.getElementById("loginEmail");
+const loginPassword = document.getElementById("loginPassword");
+const rememberMe = document.getElementById("rememberMe");
+const loginMessage = document.getElementById("loginMessage");
+const loginSubmit = document.getElementById("loginSubmit");
 
-    const loginName =
-        document.getElementById(
-            "loginName"
-        );
+const showMessage = message => {
+  if (loginMessage) {
+    loginMessage.textContent = message;
+    loginMessage.classList.add("show");
+  }
+};
 
+const hideMessage = () => {
+  if (loginMessage) {
+    loginMessage.textContent = "";
+    loginMessage.classList.remove("show");
+  }
+};
 
-    const loginEmail =
-        document.getElementById(
-            "loginEmail"
-        );
+if (localStorage.getItem("fjis_user_email") && loginEmail) {
+  loginEmail.value = localStorage.getItem("fjis_user_email");
+}
+if (localStorage.getItem("fjis_remember_me") === "true" && rememberMe) {
+  rememberMe.checked = true;
+}
 
+const passwordToggle = document.getElementById("passwordToggle");
+passwordToggle?.addEventListener("click", () => {
+  const visible = loginPassword.type === "password";
+  loginPassword.type = visible ? "text" : "password";
+  passwordToggle.textContent = visible ? "◌" : "◉";
+  passwordToggle.setAttribute(
+    "aria-label",
+    visible ? "Sembunyikan password" : "Tampilkan password"
+  );
+});
 
-    const loginPassword =
-        document.getElementById(
-            "loginPassword"
-        );
+loginForm?.addEventListener("submit", async event => {
+  event.preventDefault();
+  hideMessage();
 
+  const name = loginName?.value.trim() || "";
+  const email = loginEmail.value.trim().toLowerCase();
+  const password = loginPassword.value;
 
-    const rememberMe =
-        document.getElementById(
-            "rememberMe"
-        );
+  if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    return showMessage("Format email belum benar.");
+  }
+  if (!password) return showMessage("Password belum diisi.");
 
+  loginSubmit.disabled = true;
+  loginSubmit.textContent = "Memproses...";
 
-    const loginMessage =
-        document.getElementById(
-            "loginMessage"
-        );
+  try {
+    await setPersistence(
+      firebaseAuth,
+      rememberMe?.checked ? browserLocalPersistence : browserSessionPersistence
+    );
 
+    const { user } = await signInWithEmailAndPassword(firebaseAuth, email, password);
+    const profileRef = doc(firebaseDb, "users", user.uid);
+    const profileSnap = await getDoc(profileRef);
+    let account = profileSnap.exists() ? (profileSnap.data() || {}) : {};
 
-    const loginSubmit =
-        document.getElementById(
-            "loginSubmit"
-        );
-
-
-    const passwordToggle =
-        document.getElementById(
-            "passwordToggle"
-        );
-
-
-    /* =====================================================
-       MESSAGE
-    ====================================================== */
-
-    function showMessage(message) {
-
-        if (!loginMessage) {
-            return;
-        }
-
-        loginMessage.textContent =
-            message;
-
-        loginMessage.classList.add(
-            "show"
-        );
-
+    if (!profileSnap.exists()) {
+      account = {
+        id: user.uid,
+        name: name || (user.email || email).split("@")[0],
+        email: user.email || email,
+        level: "Student Learner",
+        avatar: null,
+        avatarSvg: "",
+        createdAt: new Date().toISOString(),
+        progress: 0
+      };
+      await setDoc(profileRef, account, { merge: true });
     }
 
+    const accountName = String(
+      account.name || name || (user.email || email).split("@")[0]
+    ).trim() || "Student";
 
-    function hideMessage() {
+    const currentUser = {
+      id: user.uid,
+      name: accountName,
+      email: (user.email || email).trim().toLowerCase(),
+      level: account.level || "Student Learner",
+      avatar: account.avatar || null,
+      avatarSvg: account.avatarSvg || "",
+      createdAt: account.createdAt || null,
+      loginAt: new Date().toISOString()
+    };
 
-        if (!loginMessage) {
-            return;
-        }
+    localStorage.setItem("fjis_current_user", JSON.stringify(currentUser));
+    localStorage.setItem("fjis_user_name", accountName);
+    localStorage.setItem("fjis_user_email", currentUser.email);
+    localStorage.setItem("fjis_logged_in", "true");
+    localStorage.setItem("fjis_login_time", currentUser.loginAt);
 
-        loginMessage.textContent =
-            "";
+    if (account.avatar) {
+      localStorage.setItem("fjis_user_avatar", JSON.stringify(account.avatar));
+    }
+    localStorage.setItem("fjis_user_avatar_svg", account.avatarSvg || "");
 
-        loginMessage.classList.remove(
-            "show"
-        );
-
+    if (localStorage.getItem("fjis_progress") === null) {
+      localStorage.setItem("fjis_progress", String(account.progress ?? 0));
     }
 
-
-    /* =====================================================
-       PASSWORD TOGGLE
-    ====================================================== */
-
-    if (passwordToggle) {
-
-        passwordToggle.addEventListener(
-            "click",
-            () => {
-
-                if (
-                    loginPassword.type ===
-                    "password"
-                ) {
-
-                    loginPassword.type =
-                        "text";
-
-                    passwordToggle.textContent =
-                        "◌";
-
-                    passwordToggle.setAttribute(
-                        "aria-label",
-                        "Sembunyikan password"
-                    );
-
-                } else {
-
-                    loginPassword.type =
-                        "password";
-
-                    passwordToggle.textContent =
-                        "◉";
-
-                    passwordToggle.setAttribute(
-                        "aria-label",
-                        "Tampilkan password"
-                    );
-
-                }
-
-            }
-        );
-
+    if (rememberMe?.checked) {
+      localStorage.setItem("fjis_remember_me", "true");
+    } else {
+      localStorage.removeItem("fjis_remember_me");
     }
 
-
-    /* =====================================================
-       LOAD SAVED LOGIN
-    ====================================================== */
-
-    const savedName =
-        localStorage.getItem(
-            "fjis_user_name"
-        );
-
-
-    const savedEmail =
-        localStorage.getItem(
-            "fjis_user_email"
-        );
-
-
-    const rememberStatus =
-        localStorage.getItem(
-            "fjis_remember_me"
-        );
-
-
-    if (savedName) {
-
-        loginName.value =
-            savedName;
-
-    }
-
-
-    if (savedEmail) {
-
-        loginEmail.value =
-            savedEmail;
-
-    }
-
-
-    if (
-        rememberStatus ===
-        "true"
-    ) {
-
-        rememberMe.checked =
-            true;
-
-    }
-
-
-    /* =====================================================
-       LOGIN
-    ====================================================== */
-
-    if (loginForm) {
-
-        loginForm.addEventListener(
-            "submit",
-            event => {
-
-                event.preventDefault();
-
-                hideMessage();
-
-
-                const name =
-                    loginName.value.trim();
-
-
-                const email =
-                    loginEmail.value.trim();
-
-
-                const password =
-                    loginPassword.value;
-
-
-                /* VALIDASI NAMA */
-
-                if (!name) {
-
-                    showMessage(
-                        "Nama belum diisi."
-                    );
-
-                    loginName.focus();
-
-                    return;
-
-                }
-
-
-                if (name.length < 2) {
-
-                    showMessage(
-                        "Nama harus terdiri dari minimal 2 karakter."
-                    );
-
-                    loginName.focus();
-
-                    return;
-
-                }
-
-
-                /* VALIDASI EMAIL */
-
-                if (!email) {
-
-                    showMessage(
-                        "Email belum diisi."
-                    );
-
-                    loginEmail.focus();
-
-                    return;
-
-                }
-
-
-                const emailPattern =
-                    /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-
-                if (
-                    !emailPattern.test(
-                        email
-                    )
-                ) {
-
-                    showMessage(
-                        "Format email belum benar."
-                    );
-
-                    loginEmail.focus();
-
-                    return;
-
-                }
-
-
-                /* VALIDASI PASSWORD */
-
-                if (!password) {
-
-                    showMessage(
-                        "Password belum diisi."
-                    );
-
-                    loginPassword.focus();
-
-                    return;
-
-                }
-
-
-                if (password.length < 6) {
-
-                    showMessage(
-                        "Password minimal 6 karakter."
-                    );
-
-                    loginPassword.focus();
-
-                    return;
-
-                }
-
-
-                /* BUTTON STATE */
-
-                loginSubmit.disabled =
-                    true;
-
-                loginSubmit.textContent =
-                    "Memproses...";
-
-
-                /*
-                 * ------------------------------------------------
-                 * ACCOUNT AUTHENTICATION
-                 * ------------------------------------------------
-                 * Ambil akun asli dari fjis_accounts.
-                 * Nama dashboard selalu berasal dari akun yang
-                 * cocok dengan email + password, bukan dari nama
-                 * yang diketik terakhir di form login.
-                 */
-
-                let accounts = [];
-
-                try {
-                    accounts = JSON.parse(
-                        localStorage.getItem("fjis_accounts") || "[]"
-                    );
-                } catch (error) {
-                    accounts = [];
-                }
-
-                const normalizedEmail =
-                    email.toLowerCase();
-
-                const account = accounts.find(item =>
-                    String(item.email || "").trim().toLowerCase() ===
-                        normalizedEmail &&
-                    String(item.password || "") === password
-                );
-
-                if (!account) {
-                    showMessage(
-                        "Email atau password tidak sesuai dengan akun yang terdaftar."
-                    );
-
-                    loginSubmit.disabled = false;
-                    loginSubmit.textContent = "Masuk";
-                    return;
-                }
-
-                const accountName =
-                    String(account.name || name).trim() || "Student";
-
-                const currentUser = {
-                    id: account.id || "",
-                    name: accountName,
-                    email: String(account.email).trim().toLowerCase(),
-                    level: account.level || "Student Learner",
-                    avatar: account.avatar || null,
-                    avatarSvg: account.avatarSvg || localStorage.getItem("fjis_user_avatar_svg") || "",
-                    createdAt: account.createdAt || null,
-                    loginAt: new Date().toISOString()
-                };
-
-                // Satu sumber sesi yang dipakai dashboard + halaman program.
-                localStorage.setItem(
-                    "fjis_current_user",
-                    JSON.stringify(currentUser)
-                );
-
-                // Sinkronkan key lama agar halaman lama tetap kompatibel.
-                localStorage.setItem(
-                    "fjis_user_name",
-                    accountName
-                );
-
-                localStorage.setItem(
-                    "fjis_user_email",
-                    currentUser.email
-                );
-
-                localStorage.setItem(
-                    "fjis_logged_in",
-                    "true"
-                );
-
-                localStorage.setItem(
-                    "fjis_login_time",
-                    currentUser.loginAt
-                );
-
-                if (account.avatar) {
-                    localStorage.setItem(
-                        "fjis_user_avatar",
-                        JSON.stringify(account.avatar)
-                    );
-                }
-
-                localStorage.setItem(
-                    "fjis_user_avatar_svg",
-                    account.avatarSvg || ""
-                );
-
-                if (!localStorage.getItem("fjis_progress")) {
-                    localStorage.setItem("fjis_progress", "0");
-                }
-
-                if (rememberMe.checked) {
-                    localStorage.setItem(
-                        "fjis_remember_me",
-                        "true"
-                    );
-                } else {
-                    localStorage.removeItem(
-                        "fjis_remember_me"
-                    );
-                }
-
-                /*
-                 * Beri sedikit jeda agar perpindahan
-                 * terasa natural.
-                 */
-
-                setTimeout(
-                    () => {
-
-                        const params = new URLSearchParams(window.location.search);
-                        const redirect = params.get("redirect");
-                        const allowed = new Set(["sma", "kedinasan", "kuliah"]);
-                        const stored = sessionStorage.getItem("fjis_requested_program") || localStorage.getItem("fjis_requested_program");
-
-                        if (redirect && allowed.has(redirect)) {
-                            sessionStorage.removeItem("fjis_requested_program");
-                            localStorage.removeItem("fjis_requested_program");
-                            window.location.href =
-                                redirect === "sma" ? "./sma/sma.html" :
-                                redirect === "kedinasan" ? "./kedinasan/kedinasan.html" :
-                                "./kuliah/kuliah.html";
-                            return;
-                        }
-
-                        if (stored && allowed.has(stored)) {
-                            sessionStorage.removeItem("fjis_requested_program");
-                            localStorage.removeItem("fjis_requested_program");
-                            window.location.href =
-                                stored === "sma" ? "./sma/sma.html" :
-                                stored === "kedinasan" ? "./kedinasan/kedinasan.html" :
-                                "./kuliah/kuliah.html";
-                            return;
-                        }
-
-                        window.location.href = "./dashboard.html";
-
-                    },
-                    350
-                );
-
-            }
-        );
-
-    }
-
-
-    /* =====================================================
-       FORGOT PASSWORD
-    ====================================================== */
-
-    const forgotPassword =
-        document.getElementById(
-            "forgotPassword"
-        );
-
-
-    if (forgotPassword) {
-
-        forgotPassword.addEventListener(
-            "click",
-            event => {
-
-                event.preventDefault();
-
-
-                showMessage(
-                    "Fitur pemulihan password akan tersedia setelah sistem akun terhubung ke database."
-                );
-
-            }
-        );
-
-    }
-
-
-    /* =====================================================
-       REGISTER
-    ====================================================== */
-
-    const registerLink =
-        document.getElementById(
-            "registerLink"
-        );
-
-
-    if (registerLink) {
-
-        registerLink.addEventListener(
-            "click",
-            event => {
-
-                event.preventDefault();
-
-
-                showMessage(
-                    "Halaman pendaftaran akan dihubungkan pada tahap sistem akun berikutnya."
-                );
-
-            }
-        );
-
-    }
-
+    const params = new URLSearchParams(window.location.search);
+    const redirect = params.get("redirect");
+    const allowed = new Set(["sma", "kedinasan", "kuliah"]);
+    const stored = sessionStorage.getItem("fjis_requested_program") ||
+      localStorage.getItem("fjis_requested_program");
+    const program = allowed.has(redirect)
+      ? redirect
+      : allowed.has(stored)
+        ? stored
+        : null;
+
+    sessionStorage.removeItem("fjis_requested_program");
+    localStorage.removeItem("fjis_requested_program");
+
+    window.location.href = program === "sma"
+      ? "./sma/sma.html"
+      : program === "kedinasan"
+        ? "./kedinasan/kedinasan.html"
+        : program === "kuliah"
+          ? "./kuliah/kuliah.html"
+          : "./dashboard.html";
+  } catch (error) {
+    console.error("[FJIS] Firebase login error:", error);
+
+    const messages = {
+      "auth/invalid-credential": "Email atau password tidak sesuai dengan akun yang terdaftar.",
+      "auth/invalid-login-credentials": "Email atau password tidak sesuai dengan akun yang terdaftar.",
+      "auth/user-not-found": "Email tersebut belum terdaftar di FJIS Academy.",
+      "auth/wrong-password": "Password tidak sesuai dengan akun tersebut.",
+      "auth/too-many-requests": "Terlalu banyak percobaan login. Coba lagi beberapa saat.",
+      "auth/network-request-failed": "Koneksi ke Firebase bermasalah. Periksa internet lalu coba lagi.",
+      "permission-denied": "Firebase menolak akses profil. Periksa Firestore Rules."
+    };
+
+    showMessage(messages[error?.code] || "Gagal masuk. Coba lagi.");
+    loginSubmit.disabled = false;
+    loginSubmit.textContent = "Masuk ke FJIS Academy";
+  }
+});
+
+document.getElementById("forgotPassword")?.addEventListener("click", async event => {
+  event.preventDefault();
+  const email = loginEmail.value.trim().toLowerCase();
+
+  if (!email) {
+    showMessage("Masukkan email terlebih dahulu untuk reset password.");
+    loginEmail.focus();
+    return;
+  }
+
+  try {
+    await sendPasswordResetEmail(firebaseAuth, email);
+    showMessage("Link reset password sudah dikirim. Cek inbox atau folder spam.");
+  } catch (error) {
+    console.error("[FJIS] Firebase password reset error:", error);
+    showMessage(
+      error?.code === "auth/invalid-email"
+        ? "Format email belum benar."
+        : "Gagal mengirim link reset password. Coba lagi."
+    );
+  }
+});
+
+document.getElementById("registerLink")?.addEventListener("click", event => {
+  event.preventDefault();
+  window.location.href = "./register.html";
+});
 </script>
 
-
-
-<!-- =========================================================
-     APPLICATION
-========================================================== -->
-
-<script
-    type="module"
-    src="../js/app.js?v=20260913"
-></script>
-
-
+<script type="module" src="../js/app.js?v=20260913"></script>
 </body>
 </html>
