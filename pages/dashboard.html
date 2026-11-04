@@ -1084,35 +1084,6 @@
     }
 
 
-    .starter-badge {
-
-      display: inline-flex;
-
-      align-items: center;
-
-      margin-bottom: 11px;
-
-      padding:
-        5px 8px;
-
-      border-radius: 8px;
-
-      background:
-        #f1e8dc;
-
-      color: var(--coffee-soft);
-
-      font-size: 8px;
-
-      font-weight: 800;
-
-      letter-spacing: .3px;
-
-      text-transform: uppercase;
-
-    }
-
-
 
     /* =====================================================
        REACTIONS
@@ -2407,7 +2378,7 @@
         <span class="action-arrow">→</span>
       </a>
 
-      <a href="#berbagi" class="fjis-dashboard-action action-rose">
+      <a href="#pengalaman" class="fjis-dashboard-action action-rose">
         <span class="action-icon">☕</span>
         <span>
           <strong>Berbagi</strong>
@@ -2472,7 +2443,7 @@
        MAIN
        ===================================================== -->
 
-  <main class="experience-main">
+  <main class="experience-main" id="pengalaman">
 
 
     <!-- ===================================================
@@ -3098,17 +3069,6 @@
     </div>
   </section>
 
-  <section class="fjis-sharing-section container" id="berbagi">
-    <a href="berbagi.html" class="fjis-sharing-card fjis-sharing-link">
-      <div class="sharing-icon">☕</div>
-      <div>
-        <span class="fjis-section-label">BERBAGI</span>
-        <h2>Pengalamanmu juga bisa berarti.</h2>
-        <p>Ceritakan pengalamanmu, baca cerita student learner lainnya, dan lihat respons yang tersedia.</p>
-      </div>
-      <span class="fjis-sharing-arrow">→</span>
-    </a>
-  </section>
 </main>
 
 <footer class="fjis-dashboard-footer">
@@ -3195,8 +3155,6 @@
 </style>
 
 
-<script src="../js/starter-stories.js"></script>
-
 <script>
 /* FJIS dashboard -> Student Experience identity bridge */
 (function () {
@@ -3211,7 +3169,23 @@
 })();
 </script>
 
-  <script>
+<script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/12.4.0/firebase-app.js";
+    import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/12.4.0/firebase-auth.js";
+    import { getFirestore, collection, doc, setDoc, updateDoc, query, orderBy, limit, onSnapshot } from "https://www.gstatic.com/firebasejs/12.4.0/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyDH4Gdhb1ICZ-vne842Gn5Xp-m0ZHOMkgw",
+      authDomain: "academy-fjis.firebaseapp.com",
+      projectId: "academy-fjis",
+      storageBucket: "academy-fjis.firebasestorage.app",
+      messagingSenderId: "176549388983",
+      appId: "1:176549388983:web:e4145fe81c0d1d01b7a332",
+      measurementId: "G-Y10GNJ9LNM"
+    };
+    const firebaseApp = initializeApp(firebaseConfig);
+    const firebaseAuth = getAuth(firebaseApp);
+    const firebaseDb = getFirestore(firebaseApp);
 
     "use strict";
 
@@ -3228,6 +3202,8 @@
 
     const STARTER_REACTIONS_KEY =
       "fjis_starter_reactions";
+
+    let remoteStories = [];
 
 
 
@@ -3438,26 +3414,7 @@
        ===================================================== */
 
     function loadUserStories() {
-
-      try {
-
-        const raw =
-          JSON.parse(
-            localStorage.getItem(
-              STORIES_KEY
-            ) || "[]"
-          );
-
-        return Array.isArray(raw)
-          ? raw
-          : [];
-
-      } catch (error) {
-
-        return [];
-
-      }
-
+      return remoteStories;
     }
 
 
@@ -3467,12 +3424,7 @@
        ===================================================== */
 
     function saveUserStories(stories) {
-
-      localStorage.setItem(
-        STORIES_KEY,
-        JSON.stringify(stories)
-      );
-
+      remoteStories = Array.isArray(stories) ? stories : [];
     }
 
 
@@ -3900,19 +3852,7 @@
        ===================================================== */
 
     function getStarterStories() {
-
-      const source =
-        Array.isArray(
-          window.FJISStarterStories
-        )
-          ? window.FJISStarterStories
-          : [];
-
-
-      return source.map(
-        normalizeStory
-      );
-
+      return [];
     }
 
 
@@ -4052,266 +3992,38 @@
        REACTION CLICK
        ===================================================== */
 
-    function toggleReaction(
-      storyId,
-      reactionKey
-    ) {
-
-      const userId =
-        getReactionUserId();
-
-
-      if (!userId) {
-
-        showToast(
-          "Silakan login terlebih dahulu."
-        );
-
-        return;
-
-      }
-
-
-      const userStories =
-        loadUserStories();
-
-
-      const userIndex =
-        userStories.findIndex(
-          function(story) {
-
-            return String(
-              story.id
-            ) === String(
-              storyId
-            );
-
-          }
-        );
-
-
-      /*
-       * ===============================================
-       * USER STORY
-       * ===============================================
-       */
-
-      if (userIndex !== -1) {
-
-        const story =
-          normalizeStory(
-            userStories[
-              userIndex
-            ]
-          );
-
-
-        if (
-          !Array.isArray(
-            story.reactedBy[
-              reactionKey
-            ]
-          )
-        ) {
-
-          story.reactedBy[
-            reactionKey
-          ] = [];
-
-        }
-
-
-        const list =
-          story.reactedBy[
-            reactionKey
-          ];
-
-
-        const alreadyReacted =
-          list.includes(
-            userId
-          );
-
-
-        if (
-          alreadyReacted
-        ) {
-
-          story.reactedBy[
-            reactionKey
-          ] =
-            list.filter(
-              function(id) {
-
-                return id !== userId;
-
-              }
-            );
-
-          story.reactions[
-            reactionKey
-          ] =
-            Math.max(
-              0,
-              Number(
-                story.reactions[
-                  reactionKey
-                ] || 0
-              ) - 1
-            );
-
-        } else {
-
-          list.push(
-            userId
-          );
-
-          story.reactions[
-            reactionKey
-          ] =
-            Number(
-              story.reactions[
-                reactionKey
-              ] || 0
-            ) + 1;
-
-        }
-
-
-        userStories[
-          userIndex
-        ] = story;
-
-
-        saveUserStories(
-          userStories
-        );
-
-
-        renderFeed();
-
-        prepareLiveStories();
-
-        return;
-
-      }
-
-
-
-      /*
-       * ===============================================
-       * STARTER STORY
-       * ===============================================
-       */
-
-      const starterStories =
-        getStarterStories();
-
-
-      const starter =
-        starterStories.find(
-          function(story) {
-
-            return String(
-              story.id
-            ) === String(
-              storyId
-            );
-
-          }
-        );
-
-
-      if (!starter) {
+    async function toggleReaction(storyId, reactionKey) {
+      const userId = firebaseAuth.currentUser?.uid;
+      if (!userId || !REACTION_TYPES[reactionKey]) {
+        showToast("Silakan login terlebih dahulu.");
         return;
       }
-
-
-      const storage =
-        loadStarterReactions();
-
-
-      if (
-        !storage[
-          storyId
-        ]
-      ) {
-
-        storage[
-          storyId
-        ] = {};
-
-      }
-
-
-      if (
-        !Array.isArray(
-          storage[
-            storyId
-          ][
-            reactionKey
-          ]
-        )
-      ) {
-
-        storage[
-          storyId
-        ][
-          reactionKey
-        ] = [];
-
-      }
-
-
-      const list =
-        storage[
-          storyId
-        ][
-          reactionKey
-        ];
-
-
-      const alreadyReacted =
-        list.includes(
-          userId
-        );
-
-
-      if (
-        alreadyReacted
-      ) {
-
-        storage[
-          storyId
-        ][
-          reactionKey
-        ] =
-          list.filter(
-            function(id) {
-
-              return id !== userId;
-
-            }
-          );
-
-      } else {
-
-        list.push(
-          userId
-        );
-
-      }
-
-
-      saveStarterReactions(
-        storage
+      const story = remoteStories.find(item => String(item.id) === String(storyId));
+      if (!story) return;
+      const normalized = normalizeStory(story);
+      const users = normalized.reactedBy[reactionKey];
+      const alreadyReacted = users.includes(userId);
+      normalized.reactedBy[reactionKey] = alreadyReacted
+        ? users.filter(id => id !== userId)
+        : [...users, userId];
+      normalized.reactions[reactionKey] = Math.max(
+        0,
+        Number(normalized.reactions[reactionKey] || 0) + (alreadyReacted ? -1 : 1)
       );
-
-
+      saveUserStories(remoteStories.map(item =>
+        String(item.id) === String(storyId) ? normalized : item
+      ));
       renderFeed();
-
+      try {
+        await updateDoc(doc(firebaseDb, "studentExperiences", String(storyId)), {
+          reactions: normalized.reactions,
+          reactedBy: normalized.reactedBy
+        });
+      } catch (error) {
+        console.error("[FJIS] Gagal menyimpan reaksi:", error);
+        showToast("Reaksi belum tersimpan. Coba lagi.");
+      }
     }
-
 
 
     /* =====================================================
@@ -4513,20 +4225,7 @@
                   story.id
                 )}"
               >
-
-
-                ${
-                  story.starter
-                    ? `
-                      <div class="starter-badge">
-                        ✦ Contoh Pemantik
-                      </div>
-                    `
-                    : ""
-                }
-
-
-                <div class="card-header">
+<div class="card-header">
 
 
                   <div
@@ -4809,9 +4508,7 @@
           if (liveStatus) {
 
             liveStatus.textContent =
-              story.starter
-                ? "Contoh Pemantik"
-                : "Baru Dibagikan";
+              "Baru Dibagikan";
 
           }
 
@@ -5167,198 +4864,62 @@
        SUBMIT EXPERIENCE
        ===================================================== */
 
-    experienceForm.addEventListener(
-      "submit",
-      function(event) {
-
-        event.preventDefault();
-
-
-        const name =
-          experienceName.value
-          .trim();
-
-
-        const level =
-          experienceLevel.value;
-
-
-        const text =
-          experienceStory.value
-          .trim();
-
-
-        if (!name) {
-
-          showToast(
-            "Nama belum diisi."
-          );
-
-          experienceName.focus();
-
-          return;
-
-        }
-
-
-        if (!text) {
-
-          showToast(
-            "Ceritamu belum diisi."
-          );
-
-          experienceStory.focus();
-
-          return;
-
-        }
-
-
-        /*
-         * ================================================
-         * AVATAR AKUN
-         * ================================================
-         */
-
-        const avatar =
-          normalizeAvatar(
-            currentUser.avatar
-          );
-
-
-        /*
-         * ================================================
-         * STORY BARU
-         * ================================================
-         */
-
-        const newStory = {
-
-          id:
-            "student-" +
-            Date.now(),
-
-          name:
-            name,
-
-          author:
-            name,
-
-          displayAuthor:
-            maskName(
-              name
-            ),
-
-          avatar:
-            avatar,
-
-          avatarSvg:
-            typeof currentUser.avatarSvg === "string"
-              ? currentUser.avatarSvg
-              : (localStorage.getItem("fjis_user_avatar_svg") || ""),
-
-          level:
-            level,
-
-          text:
-            text,
-
-          createdAt:
-            Date.now(),
-
-          starter:
-            false,
-
-          reactions: {
-
-            like: 0,
-
-            love: 0,
-
-            laugh: 0,
-
-            sad: 0,
-
-            wow: 0,
-
-            support: 0
-
-          },
-
-          reactedBy: {
-
-            like: [],
-
-            love: [],
-
-            laugh: [],
-
-            sad: [],
-
-            wow: [],
-
-            support: []
-
-          }
-
-        };
-
-
-        /*
-         * ================================================
-         * INSERT DI PALING ATAS
-         * ================================================
-         */
-
-        const existing =
-          loadUserStories();
-
-
-        existing.unshift(
-          newStory
-        );
-
-
-        saveUserStories(
-          existing
-        );
-
-
-        /*
-         * ================================================
-         * RESET FORM
-         * ================================================
-         */
-
-        experienceStory.value =
-          "";
-
-
-        closeComposer();
-
-
-        /*
-         * ================================================
-         * USER STORY LANGSUNG JADI LIVE STORY
-         * ================================================
-         */
-
-        liveIndex = 0;
-
-
-        prepareLiveStories();
-
-
-        renderFeed();
-
-
-        showToast(
-          "Pengalamanmu berhasil dibagikan."
-        );
-
+    experienceForm.addEventListener("submit", async function(event) {
+      event.preventDefault();
+      const name = experienceName.value.trim();
+      const level = experienceLevel.value;
+      const text = experienceStory.value.trim();
+      const authUser = firebaseAuth.currentUser;
+      if (!name) {
+        showToast("Nama belum diisi.");
+        experienceName.focus();
+        return;
       }
-    );
-
+      if (!text) {
+        showToast("Ceritamu belum diisi.");
+        experienceStory.focus();
+        return;
+      }
+      if (!authUser) {
+        showToast("Sesi login Firebase tidak ditemukan. Silakan masuk ulang.");
+        return;
+      }
+      const submitButton = experienceForm.querySelector('[type="submit"]');
+      if (submitButton) submitButton.disabled = true;
+      const storyRef = doc(collection(firebaseDb, "studentExperiences"));
+      const newStory = {
+        id: storyRef.id,
+        userId: authUser.uid,
+        name: maskName(name),
+        author: maskName(name),
+        displayAuthor: maskName(name),
+        avatar: normalizeAvatar(currentUser.avatar),
+        avatarSvg: typeof currentUser.avatarSvg === "string"
+          ? currentUser.avatarSvg
+          : (localStorage.getItem("fjis_user_avatar_svg") || ""),
+        level,
+        text,
+        createdAt: Date.now(),
+        starter: false,
+        reactions: { like: 0, love: 0, laugh: 0, sad: 0, wow: 0, support: 0 },
+        reactedBy: { like: [], love: [], laugh: [], sad: [], wow: [], support: [] }
+      };
+      try {
+        await setDoc(storyRef, newStory);
+        remoteStories = [newStory, ...remoteStories.filter(item => item.id !== newStory.id)];
+        experienceStory.value = "";
+        closeComposer();
+        liveIndex = 0;
+        prepareLiveStories();
+        renderFeed();
+        showToast("Pengalamanmu berhasil dibagikan.");
+      } catch (error) {
+        console.error("[FJIS] Gagal membagikan pengalaman:", error);
+        showToast("Cerita belum tersimpan. Periksa koneksi dan Firestore Rules.");
+      } finally {
+        if (submitButton) submitButton.disabled = false;
+      }
+    });
 
 
     /* =====================================================
@@ -5634,12 +5195,32 @@
        ===================================================== */
 
     renderFeed();
-
-
     prepareLiveStories();
-
-
     startLiveRotation();
+
+    onAuthStateChanged(firebaseAuth, function(user) {
+      if (!user) {
+        if (liveStatus) liveStatus.textContent = "Masuk untuk melihat cerita";
+        return;
+      }
+      const storiesQuery = query(
+        collection(firebaseDb, "studentExperiences"),
+        orderBy("createdAt", "desc"),
+        limit(100)
+      );
+      onSnapshot(storiesQuery, function(snapshot) {
+        remoteStories = snapshot.docs.map(item => ({ ...item.data(), id: item.id, starter: false }));
+        renderFeed();
+        prepareLiveStories();
+        if (liveStatus) liveStatus.textContent = remoteStories.length
+          ? "Baru Dibagikan"
+          : "Belum ada cerita";
+      }, function(error) {
+        console.error("[FJIS] Gagal memuat cerita Firebase:", error);
+        if (liveStatus) liveStatus.textContent = "Gagal memuat cerita";
+        showToast("Cerita belum dapat dimuat. Periksa Firestore Rules.");
+      });
+    });
 
 
     /* =====================================================
@@ -5652,13 +5233,7 @@
 
 
     console.log(
-      "Starter stories:",
-      getStarterStories().length
-    );
-
-
-    console.log(
-      "User stories:",
+      "Firebase stories:",
       loadUserStories().length
     );
 
