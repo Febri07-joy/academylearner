@@ -876,6 +876,23 @@
        FEED
        ===================================================== */
 
+    .opening-stories-heading {
+      grid-column: 1 / -1;
+      padding: 8px 2px 0;
+    }
+
+    .opening-stories-heading h3 {
+      margin: 0;
+      color: var(--coffee);
+      font-size: 18px;
+    }
+
+    .opening-stories-heading p {
+      margin: 5px 0 0;
+      color: var(--coffee-soft);
+      font-size: 12px;
+    }
+
     .experience-feed {
 
       display: grid;
@@ -3852,7 +3869,74 @@
        ===================================================== */
 
     function getStarterStories() {
-      return [];
+      const seedTexts = [
+  "Pernah ngerasa semua pelajaran numpuk barengan? Mulai dari satu tugas yang paling dekat deadlinenya bikin kepala sedikit lebih lega.",
+  "Belajar sejam penuh ternyata nggak selalu masuk. Kadang 20 menit fokus, istirahat sebentar, lalu lanjut lagi jauh lebih cocok.",
+  "Nilai ulangan kali ini belum sesuai harapan. Sedih boleh, tapi hasil itu juga bisa jadi petunjuk bagian mana yang perlu diulang.",
+  "Lihat teman kayaknya udah jauh banget memang bikin kepikiran. Tapi perjalanan belajar tiap orang beda, jadi ukur langkahmu dari dirimu kemarin.",
+  "Buka buku terus bingung mulai dari mana? Coba pilih satu halaman saja dulu. Nggak harus langsung menuntaskan semuanya hari ini.",
+  "Ada hari ketika semangat belajar hilang entah ke mana. Beresin meja dan mulai dari soal yang paling gampang kadang cukup buat pemanasan.",
+  "Salah jawab di latihan bukan berarti nggak mampu. Justru dari situ kelihatan konsep mana yang belum benar-benar nyantol.",
+  "Mau ikut lomba atau seleksi tapi takut belum siap? Persiapan kecil yang konsisten lebih berguna daripada nunggu rasa percaya diri datang duluan.",
+  "Kadang yang bikin susah bukan materinya, tapi takut kelihatan nggak ngerti. Nanya satu hal kecil bisa membuka jalan buat paham lebih banyak.",
+  "Belajar bareng teman bisa bikin suasana lebih ringan. Apalagi kalau gantian jelasin materi, biasanya ada bagian yang baru terasa jelas.",
+  "Rencana belajar yang terlalu padat malah bikin cepat menyerah. Sisakan ruang buat istirahat, karena kamu juga perlu jaga tenaga.",
+  "Pernah baca materi berkali-kali tapi tetap lupa? Coba tutup bukunya lalu ceritakan ulang pakai bahasamu sendiri.",
+  "Satu nilai kurang bagus sering terasa seperti akhir segalanya. Padahal itu cuma satu bagian kecil dari perjalanan panjangmu.",
+  "Kalau tugas kelompok bikin pusing, mulai dengan membagi peran yang jelas. Obrolan singkat di awal bisa mencegah salah paham belakangan.",
+  "Belum tahu mau pilih jurusan apa itu wajar. Cari tahu hal yang bikin penasaran bisa jadi langkah awal sebelum menentukan pilihan.",
+  "Ngerasa tertinggal setelah absen beberapa hari? Nggak perlu mengejar semuanya sekaligus; susun daftar topik lalu cicil satu per satu.",
+  "Kadang belajar di tempat baru bikin suasana berubah. Perpustakaan, teras, atau meja yang rapi bisa jadi awal fokus kembali.",
+  "Waktu latihan ternyata lebih cepat habis dari perkiraan. Pasang timer saat belajar membantu kita kenal ritme dan mengatur strategi.",
+  "Takut salah saat presentasi itu manusiawi. Latihan sekali di depan kaca atau teman dekat bisa bikin kalimat pembuka terasa lebih mudah.",
+  "Kalau satu metode belajar nggak cocok, bukan berarti kamu malas. Mungkin kamu cuma perlu cara yang beda, seperti gambar, diskusi, atau latihan soal.",
+  "Ada materi yang baru paham setelah dijelasin dengan contoh sederhana. Nggak apa-apa kalau perlu minta penjelasan ulang.",
+  "Hari yang produktif nggak harus diisi banyak hal. Menyelesaikan satu tugas penting juga sudah jadi kemajuan.",
+  "Pas lihat daftar target, semuanya terasa besar. Pecah target jadi langkah kecil supaya lebih gampang dimulai.",
+  "Belajar sambil terus buka notifikasi bikin fokus gampang kabur. Menjauhkan HP sebentar bisa jadi eksperimen kecil yang menarik.",
+  "Kadang kita terlalu keras sama diri sendiri setelah bikin kesalahan. Coba evaluasi dengan tenang, lalu tentukan satu hal yang mau diperbaiki.",
+  "Menjelang ujian, tidur cukup sering terlupakan. Padahal istirahat membantu badan dan pikiran siap menghadapi hari berikutnya.",
+  "Kalau belum berani bertanya di kelas, tulis dulu pertanyaannya. Setelah itu kamu bisa pilih cara paling nyaman buat menyampaikannya.",
+  "Belajar hal baru memang sering terasa lambat di awal. Sedikit demi sedikit, pola yang tadinya membingungkan mulai kelihatan.",
+  "Dapat masukan dari guru kadang bikin kaget. Ambil bagian yang bisa dipakai, lalu gunakan sebagai bekal untuk tugas selanjutnya.",
+  "Waktu gagal mencapai target harian, besok masih bisa mulai lagi. Target boleh disesuaikan supaya lebih masuk akal dan tetap menantang.",
+  "Sebelum memilih jalur pendidikan, ngobrol dengan orang yang pernah menjalaninya bisa memberi gambaran yang lebih nyata.",
+  "Punya banyak minat kadang bikin bingung mau fokus ke mana. Coba eksplor satu per satu tanpa menuntut diri langsung punya jawaban final.",
+  "Saat materi terasa berat, belajar bersama teman yang sabar bisa mengubah suasana. Saling bantu juga bikin prosesnya terasa nggak sendirian.",
+  "Nggak semua kemajuan kelihatan dari nilai. Berani mencoba soal yang dulu dihindari juga tanda kamu sedang berkembang.",
+  "Kalau mulai kehilangan arah, lihat lagi alasan kamu belajar. Nggak harus alasan besar; rasa penasaran pun bisa jadi awal yang cukup.",
+  "Satu bab selesai setelah dicicil beberapa hari. Ternyata langkah kecil yang diulang bisa membawa kita lebih jauh dari yang dibayangkan.",
+  "Kadang kita merasa harus langsung jago setelah mencoba sekali. Padahal kemampuan tumbuh lewat latihan, koreksi, dan mencoba lagi.",
+  "Pilih prioritas sebelum mulai belajar bikin waktu lebih terarah. Tulis tiga hal saja supaya rencana hari ini tetap realistis.",
+  "Kalau suasana rumah ramai, cari waktu yang lebih tenang atau gunakan earphone tanpa musik. Fleksibel mencari cara juga bagian dari belajar.",
+  "Mengerjakan tugas dari jauh hari bikin ada waktu untuk revisi. Nggak harus sempurna di draft pertama, yang penting mulai dulu.",
+  "Dengar cerita orang lain bisa bikin kita sadar bahwa rasa bingung itu umum. Berbagi pengalaman kadang membuat perjalanan terasa lebih ringan.",
+  "Ketika satu soal sulit bikin macet, tandai dulu dan lanjut ke soal lain. Balik lagi nanti dengan pikiran yang lebih segar.",
+  "Nggak apa-apa mengubah strategi setelah tahu cara lama kurang membantu. Yang penting kamu tetap mencari cara untuk maju.",
+  "Belajar buat masa depan kadang terasa jauh. Tapi hal kecil yang kamu pahami hari ini bisa jadi bekal untuk pilihan berikutnya.",
+  "Sebelum tidur, catat satu hal yang berhasil kamu lakukan hari ini. Sekecil apa pun, itu bisa mengingatkan bahwa kamu tetap bergerak.",
+  "Kalau teman punya cara belajar yang beda, belum tentu salah satunya buruk. Kenali cara yang paling pas buat dirimu sendiri.",
+  "Mengulang materi lama mungkin terasa membosankan, tapi sering kali di situlah bagian yang dulu samar mulai jadi lebih jelas.",
+  "Banyak rencana bisa berubah saat kondisi berubah. Menyesuaikan langkah bukan berarti menyerah; itu cara supaya tujuan tetap bisa dikejar.",
+  "Minta bantuan bukan tanda kamu nggak mampu. Itu salah satu cara supaya masalah yang terasa besar bisa mulai diurai.",
+  "Setiap orang punya cerita belajar yang nggak selalu kelihatan dari luar. Semoga ruang ini bikin kita nyaman berbagi dan saling menguatkan."
+];
+      const emptyReactions = () => ({ like: 0, love: 0, laugh: 0, sad: 0, wow: 0, support: 0 });
+      const emptyReactedBy = () => ({ like: [], love: [], laugh: [], sad: [], wow: [], support: [] });
+      return seedTexts.map((text, index) => ({
+        id: 'fjis-opening-' + String(index + 1).padStart(2, '0'),
+        name: 'Cerita pembuka',
+        author: 'Cerita pembuka',
+        displayAuthor: 'Cerita pembuka',
+        level: ['SMA', 'Kuliah', 'Kedinasan'][index % 3],
+        avatar: '☕',
+        text,
+        createdAt: Date.now() - index * 1000,
+        starter: true,
+        curated: true,
+        reactions: emptyReactions(),
+        reactedBy: emptyReactedBy()
+      }));
     }
 
 
@@ -3999,7 +4083,19 @@
         return;
       }
       const story = remoteStories.find(item => String(item.id) === String(storyId));
-      if (!story) return;
+      if (!story) {
+        const curatedStory = getStarterStories().find(item => String(item.id) === String(storyId));
+        if (!curatedStory) return;
+        const saved = loadStarterReactions();
+        saved[storyId] = saved[storyId] || {};
+        const people = Array.isArray(saved[storyId][reactionKey]) ? saved[storyId][reactionKey] : [];
+        saved[storyId][reactionKey] = people.includes(userId)
+          ? people.filter(id => id !== userId)
+          : [...people, userId];
+        saveStarterReactions(saved);
+        renderFeed();
+        return;
+      }
       const normalized = normalizeStory(story);
       const users = normalized.reactedBy[reactionKey];
       const alreadyReacted = users.includes(userId);
@@ -4110,7 +4206,7 @@
 
       stories =
         stories.map(
-          function(story) {
+          function(story, index) {
 
             return applyStarterReactions(
               story
@@ -4218,7 +4314,7 @@
 
 
             return `
-
+              ${story.curated && !stories[index - 1]?.curated ? '<div class="opening-stories-heading"><h3>Cerita pembuka</h3><p>Rangkaian cerita awal untuk membuka ruang berbagi.</p></div>' : ''}
               <article
                 class="experience-card"
                 data-story-card="${escapeHTML(
@@ -4508,7 +4604,7 @@
           if (liveStatus) {
 
             liveStatus.textContent =
-              "Baru Dibagikan";
+              story.curated ? "Cerita pembuka" : "Baru Dibagikan";
 
           }
 
