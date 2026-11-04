@@ -4206,7 +4206,7 @@
 
       stories =
         stories.map(
-          function(story, index) {
+          function(story) {
 
             return applyStarterReactions(
               story
@@ -4247,7 +4247,7 @@
 
       experienceFeed.innerHTML =
         stories.map(
-          function(story) {
+          function(story, index) {
 
             const reactionButtons =
               Object.entries(
