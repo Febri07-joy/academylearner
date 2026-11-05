@@ -3620,11 +3620,11 @@
 </script>
 
 <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/12.4.0/firebase-app.js";
-    import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/12.4.0/firebase-auth.js";
-    import { getFirestore, collection, doc, setDoc, updateDoc, query, orderBy, limit, onSnapshot } from "https://www.gstatic.com/firebasejs/12.4.0/firebase-firestore.js";
-    import { initializeAppCheck, ReCaptchaEnterpriseProvider } from "https://www.gstatic.com/firebasejs/12.4.0/firebase-app-check.js";
-    import { getAI, getGenerativeModel, GoogleAIBackend } from "https://www.gstatic.com/firebasejs/12.4.0/firebase-ai.js";
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/13.0.0/firebase-app.js";
+    import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.0.0/firebase-auth.js";
+    import { getFirestore, collection, doc, setDoc, updateDoc, query, orderBy, limit, onSnapshot } from "https://www.gstatic.com/firebasejs/13.0.0/firebase-firestore.js";
+    import { initializeAppCheck, ReCaptchaEnterpriseProvider } from "https://www.gstatic.com/firebasejs/13.0.0/firebase-app-check.js";
+    import { getAI, getGenerativeModel, GoogleAIBackend } from "https://www.gstatic.com/firebasejs/13.0.0/firebase-ai.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyDH4Gdhb1ICZ-vne842Gn5Xp-m0ZHOMkgw",
@@ -5865,7 +5865,9 @@
         }
 
         const promptText = question || "Tolong jelaskan isi file ini dengan bahasa sederhana dan bantu jawab jika ada soal akademik di dalamnya.";
-        const messageContent = filePart ? [filePart, { text: promptText }] : promptText;
+        const messageContent = filePart
+          ? [filePart, { type: "text", text: promptText }]
+          : promptText;
         const userBubbleText = question || "Tolong jelaskan file ini dengan bahasa sederhana.";
         appendFjisAiMessage("user", userBubbleText, file ? file.name : "");
         const answerBubble = appendFjisAiMessage("assistant", "Sedang menyusun penjelasan…");
@@ -5899,6 +5901,9 @@
           } else if (/503|deadline expired|unavailable/i.test(message)) {
             fjisAiStatus.textContent = "Layanan AI sedang lambat. Coba lagi sebentar; obrolanmu tetap terlihat.";
             answerBubble.textContent = "Maaf, layanan AI sedang lambat dan belum sempat menjawab. Coba kirim ulang sebentar lagi.";
+          } else if (/parse-failed/i.test(message)) {
+            fjisAiStatus.textContent = "Format aliran jawaban terputus. Coba kirim ulang pertanyaanmu.";
+            answerBubble.textContent = "Maaf, jawaban terputus sebelum selesai. Pertanyaanmu belum mendapat jawaban lengkap; coba kirim ulang.";
           } else {
             fjisAiStatus.textContent = "AI belum bisa menjawab. Periksa koneksi, aktivasi Firebase AI Logic, dan coba lagi.";
             answerBubble.textContent = "Maaf, ada kendala saat menjawab. Coba lagi sebentar.";
