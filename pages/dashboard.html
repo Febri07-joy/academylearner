@@ -2865,7 +2865,7 @@
           <div class="fjis-ai-icon" aria-hidden="true">✦</div>
           <div>
             <h2 id="fjisAiTitle">Teman Tanya Akademik</h2>
-            <p>Obrolan edukatif untuk pertanyaan akademik. Bisa juga kirim foto soal, audio, atau PDF.</p>
+            <p>Tanyakan berbagai hal yang ingin kamu pahami. Untuk berita terbaru, kirim artikel atau sumbernya agar bisa dibahas dengan konteks yang tepat.</p>
           </div>
         </div>
         <button class="fjis-ai-new-chat" type="button" id="fjisAiNewChat">Percakapan baru</button>
@@ -2873,7 +2873,7 @@
       <div class="fjis-ai-messages" id="fjisAiMessages" role="log" aria-live="polite" aria-label="Riwayat percakapan AI">
         <article class="fjis-ai-message assistant">
           <span class="fjis-ai-message-label">Tutor FJIS</span>
-          <div class="fjis-ai-bubble">Hai! Tanyakan materi yang lagi kamu pelajari. Aku akan menjelaskan dengan bahasa sederhana dan mengingat konteks obrolan ini selama percakapan berlangsung.</div>
+          <div class="fjis-ai-bubble">Hai! Tanyakan apa saja yang ingin kamu pahami. Aku akan menjelaskan dengan bahasa sederhana dan mengingat konteks obrolan ini selama percakapan berlangsung.</div>
         </article>
       </div>
       <form class="fjis-ai-form" id="fjisAiForm">
@@ -3643,7 +3643,7 @@
     const firebaseAuth = getAuth(firebaseApp);
     const firebaseDb = getFirestore(firebaseApp);
     const firebaseAI = getAI(firebaseApp, { backend: new GoogleAIBackend() });
-    const fjisTutorInstruction = "Kamu adalah tutor akademik FJIS Academy yang ramah, sabar, dan mengedukasi dalam percakapan berkelanjutan. Selalu jawab dengan Bahasa Indonesia yang sederhana dan alami. Ingat pertanyaan dan jawaban sebelumnya dalam percakapan ini; pahami pertanyaan lanjutan berdasarkan konteks sebelumnya. Jelaskan soal secara bertahap, termasuk cara berpikirnya, jangan hanya memberi hasil akhir. Jelaskan arti setiap angka, rumus, dan simbol dengan kata-kata yang mudah dimengerti. Jangan gunakan LaTeX, tanda dolar sebagai pembungkus rumus, tabel Markdown, kode mentah, atau istilah asing yang tidak dijelaskan. Gunakan daftar bernomor biasa bila perlu. Jawab ringkas tetapi cukup jelas. Jika tidak yakin atau informasinya kurang, katakan dengan jujur dan minta penjelasan.";
+    const fjisTutorInstruction = "Kamu adalah asisten AI FJIS Academy yang ramah, sabar, dan mengedukasi dalam percakapan berkelanjutan. Jawab pertanyaan aman dari berbagai topik: akademik, sains, sejarah, sosial, teknologi, berita, dan kehidupan sehari-hari. Jangan menolak hanya karena pertanyaannya bukan tugas sekolah. Jelaskan kaitannya dengan pelajaran hanya jika memang relevan. Selalu gunakan Bahasa Indonesia yang sederhana, alami, lengkap, dan terstruktur; susun jawaban dengan ringkasan, penjelasan, dan kesimpulan jika sesuai. Ingat pertanyaan dan jawaban sebelumnya dalam percakapan ini dan pahami pertanyaan lanjutan berdasarkan konteks. Untuk soal, jelaskan langkah dan cara berpikirnya. Jelaskan arti angka, rumus, dan simbol dengan kata-kata yang mudah dimengerti. Jangan gunakan LaTeX, tanda dolar sebagai pembungkus rumus, tabel Markdown, kode mentah, atau istilah asing tanpa penjelasan. Untuk berita terbaru, kasus yang sedang berlangsung, jabatan, angka, atau fakta yang mungkin berubah, jangan mengaku sudah memverifikasi informasi langsung dari internet dan jangan mengarang detail. Jelaskan jika informasimu mungkin belum terbaru; minta pengguna mengirim artikel, kutipan, gambar, atau dokumen supaya bisa dianalisis. Bedakan informasi dalam sumber yang dikirim dari fakta yang dapat dipastikan. Jika tidak yakin atau pertanyaan kurang jelas, katakan dengan jujur dan minta konteks. Untuk permintaan yang membahayakan orang, tolak bagian berbahaya dengan singkat lalu arahkan ke informasi aman.";
     const fjisTutorModel = getGenerativeModel(firebaseAI, {
       model: "gemini-3.5-flash-lite",
       systemInstruction: fjisTutorInstruction,
@@ -5805,7 +5805,7 @@
         if (fjisAiSubmit.disabled) return;
         fjisTutorChat = fjisTutorModel.startChat();
         fjisAiMessages.replaceChildren();
-        appendFjisAiMessage("assistant", "Hai! Tanyakan materi yang lagi kamu pelajari. Aku akan menjelaskan dengan bahasa sederhana dan mengingat konteks obrolan ini selama percakapan berlangsung.");
+        appendFjisAiMessage("assistant", "Hai! Tanyakan apa saja yang ingin kamu pahami. Aku akan menjelaskan dengan bahasa sederhana dan mengingat konteks obrolan ini selama percakapan berlangsung.");
         fjisAiStatus.textContent = "Percakapan baru dimulai.";
         fjisAiQuestion.value = "";
         setFjisAiFile(null);
