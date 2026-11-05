@@ -1,0 +1,37 @@
+name: Hapus beasiswa lama
+
+on:
+  schedule:
+    # 00:15 WIB setiap hari (GitHub Actions memakai UTC).
+    - cron: "15 17 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  prune:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ambil repository
+        uses: actions/checkout@v4
+
+      - name: Siapkan Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+
+      - name: Hapus data beasiswa yang sudah lewat lima hari
+        run: python scripts/prune_expired_scholarships.py
+
+      - name: Simpan perubahan ke repository
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add pages/kuliah/sources/scholarship-feed.json pages/kuliah/sources/scholarships-kuliah-aktif.js
+          if git diff --cached --quiet; then
+            echo "Tidak ada data beasiswa untuk dihapus."
+          else
+            git commit -m "chore: remove scholarships expired over five days"
+            git push
+          fi
