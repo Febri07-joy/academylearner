@@ -3627,9 +3627,14 @@
     const firebaseAuth = getAuth(firebaseApp);
     const firebaseDb = getFirestore(firebaseApp);
     const firebaseAI = getAI(firebaseApp, { backend: new GoogleAIBackend() });
+    const fjisTutorInstruction = "Kamu adalah tutor FJIS Academy yang ramah dan sabar. Jawab dalam Bahasa Indonesia yang jelas, edukatif, bertahap, dan sesuai konteks akademik siswa. Untuk soal, jelaskan cara berpikir dan langkahnya; jangan hanya memberi jawaban akhir. Jika pertanyaan tidak jelas, tanyakan bagian yang perlu diperjelas. Jangan mengarang fakta; nyatakan jika kamu tidak yakin.";
     const fjisTutorModel = getGenerativeModel(firebaseAI, {
       model: "gemini-3.8-flash",
-      systemInstruction: "Kamu adalah tutor FJIS Academy yang ramah dan sabar. Jawab dalam Bahasa Indonesia yang jelas, edukatif, bertahap, dan sesuai konteks akademik siswa. Untuk soal, jelaskan cara berpikir dan langkahnya; jangan hanya memberi jawaban akhir. Jika pertanyaan tidak jelas, tanyakan bagian yang perlu diperjelas. Jangan mengarang fakta; nyatakan jika kamu tidak yakin."
+      systemInstruction: fjisTutorInstruction
+    });
+    const fjisTutorFallbackModel = getGenerativeModel(firebaseAI, {
+      model: "gemini-3.5-flash-lite",
+      systemInstruction: fjisTutorInstruction
     });
 
     "use strict";
@@ -5738,6 +5743,17 @@
       });
     }
 
+    async function generateFjisTutorReply(parts) {
+      try {
+        return await fjisTutorModel.generateContent(parts);
+      } catch (error) {
+        const errorText = String(error && (error.code || "") + " " + (error.message || ""));
+        if (!/503|deadline expired|unavailable/i.test(errorText)) throw error;
+        fjisAiStatus.textContent = "Model utama sedang lambat. Mencoba model ringan…";
+        return await fjisTutorFallbackModel.generateContent(parts);
+      }
+    }
+
     if (fjisAiUploadButton && fjisAiFileInput) {
       fjisAiUploadButton.addEventListener("click", function() { fjisAiFileInput.click(); });
       fjisAiFileInput.addEventListener("change", function() {
@@ -5796,7 +5812,7 @@
         try {
           const promptText = question || "Tolong jelaskan isi file ini dengan bahasa sederhana dan bantu jawab jika ada soal akademik di dalamnya.";
           const parts = filePart ? [filePart, { text: promptText }] : [{ text: promptText }];
-          const result = await fjisTutorModel.generateContent(parts);
+          const result = await generateFjisTutorReply(parts);
           const answer = result.response.text();
           if (!answer) throw new Error("Model tidak mengembalikan jawaban teks.");
           fjisAiAnswer.textContent = answer;
