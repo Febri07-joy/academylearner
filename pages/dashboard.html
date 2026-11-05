@@ -2955,11 +2955,11 @@
         <div class="fjis-ai-controls">
           <button class="fjis-ai-button" type="button" id="fjisAiUpload">📎 Pilih file</button>
           <button class="fjis-ai-button" type="button" id="fjisAiCameraButton">📷 Buka kamera</button>
-          <button class="fjis-ai-button" type="button" id="fjisAiMicButton" aria-pressed="false">🎙️ Rekam suara</button>
+          <button class="fjis-ai-button" type="button" id="fjisAiMicButton" aria-pressed="false">🎙️ Bicara</button>
           <span class="fjis-ai-file-name" id="fjisAiFileName">Belum ada file dipilih</span>
           <button class="fjis-ai-button primary" type="submit" id="fjisAiSubmit">Tanya AI</button>
         </div>
-        <p class="fjis-ai-privacy" id="fjisAiPrivacy">Jawaban lengkap muncul di atas dan konteks obrolan diingat selama halaman ini terbuka. Kamu bisa mengetik atau merekam suara. File diproses AI dan tidak disimpan di dashboard; ukuran maksimal 12 MB.</p>
+        <p class="fjis-ai-privacy" id="fjisAiPrivacy">Jawaban lengkap muncul di atas dan konteks obrolan diingat selama halaman ini terbuka. Kamu bisa mengetik atau menekan Bicara untuk mengubah ucapan menjadi teks. File diproses AI dan tidak disimpan di dashboard; ukuran maksimal 12 MB.</p>
         <p class="fjis-ai-status" id="fjisAiStatus" role="status" aria-live="polite"></p>
       </form>
     </div>
@@ -5784,6 +5784,7 @@
     const fjisAiMessages = document.getElementById("fjisAiMessages");
     const fjisAiNewChatButton = document.getElementById("fjisAiNewChat");
     let fjisAiSelectedFile = null;
+    let fjisAiRecognition = null;
 
     function setFjisAiFile(file) {
       fjisAiSelectedFile = file || null;
@@ -5904,82 +5905,74 @@
     }
 
     if (fjisAiMicButton) {
-      let mediaRecorder = null;
-      let mediaStream = null;
-      let audioChunks = [];
+      const SpeechRecognitionAPI = window.SpeechRecognition || window.webkitSpeechRecognition;
 
-      fjisAiMicButton.addEventListener("click", async function() {
-        if (fjisAiSubmit.disabled) return;
-
-        if (mediaRecorder && mediaRecorder.state === "recording") {
-          mediaRecorder.stop();
-          fjisAiMicButton.disabled = true;
-          fjisAiStatus.textContent = "Menyiapkan rekaman suara…";
+      fjisAiMicButton.addEventListener("click", function() {
+        if (!SpeechRecognitionAPI) {
+          fjisAiStatus.textContent = "Dikte suara belum didukung browser ini. Coba buka situs dengan Chrome atau Edge terbaru.";
           return;
         }
 
-        if (!navigator.mediaDevices?.getUserMedia || typeof MediaRecorder === "undefined") {
-          fjisAiStatus.textContent = "Perekaman suara tidak didukung browser ini. Gunakan tombol Pilih file untuk mengirim audio.";
+        if (fjisAiRecognition) {
+          fjisAiStatus.textContent = "Menyelesaikan dikte suara…";
+          fjisAiRecognition.stop();
           return;
         }
 
         try {
-          mediaStream = await navigator.mediaDevices.getUserMedia({ audio: true });
-          const candidates = ["audio/webm;codecs=opus", "audio/webm", "audio/mp4"];
-          const chosenType = candidates.find(type => MediaRecorder.isTypeSupported(type));
-          mediaRecorder = chosenType
-            ? new MediaRecorder(mediaStream, { mimeType: chosenType })
-            : new MediaRecorder(mediaStream);
-          audioChunks = [];
+          const recognition = new SpeechRecognitionAPI();
+          const startingText = fjisAiQuestion.value.trim();
+          recognition.lang = "id-ID";
+          recognition.continuous = false;
+          recognition.interimResults = true;
+          recognition.maxAlternatives = 1;
 
-          mediaRecorder.addEventListener("dataavailable", function(event) {
-            if (event.data && event.data.size > 0) audioChunks.push(event.data);
-          });
+          recognition.onstart = function() {
+            fjisAiMicButton.classList.add("recording");
+            fjisAiMicButton.setAttribute("aria-pressed", "true");
+            fjisAiMicButton.textContent = "⏹️ Selesai bicara";
+            fjisAiStatus.textContent = "Silakan bicara. Ucapanmu akan menjadi teks di kolom pertanyaan.";
+          };
 
-          mediaRecorder.addEventListener("error", function(event) {
-            console.error("[FJIS AI] Rekaman audio gagal:", event.error);
-            fjisAiStatus.textContent = "Rekaman gagal. Periksa izin mikrofon atau gunakan file audio.";
-          });
+          recognition.onresult = function(event) {
+            let finalText = "";
+            let interimText = "";
+            for (let i = 0; i < event.results.length; i++) {
+              const part = event.results[i][0]?.transcript || "";
+              if (event.results[i].isFinal) finalText += part;
+              else interimText += part;
+            }
+            const spokenText = (finalText + interimText).trim();
+            fjisAiQuestion.value = [startingText, spokenText].filter(Boolean).join(startingText ? " " : "");
+            fjisAiQuestion.dispatchEvent(new Event("input", { bubbles: true }));
+            fjisAiStatus.textContent = "Ucapan sedang diubah menjadi teks…";
+          };
 
-          mediaRecorder.addEventListener("stop", function() {
-            const mimeType = String(mediaRecorder?.mimeType || chosenType || "audio/webm").split(";")[0];
-            const extension = mimeType === "audio/mp4" ? "m4a" : "webm";
-            const audioBlob = new Blob(audioChunks, { type: mimeType });
-            if (mediaStream) mediaStream.getTracks().forEach(track => track.stop());
-            mediaStream = null;
-            mediaRecorder = null;
-            fjisAiMicButton.disabled = false;
+          recognition.onerror = function(event) {
+            const errorMessages = {
+              "not-allowed": "Izin mikrofon ditolak. Izinkan akses mikrofon di browser lalu coba lagi.",
+              "no-speech": "Suara belum terdengar. Coba bicara lebih dekat ke mikrofon.",
+              "audio-capture": "Mikrofon tidak ditemukan atau sedang dipakai aplikasi lain."
+            };
+            fjisAiStatus.textContent = errorMessages[event.error] || "Dikte suara gagal. Coba lagi atau ketik pertanyaanmu.";
+          };
+
+          recognition.onend = function() {
+            fjisAiRecognition = null;
             fjisAiMicButton.classList.remove("recording");
             fjisAiMicButton.setAttribute("aria-pressed", "false");
-            fjisAiMicButton.textContent = "🎙️ Rekam suara";
-
-            if (!audioBlob.size) {
-              fjisAiStatus.textContent = "Rekaman kosong. Coba bicara sedikit lebih lama.";
-              return;
+            fjisAiMicButton.textContent = "🎙️ Bicara";
+            if (fjisAiQuestion.value.trim()) {
+              fjisAiStatus.textContent = "Pertanyaan suara sudah menjadi teks. Periksa, lalu tekan Tanya AI.";
             }
-            const audioFile = new File([audioBlob], "pertanyaan-suara." + extension, { type: mimeType });
-            if (audioFile.size > 12 * 1024 * 1024) {
-              fjisAiStatus.textContent = "Rekaman lebih dari 12 MB. Coba rekam lebih singkat.";
-              return;
-            }
-            setFjisAiFile(audioFile);
-            if (fjisAiFileInput) fjisAiFileInput.value = "";
-            if (fjisAiCameraInput) fjisAiCameraInput.value = "";
-            fjisAiStatus.textContent = "Rekaman siap. Tekan Tanya AI untuk mengirim suara.";
-          });
+          };
 
-          mediaRecorder.start();
-          fjisAiMicButton.classList.add("recording");
-          fjisAiMicButton.setAttribute("aria-pressed", "true");
-          fjisAiMicButton.textContent = "⏹️ Selesai rekam";
-          fjisAiStatus.textContent = "Sedang merekam. Tekan Selesai rekam setelah pertanyaanmu selesai.";
+          fjisAiRecognition = recognition;
+          recognition.start();
         } catch (error) {
-          console.error("[FJIS AI] Izin mikrofon gagal:", error);
-          if (mediaStream) mediaStream.getTracks().forEach(track => track.stop());
-          mediaStream = null;
-          fjisAiStatus.textContent = error?.name === "NotAllowedError"
-            ? "Izin mikrofon ditolak. Izinkan akses mikrofon di browser, lalu coba lagi."
-            : "Mikrofon tidak dapat dibuka. Periksa izin perangkat dan coba lagi.";
+          fjisAiRecognition = null;
+          console.error("[FJIS AI] Dikte suara gagal dimulai:", error);
+          fjisAiStatus.textContent = "Mikrofon tidak dapat dimulai. Periksa izin browser dan coba lagi.";
         }
       });
     }
@@ -6023,10 +6016,11 @@
           : promptText;
         const userBubbleText = question || "Tolong jelaskan file ini dengan bahasa sederhana.";
         appendFjisAiMessage("user", userBubbleText, file ? file.name : "");
-        const answerBubble = appendFjisAiMessage("assistant", "Sedang menyusun penjelasan…");
+        const answerBubble = appendFjisAiMessage("assistant", "Sedang menganalisis pertanyaanmu…");
         fjisAiSubmit.disabled = true;
-        fjisAiStatus.textContent = "Tutor sedang menganalisis pertanyaanmu.";
-                  const result = await fjisTutorChat.sendMessage(messageContent);
+        fjisAiStatus.textContent = "Tutor sedang menyusun jawaban. Pertanyaanmu tetap di sini.";
+        try {
+          const result = await fjisTutorChat.sendMessage(messageContent);
           const answer = formatFjisAiText(result?.response?.text?.() || "");
           if (!answer) throw new Error("Model tidak mengembalikan jawaban teks.");
           answerBubble.textContent = answer;
@@ -6215,5 +6209,7 @@
   display: block;
 }
 </style>
+
+
 
 
