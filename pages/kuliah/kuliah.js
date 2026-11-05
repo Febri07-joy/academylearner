@@ -194,9 +194,35 @@
 
 
 
+  function isPastRetention(item) {
+
+    const match = String(item?.deadline || "")
+
+      .match(/^(\d{4})-(\d{2})-(\d{2})$/);
+
+    if (!match) return false;
+
+    const deadlineEnd = new Date(
+      `${match[1]}-${match[2]}-${match[3]}T23:59:59.999+07:00`
+    );
+
+    if (Number.isNaN(deadlineEnd.getTime())) return false;
+
+    const deleteAfter =
+
+      deadlineEnd.getTime() + 5 * 24 * 60 * 60 * 1000;
+
+    return Date.now() > deleteAfter;
+
+  }
+
+
+
   function render(data) {
 
-    const records = Array.isArray(data) ? data : [];
+    const records = (Array.isArray(data) ? data : [])
+
+      .filter(item => !isPastRetention(item));
 
 
 
