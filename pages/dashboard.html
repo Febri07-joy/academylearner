@@ -2718,6 +2718,34 @@
   }
 }
 </style>
+<style>
+/* Tata letak kolom tanya: selalu melebar dan mendatar di semua layar */
+.fjis-ai-form { width: 100%; min-width: 0; grid-template-columns: minmax(0, 1fr); }
+.fjis-ai-form > label,
+.fjis-ai-form > .fjis-ai-input,
+.fjis-ai-form > .fjis-ai-controls,
+.fjis-ai-form > .fjis-ai-privacy,
+.fjis-ai-form > .fjis-ai-status { grid-column: 1 / -1; min-width: 0; }
+.fjis-ai-input {
+  display: block;
+  box-sizing: border-box;
+  width: 100% !important;
+  min-width: 0;
+  min-height: 100px;
+  text-align: left;
+  direction: ltr;
+  writing-mode: horizontal-tb;
+  white-space: pre-wrap;
+  word-break: normal;
+  overflow-wrap: normal;
+}
+.fjis-ai-controls { width: 100%; min-width: 0; }
+.fjis-ai-mic-button.recording { border-color: #a53c3c; background: #fff0ed; color: #8b2525; }
+@media (max-width: 600px) {
+  .fjis-ai-form { width: 100%; }
+  .fjis-ai-input { min-height: 110px; }
+}
+</style>
 </head>
 <body class="fjis-dashboard-page">
 
@@ -2921,16 +2949,17 @@
       </div>
       <form class="fjis-ai-form" id="fjisAiForm">
         <label for="fjisAiQuestion"><strong>Pertanyaanmu</strong></label>
-        <textarea class="fjis-ai-input" id="fjisAiQuestion" maxlength="4000" placeholder="Tulis pertanyaan atau pertanyaan lanjutan di sini..." aria-describedby="fjisAiPrivacy"></textarea>
+        <textarea class="fjis-ai-input" id="fjisAiQuestion" rows="4" maxlength="4000" placeholder="Tulis atau ucapkan pertanyaanmu di sini..." aria-describedby="fjisAiPrivacy"></textarea>
         <input id="fjisAiFile" type="file" accept="image/jpeg,image/png,image/webp,audio/aac,audio/flac,audio/mp3,audio/mpeg,audio/mp4,audio/opus,audio/wav,audio/webm,application/pdf,text/plain" hidden>
         <input id="fjisAiCamera" type="file" accept="image/*" capture="environment" hidden>
         <div class="fjis-ai-controls">
           <button class="fjis-ai-button" type="button" id="fjisAiUpload">📎 Pilih file</button>
           <button class="fjis-ai-button" type="button" id="fjisAiCameraButton">📷 Buka kamera</button>
+          <button class="fjis-ai-button" type="button" id="fjisAiMicButton" aria-pressed="false">🎙️ Rekam suara</button>
           <span class="fjis-ai-file-name" id="fjisAiFileName">Belum ada file dipilih</span>
           <button class="fjis-ai-button primary" type="submit" id="fjisAiSubmit">Tanya AI</button>
         </div>
-        <p class="fjis-ai-privacy" id="fjisAiPrivacy">Jawaban muncul bertahap di atas. Konteks percakapan tersimpan sementara selama halaman dashboard ini terbuka. File dikirim untuk diproses AI dan tidak disimpan di dashboard; ukuran maksimal 12 MB.</p>
+        <p class="fjis-ai-privacy" id="fjisAiPrivacy">Jawaban lengkap muncul di atas dan konteks obrolan diingat selama halaman ini terbuka. Kamu bisa mengetik atau merekam suara. File diproses AI dan tidak disimpan di dashboard; ukuran maksimal 12 MB.</p>
         <p class="fjis-ai-status" id="fjisAiStatus" role="status" aria-live="polite"></p>
       </form>
     </div>
@@ -3667,7 +3696,7 @@
     import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.0.0/firebase-auth.js";
     import { getFirestore, collection, doc, setDoc, updateDoc, query, orderBy, limit, onSnapshot } from "https://www.gstatic.com/firebasejs/13.0.0/firebase-firestore.js";
     import { initializeAppCheck, ReCaptchaEnterpriseProvider } from "https://www.gstatic.com/firebasejs/13.0.0/firebase-app-check.js";
-    import { getAI, getGenerativeModel, GoogleAIBackend } from "https://www.gstatic.com/firebasejs/13.0.0/firebase-ai.js";
+    import { getAI, getGenerativeModel, GoogleAIBackend, ThinkingLevel } from "https://www.gstatic.com/firebasejs/13.0.0/firebase-ai.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyDH4Gdhb1ICZ-vne842Gn5Xp-m0ZHOMkgw",
@@ -3686,11 +3715,11 @@
     const firebaseAuth = getAuth(firebaseApp);
     const firebaseDb = getFirestore(firebaseApp);
     const firebaseAI = getAI(firebaseApp, { backend: new GoogleAIBackend() });
-    const fjisTutorInstruction = "Kamu adalah asisten AI FJIS Academy yang ramah, sabar, dan mengedukasi dalam percakapan berkelanjutan. Jawab pertanyaan aman dari berbagai topik: akademik, sains, sejarah, sosial, teknologi, berita, dan kehidupan sehari-hari. Jangan menolak hanya karena pertanyaannya bukan tugas sekolah. Jelaskan kaitannya dengan pelajaran hanya jika memang relevan. Selalu gunakan Bahasa Indonesia yang sederhana, alami, lengkap, dan terstruktur; susun jawaban dengan ringkasan, penjelasan, dan kesimpulan jika sesuai. Ingat pertanyaan dan jawaban sebelumnya dalam percakapan ini dan pahami pertanyaan lanjutan berdasarkan konteks. Untuk soal, jelaskan langkah dan cara berpikirnya. Jelaskan arti angka, rumus, dan simbol dengan kata-kata yang mudah dimengerti. Jangan gunakan LaTeX, tanda dolar sebagai pembungkus rumus, tabel Markdown, kode mentah, atau istilah asing tanpa penjelasan. Untuk berita terbaru, kasus yang sedang berlangsung, jabatan, angka, atau fakta yang mungkin berubah, jangan mengaku sudah memverifikasi informasi langsung dari internet dan jangan mengarang detail. Jelaskan jika informasimu mungkin belum terbaru; minta pengguna mengirim artikel, kutipan, gambar, atau dokumen supaya bisa dianalisis. Bedakan informasi dalam sumber yang dikirim dari fakta yang dapat dipastikan. Jika tidak yakin atau pertanyaan kurang jelas, katakan dengan jujur dan minta konteks. Untuk permintaan yang membahayakan orang, tolak bagian berbahaya dengan singkat lalu arahkan ke informasi aman.";
+    const fjisTutorInstruction = "Kamu adalah asisten AI FJIS Academy yang ramah, sabar, dan mengedukasi dalam percakapan berkelanjutan. Jawab pertanyaan aman dari berbagai topik, bukan hanya tugas sekolah. Gunakan Bahasa Indonesia sederhana dan terstruktur. Untuk pertanyaan yang perlu penalaran, berikan inti masalah, analisis dan alasan utama, langkah penjelasan yang bisa diperiksa, lalu kesimpulan; sesuaikan panjangnya agar tetap mudah dipahami. Untuk soal akademik, jelaskan cara menyelesaikan dan hasilnya; jika berguna, tawarkan satu soal latihan menantang tanpa memaksakan. Pertahankan konteks percakapan sebelumnya dan pahami pertanyaan lanjutan. Jelaskan arti angka, rumus, dan simbol dengan kata-kata sederhana; jangan gunakan LaTeX, tanda dolar pembungkus rumus, tabel Markdown, atau kode mentah. Untuk berita atau fakta yang mungkin berubah, jangan mengaku telah memeriksa internet dan jangan mengarang detail; minta sumber bila perlu dan bedakan isi sumber dari fakta yang bisa dipastikan. Jika tidak yakin, katakan jujur. Tolak permintaan yang membahayakan secara singkat dan arahkan ke informasi aman.";
     const fjisTutorModel = getGenerativeModel(firebaseAI, {
-      model: "gemini-3.5-flash-lite",
+      model: "gemini-3.8-flash",
       systemInstruction: fjisTutorInstruction,
-      generationConfig: { maxOutputTokens: 650 }
+      generationConfig: { maxOutputTokens: 1100, thinkingConfig: { thinkingLevel: ThinkingLevel.HIGH } }
     });
     let fjisTutorChat = fjisTutorModel.startChat();
 
@@ -5748,6 +5777,7 @@
     const fjisAiCameraInput = document.getElementById("fjisAiCamera");
     const fjisAiUploadButton = document.getElementById("fjisAiUpload");
     const fjisAiCameraButton = document.getElementById("fjisAiCameraButton");
+    const fjisAiMicButton = document.getElementById("fjisAiMicButton");
     const fjisAiFileName = document.getElementById("fjisAiFileName");
     const fjisAiSubmit = document.getElementById("fjisAiSubmit");
     const fjisAiStatus = document.getElementById("fjisAiStatus");
@@ -5873,6 +5903,86 @@
       });
     }
 
+    if (fjisAiMicButton) {
+      let mediaRecorder = null;
+      let mediaStream = null;
+      let audioChunks = [];
+
+      fjisAiMicButton.addEventListener("click", async function() {
+        if (fjisAiSubmit.disabled) return;
+
+        if (mediaRecorder && mediaRecorder.state === "recording") {
+          mediaRecorder.stop();
+          fjisAiMicButton.disabled = true;
+          fjisAiStatus.textContent = "Menyiapkan rekaman suara…";
+          return;
+        }
+
+        if (!navigator.mediaDevices?.getUserMedia || typeof MediaRecorder === "undefined") {
+          fjisAiStatus.textContent = "Perekaman suara tidak didukung browser ini. Gunakan tombol Pilih file untuk mengirim audio.";
+          return;
+        }
+
+        try {
+          mediaStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+          const candidates = ["audio/webm;codecs=opus", "audio/webm", "audio/mp4"];
+          const chosenType = candidates.find(type => MediaRecorder.isTypeSupported(type));
+          mediaRecorder = chosenType
+            ? new MediaRecorder(mediaStream, { mimeType: chosenType })
+            : new MediaRecorder(mediaStream);
+          audioChunks = [];
+
+          mediaRecorder.addEventListener("dataavailable", function(event) {
+            if (event.data && event.data.size > 0) audioChunks.push(event.data);
+          });
+
+          mediaRecorder.addEventListener("error", function(event) {
+            console.error("[FJIS AI] Rekaman audio gagal:", event.error);
+            fjisAiStatus.textContent = "Rekaman gagal. Periksa izin mikrofon atau gunakan file audio.";
+          });
+
+          mediaRecorder.addEventListener("stop", function() {
+            const mimeType = String(mediaRecorder?.mimeType || chosenType || "audio/webm").split(";")[0];
+            const extension = mimeType === "audio/mp4" ? "m4a" : "webm";
+            const audioBlob = new Blob(audioChunks, { type: mimeType });
+            if (mediaStream) mediaStream.getTracks().forEach(track => track.stop());
+            mediaStream = null;
+            mediaRecorder = null;
+            fjisAiMicButton.disabled = false;
+            fjisAiMicButton.classList.remove("recording");
+            fjisAiMicButton.setAttribute("aria-pressed", "false");
+            fjisAiMicButton.textContent = "🎙️ Rekam suara";
+
+            if (!audioBlob.size) {
+              fjisAiStatus.textContent = "Rekaman kosong. Coba bicara sedikit lebih lama.";
+              return;
+            }
+            const audioFile = new File([audioBlob], "pertanyaan-suara." + extension, { type: mimeType });
+            if (audioFile.size > 12 * 1024 * 1024) {
+              fjisAiStatus.textContent = "Rekaman lebih dari 12 MB. Coba rekam lebih singkat.";
+              return;
+            }
+            setFjisAiFile(audioFile);
+            if (fjisAiFileInput) fjisAiFileInput.value = "";
+            if (fjisAiCameraInput) fjisAiCameraInput.value = "";
+            fjisAiStatus.textContent = "Rekaman siap. Tekan Tanya AI untuk mengirim suara.";
+          });
+
+          mediaRecorder.start();
+          fjisAiMicButton.classList.add("recording");
+          fjisAiMicButton.setAttribute("aria-pressed", "true");
+          fjisAiMicButton.textContent = "⏹️ Selesai rekam";
+          fjisAiStatus.textContent = "Sedang merekam. Tekan Selesai rekam setelah pertanyaanmu selesai.";
+        } catch (error) {
+          console.error("[FJIS AI] Izin mikrofon gagal:", error);
+          if (mediaStream) mediaStream.getTracks().forEach(track => track.stop());
+          mediaStream = null;
+          fjisAiStatus.textContent = error?.name === "NotAllowedError"
+            ? "Izin mikrofon ditolak. Izinkan akses mikrofon di browser, lalu coba lagi."
+            : "Mikrofon tidak dapat dibuka. Periksa izin perangkat dan coba lagi.";
+        }
+      });
+    }
     if (fjisAiForm) {
       fjisAiForm.addEventListener("submit", async function(event) {
         event.preventDefault();
@@ -5915,16 +6025,9 @@
         appendFjisAiMessage("user", userBubbleText, file ? file.name : "");
         const answerBubble = appendFjisAiMessage("assistant", "Sedang menyusun penjelasan…");
         fjisAiSubmit.disabled = true;
-        fjisAiStatus.textContent = "Menghubungi tutor… jawaban akan muncul bertahap di atas.";
-        let fullAnswer = "";
-        try {
-          const result = await fjisTutorChat.sendMessageStream(messageContent);
-          for await (const chunk of result.stream) {
-            fullAnswer += chunk.text();
-            answerBubble.textContent = formatFjisAiText(fullAnswer) || "Sedang menyusun penjelasan…";
-            fjisAiMessages.scrollTop = fjisAiMessages.scrollHeight;
-          }
-          const answer = formatFjisAiText(fullAnswer);
+        fjisAiStatus.textContent = "Tutor sedang menganalisis pertanyaanmu.";
+                  const result = await fjisTutorChat.sendMessage(messageContent);
+          const answer = formatFjisAiText(result?.response?.text?.() || "");
           if (!answer) throw new Error("Model tidak mengembalikan jawaban teks.");
           answerBubble.textContent = answer;
           fjisAiStatus.textContent = "Selesai. Periksa langkah dan fakta pentingnya kembali, ya.";
@@ -5945,8 +6048,8 @@
             fjisAiStatus.textContent = "Layanan AI sedang lambat. Coba lagi sebentar; obrolanmu tetap terlihat.";
             answerBubble.textContent = "Maaf, layanan AI sedang lambat dan belum sempat menjawab. Coba kirim ulang sebentar lagi.";
           } else if (/parse-failed/i.test(message)) {
-            fjisAiStatus.textContent = "Format aliran jawaban terputus. Coba kirim ulang pertanyaanmu.";
-            answerBubble.textContent = "Maaf, jawaban terputus sebelum selesai. Pertanyaanmu belum mendapat jawaban lengkap; coba kirim ulang.";
+            fjisAiStatus.textContent = "Respons AI gagal dibaca dengan utuh. Coba kirim ulang pertanyaanmu.";
+            answerBubble.textContent = "Maaf, jawaban belum berhasil diproses. Coba kirim ulang atau ringkas pertanyaan dan file.";
           } else {
             fjisAiStatus.textContent = "AI belum bisa menjawab. Periksa koneksi, aktivasi Firebase AI Logic, dan coba lagi.";
             answerBubble.textContent = "Maaf, ada kendala saat menjawab. Coba lagi sebentar.";
@@ -6112,3 +6215,5 @@
   display: block;
 }
 </style>
+
+
