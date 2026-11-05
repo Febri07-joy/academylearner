@@ -2648,13 +2648,23 @@
 </style>
 <style>
   .fjis-ai-section { margin: 28px auto; }
-  .fjis-ai-card { padding: clamp(18px, 3vw, 28px); border: 1px solid rgba(92,70,53,.13); border-radius: 24px; background: linear-gradient(135deg, #fffdf8, #f4eadc); box-shadow: 0 14px 38px rgba(70,52,38,.07); }
-  .fjis-ai-heading { display:flex; align-items:flex-start; gap:14px; margin-bottom:18px; }
+  .fjis-ai-card { padding: clamp(16px, 3vw, 26px); border: 1px solid rgba(92,70,53,.13); border-radius: 24px; background: linear-gradient(135deg, #fffdf8, #f4eadc); box-shadow: 0 14px 38px rgba(70,52,38,.07); }
+  .fjis-ai-heading { display:flex; align-items:flex-start; justify-content:space-between; gap:14px; margin-bottom:14px; }
+  .fjis-ai-title-wrap { display:flex; align-items:flex-start; gap:14px; }
   .fjis-ai-icon { width:46px; height:46px; display:grid; place-items:center; flex:none; border-radius:15px; background:#5c4635; color:#fff; font-size:22px; }
   .fjis-ai-heading h2 { margin:0; color:#3e3025; font-size:clamp(20px,3vw,26px); }
   .fjis-ai-heading p { margin:6px 0 0; color:#806a56; font-size:13px; line-height:1.6; }
-  .fjis-ai-form { display:grid; gap:12px; }
-  .fjis-ai-input { width:100%; min-height:112px; resize:vertical; padding:14px; border:1px solid rgba(92,70,53,.18); border-radius:14px; background:#fff; color:#3e3025; font:inherit; line-height:1.6; }
+  .fjis-ai-new-chat { flex:none; padding:8px 11px; border:1px solid rgba(92,70,53,.16); border-radius:10px; background:#fff; color:#5c4635; font-size:11px; font-weight:700; }
+  .fjis-ai-messages { height:min(52vh,460px); min-height:230px; overflow-y:auto; display:flex; flex-direction:column; gap:12px; padding:14px; border:1px solid rgba(92,70,53,.10); border-radius:16px; background:rgba(255,255,255,.72); scroll-behavior:smooth; }
+  .fjis-ai-message { display:flex; flex-direction:column; gap:4px; max-width:min(88%,720px); }
+  .fjis-ai-message.user { align-self:flex-end; align-items:flex-end; }
+  .fjis-ai-message.assistant { align-self:flex-start; align-items:flex-start; }
+  .fjis-ai-message-label { color:#806a56; font-size:10px; font-weight:750; }
+  .fjis-ai-bubble { padding:11px 14px; border:1px solid rgba(92,70,53,.10); border-radius:15px; background:#fff; color:#3e3025; font-size:13px; line-height:1.7; white-space:pre-wrap; overflow-wrap:anywhere; }
+  .fjis-ai-message.user .fjis-ai-bubble { border-color:#5c4635; background:#5c4635; color:#fff; }
+  .fjis-ai-file-tag { margin-top:7px; color:#806a56; font-size:11px; }
+  .fjis-ai-form { display:grid; gap:10px; margin-top:14px; }
+  .fjis-ai-input { width:100%; min-height:76px; max-height:180px; resize:vertical; padding:13px; border:1px solid rgba(92,70,53,.18); border-radius:14px; background:#fff; color:#3e3025; font:inherit; line-height:1.6; }
   .fjis-ai-input:focus { outline:3px solid rgba(92,70,53,.12); border-color:#806a56; }
   .fjis-ai-controls { display:flex; align-items:center; flex-wrap:wrap; gap:9px; }
   .fjis-ai-button { min-height:42px; padding:10px 15px; border:1px solid rgba(92,70,53,.17); border-radius:12px; background:#fff; color:#5c4635; font-weight:750; }
@@ -2662,10 +2672,8 @@
   .fjis-ai-button:disabled { opacity:.55; cursor:wait; }
   .fjis-ai-file-name { flex:1; min-width:140px; color:#806a56; font-size:12px; overflow-wrap:anywhere; }
   .fjis-ai-privacy { margin:0; color:#806a56; font-size:11px; line-height:1.5; }
-  .fjis-ai-status { min-height:22px; margin:0; color:#806a56; font-size:12px; }
-  .fjis-ai-answer { display:none; margin-top:16px; padding:16px; border:1px solid rgba(92,70,53,.12); border-radius:15px; background:#fff; color:#3e3025; line-height:1.7; white-space:pre-wrap; overflow-wrap:anywhere; }
-  .fjis-ai-answer.visible { display:block; }
-  @media(max-width:600px) { .fjis-ai-controls { align-items:stretch; } .fjis-ai-button { flex:1 1 auto; } }
+  .fjis-ai-status { min-height:18px; margin:0; color:#806a56; font-size:11px; }
+  @media(max-width:600px) { .fjis-ai-controls { align-items:stretch; } .fjis-ai-button { flex:1 1 auto; } .fjis-ai-heading { align-items:flex-start; } .fjis-ai-title-wrap { gap:10px; } .fjis-ai-new-chat { padding:8px; } .fjis-ai-message { max-width:96%; } }
 </style>
 </head>
 <body class="fjis-dashboard-page">
@@ -2853,16 +2861,25 @@
   <section class="fjis-ai-section container" id="asisten-akademik" aria-labelledby="fjisAiTitle">
     <div class="fjis-ai-card">
       <div class="fjis-ai-heading">
-        <div class="fjis-ai-icon" aria-hidden="true">✦</div>
-        <div>
-          <h2 id="fjisAiTitle">Teman Tanya Akademik</h2>
-          <p>Tanyakan pelajaran atau hal akademik. Kamu juga bisa kirim foto soal, rekam/pilih audio, atau unggah PDF.</p>
+        <div class="fjis-ai-title-wrap">
+          <div class="fjis-ai-icon" aria-hidden="true">✦</div>
+          <div>
+            <h2 id="fjisAiTitle">Teman Tanya Akademik</h2>
+            <p>Obrolan edukatif untuk pertanyaan akademik. Bisa juga kirim foto soal, audio, atau PDF.</p>
+          </div>
         </div>
+        <button class="fjis-ai-new-chat" type="button" id="fjisAiNewChat">Percakapan baru</button>
+      </div>
+      <div class="fjis-ai-messages" id="fjisAiMessages" role="log" aria-live="polite" aria-label="Riwayat percakapan AI">
+        <article class="fjis-ai-message assistant">
+          <span class="fjis-ai-message-label">Tutor FJIS</span>
+          <div class="fjis-ai-bubble">Hai! Tanyakan materi yang lagi kamu pelajari. Aku akan menjelaskan dengan bahasa sederhana dan mengingat konteks obrolan ini selama percakapan berlangsung.</div>
+        </article>
       </div>
       <form class="fjis-ai-form" id="fjisAiForm">
         <label for="fjisAiQuestion"><strong>Pertanyaanmu</strong></label>
-        <textarea class="fjis-ai-input" id="fjisAiQuestion" maxlength="4000" placeholder="Contoh: Jelaskan cara menyelesaikan persamaan ini dengan langkah sederhana..." aria-describedby="fjisAiPrivacy"></textarea>
-        <input id="fjisAiFile" type="file" accept="image/jpeg,image/png,image/webp,audio/aac,audio/flac,audio/mp3,audio/mpeg,audio/mp4,audio/ogg,audio/opus,audio/wav,audio/webm,application/pdf,text/plain" hidden>
+        <textarea class="fjis-ai-input" id="fjisAiQuestion" maxlength="4000" placeholder="Tulis pertanyaan atau pertanyaan lanjutan di sini..." aria-describedby="fjisAiPrivacy"></textarea>
+        <input id="fjisAiFile" type="file" accept="image/jpeg,image/png,image/webp,audio/aac,audio/flac,audio/mp3,audio/mpeg,audio/mp4,audio/opus,audio/wav,audio/webm,application/pdf,text/plain" hidden>
         <input id="fjisAiCamera" type="file" accept="image/*" capture="environment" hidden>
         <div class="fjis-ai-controls">
           <button class="fjis-ai-button" type="button" id="fjisAiUpload">📎 Pilih file</button>
@@ -2870,10 +2887,9 @@
           <span class="fjis-ai-file-name" id="fjisAiFileName">Belum ada file dipilih</span>
           <button class="fjis-ai-button primary" type="submit" id="fjisAiSubmit">Tanya AI</button>
         </div>
-        <p class="fjis-ai-privacy" id="fjisAiPrivacy">File dikirim ke Firebase AI Logic untuk menjawab pertanyaan dan tidak disimpan di dashboard. Jangan unggah data pribadi. Ukuran file maksimal 12 MB.</p>
+        <p class="fjis-ai-privacy" id="fjisAiPrivacy">Jawaban muncul bertahap di atas. Konteks percakapan tersimpan sementara selama halaman dashboard ini terbuka. File dikirim untuk diproses AI dan tidak disimpan di dashboard; ukuran maksimal 12 MB.</p>
         <p class="fjis-ai-status" id="fjisAiStatus" role="status" aria-live="polite"></p>
       </form>
-      <div class="fjis-ai-answer" id="fjisAiAnswer" aria-live="polite"></div>
     </div>
   </section>
 
@@ -3627,15 +3643,13 @@
     const firebaseAuth = getAuth(firebaseApp);
     const firebaseDb = getFirestore(firebaseApp);
     const firebaseAI = getAI(firebaseApp, { backend: new GoogleAIBackend() });
-    const fjisTutorInstruction = "Kamu adalah tutor FJIS Academy yang ramah dan sabar. Jawab dalam Bahasa Indonesia yang jelas, edukatif, bertahap, dan sesuai konteks akademik siswa. Untuk soal, jelaskan cara berpikir dan langkahnya; jangan hanya memberi jawaban akhir. Jika pertanyaan tidak jelas, tanyakan bagian yang perlu diperjelas. Jangan mengarang fakta; nyatakan jika kamu tidak yakin.";
+    const fjisTutorInstruction = "Kamu adalah tutor akademik FJIS Academy yang ramah, sabar, dan mengedukasi dalam percakapan berkelanjutan. Selalu jawab dengan Bahasa Indonesia yang sederhana dan alami. Ingat pertanyaan dan jawaban sebelumnya dalam percakapan ini; pahami pertanyaan lanjutan berdasarkan konteks sebelumnya. Jelaskan soal secara bertahap, termasuk cara berpikirnya, jangan hanya memberi hasil akhir. Jelaskan arti setiap angka, rumus, dan simbol dengan kata-kata yang mudah dimengerti. Jangan gunakan LaTeX, tanda dolar sebagai pembungkus rumus, tabel Markdown, kode mentah, atau istilah asing yang tidak dijelaskan. Gunakan daftar bernomor biasa bila perlu. Jawab ringkas tetapi cukup jelas. Jika tidak yakin atau informasinya kurang, katakan dengan jujur dan minta penjelasan.";
     const fjisTutorModel = getGenerativeModel(firebaseAI, {
-      model: "gemini-3.8-flash",
-      systemInstruction: fjisTutorInstruction
-    });
-    const fjisTutorFallbackModel = getGenerativeModel(firebaseAI, {
       model: "gemini-3.5-flash-lite",
-      systemInstruction: fjisTutorInstruction
+      systemInstruction: fjisTutorInstruction,
+      generationConfig: { maxOutputTokens: 650 }
     });
+    let fjisTutorChat = fjisTutorModel.startChat();
 
     "use strict";
 
@@ -5694,7 +5708,8 @@
     const fjisAiFileName = document.getElementById("fjisAiFileName");
     const fjisAiSubmit = document.getElementById("fjisAiSubmit");
     const fjisAiStatus = document.getElementById("fjisAiStatus");
-    const fjisAiAnswer = document.getElementById("fjisAiAnswer");
+    const fjisAiMessages = document.getElementById("fjisAiMessages");
+    const fjisAiNewChatButton = document.getElementById("fjisAiNewChat");
     let fjisAiSelectedFile = null;
 
     function setFjisAiFile(file) {
@@ -5743,15 +5758,60 @@
       });
     }
 
-    async function generateFjisTutorReply(parts) {
-      try {
-        return await fjisTutorModel.generateContent(parts);
-      } catch (error) {
-        const errorText = String(error && (error.code || "") + " " + (error.message || ""));
-        if (!/503|deadline expired|unavailable/i.test(errorText)) throw error;
-        fjisAiStatus.textContent = "Model utama sedang lambat. Mencoba model ringan…";
-        return await fjisTutorFallbackModel.generateContent(parts);
+    function formatFjisAiText(value) {
+      return String(value || "")
+        .replace(/\\frac\{([^{}]+)\}\{([^{}]+)\}/g, "$1 dibagi $2")
+        .replace(/\\(?:times|cdot)\b/g, " kali ")
+        .replace(/\\div\b/g, " dibagi ")
+        .replace(/\\sqrt\{([^{}]+)\}/g, "akar dari $1")
+        .replace(/\\text\{([^{}]*)\}/g, "$1")
+        .replace(/\\(?:left|right)\b/g, "")
+        .replace(/\\[,;!]/g, "")
+        .replace(/\$\$?/g, "")
+        .replace(/```/g, "")
+        .replace(/`([^`]+)`/g, "$1")
+        .replace(/`/g, "")
+        .replace(/\*\*(.*?)\*\*/g, "$1")
+        .replace(/__([^_]+)__/g, "$1")
+        .replace(/^\s{0,3}#{1,6}\s*/gm, "")
+        .replace(/^\s*\*\s+/gm, "• ")
+        .replace(/[ \t]+\n/g, "\n")
+        .trim();
+    }
+
+    function appendFjisAiMessage(role, text, fileName) {
+      const article = document.createElement("article");
+      article.className = "fjis-ai-message " + role;
+      const label = document.createElement("span");
+      label.className = "fjis-ai-message-label";
+      label.textContent = role === "user" ? "Kamu" : "Tutor FJIS";
+      const bubble = document.createElement("div");
+      bubble.className = "fjis-ai-bubble";
+      bubble.textContent = text || "";
+      article.append(label, bubble);
+      if (fileName) {
+        const fileTag = document.createElement("span");
+        fileTag.className = "fjis-ai-file-tag";
+        fileTag.textContent = "📎 " + fileName;
+        bubble.appendChild(fileTag);
       }
+      fjisAiMessages.appendChild(article);
+      fjisAiMessages.scrollTop = fjisAiMessages.scrollHeight;
+      return bubble;
+    }
+
+    if (fjisAiNewChatButton) {
+      fjisAiNewChatButton.addEventListener("click", function() {
+        if (fjisAiSubmit.disabled) return;
+        fjisTutorChat = fjisTutorModel.startChat();
+        fjisAiMessages.replaceChildren();
+        appendFjisAiMessage("assistant", "Hai! Tanyakan materi yang lagi kamu pelajari. Aku akan menjelaskan dengan bahasa sederhana dan mengingat konteks obrolan ini selama percakapan berlangsung.");
+        fjisAiStatus.textContent = "Percakapan baru dimulai.";
+        fjisAiQuestion.value = "";
+        setFjisAiFile(null);
+        if (fjisAiFileInput) fjisAiFileInput.value = "";
+        if (fjisAiCameraInput) fjisAiCameraInput.value = "";
+      });
     }
 
     if (fjisAiUploadButton && fjisAiFileInput) {
@@ -5804,29 +5864,44 @@
           }
         }
 
+        const promptText = question || "Tolong jelaskan isi file ini dengan bahasa sederhana dan bantu jawab jika ada soal akademik di dalamnya.";
+        const messageContent = filePart ? [filePart, { text: promptText }] : promptText;
+        const userBubbleText = question || "Tolong jelaskan file ini dengan bahasa sederhana.";
+        appendFjisAiMessage("user", userBubbleText, file ? file.name : "");
+        const answerBubble = appendFjisAiMessage("assistant", "Sedang menyusun penjelasan…");
         fjisAiSubmit.disabled = true;
-        fjisAiStatus.textContent = "AI sedang membaca pertanyaanmu…";
-        fjisAiAnswer.classList.remove("visible");
-        fjisAiAnswer.textContent = "";
-
+        fjisAiStatus.textContent = "Menghubungi tutor… jawaban akan muncul bertahap di atas.";
+        let fullAnswer = "";
         try {
-          const promptText = question || "Tolong jelaskan isi file ini dengan bahasa sederhana dan bantu jawab jika ada soal akademik di dalamnya.";
-          const parts = filePart ? [filePart, { text: promptText }] : [{ text: promptText }];
-          const result = await generateFjisTutorReply(parts);
-          const answer = result.response.text();
+          const result = await fjisTutorChat.sendMessageStream(messageContent);
+          for await (const chunk of result.stream) {
+            fullAnswer += chunk.text();
+            answerBubble.textContent = formatFjisAiText(fullAnswer) || "Sedang menyusun penjelasan…";
+            fjisAiMessages.scrollTop = fjisAiMessages.scrollHeight;
+          }
+          const answer = formatFjisAiText(fullAnswer);
           if (!answer) throw new Error("Model tidak mengembalikan jawaban teks.");
-          fjisAiAnswer.textContent = answer;
-          fjisAiAnswer.classList.add("visible");
+          answerBubble.textContent = answer;
           fjisAiStatus.textContent = "Selesai. Periksa langkah dan fakta pentingnya kembali, ya.";
+          fjisAiQuestion.value = "";
+          setFjisAiFile(null);
+          if (fjisAiFileInput) fjisAiFileInput.value = "";
+          if (fjisAiCameraInput) fjisAiCameraInput.value = "";
         } catch (error) {
           console.error("[FJIS AI] Gagal menjawab:", error);
           const message = String(error && (error.message || error.code) || "");
           if (/app.?check|attestation/i.test(message)) {
             fjisAiStatus.textContent = "Verifikasi App Check belum berhasil. Pastikan domain dan site key cocok.";
+            answerBubble.textContent = "Permintaan belum terverifikasi. Coba muat ulang dashboard dan kirim lagi.";
           } else if (/quota|429|resource.?exhausted/i.test(message)) {
             fjisAiStatus.textContent = "Kuota AI sedang habis atau penuh. Coba lagi nanti.";
+            answerBubble.textContent = "Kuota AI sedang penuh. Coba lagi nanti.";
+          } else if (/503|deadline expired|unavailable/i.test(message)) {
+            fjisAiStatus.textContent = "Layanan AI sedang lambat. Coba lagi sebentar; obrolanmu tetap terlihat.";
+            answerBubble.textContent = "Maaf, layanan AI sedang lambat dan belum sempat menjawab. Coba kirim ulang sebentar lagi.";
           } else {
             fjisAiStatus.textContent = "AI belum bisa menjawab. Periksa koneksi, aktivasi Firebase AI Logic, dan coba lagi.";
+            answerBubble.textContent = "Maaf, ada kendala saat menjawab. Coba lagi sebentar.";
           }
         } finally {
           fjisAiSubmit.disabled = false;
