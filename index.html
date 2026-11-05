@@ -3674,23 +3674,33 @@
     }
 }
 
-/* Slideshow latar hero dengan lapisan lembut untuk menjaga keterbacaan teks */
+/* Slideshow latar hero: foto memenuhi seluruh bidang tanpa sudut membulat */
 .hero {
     position: relative;
     isolation: isolate;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    border-radius: 0 !important;
+    overflow: hidden;
     background: #f6f4ee !important;
 }
+
 .hero::before,
 .hero::after {
     content: "";
     position: absolute;
     inset: 0;
     z-index: 0;
+    width: auto;
+    height: auto;
+    border-radius: 0 !important;
     pointer-events: none;
     background-size: cover;
     background-repeat: no-repeat;
     transition: opacity 1.4s ease-in-out;
 }
+
 .hero::before {
     opacity: 1;
     background-image:
@@ -3698,6 +3708,7 @@
         var(--fjis-hero-image-a);
     background-position: var(--fjis-hero-position-a, center 48%);
 }
+
 .hero::after {
     opacity: 0;
     background-image:
@@ -3705,6 +3716,7 @@
         var(--fjis-hero-image-b);
     background-position: var(--fjis-hero-position-b, center 48%);
 }
+
 .hero.hero-show-b::before { opacity: 0; }
 .hero.hero-show-b::after { opacity: 1; }
 .hero-inner { position: relative; z-index: 1; }
@@ -3721,6 +3733,7 @@
     .hero::before, .hero::after { transition: none; }
 }
 </style>
+
 
 
 
