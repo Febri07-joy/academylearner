@@ -13,7 +13,7 @@
        OPEN      = Dibuka
        UPCOMING  = Belum Dibuka
        CLOSED    = Sudah Tutup
-   - Data lama tetap dipertahankan
+   - Beasiswa dengan deadline valid disembunyikan setelah lima hari
    - Data aktif diurutkan di atas
    - Data tutup diurutkan di bawah
    - Feed diperbarui setiap 30 menit
@@ -90,6 +90,21 @@
       key: "open",
       label: "Dibuka"
     };
+  }
+
+  function getRemovalTime(item) {
+    const match = String(item?.deadline || "")
+      .match(/^(\d{4})-(\d{2})-(\d{2})$/);
+
+    if (!match) return null;
+
+    const endOfDeadline = new Date(
+      `${match[1]}-${match[2]}-${match[3]}T23:59:59.999+07:00`
+    );
+
+    if (Number.isNaN(endOfDeadline.getTime())) return null;
+
+    return endOfDeadline.getTime() + 5 * 24 * 60 * 60 * 1000;
   }
 
   function makeId(name) {
@@ -247,7 +262,13 @@
       closed: 2
     };
 
+    const now = new Date();
+
     return data
+      .filter(item => {
+        const removeAfter = getRemovalTime(item);
+        return removeAfter === null || now.getTime() <= removeAfter;
+      })
       .map(item => ({
         ...item,
         status: getStatus(item)
