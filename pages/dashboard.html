@@ -2646,6 +2646,27 @@
 /* Dashboard integration adapter */
 .experience-section-anchor{scroll-margin-top:90px}
 </style>
+<style>
+  .fjis-ai-section { margin: 28px auto; }
+  .fjis-ai-card { padding: clamp(18px, 3vw, 28px); border: 1px solid rgba(92,70,53,.13); border-radius: 24px; background: linear-gradient(135deg, #fffdf8, #f4eadc); box-shadow: 0 14px 38px rgba(70,52,38,.07); }
+  .fjis-ai-heading { display:flex; align-items:flex-start; gap:14px; margin-bottom:18px; }
+  .fjis-ai-icon { width:46px; height:46px; display:grid; place-items:center; flex:none; border-radius:15px; background:#5c4635; color:#fff; font-size:22px; }
+  .fjis-ai-heading h2 { margin:0; color:#3e3025; font-size:clamp(20px,3vw,26px); }
+  .fjis-ai-heading p { margin:6px 0 0; color:#806a56; font-size:13px; line-height:1.6; }
+  .fjis-ai-form { display:grid; gap:12px; }
+  .fjis-ai-input { width:100%; min-height:112px; resize:vertical; padding:14px; border:1px solid rgba(92,70,53,.18); border-radius:14px; background:#fff; color:#3e3025; font:inherit; line-height:1.6; }
+  .fjis-ai-input:focus { outline:3px solid rgba(92,70,53,.12); border-color:#806a56; }
+  .fjis-ai-controls { display:flex; align-items:center; flex-wrap:wrap; gap:9px; }
+  .fjis-ai-button { min-height:42px; padding:10px 15px; border:1px solid rgba(92,70,53,.17); border-radius:12px; background:#fff; color:#5c4635; font-weight:750; }
+  .fjis-ai-button.primary { border-color:#5c4635; background:#5c4635; color:#fff; }
+  .fjis-ai-button:disabled { opacity:.55; cursor:wait; }
+  .fjis-ai-file-name { flex:1; min-width:140px; color:#806a56; font-size:12px; overflow-wrap:anywhere; }
+  .fjis-ai-privacy { margin:0; color:#806a56; font-size:11px; line-height:1.5; }
+  .fjis-ai-status { min-height:22px; margin:0; color:#806a56; font-size:12px; }
+  .fjis-ai-answer { display:none; margin-top:16px; padding:16px; border:1px solid rgba(92,70,53,.12); border-radius:15px; background:#fff; color:#3e3025; line-height:1.7; white-space:pre-wrap; overflow-wrap:anywhere; }
+  .fjis-ai-answer.visible { display:block; }
+  @media(max-width:600px) { .fjis-ai-controls { align-items:stretch; } .fjis-ai-button { flex:1 1 auto; } }
+</style>
 </head>
 <body class="fjis-dashboard-page">
 
@@ -2828,6 +2849,33 @@
   <!-- =====================================================
        MAIN
        ===================================================== -->
+
+  <section class="fjis-ai-section container" id="asisten-akademik" aria-labelledby="fjisAiTitle">
+    <div class="fjis-ai-card">
+      <div class="fjis-ai-heading">
+        <div class="fjis-ai-icon" aria-hidden="true">✦</div>
+        <div>
+          <h2 id="fjisAiTitle">Teman Tanya Akademik</h2>
+          <p>Tanyakan pelajaran atau hal akademik. Kamu juga bisa kirim foto soal, rekam/pilih audio, atau unggah PDF.</p>
+        </div>
+      </div>
+      <form class="fjis-ai-form" id="fjisAiForm">
+        <label for="fjisAiQuestion"><strong>Pertanyaanmu</strong></label>
+        <textarea class="fjis-ai-input" id="fjisAiQuestion" maxlength="4000" placeholder="Contoh: Jelaskan cara menyelesaikan persamaan ini dengan langkah sederhana..." aria-describedby="fjisAiPrivacy"></textarea>
+        <input id="fjisAiFile" type="file" accept="image/jpeg,image/png,image/webp,audio/aac,audio/flac,audio/mp3,audio/mpeg,audio/mp4,audio/ogg,audio/opus,audio/wav,audio/webm,application/pdf,text/plain" hidden>
+        <input id="fjisAiCamera" type="file" accept="image/*" capture="environment" hidden>
+        <div class="fjis-ai-controls">
+          <button class="fjis-ai-button" type="button" id="fjisAiUpload">📎 Pilih file</button>
+          <button class="fjis-ai-button" type="button" id="fjisAiCameraButton">📷 Buka kamera</button>
+          <span class="fjis-ai-file-name" id="fjisAiFileName">Belum ada file dipilih</span>
+          <button class="fjis-ai-button primary" type="submit" id="fjisAiSubmit">Tanya AI</button>
+        </div>
+        <p class="fjis-ai-privacy" id="fjisAiPrivacy">File dikirim ke Firebase AI Logic untuk menjawab pertanyaan dan tidak disimpan di dashboard. Jangan unggah data pribadi. Ukuran file maksimal 12 MB.</p>
+        <p class="fjis-ai-status" id="fjisAiStatus" role="status" aria-live="polite"></p>
+      </form>
+      <div class="fjis-ai-answer" id="fjisAiAnswer" aria-live="polite"></div>
+    </div>
+  </section>
 
   <main class="experience-main" id="pengalaman">
 
@@ -3559,6 +3607,8 @@
     import { initializeApp } from "https://www.gstatic.com/firebasejs/12.4.0/firebase-app.js";
     import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/12.4.0/firebase-auth.js";
     import { getFirestore, collection, doc, setDoc, updateDoc, query, orderBy, limit, onSnapshot } from "https://www.gstatic.com/firebasejs/12.4.0/firebase-firestore.js";
+    import { initializeAppCheck, ReCaptchaEnterpriseProvider } from "https://www.gstatic.com/firebasejs/12.4.0/firebase-app-check.js";
+    import { getAI, getGenerativeModel, GoogleAIBackend } from "https://www.gstatic.com/firebasejs/12.4.0/firebase-ai.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyDH4Gdhb1ICZ-vne842Gn5Xp-m0ZHOMkgw",
@@ -3570,8 +3620,17 @@
       measurementId: "G-Y10GNJ9LNM"
     };
     const firebaseApp = initializeApp(firebaseConfig);
+    initializeAppCheck(firebaseApp, {
+      provider: new ReCaptchaEnterpriseProvider("6Leu1hAuAAAAALXxENDUK22TuSJGeKa8aHN8sW-i"),
+      isTokenAutoRefreshEnabled: true
+    });
     const firebaseAuth = getAuth(firebaseApp);
     const firebaseDb = getFirestore(firebaseApp);
+    const firebaseAI = getAI(firebaseApp, { backend: new GoogleAIBackend() });
+    const fjisTutorModel = getGenerativeModel(firebaseAI, {
+      model: "gemini-3.8-flash",
+      systemInstruction: "Kamu adalah tutor FJIS Academy yang ramah dan sabar. Jawab dalam Bahasa Indonesia yang jelas, edukatif, bertahap, dan sesuai konteks akademik siswa. Untuk soal, jelaskan cara berpikir dan langkahnya; jangan hanya memberi jawaban akhir. Jika pertanyaan tidak jelas, tanyakan bagian yang perlu diperjelas. Jangan mengarang fakta; nyatakan jika kamu tidak yakin."
+    });
 
     "use strict";
 
@@ -5615,6 +5674,149 @@
 
       }
     );
+
+
+    /* =====================================================
+       FJIS ACADEMIC AI TUTOR
+       ===================================================== */
+
+    const fjisAiForm = document.getElementById("fjisAiForm");
+    const fjisAiQuestion = document.getElementById("fjisAiQuestion");
+    const fjisAiFileInput = document.getElementById("fjisAiFile");
+    const fjisAiCameraInput = document.getElementById("fjisAiCamera");
+    const fjisAiUploadButton = document.getElementById("fjisAiUpload");
+    const fjisAiCameraButton = document.getElementById("fjisAiCameraButton");
+    const fjisAiFileName = document.getElementById("fjisAiFileName");
+    const fjisAiSubmit = document.getElementById("fjisAiSubmit");
+    const fjisAiStatus = document.getElementById("fjisAiStatus");
+    const fjisAiAnswer = document.getElementById("fjisAiAnswer");
+    let fjisAiSelectedFile = null;
+
+    function setFjisAiFile(file) {
+      fjisAiSelectedFile = file || null;
+      if (fjisAiFileName) {
+        fjisAiFileName.textContent = fjisAiSelectedFile
+          ? fjisAiSelectedFile.name
+          : "Belum ada file dipilih";
+      }
+    }
+
+    function getFjisAiMimeType(file) {
+      const lowerName = String(file.name || "").toLowerCase();
+      const extTypes = {
+        jpg: "image/jpeg", jpeg: "image/jpeg", png: "image/png", webp: "image/webp",
+        mp3: "audio/mpeg", m4a: "audio/mp4", mp4: "audio/mp4", aac: "audio/aac",
+        flac: "audio/flac", wav: "audio/wav", webm: "audio/webm", opus: "audio/opus",
+        pdf: "application/pdf", txt: "text/plain"
+      };
+      const extension = lowerName.includes(".") ? lowerName.split(".").pop() : "";
+      const mime = file.type || extTypes[extension] || "";
+      const supported = /^(image\/(jpeg|png|webp)|audio\/(aac|flac|mp3|m4a|mpeg|mpga|mp4|opus|pcm|wav|webm)|application\/pdf|text\/plain)$/i;
+      return supported.test(mime) ? mime : "";
+    }
+
+    function fjisAiFilePart(file, mimeType) {
+      return new Promise(function(resolve, reject) {
+        const reader = new FileReader();
+        reader.onerror = function() { reject(new Error("File tidak bisa dibaca.")); };
+        reader.onload = function() {
+          const dataUrl = String(reader.result || "");
+          const commaIndex = dataUrl.indexOf(",");
+          if (commaIndex < 0) {
+            reject(new Error("Format file tidak terbaca."));
+            return;
+          }
+          resolve({
+            type: "inlineData",
+            inlineData: {
+              data: dataUrl.slice(commaIndex + 1),
+              mimeType: mimeType
+            }
+          });
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    if (fjisAiUploadButton && fjisAiFileInput) {
+      fjisAiUploadButton.addEventListener("click", function() { fjisAiFileInput.click(); });
+      fjisAiFileInput.addEventListener("change", function() {
+        setFjisAiFile(fjisAiFileInput.files && fjisAiFileInput.files[0]);
+        if (fjisAiCameraInput) fjisAiCameraInput.value = "";
+      });
+    }
+
+    if (fjisAiCameraButton && fjisAiCameraInput) {
+      fjisAiCameraButton.addEventListener("click", function() { fjisAiCameraInput.click(); });
+      fjisAiCameraInput.addEventListener("change", function() {
+        setFjisAiFile(fjisAiCameraInput.files && fjisAiCameraInput.files[0]);
+        if (fjisAiFileInput) fjisAiFileInput.value = "";
+      });
+    }
+
+    if (fjisAiForm) {
+      fjisAiForm.addEventListener("submit", async function(event) {
+        event.preventDefault();
+        const question = fjisAiQuestion ? fjisAiQuestion.value.trim() : "";
+        const file = fjisAiSelectedFile;
+        if (!question && !file) {
+          fjisAiStatus.textContent = "Tulis pertanyaan atau pilih foto, audio, atau PDF dulu.";
+          return;
+        }
+        if (!firebaseAuth.currentUser) {
+          fjisAiStatus.textContent = "Sesi login belum siap. Muat ulang dashboard atau masuk kembali.";
+          return;
+        }
+
+        let filePart = null;
+        if (file) {
+          const mimeType = getFjisAiMimeType(file);
+          if (!mimeType) {
+            fjisAiStatus.textContent = "Format file belum didukung. Gunakan JPG, PNG, WebP, audio yang umum, PDF, atau TXT.";
+            return;
+          }
+          if (file.size > 12 * 1024 * 1024) {
+            fjisAiStatus.textContent = "Ukuran file maksimal 12 MB. Pilih file yang lebih kecil.";
+            return;
+          }
+          try {
+            filePart = await fjisAiFilePart(file, mimeType);
+          } catch (error) {
+            console.error("[FJIS AI] Gagal membaca file:", error);
+            fjisAiStatus.textContent = "File gagal dibaca. Coba pilih file lain.";
+            return;
+          }
+        }
+
+        fjisAiSubmit.disabled = true;
+        fjisAiStatus.textContent = "AI sedang membaca pertanyaanmu…";
+        fjisAiAnswer.classList.remove("visible");
+        fjisAiAnswer.textContent = "";
+
+        try {
+          const promptText = question || "Tolong jelaskan isi file ini dengan bahasa sederhana dan bantu jawab jika ada soal akademik di dalamnya.";
+          const parts = filePart ? [filePart, { text: promptText }] : [{ text: promptText }];
+          const result = await fjisTutorModel.generateContent(parts);
+          const answer = result.response.text();
+          if (!answer) throw new Error("Model tidak mengembalikan jawaban teks.");
+          fjisAiAnswer.textContent = answer;
+          fjisAiAnswer.classList.add("visible");
+          fjisAiStatus.textContent = "Selesai. Periksa langkah dan fakta pentingnya kembali, ya.";
+        } catch (error) {
+          console.error("[FJIS AI] Gagal menjawab:", error);
+          const message = String(error && (error.message || error.code) || "");
+          if (/app.?check|attestation/i.test(message)) {
+            fjisAiStatus.textContent = "Verifikasi App Check belum berhasil. Pastikan domain dan site key cocok.";
+          } else if (/quota|429|resource.?exhausted/i.test(message)) {
+            fjisAiStatus.textContent = "Kuota AI sedang habis atau penuh. Coba lagi nanti.";
+          } else {
+            fjisAiStatus.textContent = "AI belum bisa menjawab. Periksa koneksi, aktivasi Firebase AI Logic, dan coba lagi.";
+          }
+        } finally {
+          fjisAiSubmit.disabled = false;
+        }
+      });
+    }
 
 
 
