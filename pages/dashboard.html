@@ -4,6 +4,159 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Dashboard — FJIS Academy</title>
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
   <link rel="stylesheet" href="../css/style.css">
   <link rel="stylesheet" href="../css/components.css">
   <link rel="stylesheet" href="../css/visual-refresh.css">
@@ -16,6 +169,222 @@
        FJIS ACADEMY
        STUDENT EXPERIENCE
        ===================================================== */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
     :root {
 
@@ -3221,6 +3590,7 @@
       "fjis_starter_reactions";
 
     let remoteStories = [];
+    const seedNameMaskCache = new Map();
 
 
 
@@ -3513,78 +3883,26 @@
        ===================================================== */
 
     function maskName(name) {
+      const clean = String(name || "Student").trim().replace(/\s+/g, " ");
+      if (!clean) return "Student";
 
-      const clean =
-        String(
-          name ||
-          "Student"
-        )
-        .trim()
-        .replace(/\s+/g, " ");
+      const chars = Array.from(clean);
+      const eligible = chars
+        .map((character, index) => /\s/.test(character) ? -1 : index)
+        .filter(index => index >= 0);
+      if (eligible.length <= 1) return chars.map(character => /\s/.test(character) ? character : "*").join("");
 
-
-      if (!clean) {
-        return "Student";
+      const visibleCount = 1 + Math.floor(Math.random() * Math.min(3, eligible.length - 1));
+      for (let i = eligible.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [eligible[i], eligible[j]] = [eligible[j], eligible[i]];
       }
-
-
-      const parts =
-        clean.split(" ");
-
-
-      const maskedParts =
-        parts.map(function(part) {
-
-          const chars =
-            Array.from(part);
-
-
-          if (chars.length === 1) {
-
-            return "*";
-
-          }
-
-
-          if (chars.length === 2) {
-
-            return (
-              chars[0] +
-              "*"
-            );
-
-          }
-
-
-          if (chars.length === 3) {
-
-            return (
-              chars[0] +
-              "*" +
-              chars[2]
-            );
-
-          }
-
-
-          return (
-            chars.slice(0, 2).join("") +
-            "*".repeat(
-              Math.max(
-                1,
-                chars.length - 3
-              )
-            ) +
-            chars[chars.length - 1]
-          );
-
-        });
-
-
-      return maskedParts.join(" ");
-
+      const visible = new Set(eligible.slice(0, visibleCount));
+      return chars.map((character, index) => {
+        if (/\s/.test(character)) return character;
+        return visible.has(index) ? character : "*";
+      }).join("");
     }
-
 
 
     /* =====================================================
@@ -3923,11 +4241,24 @@
 ];
       const emptyReactions = () => ({ like: 0, love: 0, laugh: 0, sad: 0, wow: 0, support: 0 });
       const emptyReactedBy = () => ({ like: [], love: [], laugh: [], sad: [], wow: [], support: [] });
-      return seedTexts.map((text, index) => ({
+      const seedNames = [
+        'Ahmad', 'Nadia', 'Rizky', 'Dinda', 'Fajar', 'Salsa', 'Rafi', 'Aulia', 'Bima', 'Nabila',
+        'Dimas', 'Putri', 'Farhan', 'Intan', 'Raka', 'Aisyah', 'Rendi', 'Citra', 'Ilham', 'Nanda',
+        'Bagas', 'Tiara', 'Daffa', 'Nisa', 'Arif', 'Mila', 'Galih', 'Rani', 'Reza', 'Vina',
+        'Yoga', 'Niken', 'Hafiz', 'Ayu', 'Rizal', 'Sinta', 'Doni', 'Laras', 'Fikri', 'Dewi',
+        'Andi', 'Maya', 'Kevin', 'Rosa', 'Tegar', 'Lina', 'Yusuf', 'Anisa', 'Eka', 'Salma'
+      ];
+      return seedTexts.map((text, index) => {
+        let maskedName = seedNameMaskCache.get(index);
+        if (!maskedName) {
+          maskedName = maskName(seedNames[index]);
+          seedNameMaskCache.set(index, maskedName);
+        }
+        return {
         id: 'fjis-opening-' + String(index + 1).padStart(2, '0'),
-        name: 'Cerita pembuka',
-        author: 'Cerita pembuka',
-        displayAuthor: 'Cerita pembuka',
+        name: maskedName,
+        author: maskedName,
+        displayAuthor: maskedName,
         level: ['SMA', 'Kuliah', 'Kedinasan'][index % 3],
         avatar: '☕',
         text,
@@ -3936,7 +4267,8 @@
         curated: true,
         reactions: emptyReactions(),
         reactedBy: emptyReactedBy()
-      }));
+        };
+      });
     }
 
 
@@ -4314,7 +4646,7 @@
 
 
             return `
-              ${story.curated && !stories[index - 1]?.curated ? '<div class="opening-stories-heading"><h3>Cerita pembuka</h3><p>Rangkaian cerita awal untuk membuka ruang berbagi.</p></div>' : ''}
+              ${story.curated && !stories[index - 1]?.curated ? '<div class="opening-stories-heading"><h3>Cerita pembuka</h3><p>Cerita pembuka dengan nama samaran, disusun untuk membuka ruang berbagi.</p></div>' : ''}
               <article
                 class="experience-card"
                 data-story-card="${escapeHTML(
