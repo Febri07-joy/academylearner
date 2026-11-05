@@ -3721,7 +3721,11 @@
       systemInstruction: fjisTutorInstruction,
       generationConfig: { maxOutputTokens: 900 }
     });
-    let fjisTutorChat = fjisTutorModel.startChat();
+    const fjisTutorFallbackModel = getGenerativeModel(firebaseAI, {
+      model: "gemini-3.1-flash-lite",
+      systemInstruction: fjisTutorInstruction,
+      generationConfig: { maxOutputTokens: 900 }
+    });    let fjisTutorChat = fjisTutorModel.startChat();
 
     "use strict";
 
@@ -6020,11 +6024,27 @@
         fjisAiSubmit.disabled = true;
         fjisAiStatus.textContent = "Tutor sedang menyusun jawaban. Pertanyaanmu tetap di sini.";
         try {
-          const result = await fjisTutorChat.sendMessage(messageContent);
-          const answer = formatFjisAiText(result?.response?.text?.() || "");
+          const historyBeforeSend = await fjisTutorChat.getHistory();
+          let result;
+          let usedFallback = false;
+          try {
+            result = await fjisTutorChat.sendMessage(messageContent);
+          } catch (primaryError) {
+            const primaryMessage = String(primaryError && (primaryError.message || primaryError.code) || "");
+            if (!/500|high demand|internal error|503|unavailable|deadline expired/i.test(primaryMessage)) {
+              throw primaryError;
+            }
+            usedFallback = true;
+            fjisAiStatus.textContent = "Model utama sedang padat. Mencoba model cadangan…";
+            const fallbackChat = fjisTutorFallbackModel.startChat({ history: historyBeforeSend });
+            result = await fallbackChat.sendMessage(messageContent);
+            fjisTutorChat = fallbackChat;
+          }          const answer = formatFjisAiText(result?.response?.text?.() || "");
           if (!answer) throw new Error("Model tidak mengembalikan jawaban teks.");
           answerBubble.textContent = answer;
-          fjisAiStatus.textContent = "Selesai. Periksa langkah dan fakta pentingnya kembali, ya.";
+          fjisAiStatus.textContent = usedFallback
+            ? "Selesai dengan model cadangan. Periksa langkah dan fakta pentingnya kembali, ya."
+            : "Selesai. Periksa langkah dan fakta pentingnya kembali, ya.";
           fjisAiQuestion.value = "";
           setFjisAiFile(null);
           if (fjisAiFileInput) fjisAiFileInput.value = "";
@@ -6209,6 +6229,7 @@
   display: block;
 }
 </style>
+
 
 
 
