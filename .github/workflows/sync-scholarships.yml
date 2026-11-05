@@ -1,0 +1,42 @@
+name: "Perbarui feed beasiswa"
+
+'on':
+  schedule:
+    # 18:00 UTC = 01:00 WIB setiap hari.
+    - cron: '0 18 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Setup Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.x'
+
+      - name: Install browser collector
+        run: |
+          python -m pip install --disable-pip-version-check playwright
+          python -m playwright install --with-deps chromium
+
+      - name: Collect SatuBeasiswa listings
+        run: python3 scripts/sync_scholarships.py
+
+      - name: Commit feed update if changed
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- pages/kuliah/sources/scholarship-feed.json
+          if git diff --cached --quiet; then
+            echo 'Feed sudah paling baru; tidak ada perubahan.'
+          else
+            git commit -m 'chore: sync scholarship feed from SatuBeasiswa'
+            git push
+          fi
