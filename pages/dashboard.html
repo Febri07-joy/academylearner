@@ -2675,6 +2675,49 @@
   .fjis-ai-status { min-height:18px; margin:0; color:#806a56; font-size:11px; }
   @media(max-width:600px) { .fjis-ai-controls { align-items:stretch; } .fjis-ai-button { flex:1 1 auto; } .fjis-ai-heading { align-items:flex-start; } .fjis-ai-title-wrap { gap:10px; } .fjis-ai-new-chat { padding:8px; } .fjis-ai-message { max-width:96%; } }
 </style>
+<style>
+/* Cerita panjang tetap di dalam kartu; tinggi kartu tetap, teks dapat di-scroll */
+.experience-card {
+  height: 340px;
+  min-height: 340px;
+  max-height: 340px;
+  display: flex;
+  flex-direction: column;
+}
+
+.experience-card .card-header,
+.experience-card .reaction-area {
+  flex: 0 0 auto;
+}
+
+.experience-card .story-text {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-wrap: anywhere;
+  overscroll-behavior: contain;
+  padding-right: 8px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(92, 70, 53, .35) transparent;
+}
+
+.experience-card .story-text::-webkit-scrollbar {
+  width: 6px;
+}
+
+.experience-card .story-text::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: rgba(92, 70, 53, .32);
+}
+
+@media (max-width: 600px) {
+  .experience-card {
+    height: 340px;
+    min-height: 340px;
+    max-height: 340px;
+  }
+}
+</style>
 </head>
 <body class="fjis-dashboard-page">
 
@@ -3213,7 +3256,7 @@
           <textarea
             class="form-textarea"
             id="experienceStory"
-            maxlength="1000"
+            
             placeholder="Ceritain aja seperti lagi ngobrol..."
             required
           ></textarea>
