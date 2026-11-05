@@ -1843,78 +1843,31 @@
 }
 </style>
 
-        /* Hero books: susunan rapi dengan warna lembut */
+        /* Ilustrasi utama: diskusi pelajar dengan palet lembut */
         .hero-book-motivation .book-scene {
             transform: none;
             border-color: rgba(70, 82, 74, .14);
-            border-radius: 24px;
+            border-radius: 26px;
             background: linear-gradient(145deg, #fbfaf6 0%, #f1f2ec 100%);
             box-shadow: 0 18px 42px rgba(50, 60, 53, .09);
         }
 
-        .hero-book-motivation .book-stack {
-            width: min(220px, 100%);
-            height: 258px;
+        .discussion-illustration {
+            width: 100%;
+            max-width: 480px;
+            margin: 0 auto;
+            overflow: hidden;
+            border-radius: 22px;
+            background: #e9eee8;
+            box-shadow: 0 12px 28px rgba(54, 69, 59, .10);
         }
 
-        .hero-book-motivation .book {
-            box-sizing: border-box;
-            left: 5px;
-            width: calc(100% - 10px);
-            height: 54px;
-            display: flex;
-            align-items: center;
-            border: 1px solid rgba(55, 65, 58, .13);
-            border-left-width: 5px;
-            border-radius: 5px 10px 10px 5px;
-            box-shadow: 0 5px 12px rgba(40, 50, 45, .08);
-            transform: none;
+        .discussion-illustration svg {
+            display: block;
+            width: 100%;
+            height: auto;
         }
-
-        .hero-book-motivation .book:nth-child(1) {
-            bottom: 12px;
-            border-left-color: #778b7a;
-            background: #e4e9df;
-        }
-
-        .hero-book-motivation .book:nth-child(2) {
-            bottom: 72px;
-            border-left-color: #9b826e;
-            background: #eee6dc;
-        }
-
-        .hero-book-motivation .book:nth-child(3) {
-            bottom: 132px;
-            border-left-color: #748997;
-            background: #e2e9eb;
-        }
-
-        .hero-book-motivation .book:nth-child(4) {
-            bottom: 192px;
-            border-left-color: #a58e59;
-            background: #f0ecdF;
-        }
-
-        .hero-book-motivation .book-title {
-            position: static;
-            margin-left: 13px;
-            font-size: 10px;
-            font-weight: 700;
-            line-height: 1.3;
-            color: #536057;
-            letter-spacing: .08em;
-        }
-
-        @media (max-width: 520px) {
-            .hero-book-motivation .book-scene {
-                padding: 28px 20px;
-            }
-
-            .hero-book-motivation .book-stack {
-                width: min(220px, 100%);
-            }
-        }
-</head>
+    </head>
 
 <body>
 
@@ -2106,34 +2059,56 @@
 
                         <div class="book-scene">
 
-                        <div class="book-stack">
-
-                            <div class="book">
-                                <span class="book-title">
-                                    Student Learner
-                                </span>
-                            </div>
-
-                            <div class="book">
-                                <span class="book-title">
-                                    Practice
-                                </span>
-                            </div>
-
-                            <div class="book">
-                                <span class="book-title">
-                                    Growth
-                                </span>
-                            </div>
-
-                            <div class="book">
-                                <span class="book-title">
-                                    FJIS
-                                </span>
-                            </div>
-
+                                                <div class="discussion-illustration" role="img" aria-label="Tiga pelajar sedang berdiskusi dan belajar bersama">
+                            <svg viewBox="0 0 480 300" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                <defs>
+                                    <linearGradient id="discussionBg" x1="0" y1="0" x2="1" y2="1">
+                                        <stop offset="0" stop-color="#f4f0e7"/>
+                                        <stop offset="1" stop-color="#e4ece5"/>
+                                    </linearGradient>
+                                    <linearGradient id="tableBg" x1="0" y1="0" x2="0" y2="1">
+                                        <stop offset="0" stop-color="#b6a28c"/>
+                                        <stop offset="1" stop-color="#927d68"/>
+                                    </linearGradient>
+                                </defs>
+                                <rect width="480" height="300" rx="24" fill="url(#discussionBg)"/>
+                                <circle cx="70" cy="54" r="28" fill="#d6e1d6" opacity=".72"/>
+                                <circle cx="419" cy="83" r="43" fill="#e9ddcb" opacity=".75"/>
+                                <path d="M37 237c28-24 53-24 77 0v27H37zM370 244c22-19 49-19 73 0v20h-73z" fill="#9cae9e" opacity=".7"/>
+                                <rect x="38" y="246" width="404" height="21" rx="10" fill="url(#tableBg)"/>
+                                <path d="M77 267h10l-8 25H69zm314 0h10l9 25h-10z" fill="#806e5c"/>
+                                <!-- student kiri -->
+                                <path d="M72 225c2-43 24-65 58-65s55 22 57 65v22H72z" fill="#748b7b"/>
+                                <path d="M105 166c-7 12-8 28-3 41l27 21 27-21c5-13 4-29-3-41z" fill="#d79d78"/>
+                                <ellipse cx="129" cy="126" rx="34" ry="39" fill="#dba681"/>
+                                <path d="M95 126c-4-34 13-55 39-55 22 0 35 17 34 43-9-4-17-12-21-21-11 16-29 25-52 26z" fill="#302b29"/>
+                                <path d="M114 136h1m27 0h1" stroke="#493731" stroke-width="4" stroke-linecap="round"/>
+                                <path d="M119 151c7 6 14 6 21 0" fill="none" stroke="#985f52" stroke-width="3" stroke-linecap="round"/>
+                                <!-- student tengah -->
+                                <path d="M178 230c2-47 25-69 62-69s60 22 62 69v17H178z" fill="#c18f64"/>
+                                <path d="M216 166c-7 13-7 27-2 40l26 21 27-21c5-13 4-27-3-40z" fill="#efc6a3"/>
+                                <ellipse cx="241" cy="126" rx="35" ry="40" fill="#efc6a3"/>
+                                <path d="M206 123c-2-32 13-54 39-54 25 0 39 21 34 52-12-4-21-13-26-24-11 15-27 23-47 26z" fill="#493a33"/>
+                                <path d="M226 136h1m28 0h1" stroke="#493731" stroke-width="4" stroke-linecap="round"/>
+                                <path d="M230 151c7 6 15 6 22 0" fill="none" stroke="#b77668" stroke-width="3" stroke-linecap="round"/>
+                                <!-- student kanan -->
+                                <path d="M298 226c2-43 24-65 58-65s55 22 57 65v21H298z" fill="#8296a0"/>
+                                <path d="M330 166c-7 12-8 28-3 41l27 21 27-21c5-13 4-29-3-41z" fill="#9f674b"/>
+                                <ellipse cx="354" cy="126" rx="34" ry="39" fill="#a96f50"/>
+                                <path d="M320 125c-3-32 13-54 38-54 23 0 36 18 33 45-12-2-22-10-29-21-9 15-23 25-42 30z" fill="#242525"/>
+                                <path d="M339 136h1m27 0h1" stroke="#382b27" stroke-width="4" stroke-linecap="round"/>
+                                <path d="M344 151c7 6 14 6 21 0" fill="none" stroke="#71473e" stroke-width="3" stroke-linecap="round"/>
+                                <!-- laptop and speech bubble -->
+                                <path d="M194 208h93l8 37h-109z" fill="#f7f6f0" stroke="#63776d" stroke-width="3"/>
+                                <path d="M182 247h117l-9 8h-99z" fill="#63776d"/>
+                                <rect x="170" y="29" width="132" height="48" rx="16" fill="#fff" opacity=".94"/>
+                                <path d="m224 77-9 13 22-13" fill="#fff"/>
+                                <circle cx="205" cy="53" r="4" fill="#82958a"/>
+                                <circle cx="236" cy="53" r="4" fill="#82958a"/>
+                                <circle cx="267" cy="53" r="4" fill="#82958a"/>
+                                <path d="M137 91c18-13 35-13 51 0M291 105c18-13 35-13 51 0" fill="none" stroke="#758b7c" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+                            </svg>
                         </div>
-
                         <div class="scene-caption">
 
                             <strong>
