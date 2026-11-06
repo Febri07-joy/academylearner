@@ -1,6 +1,6 @@
 {
   "version": 3,
-  "updatedAt": "2026-11-05T22:40:41Z",
+  "updatedAt": "2026-11-06T22:06:36Z",
   "scholarships": [
     {
       "id": "satubeasiswa-zainuddin-qodir-scholarship-zqs",
@@ -83,27 +83,6 @@
       "benefit": "Pendanaan Penuh",
       "applyUrl": "https://satubeasiswa.kemdiktisaintek.go.id/beasiswa/u7pg",
       "infoUrl": "https://satubeasiswa.kemdiktisaintek.go.id/beasiswa/u7pg",
-      "linkType": "official",
-      "source": "SatuBeasiswa"
-    },
-    {
-      "id": "satubeasiswa-beasiswa-bakti-bca",
-      "name": "Beasiswa Bakti BCA",
-      "organization": "Universitas Udayana",
-      "level": "S1",
-      "location": "Dalam Negeri",
-      "funding": "Pendanaan Sebagian",
-      "period": "2026",
-      "start": "",
-      "deadline": "2026-11-01",
-      "status": "Dibuka",
-      "description": "Informasi beasiswa dari portal resmi SatuBeasiswa.",
-      "requirements": [
-        "Cek persyaratan terbaru pada halaman resmi beasiswa."
-      ],
-      "benefit": "Pendanaan Sebagian",
-      "applyUrl": "https://satubeasiswa.kemdiktisaintek.go.id/beasiswa/ihnm",
-      "infoUrl": "https://satubeasiswa.kemdiktisaintek.go.id/beasiswa/ihnm",
       "linkType": "official",
       "source": "SatuBeasiswa"
     },
