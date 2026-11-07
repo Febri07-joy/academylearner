@@ -3,6 +3,7 @@ name: "Muat data Top 1000 SMA UTBK 2022"
 on:
   workflow_dispatch:
 
+
 permissions:
   contents: write
 
@@ -37,3 +38,4 @@ jobs:
             git commit -m 'chore: refresh LTMPT UTBK 2022 SMA ranking data'
             git push
           fi
+
