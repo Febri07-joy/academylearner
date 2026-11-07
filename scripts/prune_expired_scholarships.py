@@ -1,4 +1,4 @@
-"""Remove scholarship records five days after their deadline (Asia/Jakarta)."""
+"""Remove scholarship records 30 days after their deadline (Asia/Jakarta)."""
 
 from __future__ import annotations
 
@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 FEED = ROOT / "pages/kuliah/sources/scholarship-feed.json"
 LOCAL_JS = ROOT / "pages/kuliah/sources/scholarships-kuliah-aktif.js"
 TZ = ZoneInfo("Asia/Jakarta")
-RETENTION = timedelta(days=5)
+RETENTION = timedelta(days=30)
 
 
 def expired(item: dict, now: datetime) -> bool:
@@ -84,10 +84,20 @@ def main() -> None:
     kept_feed = [row for row in feed_rows if not expired(row, now)]
     if len(kept_feed) != len(feed_rows):
         feed["scholarships"] = kept_feed
-        feed["updatedAt"] = now.astimezone(ZoneInfo("UTC")).isoformat(timespec="seconds").replace("+00:00", "Z")
-        FEED.write_text(json.dumps(feed, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        feed["updatedAt"] = (
+            now.astimezone(ZoneInfo("UTC"))
+            .isoformat(timespec="seconds")
+            .replace("+00:00", "Z")
+        )
+        FEED.write_text(
+            json.dumps(feed, ensure_ascii=False, indent=2) + "\n",
+            encoding="utf-8",
+        )
         changed = True
-        print(f"Feed: menghapus {len(feed_rows) - len(kept_feed)} beasiswa kedaluwarsa.")
+        print(
+            f"Feed: menghapus "
+            f"{len(feed_rows) - len(kept_feed)} beasiswa kedaluwarsa."
+        )
 
     original = LOCAL_JS.read_text(encoding="utf-8")
     prefix, local_rows, suffix = parse_js_array(original)
@@ -96,12 +106,14 @@ def main() -> None:
         body = json.dumps(kept_local, ensure_ascii=False, indent=2)
         LOCAL_JS.write_text(prefix + body + suffix, encoding="utf-8")
         changed = True
-        print(f"Data lokal: menghapus {len(local_rows) - len(kept_local)} beasiswa kedaluwarsa.")
+        print(
+            f"Data lokal: menghapus "
+            f"{len(local_rows) - len(kept_local)} beasiswa kedaluwarsa."
+        )
 
     if not changed:
-        print("Tidak ada beasiswa yang melewati masa simpan lima hari.")
+        print("Tidak ada beasiswa yang melewati masa simpan 30 hari.")
 
 
 if __name__ == "__main__":
     main()
-
