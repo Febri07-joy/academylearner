@@ -2647,6 +2647,29 @@
 .experience-section-anchor{scroll-margin-top:90px}
 </style>
 <style>
+  .fjis-school-section{margin:24px auto 34px;scroll-margin-top:90px}
+  .fjis-school-card{padding:clamp(18px,3vw,28px);border:1px solid rgba(67,91,77,.16);border-radius:22px;background:linear-gradient(135deg,#fffdf8,#eef3ed);box-shadow:0 12px 30px rgba(42,61,49,.07)}
+  .fjis-school-heading{display:flex;gap:14px;align-items:flex-start;margin-bottom:16px}
+  .fjis-school-icon{width:46px;height:46px;display:grid;place-items:center;flex:none;border-radius:15px;background:#486b59;color:#fff;font-size:22px}
+  .fjis-school-heading h2{margin:0;color:#293b31;font-size:clamp(20px,3vw,26px)}
+  .fjis-school-heading p{margin:6px 0 0;color:#68776d;font-size:13px;line-height:1.6}
+  .fjis-school-form{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px}
+  .fjis-school-sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+  .fjis-school-input{width:100%;min-height:48px;padding:12px 14px;border:1px solid rgba(72,107,89,.24);border-radius:12px;background:#fff;color:#28372e;font:inherit}
+  .fjis-school-input:focus{outline:3px solid rgba(72,107,89,.13);border-color:#486b59}
+  .fjis-school-search{min-height:48px;padding:10px 17px;border:0;border-radius:12px;background:#486b59;color:#fff;font-weight:750;cursor:pointer}
+  .fjis-school-status{min-height:22px;margin:10px 0 0;color:#68776d;font-size:12px;line-height:1.6}
+  .fjis-school-results{display:grid;gap:8px;margin-top:8px}
+  .fjis-school-option{width:100%;padding:12px 14px;border:1px solid rgba(72,107,89,.15);border-radius:12px;background:#fff;color:#2e4035;text-align:left;cursor:pointer}
+  .fjis-school-option:hover,.fjis-school-option:focus{border-color:#486b59;background:#f6faf6}
+  .fjis-school-option small{display:block;margin-top:4px;color:#68776d}
+  .fjis-school-result{margin-top:12px;padding:16px;border:1px solid rgba(72,107,89,.16);border-radius:14px;background:#fff;color:#2e4035;line-height:1.7}
+  .fjis-school-result strong{color:#315b46}
+  .fjis-school-source{margin:12px 0 0;color:#68776d;font-size:11px;line-height:1.6}
+  .fjis-school-source a{color:#315b46}
+  @media(max-width:600px){.fjis-school-form{grid-template-columns:1fr}.fjis-school-search{width:100%}}
+</style>
+<style>
   .fjis-ai-section { margin: 28px auto; }
   .fjis-ai-card { padding: clamp(16px, 3vw, 26px); border: 1px solid rgba(92,70,53,.13); border-radius: 24px; background: linear-gradient(135deg, #fffdf8, #f4eadc); box-shadow: 0 14px 38px rgba(70,52,38,.07); }
   .fjis-ai-heading { display:flex; align-items:flex-start; justify-content:space-between; gap:14px; margin-bottom:14px; }
@@ -2881,6 +2904,35 @@
         </span>
         <span class="action-arrow">→</span>
       </a>
+
+      <a href="#temukan-sekolah" class="fjis-dashboard-action action-blue">
+        <span class="action-icon">🏫</span>
+        <span>
+          <strong>Temukan Sekolahmu</strong>
+          <small>Cari peringkat sekolah pada data UTBK 2022.</small>
+        </span>
+        <span class="action-arrow">→</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="fjis-school-section container" id="temukan-sekolah" aria-labelledby="fjisSchoolTitle">
+    <div class="fjis-school-card">
+      <div class="fjis-school-heading">
+        <div class="fjis-school-icon" aria-hidden="true">🏫</div>
+        <div>
+          <h2 id="fjisSchoolTitle">Temukan ranking sekolahmu</h2>
+          <p>Ketik nama SMA lalu pilih sekolah yang cocok. Pencarian tidak membedakan huruf besar atau kecil.</p>
+        </div>
+      </div>
+      <form class="fjis-school-form" id="fjisSchoolForm" autocomplete="off">
+        <label class="fjis-school-sr-only" for="fjisSchoolSearch">Nama SMA</label>
+        <input class="fjis-school-input" id="fjisSchoolSearch" type="search" placeholder="Contoh: SMA Negeri 8 Jakarta" minlength="3" aria-describedby="fjisSchoolStatus" required>
+        <button class="fjis-school-search" type="submit">Cari sekolah</button>
+      </form>
+      <p class="fjis-school-status" id="fjisSchoolStatus" role="status" aria-live="polite">Memuat daftar Top 1000 SMA UTBK 2022…</p>
+      <div class="fjis-school-results" id="fjisSchoolResults"></div>
+      <div class="fjis-school-source">Peringkat ini adalah data historis UTBK 2022, bukan penilaian terbaru atau ukuran tunggal kualitas sekolah. Sumber: <a href="https://www.ltmpt.ac.id/top-1000-sekolah-sub/site/index" target="_blank" rel="noopener noreferrer">Top 1000 LTMPT</a>.</div>
     </div>
   </section>
 
@@ -3601,6 +3653,109 @@
 </footer>
 
 <script src="../js/motivation.js"></script>
+
+<script>
+(function () {
+  "use strict";
+  const form = document.getElementById("fjisSchoolForm");
+  const input = document.getElementById("fjisSchoolSearch");
+  const status = document.getElementById("fjisSchoolStatus");
+  const results = document.getElementById("fjisSchoolResults");
+  if (!form || !input || !status || !results) return;
+
+  let schools = [];
+  let loadFailed = false;
+  const normalize = value => String(value || "")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLocaleLowerCase("id-ID")
+    .replace(/[^a-z0-9]+/g, "");
+
+  function showRanking(school) {
+    results.replaceChildren();
+    const card = document.createElement("div");
+    card.className = "fjis-school-result";
+    const title = document.createElement("strong");
+    title.textContent = school.name;
+    const detail = document.createElement("div");
+    detail.textContent = "Peringkat UTBK 2022: #" + school.rank +
+      " · " + (school.score ? "Nilai " + school.score + " · " : "") +
+      [school.city, school.province].filter(Boolean).join(", ");
+    card.append(title, detail);
+    results.appendChild(card);
+    status.textContent = "Sekolah ditemukan dalam daftar Top 1000 SMA UTBK 2022.";
+  }
+
+  function showMatches(query) {
+    results.replaceChildren();
+    const needle = normalize(query);
+    if (needle.length < 3) {
+      status.textContent = "Ketik minimal tiga huruf nama sekolah.";
+      return;
+    }
+    const matches = schools.filter(school => normalize(school.name).includes(needle)).slice(0, 8);
+    if (!matches.length) {
+      status.textContent = "Nama belum ditemukan di daftar Top 1000 UTBK 2022. Coba cek ejaannya; jika sudah benar, sekolahmu tidak masuk Top 1000. Semangat terus!";
+      return;
+    }
+    status.textContent = matches.length === 1
+      ? "Pilih sekolah yang cocok untuk melihat peringkatnya."
+      : "Ada beberapa nama yang cocok. Pilih sekolahmu dari daftar.";
+    matches.forEach(school => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "fjis-school-option";
+      button.textContent = school.name;
+      const small = document.createElement("small");
+      small.textContent = [school.city, school.province].filter(Boolean).join(", ") + " · Peringkat #" + school.rank;
+      button.appendChild(small);
+      button.addEventListener("click", () => {
+        input.value = school.name;
+        showRanking(school);
+      });
+      results.appendChild(button);
+    });
+  }
+
+  fetch("./sma/data/top-1000-utbk-2022.json", { cache: "no-cache" })
+    .then(response => {
+      if (!response.ok) throw new Error("data belum tersedia");
+      return response.json();
+    })
+    .then(data => {
+      schools = (Array.isArray(data.schools) ? data.schools : [])
+        .filter(row => row && row.name && row.rank)
+        .map(row => ({
+          name: String(row.name),
+          rank: Number(row.rank),
+          score: String(row.score || ""),
+          province: String(row.province || ""),
+          city: String(row.city || "")
+        }));
+      if (!schools.length) throw new Error("daftar kosong");
+      status.textContent = "Daftar siap. Cari dari " + schools.length + " SMA yang tercantum dalam Top 1000.";
+    })
+    .catch(() => {
+      loadFailed = true;
+      status.textContent = "Daftar sekolah belum tersedia. Data perlu dimuat lewat GitHub Actions terlebih dahulu.";
+    });
+
+  input.addEventListener("input", () => {
+    if (!loadFailed) showMatches(input.value);
+  });
+  form.addEventListener("submit", event => {
+    event.preventDefault();
+    if (loadFailed) {
+      status.textContent = "Daftar sekolah belum berhasil dimuat. Coba lagi setelah data Top 1000 tersedia.";
+      return;
+    }
+    const query = normalize(input.value);
+    const exact = schools.find(school => normalize(school.name) === query);
+    if (exact) showRanking(exact);
+    else showMatches(input.value);
+  });
+})();
+</script>
 
 <script>
 (function () {
@@ -6229,9 +6384,4 @@
   display: block;
 }
 </style>
-
-
-
-
-
 
