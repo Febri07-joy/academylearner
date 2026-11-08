@@ -1,43 +1,44 @@
-          "value": 68,
-          "sourceLabel": "Daya tampung · 2026",
-          "sourceUrl": "https://snpmb.id/utbk-snbt/daya-tampung-snbt"
-        }
-      ],
-      "applicants": [
-        {
-          "year": 2025,
-          "pathway": "SNBT",
-          "comparisonKey": "universitas-jember-snbt-s1-teknik-sipil-25|SNBT|2025",
-          "definition": "Peminat terakhir historis (2025)",
-          "value": 601,
-          "sourceLabel": "Peminat terakhir · 2025 (historis)",
-          "sourceUrl": "https://snpmb.id/utbk-snbt/daya-tampung-snbt"
-        }
-      ],
-      "accepted": []
-    },
-    {
-      "id": "universitas-jember-snbt-d4-rekayasa-perancangan-mekanik-26",
-      "institutionId": "universitas-jember",
-      "name": "Rekayasa Perancangan Mekanik",
-      "degree": "D4",
-      "pathway": "SNBT",
-      "code": null,
-      "capacity": [
-        {
-          "year": 2026,
-          "pathway": "SNBT",
-          "comparisonKey": "universitas-jember-snbt-d4-rekayasa-perancangan-mekanik-26|SNBT|2026",
-          "definition": "Daya tampung jalur tahun berjalan",
-          "value": 40,
-          "sourceLabel": "Daya tampung · 2026",
-          "sourceUrl": "https://snpmb.id/utbk-snbt/daya-tampung-snbt"
-        }
-      ],
-      "applicants": [
-        {
-          "year": 2025,
-          "pathway": "SNBT",
-          "comparisonKey": "universitas-jember-snbt-d4-rekayasa-perancangan-mekanik-26|SNBT|2025",
-          "definition": "Peminat terakhir historis (2025)",
-          "value": 192,
+},
+{
+"id": "institut-teknologi-sepuluh-nopember",
+"name": "Institut Teknologi Sepuluh Nopember",
+"type": "Institut",
+"sourceUrl": "https://snpmb.id/snbp/daya-tampung-snbp"
+},
+{
+"id": "institut-teknologi-sumatera",
+"name": "Institut Teknologi Sumatera",
+"type": "Institut",
+"sourceUrl": "https://snpmb.id/snbp/daya-tampung-snbp"
+},
+{
+"id": "isbi-aceh",
+"name": "",
+"type": "Universitas",
+"sourceUrl": "https://snpmb.id/snbp/daya-tampung-snbp"
+},
+{
+"id": "isbi-bandung",
+"name": "",
+"type": "Universitas",
+"sourceUrl": "https://snpmb.id/snbp/daya-tampung-snbp"
+},
+{
+"id": "isbi-tanah-papua",
+"name": "",
+"type": "Universitas",
+"sourceUrl": "https://snpmb.id/snbp/daya-tampung-snbp"
+},
+{
+"id": "isi-bali",
+"name": "",
+"type": "Universitas",
+"sourceUrl": "https://snpmb.id/snbp/daya-tampung-snbp"
+},
+{
+"id": "isi-padang-panjang",
+"name": "ISI Padang Panjang",
+"type": "Institut",
+"sourceUrl": "https://snpmb.id/snbp/daya-tampung-snbp"
+},
+
