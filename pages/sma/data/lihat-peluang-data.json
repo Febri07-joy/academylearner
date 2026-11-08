@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": null,
+  "institutions": [],
+  "programs": [],
+  "fieldGuide": {
+    "institutions": {"id":"stable unique key","name":"official institution name","type":"Universitas, Institut, Politeknik, or PTKIN type","sourceUrl":"official SNPMB source"},
+    "programs": {
+      "institutionId":"must match institutions.id",
+      "pathway":"SNBP or SNBT",
+      "capacity":"array of {year, pathway, comparisonKey, definition, value, sourceLabel, sourceUrl}",
+      "applicants":"array of {year, pathway, comparisonKey, definition, value, sourceLabel, sourceUrl}",
+      "accepted":"optional array of {year, pathway, comparisonKey, definition, value, sourceLabel, sourceUrl}; do not assume it exists for SNBT"
+    }
+  },
+  "officialSources": {
+    "snbpCapacityAndHistory":"https://snpmb.id/snbp/daya-tampung-snbp",
+    "snbtCapacity":"https://snpmb.id/utbk-snbt/daya-tampung-snbt",
+    "snbpRules":"https://snpmb.id/snbp/informasi-umum",
+    "snbtRules":"https://snpmb.id/utbk-snbt/informasi-umum"
+  },
+  "notes": [
+    "Use one program record per pathway; institution names are shared by both pathways.",
+    "Keep the published year and metric definition beside every numeric field. comparisonKey identifies the same prodi, pathway, year, and published comparison basis across measures.",
+    "Do not calculate cross-year ratios. Compare a 2026 seat capacity only with 2026 applicants if both have the same comparisonKey.",
+    "Use historical pairs for historical ratios; label them with their year and never present them as personal admission odds.",
+    "Leave unavailable values absent; do not enter zero as a substitute."
+  ]
+}
