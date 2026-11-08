@@ -2667,7 +2667,17 @@
   .fjis-school-result strong{color:#315b46}
   .fjis-school-source{margin:12px 0 0;color:#68776d;font-size:11px;line-height:1.6}
   .fjis-school-source a{color:#315b46}
-  @media(max-width:600px){.fjis-school-form{grid-template-columns:1fr}.fjis-school-search{width:100%}}
+  .fjis-school-overlay{position:fixed;inset:0;z-index:3000;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(32,43,36,.48);backdrop-filter:blur(5px)}
+  .fjis-school-overlay.open{display:flex}
+  .fjis-school-dialog{position:relative;width:min(620px,100%);max-height:min(90vh,760px);overflow:auto;box-shadow:0 24px 70px rgba(25,38,30,.25)}
+  .fjis-school-modal-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+  .fjis-school-modal-top .fjis-school-heading{flex:1}
+  .fjis-school-close{width:36px;height:36px;flex:none;border:1px solid rgba(72,107,89,.17);border-radius:11px;background:#fff;color:#486b59;font-size:24px;line-height:1}
+  .fjis-school-close:hover,.fjis-school-close:focus{background:#f3f7f2;outline:2px solid rgba(72,107,89,.22)}
+  .fjis-school-launcher{width:100%;border:1px solid rgba(67,91,77,.14);text-align:left;color:inherit;font-family:inherit;cursor:pointer}
+  .fjis-school-launcher:focus-visible{outline:3px solid rgba(72,107,89,.28);outline-offset:3px}
+  body.fjis-school-modal-open{overflow:hidden}
+  @media(max-width:600px){.fjis-school-form{grid-template-columns:1fr}.fjis-school-search{width:100%}.fjis-school-overlay{padding:12px}.fjis-school-dialog{max-height:94vh}}
 </style>
 <style>
   .fjis-ai-section { margin: 28px auto; }
@@ -2905,25 +2915,28 @@
         <span class="action-arrow">→</span>
       </a>
 
-      <a href="#temukan-sekolah" class="fjis-dashboard-action action-blue">
+      <button type="button" class="fjis-dashboard-action action-blue fjis-school-launcher" id="fjisSchoolOpen" aria-haspopup="dialog" aria-controls="temukan-sekolah">
         <span class="action-icon">🏫</span>
         <span>
           <strong>Temukan Sekolahmu</strong>
-          <small>Cari peringkat sekolah pada data UTBK 2022.</small>
+          <small>Cari nama, peringkat, dan wilayah sekolah.</small>
         </span>
-        <span class="action-arrow">→</span>
-      </a>
+        <span class="action-arrow" aria-hidden="true">→</span>
+      </button>
     </div>
   </section>
 
-  <section class="fjis-school-section container" id="temukan-sekolah" aria-labelledby="fjisSchoolTitle">
-    <div class="fjis-school-card">
-      <div class="fjis-school-heading">
-        <div class="fjis-school-icon" aria-hidden="true">🏫</div>
-        <div>
-          <h2 id="fjisSchoolTitle">Temukan ranking sekolahmu</h2>
-          <p>Ketik nama SMA lalu pilih sekolah yang cocok. Pencarian tidak membedakan huruf besar atau kecil.</p>
+  <div class="fjis-school-overlay" id="temukan-sekolah" aria-hidden="true">
+    <section class="fjis-school-card fjis-school-dialog" role="dialog" aria-modal="true" aria-labelledby="fjisSchoolTitle" aria-describedby="fjisSchoolIntro">
+      <div class="fjis-school-modal-top">
+        <div class="fjis-school-heading">
+          <div class="fjis-school-icon" aria-hidden="true">🏫</div>
+          <div>
+            <h2 id="fjisSchoolTitle">Temukan ranking sekolahmu</h2>
+            <p id="fjisSchoolIntro">Ketik nama SMA lalu pilih sekolah yang cocok. Pencarian tidak membedakan huruf besar atau kecil.</p>
+          </div>
         </div>
+        <button type="button" class="fjis-school-close" id="fjisSchoolClose" aria-label="Tutup pencarian sekolah">×</button>
       </div>
       <form class="fjis-school-form" id="fjisSchoolForm" autocomplete="off">
         <label class="fjis-school-sr-only" for="fjisSchoolSearch">Nama SMA</label>
@@ -2932,9 +2945,9 @@
       </form>
       <p class="fjis-school-status" id="fjisSchoolStatus" role="status" aria-live="polite">Memuat daftar Top 1000 SMA UTBK 2022…</p>
       <div class="fjis-school-results" id="fjisSchoolResults"></div>
-      <div class="fjis-school-source">Peringkat ini adalah data historis UTBK 2022, bukan penilaian terbaru atau ukuran tunggal kualitas sekolah. Sumber: <a href="https://www.ltmpt.ac.id/top-1000-sekolah-sub/site/index" target="_blank" rel="noopener noreferrer">Top 1000 LTMPT</a>.</div>
-    </div>
-  </section>
+      <div class="fjis-school-source">Peringkat ini adalah data historis UTBK 2022, bukan penilaian terbaru atau ukuran tunggal kualitas sekolah. Informasi wilayah mengikuti data yang tersedia (kota/kabupaten dan provinsi). Sumber: <a href="https://www.ltmpt.ac.id/top-1000-sekolah-sub/site/index" target="_blank" rel="noopener noreferrer">Top 1000 LTMPT</a>.</div>
+    </section>
+  </div>
 
   <section class="fjis-program-section container">
     <div class="fjis-section-heading">
@@ -3661,7 +3674,32 @@
   const input = document.getElementById("fjisSchoolSearch");
   const status = document.getElementById("fjisSchoolStatus");
   const results = document.getElementById("fjisSchoolResults");
-  if (!form || !input || !status || !results) return;
+if (!form || !input || !status || !results) return;
+  const schoolOverlay = document.getElementById("temukan-sekolah");
+  const schoolOpen = document.getElementById("fjisSchoolOpen");
+  const schoolClose = document.getElementById("fjisSchoolClose");
+  function openSchoolSearch() {
+    if (!schoolOverlay) return;
+    schoolOverlay.classList.add("open");
+    schoolOverlay.setAttribute("aria-hidden", "false");
+    document.body.classList.add("fjis-school-modal-open");
+    window.setTimeout(() => input.focus(), 0);
+  }
+  function closeSchoolSearch() {
+    if (!schoolOverlay) return;
+    schoolOverlay.classList.remove("open");
+    schoolOverlay.setAttribute("aria-hidden", "true");
+    document.body.classList.remove("fjis-school-modal-open");
+    if (schoolOpen) schoolOpen.focus();
+  }
+  if (schoolOpen) schoolOpen.addEventListener("click", openSchoolSearch);
+  if (schoolClose) schoolClose.addEventListener("click", closeSchoolSearch);
+  if (schoolOverlay) schoolOverlay.addEventListener("click", event => {
+    if (event.target === schoolOverlay) closeSchoolSearch();
+  });
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && schoolOverlay && schoolOverlay.classList.contains("open")) closeSchoolSearch();
+  });
 
   let schools = [];
   let loadFailed = false;
