@@ -1,0 +1,36 @@
+name: Build school data
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Ambil kode repo
+        uses: actions/checkout@v4
+
+      - name: Siapkan Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Pasang Playwright
+        run: |
+          pip install playwright
+          playwright install --with-deps chromium
+
+      - name: Buat data sekolah
+        run: python scripts/build_school_data.py
+
+      - name: Simpan JSON ke repo
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add pages/sma/data/top-1000-utbk-2022.json
+          git diff --cached --quiet || git commit -m "Build UTBK 2022 school data"
+          git push
