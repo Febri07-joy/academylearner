@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>SNBP - Rasionalisasi FJIS Academy</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f7f6f2;color:#20252b;font-family:Arial,sans-serif}.wrap{max-width:1000px;margin:auto;padding:25px 18px 60px}.top{display:flex;justify-content:space-between;margin-bottom:20px}.top a{color:#315c4b;text-decoration:none}.hero,.card,.result{background:#fff;border:1px solid #e2e5e3;border-radius:18px;padding:22px;margin-bottom:16px}.hero{background:linear-gradient(135deg,#edf5f0,#fff)}h1{margin:8px 0;font-size:30px}h2{font-size:19px;margin:0 0 7px}.muted{color:#69717a;line-height:1.55;font-size:14px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}.field label{display:block;font-size:13px;font-weight:700;margin-bottom:6px}input,select,textarea{width:100%;padding:10px;border:1px solid #d5d9dc;border-radius:10px;font:inherit}textarea{min-height:70px}.achievement{border:1px solid #e3e6e4;border-radius:13px;padding:14px;margin-top:12px}.achievement h3{margin:0 0 12px;font-size:15px}.btn{border:0;border-radius:10px;padding:11px 16px;font-weight:700;cursor:pointer}.primary{background:#315c4b;color:white}.secondary{background:#edf0ee;color:#26362f}.actions{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}.result{display:none;background:#f5faf7;border-color:#cfe0d6}.score{font-size:34px;font-weight:800;color:#315c4b}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:15px}.metric{background:#fff;border:1px solid #e2e5e3;border-radius:10px;padding:12px}.metric small{display:block;color:#687078;margin-bottom:5px}.ptn-result{border:1px solid #e2e5e3;background:#fff;border-radius:12px;padding:14px;margin-top:12px}.ptn-result h3{margin:0 0 6px;font-size:15px}.warning{margin-top:15px;padding:12px;border-radius:10px;background:#fff8eb;color:#6a501e;font-size:13px;line-height:1.5}@media(max-width:700px){.grid,.metrics{grid-template-columns:1fr}.top{flex-direction:column;gap:8px}}
+*{box-sizing:border-box}html{min-height:100%;scroll-behavior:smooth}body{min-height:100vh;margin:0;background:#f7f6f2;color:#20252b;font-family:Arial,sans-serif}.wrap{width:100%;max-width:none;margin:0;padding:clamp(16px,3vw,36px) clamp(14px,3vw,48px) 60px}.top{display:flex;justify-content:space-between;margin-bottom:20px}.top a{color:#315c4b;text-decoration:none}.hero,.card,.result{background:#fff;border:1px solid #e2e5e3;border-radius:18px;padding:22px;margin-bottom:16px}.hero{background:linear-gradient(135deg,#edf5f0,#fff)}h1{margin:8px 0;font-size:30px}h2{font-size:19px;margin:0 0 7px}.muted{color:#69717a;line-height:1.55;font-size:14px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:13px}.field label{display:block;font-size:13px;font-weight:700;margin-bottom:6px}input,select,textarea{width:100%;padding:10px;border:1px solid #d5d9dc;border-radius:10px;font:inherit}textarea{min-height:70px}.achievement{border:1px solid #e3e6e4;border-radius:13px;padding:14px;margin-top:12px}.achievement h3{margin:0 0 12px;font-size:15px}.btn{border:0;border-radius:10px;padding:11px 16px;font-weight:700;cursor:pointer}.primary{background:#315c4b;color:white}.secondary{background:#edf0ee;color:#26362f}.actions{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}.result{display:none;background:#f5faf7;border-color:#cfe0d6}.score{font-size:34px;font-weight:800;color:#315c4b}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:15px}.metric{background:#fff;border:1px solid #e2e5e3;border-radius:10px;padding:12px}.metric small{display:block;color:#687078;margin-bottom:5px}.ptn-result{border:1px solid #e2e5e3;background:#fff;border-radius:12px;padding:14px;margin-top:12px}.ptn-result h3{margin:0 0 6px;font-size:15px}.warning{margin-top:15px;padding:12px;border-radius:10px;background:#fff8eb;color:#6a501e;font-size:13px;line-height:1.5}@media(max-width:700px){.metrics{grid-template-columns:1fr}.top{flex-direction:column;gap:8px}}
 
 /* ===== FJIS SNBP ACCESS GATE ===== */
 .access-gate{position:fixed;inset:0;z-index:9999;background:rgba(247,246,242,.97);display:flex;align-items:center;justify-content:center;padding:20px}
@@ -110,7 +110,7 @@ Do not publish this list. Client-side codes are not secure authentication.
 <p class="muted">TKA dicatat sebagai data akademik tambahan. Sistem tidak menganggap TKA sebagai bobot SNBP tertentu tanpa dasar aturan PTN/prodi.</p>
 <div class="grid">
 <div class="field"><label>Status TKA</label><select id="tkaStatus"><option>Belum ada</option><option>Sudah ada hasil</option></select></div>
-<div class="field"><label>Skala nilai</label><select id="tkaScale"><option value="100">0–100</option><option value="1000">0–1000</option></select></div>
+<div class="field"><label>Skala nilai resmi</label><select id="tkaScale"><option value="800" selected>200–800 (TKA SMA/SMK 2026)</option></select></div>
 </div>
 <div style="margin-top:14px">
 <strong style="font-size:14px">Mapel TKA wajib</strong>
@@ -118,7 +118,7 @@ Do not publish this list. Client-side codes are not secure authentication.
 </div>
 <div style="margin-top:16px">
 <strong style="font-size:14px">Mapel TKA pilihan</strong>
-<p class="muted">Pilih maksimal <b>2</b> mata pelajaran pilihan yang memang diambil, lalu masukkan nilainya. Daftar ini mengikuti daftar resmi TKA SMA 2026.</p>
+<p class="muted">Pilih tepat <b>2</b> mata pelajaran pilihan yang diambil. Masukkan skor sertifikat per mata uji (200–800). Daftar ini mengikuti daftar resmi TKA SMA 2026.</p>
 <div id="tkaElective" class="grid" style="margin-top:10px"></div>
 </div>
 </div>
@@ -141,8 +141,11 @@ Do not publish this list. Client-side codes are not secure authentication.
 </div>
 
 <div class="card">
-<h2>6. Target PTN & Prodi</h2>
-<p class="muted">Pilihan 1 bebas memilih PTN di provinsi mana pun. Pilihan 2 bersifat opsional; jika digunakan, minimal salah satu dari dua pilihan harus berada di provinsi yang sama dengan sekolah asal. PTN dan prodi dipilih dari daftar, bukan diketik bebas.</p>
+<h2>6. Data Sekolah</h2>
+<p class="muted">Indikator konteks internal; bukan formula resmi SNBP. Isi peringkat sekolah dan rekam alumni di PTN tujuan.</p>
+<div class="grid"><div class="field"><label>Peringkat sekolah</label><select id="schoolRank"><option value="1100">Di luar Top 1000</option><option value="1000">Top 1000</option><option value="10">Top 10</option><option value="20">Top 20</option><option value="30">Top 30</option><option value="50">Top 50</option><option value="100">Top 100</option><option value="300">Top 300</option><option value="500">Top 500</option><option value="750">Top 750</option></select></div><div class="field"><label>Alumni diterima di PTN tujuan (3 tahun terakhir)</label><input id="alumniCount" type="number" min="0" max="500" value="0"></div></div>
+<h2>7. Target PTN & Prodi</h2>
+<p class="muted">Pilihan 1 bebas memilih PTN di provinsi mana pun. Pilihan 2 bersifat opsional; jika digunakan, minimal salah satu dari dua pilihan harus berada di provinsi yang sama dengan sekolah asal. PTN dan prodi dipilih dari daftar katalog lokal yang perlu diverifikasi terhadap data resmi SNPMB terbaru.</p>
 <div class="grid">
 <div class="field"><label>Provinsi Sekolah</label><select id="schoolProvince" required><option value="">Pilih provinsi sekolah</option></select></div>
 <div class="field"><label>Jumlah Pilihan</label><select id="choiceCount"><option value="1">1 pilihan</option><option value="2">2 pilihan</option></select></div>
@@ -152,7 +155,7 @@ Do not publish this list. Client-side codes are not secure authentication.
 </div>
 <div id="choice2" style="display:none;margin-top:14px"><strong style="font-size:14px">Pilihan 2 — Opsional</strong><div class="grid" style="margin-top:10px"><div class="field"><label>PTN</label><select id="ptn2"><option value="">Pilih PTN</option></select></div><div class="field"><label>Prodi</label><select id="prodi2" disabled><option value="">Pilih PTN terlebih dahulu</option></select></div><div class="field"><label>Provinsi PTN</label><input id="ptnProv2" readonly placeholder="Otomatis dari data PTN"></div></div></div>
 <div id="choiceWarning" class="warning" style="display:none"></div>
-<div class="muted" style="margin-top:12px">Catatan: daftar PTN mengikuti data peserta SNBP yang tersedia; daftar prodi di dalam file ini adalah katalog pilihan yang ditanamkan secara lokal. Untuk keputusan final, tetap cek daftar prodi/daya tampung resmi SNPMB.</div>
+<div class="warning"><b>Status data:</b> katalog di file ini masih parsial (bukan seluruh 146 PTN dan seluruh prodi). Daya tampung dan program studi berubah tiap tahun. Perbarui dan verifikasi sebelum dipakai; rujuk <a href="https://www.snpmb.id/snbp/daya-tampung-snbp" target="_blank" rel="noopener">katalog resmi daya tampung SNPMB</a>. Katalog belum tersambung otomatis ke SNPMB.</div>
 </div>
 
 <div class="actions"><button class="btn primary">Analisis Profil</button><button type="reset" class="btn secondary">Reset</button></div>
@@ -165,7 +168,7 @@ Do not publish this list. Client-side codes are not secure authentication.
 <div class="metrics" style="margin-top:10px">
 <div class="metric"><small>Kontribusi Rapor</small><strong id="c1">-</strong></div>
 <div class="metric"><small>Kontribusi Mapel Pendukung</small><strong id="c2">-</strong></div>
-<div class="metric"><small>Kontribusi TKA</small><strong id="c3">-</strong></div>
+<div class="metric"><small>Kontribusi TKA</small><strong id="c3">-</strong><div class="muted" id="tkaClass">Kategori akan tampil setelah skor lengkap diisi.</div></div>
 </div>
 
 <div class="warning"><b>Penting:</b> skor ini adalah indeks internal FJIS untuk membantu membaca profil, bukan skor resmi SNBP dan bukan prediksi peluang diterima.</div>
@@ -248,7 +251,7 @@ document.querySelectorAll('.tka-elective-select').forEach(sel=>{
     const selected=[...document.querySelectorAll('.tka-elective-select')].filter(x=>x.value==='yes');
     if(selected.length>2){
       sel.value='';
-      alert('TKA hanya dapat memilih maksimal 2 mata pelajaran pilihan.');
+      alert('TKA hanya dapat memilih tepat 2 mata pelajaran pilihan.');
       return;
     }
     const input=sel.parentElement.querySelector('.tka-score');
@@ -257,8 +260,8 @@ document.querySelectorAll('.tka-elective-select').forEach(sel=>{
   });
 });
 document.getElementById('tkaScale').addEventListener('change',()=>{
-  const max=document.getElementById('tkaScale').value==='1000'?1000:100;
-  document.querySelectorAll('.tka-score').forEach(i=>i.max=max);
+  const max=800;
+  document.querySelectorAll('.tka-score').forEach(i=>{i.min=200;i.max=max;});
 });
 
 /* ===== KATALOG PTN/PRODI LOKAL FJIS =====
@@ -267,7 +270,7 @@ document.getElementById('tkaScale').addEventListener('change',()=>{
    Daftar ini sengaja ditanamkan di file agar tidak membutuhkan database.
 */
 const FJIS_PTN=[
-['Universitas Indonesia','Jawa Barat',92,['Kedokteran','Ilmu Hukum','Ilmu Komunikasi','Manajemen','Akuntansi','Ilmu Komputer','Teknik Sipil','Teknik Mesin','Teknik Elektro','Psikologi','Sastra Inggris','Hubungan Internasional']],
+['Universitas Indonesia','DKI Jakarta',92,['Kedokteran','Ilmu Hukum','Ilmu Komunikasi','Manajemen','Akuntansi','Ilmu Komputer','Teknik Sipil','Teknik Mesin','Teknik Elektro','Psikologi','Sastra Inggris','Hubungan Internasional']],
 ['Institut Teknologi Bandung','Jawa Barat',94,['Informatika','Teknik Sipil','Teknik Mesin','Teknik Elektro','Teknik Industri','Arsitektur','Matematika','Fisika','Kimia','Sains dan Teknologi Farmasi','Desain Komunikasi Visual']],
 ['Universitas Gadjah Mada','Daerah Istimewa Yogyakarta',93,['Kedokteran','Ilmu Hukum','Manajemen','Akuntansi','Ilmu Komunikasi','Ilmu Komputer','Teknik Sipil','Teknik Mesin','Teknik Elektro','Psikologi','Hubungan Internasional','Farmasi']],
 ['Institut Pertanian Bogor','Jawa Barat',91,['Kedokteran Hewan','Manajemen','Agribisnis','Agronomi dan Hortikultura','Ilmu dan Teknologi Pangan','Teknologi Industri Pertanian','Statistika dan Sains Data','Ilmu Komputer','Biologi','Kimia','Ekonomi Sumberdaya dan Lingkungan']],
@@ -285,7 +288,7 @@ const FJIS_PTN=[
 ['Universitas Riau','Riau',77,['Kedokteran','Ilmu Hukum','Manajemen','Akuntansi','Ilmu Komunikasi','Teknik Sipil','Teknik Informatika','Sistem Informasi','Teknik Kimia','Agribisnis']],
 ['Universitas Jambi','Jambi',75,['Kedokteran','Ilmu Hukum','Manajemen','Akuntansi','Ilmu Komunikasi','Teknik Sipil','Teknik Informatika','Sistem Informasi','Agroekoteknologi']],
 ['Universitas Bengkulu','Bengkulu',72,['Kedokteran','Ilmu Hukum','Manajemen','Akuntansi','Ilmu Komunikasi','Teknik Sipil','Informatika','Agribisnis','Agroekoteknologi']],
-['Universitas Negeri Jakarta','DKI Jakarta',80,['Pendidikan Matematika','Pendidikan Bahasa Inggris','Pendidikan Bahasa Indonesia','Pendidikan Biologi','Pendidikan Fisika','Pendidikan Kimia','Psikologi','Ilmu Komunikasi','Manajemen','Akuntansi','Sistem Informasi']],
+
 ['Universitas Pendidikan Indonesia','Jawa Barat',83,['Pendidikan Matematika','Pendidikan Bahasa Inggris','Pendidikan Bahasa Indonesia','Pendidikan Biologi','Pendidikan Fisika','Pendidikan Kimia','Pendidikan Ekonomi','Pendidikan Sejarah','Ilmu Komunikasi','Teknik Sipil']],
 ['Universitas Negeri Yogyakarta','Daerah Istimewa Yogyakarta',80,['Pendidikan Matematika','Pendidikan Bahasa Inggris','Pendidikan Bahasa Indonesia','Pendidikan Biologi','Pendidikan Fisika','Pendidikan Kimia','Pendidikan Ekonomi','Pendidikan Jasmani','Manajemen','Akuntansi']],
 ['Universitas Negeri Semarang','Jawa Tengah',78,['Pendidikan Matematika','Pendidikan Bahasa Inggris','Pendidikan Bahasa Indonesia','Pendidikan Biologi','Pendidikan Fisika','Pendidikan Kimia','Pendidikan Ekonomi','Pendidikan Sejarah','Ilmu Hukum','Manajemen']],
@@ -328,12 +331,22 @@ const ptnMap=new Map(FJIS_PTN.map(p=>[p.name,p]));
 function fillSelect(el,items,placeholder){el.innerHTML='<option value="">'+placeholder+'</option>'+items.map(x=>'<option value="'+x.replace(/"/g,'&quot;')+'">'+x+'</option>').join('');}
 fillSelect(document.getElementById('schoolProvince'),FJIS_PROVINCES,'Pilih provinsi sekolah');
 const ptnNames=FJIS_PTN.map(p=>p.name).sort((a,b)=>a.localeCompare(b,'id'));
+// Alias populer membantu pencarian, sementara pilihan final tetap memakai nama resmi katalog.
+const PTN_ALIASES={'UI':'Universitas Indonesia','ITB':'Institut Teknologi Bandung','IPB':'Institut Pertanian Bogor','UGM':'Universitas Gadjah Mada','ITS':'Institut Teknologi Sepuluh Nopember','UNIMED':'Universitas Negeri Medan','UNDIP':'Universitas Diponegoro','UNPAD':'Universitas Padjadjaran','UNAIR':'Universitas Airlangga','UNHAS':'Universitas Hasanuddin','UNS':'Universitas Sebelas Maret','UNAND':'Universitas Andalas','USU':'Universitas Sumatera Utara','UB':'Universitas Brawijaya','UNJ':'Universitas Negeri Jakarta'};
+function addSearch(selectId, aliases){
+ const sel=document.getElementById(selectId); if(!sel)return;
+ const box=document.createElement('input'); box.type='search'; box.placeholder='Cari PTN dengan nama atau singkatan'; box.setAttribute('aria-label','Cari '+selectId); sel.parentElement.insertBefore(box,sel); box.style.marginBottom='7px';
+ box.addEventListener('input',()=>{const q=box.value.trim().toLowerCase(); if(!q)return; const alias=aliases[q.toUpperCase()]; const opts=[...sel.options].slice(1); const match=alias?opts.find(o=>o.value===alias):opts.find(o=>o.value.toLowerCase().includes(q)); if(match){sel.value=match.value; sel.dispatchEvent(new Event('change',{bubbles:true}));}});
+}
+addSearch('ptn1',PTN_ALIASES); addSearch('ptn2',PTN_ALIASES);
+function addProgramSearch(id){const sel=document.getElementById(id);if(!sel)return;const box=document.createElement('input');box.type='search';box.placeholder='Cari nama prodi';sel.parentElement.insertBefore(box,sel);box.style.marginBottom='7px';box.addEventListener('input',()=>{const q=box.value.trim().toLowerCase();const o=[...sel.options].slice(1).find(x=>x.value.toLowerCase().includes(q));if(o){sel.value=o.value;sel.dispatchEvent(new Event('change',{bubbles:true}));}});}
+addProgramSearch('prodi1');addProgramSearch('prodi2');
 fillSelect(document.getElementById('ptn1'),ptnNames,'Pilih PTN nasional');
 function refreshChoice2PTN(){
   const school=document.getElementById('schoolProvince').value;
   const p2=document.getElementById('ptn2');
   const current=p2.value;
-  const names=FJIS_PTN.filter(p=>!school || p.province===school).map(p=>p.name).sort((a,b)=>a.localeCompare(b,'id'));
+  const names=FJIS_PTN.map(p=>p.name).sort((a,b)=>a.localeCompare(b,'id'));
   fillSelect(p2,names,school?('Pilih PTN di '+school):'Pilih provinsi sekolah terlebih dahulu');
   if(names.includes(current)) p2.value=current;
   else {
@@ -389,6 +402,7 @@ document.getElementById('ach').addEventListener('change',refreshOrgFields);
 function update(){let v=sem.map(x=>+x.value).filter(x=>x>0);document.getElementById('avg').value=v.length?(v.reduce((a,b)=>a+b,0)/v.length).toFixed(2):''}
 sem.forEach(x=>x.oninput=update);
 document.getElementById('form').onsubmit=e=>{e.preventDefault();if(!validateChoices())return;update();let avg=+document.getElementById('avg').value||0;
+if(document.getElementById('tkaStatus').value==='Sudah ada hasil'){const chosen=[...document.querySelectorAll('.tka-elective-select')].filter(x=>x.value==='yes').length;const scores=[...document.querySelectorAll('.tka-score')].filter(x=>!x.disabled&&x.value!==''&&+x.value>=200&&+x.value<=800).length;if(chosen!==2||scores!==5){alert('Untuk TKA, pilih tepat 2 mapel pilihan dan lengkapi 3 nilai wajib + 2 nilai pilihan pada rentang 200–800.');return;}}
 if(!avg || sem.some(x=>x.value==='' || +x.value<0 || +x.value>100)){
   alert('Lengkapi nilai rapor Semester 1–5 dengan angka 0–100.');
   return;
@@ -401,9 +415,9 @@ const tkaValues=[...document.querySelectorAll('.tka-score')].map(i=>+i.value).fi
 const tkaMandatoryValues=[...document.querySelectorAll('#tkaMandatory .tka-score')].map(i=>+i.value).filter(v=>v>0);
 const tkaElectiveValues=[...document.querySelectorAll('#tkaElective .tka-score')].map(i=>+i.value).filter(v=>v>0);
 const tkaScore=tkaValues.length?tkaValues.reduce((a,b)=>a+b,0)/tkaValues.length:0;
-const tkaIndex=tkaMax===1000?(tkaScore/1000)*100:tkaScore;
-const tkaMandatoryIndex=tkaMandatoryValues.length?(tkaMandatoryValues.reduce((a,b)=>a+b,0)/tkaMandatoryValues.length)/(tkaMax/100)*1:0;
-const tkaElectiveIndex=tkaElectiveValues.length?(tkaElectiveValues.reduce((a,b)=>a+b,0)/tkaElectiveValues.length)/(tkaMax/100)*1:0;
+const tkaIndex=Math.max(0,Math.min(100,((tkaScore-200)/600)*100));
+const tkaMandatoryIndex=tkaMandatoryValues.length?((tkaMandatoryValues.reduce((a,b)=>a+b,0)/tkaMandatoryValues.length-200)/600)*100:0;
+const tkaElectiveIndex=tkaElectiveValues.length?((tkaElectiveValues.reduce((a,b)=>a+b,0)/tkaElectiveValues.length-200)/600)*100:0;
 
 const levels={Internasional:20,Nasional:16,Provinsi:12,'Kabupaten/Kota':8,Sekolah:3};
 const positions={'Juara 1':10,'Juara 2':8,'Juara 3':6,Finalis:5,'Medali Emas':10,'Medali Perak':8,'Medali Perunggu':6,'Penghargaan khusus':4,Peserta:1};
@@ -440,10 +454,14 @@ if(tkaReady&&tkaValues.length){
 academicIndex=Math.max(0,Math.min(100,academicIndex));
 /* Skor tampilan sengaja dikompresi agar tidak terbaca sebagai peluang diterima.
    Maksimum 85 adalah batas tampilan internal FJIS, bukan standar SNBP. */
-const profileIndex=Math.min(84,Math.max(55,55+(academicIndex*0.29)));
+const rank=+document.getElementById('schoolRank').value;
+const rankIndex=rank<=10?4:rank<=20?3.8:rank<=30?3.5:rank<=50?3.2:rank<=100?2.8:rank<=300?2:rank<=500?1.4:rank<=750?0.8:rank<=1000?0.4:0;
+const alumniIndex=Math.min(4,(+document.getElementById('alumniCount').value||0)*0.5);
+const profileIndex=Math.min(84,Math.max(55,55+(academicIndex*0.27)+rankIndex+alumniIndex+Math.min(2,achievementPoints/15)+(portfolioIndex?1:0)));
 const reportContribution=avg*(tkaReady&&tkaValues.length?0.70:(support!==null?0.80:1));
 const supportContribution=support===null?0:support*0.20;
 const tkaContribution=tkaReady&&tkaValues.length?tkaIndex*0.10:0;
+const tkaBand=tkaValues.length===5&&tkaValues.every(v=>v>=725)?'Istimewa (batas resmi per mata uji)':tkaScore>=600?'Baik · indikasi FJIS':tkaScore>=400?'Memenuhi · indikasi FJIS':'Cukup · indikasi FJIS';
 document.getElementById('result').style.display='block';
 document.getElementById('score').textContent=profileIndex.toFixed(2);
 const ptn1=document.getElementById('ptn1').value,prodi1=document.getElementById('prodi1').value,prov1=document.getElementById('ptnProv1').value;
@@ -466,19 +484,25 @@ function targetAssessment(ptnName,prodiName){
   return {fit,competition:prodiCompetition,label,detail};
 }
 const a1=targetAssessment(ptn1,prodi1);
-let targetHtml='<div class="ptn-result"><h3>Pilihan 1</h3><div class="muted"><b>'+ptn1+'</b> · '+prodi1+' · '+prov1+'</div><div class="muted">Indeks persaingan internal target: '+a1.competition+'/100 · '+a1.label+'</div><div class="muted"><b>Indeks kecocokan profil: '+a1.fit+'%</b> <span class="muted">(bukan peluang diterima)</span></div><div class="muted">'+a1.detail+'</div></div>';
+let targetHtml='<div class="ptn-result"><h3>Pilihan 1</h3><div class="muted"><b>'+ptn1+'</b> · '+prodi1+' · '+prov1+'</div><div class="muted">Indeks persaingan internal target: '+a1.competition+'/100 · '+a1.label+'</div><div class="muted"><b>Indeks kecocokan internal: '+a1.fit+'%</b> <span class="muted">(bukan peluang diterima)</span></div><div class="muted">'+a1.detail+'</div></div>';
 if(choiceCount.value==='2'){
   const a2=targetAssessment(ptn2,prodi2);
-  targetHtml+='<div class="ptn-result"><h3>Pilihan 2</h3><div class="muted"><b>'+ptn2+'</b> · '+prodi2+' · '+prov2+'</div><div class="muted">Indeks persaingan internal target: '+a2.competition+'/100 · '+a2.label+'</div><div class="muted"><b>Indeks kecocokan profil: '+a2.fit+'%</b> <span class="muted">(bukan peluang diterima)</span></div><div class="muted">'+a2.detail+'</div></div>';
+  targetHtml+='<div class="ptn-result"><h3>Pilihan 2</h3><div class="muted"><b>'+ptn2+'</b> · '+prodi2+' · '+prov2+'</div><div class="muted">Indeks persaingan internal target: '+a2.competition+'/100 · '+a2.label+'</div><div class="muted"><b>Indeks kecocokan internal: '+a2.fit+'%</b> <span class="muted">(bukan peluang diterima)</span></div><div class="muted">'+a2.detail+'</div></div>';
 }
 document.getElementById('targetResults').innerHTML=targetHtml;
 document.getElementById('r1').textContent=avg.toFixed(2);document.getElementById('r2').textContent=support===null?'Belum diisi':support.toFixed(2);document.getElementById('r3').textContent=count+' · indikator prestasi '+achievementPoints+'/30';
 document.getElementById('c1').textContent=reportContribution.toFixed(2);
 document.getElementById('c2').textContent=supportContribution.toFixed(2);
-document.getElementById('c3').textContent=tkaReady&&tkaValues.length?tkaContribution.toFixed(2):'Tidak digunakan';
+document.getElementById('c3').textContent=tkaReady&&tkaValues.length?tkaContribution.toFixed(2):'Tidak digunakan'; document.getElementById('tkaClass').textContent=tkaReady&&tkaValues.length?'Rata-rata internal '+tkaScore.toFixed(2)+' / 800 · '+tkaBand+' (kategori resmi selain Istimewa tidak dipetakan oleh aplikasi ini)' :'TKA tidak digunakan';
 let label=profileIndex>=80?'Profil relatif kuat':profileIndex>=72?'Profil cukup kompetitif':profileIndex>=65?'Profil perlu diperkuat':'Profil masih perlu diperkuat';
 document.getElementById('text').textContent=label+'. '+(achievementPoints>=20?'Prestasi yang tercatat juga cukup menonjol.':achievementPoints>=10?'Ada komponen prestasi yang dapat diperhitungkan dalam evaluasi.':'Belum banyak poin prestasi yang tercatat.')+' '+(portfolioIndex?'Portofolio relevan tercatat. ':'')+(tkaReady&&tkaScore>0?'TKA ikut dalam indeks internal. ':'')+'PTN dan prodi sekarang dipilih dari katalog lokal FJIS. Tingkat persaingan PTN diberi indeks internal agar target yang sangat kompetitif tidak diperlakukan sama dengan target yang relatif lebih longgar. Indeks ini bukan ranking resmi, bukan cutoff, dan bukan persentase peluang diterima. Gunakan hasil ini sebagai alat evaluasi, bukan prediksi kelulusan.';
-document.getElementById('result').scrollIntoView({behavior:'smooth'})};
+document.getElementById('result').scrollIntoView({behavior:'smooth',block:'start'})};
 </script>
 </body>
 </html>
+
+
+
+
+
+
