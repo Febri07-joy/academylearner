@@ -149,7 +149,7 @@ Do not publish this list. Client-side codes are not secure authentication.
 <div class="card">
 <h2>6. Data Sekolah</h2>
 <p class="muted">Indikator konteks internal; bukan formula resmi SNBP. Isi peringkat sekolah dan rekam alumni di PTN tujuan.</p>
-<div class="grid"><div class="field"><label>Peringkat sekolah</label><select id="schoolRank"><option value="1100">Di luar Top 1000</option><option value="1000">Top 1000</option><option value="10">Top 10</option><option value="20">Top 20</option><option value="30">Top 30</option><option value="50">Top 50</option><option value="100">Top 100</option><option value="300">Top 300</option><option value="500">Top 500</option><option value="750">Top 750</option></select></div><div class="field"><label>Alumni diterima di PTN tujuan (3 tahun terakhir)</label><input id="alumniCount" type="number" min="0" max="500" value="0"></div></div>
+<div class="grid"><div class="field"><label>Peringkat sekolah</label><select id="schoolRank" required><option value="" selected>Pilih peringkat sekolah</option><option value="1100">Di luar Top 1000</option><option value="1000">Top 1000</option><option value="10">Top 10</option><option value="20">Top 20</option><option value="30">Top 30</option><option value="50">Top 50</option><option value="100">Top 100</option><option value="300">Top 300</option><option value="500">Top 500</option><option value="750">Top 750</option></select></div><div class="field"><label>Alumni diterima di pilihan 1 (3 tahun terakhir)</label><input id="alumniCount1" type="number" min="0" max="500" placeholder="Kosongkan jika belum tahu; isi 0 jika memang tidak ada"></div><div class="field" id="alumni2Field"><label>Alumni diterima di pilihan 2 (3 tahun terakhir)</label><input id="alumniCount2" type="number" min="0" max="500" placeholder="Kosongkan jika belum tahu; isi 0 jika memang tidak ada"></div></div>
 <h2>7. Target PTN & Prodi</h2>
 <p class="muted">Pilihan 1 bebas memilih PTN di provinsi mana pun. Pilihan 2 bersifat opsional; jika digunakan, minimal salah satu dari dua pilihan harus berada di provinsi yang sama dengan sekolah asal. Katalog lokal memuat daftar lengkap 2026 untuk 10 kampus prioritas yang disebutkan di informasi cakupan; kampus lain masih berupa pilihan awal dan belum lengkap. Cocokkan pilihan akhir dengan <a href="https://www.snpmb.id/snbp/daya-tampung-snbp" target="_blank" rel="noopener noreferrer">katalog resmi daya tampung SNBP</a>.</p>
 <div class="grid">
@@ -161,7 +161,7 @@ Do not publish this list. Client-side codes are not secure authentication.
 </div>
 <div id="choice2" style="display:none;margin-top:14px"><strong style="font-size:14px">Pilihan 2 — Opsional</strong><div class="grid" style="margin-top:10px"><div class="field"><label>PTN</label><select id="ptn2"><option value="">Pilih PTN</option></select></div><div class="field"><label>Prodi</label><select id="prodi2" disabled><option value="">Pilih PTN terlebih dahulu</option></select></div><div class="field"><label>Provinsi PTN</label><input id="ptnProv2" readonly placeholder="Otomatis dari data PTN"></div></div></div>
 <div id="choiceWarning" class="warning" style="display:none"></div>
-<div class="warning"><b>Status data:</b> katalog 2026 lengkap untuk 10 kampus prioritas (UI 80, USU 66, ITB 24, UGM 93, Unpad 73, Unair 62, UB 85, UPN Veteran Jakarta 30, UPN Veteran Yogyakarta 22, UPN Veteran Jawa Timur 29). Katalog PTN lainnya masih bertahap dilengkapi; jumlah resmi SNPMB mencakup 146 PTN. Daya tampung dan program studi berubah tiap tahun. Perbarui dan verifikasi sebelum dipakai; rujuk <a href="https://www.snpmb.id/snbp/daya-tampung-snbp" target="_blank" rel="noopener">katalog resmi daya tampung SNPMB</a>. Katalog belum tersambung otomatis ke SNPMB.</div>
+<div class="warning"><b>Status data:</b> katalog 2026 baru lengkap untuk 10 kampus prioritas (UI 80, USU 66, ITB 24, UGM 93, Unpad 73, Unair 62, UB 85, UPN Veteran Jakarta 30, UPN Veteran Yogyakarta 22, UPN Veteran Jawa Timur 29). Jadi katalog ini belum mencakup seluruh 76 PTN akademik SNBP; kampus lainnya masih memakai daftar awal yang belum lengkap. Total peserta SNPMB 2026 adalah 146 institusi: 76 PTN akademik, 44 PTN vokasi, dan 26 PTKIN. Daya tampung serta prodi berubah tiap tahun. Rujuk <a href="https://www.snpmb.id/snbp/daya-tampung-snbp" target="_blank" rel="noopener">katalog resmi daya tampung SNPMB</a> sebelum memilih. Katalog lokal ini tidak mengambil data secara otomatis.</div>
 </div>
 
 <div class="actions"><button class="btn primary">Analisis Profil</button><button type="reset" class="btn secondary">Reset</button></div>
@@ -415,11 +415,13 @@ document.getElementById('schoolProvince').addEventListener('change',refreshChoic
 const choiceCount=document.getElementById('choiceCount');
 const choice2=document.getElementById('choice2');
 const choiceWarning=document.getElementById('choiceWarning');
-choiceCount.addEventListener('change',()=>{const two=choiceCount.value==='2';choice2.style.display=two?'block':'none';if(two)refreshChoice2PTN();if(!two){['ptn2','prodi2','ptnProv2'].forEach(id=>document.getElementById(id).value='');document.getElementById('prodi2').disabled=true;fillSelect(document.getElementById('prodi2'),[],'Pilih PTN terlebih dahulu');}});
+choiceCount.addEventListener('change',()=>{const two=choiceCount.value==='2';choice2.style.display=two?'block':'none';document.getElementById('alumni2Field').style.display=two?'block':'none';if(two)refreshChoice2PTN();if(!two){['ptn2','prodi2','ptnProv2'].forEach(id=>document.getElementById(id).value='');document.getElementById('prodi2').disabled=true;fillSelect(document.getElementById('prodi2'),[],'Pilih PTN terlebih dahulu');}});
+document.getElementById('alumni2Field').style.display='none';
 function normProvince(v){return String(v||'').trim().toLowerCase().replace(/\s+/g,' ');}
 function validateChoices(){
   choiceWarning.style.display='none';
   const school=normProvince(document.getElementById('schoolProvince').value);
+  if(!document.getElementById('schoolRank').value){choiceWarning.textContent='Pilih peringkat sekolah agar evaluasi tidak menggunakan asumsi default.';choiceWarning.style.display='block';return false;}
   const d1=ptnMap.get(document.getElementById('ptn1').value);
   const d2=ptnMap.get(document.getElementById('ptn2').value);
   if(!school){choiceWarning.textContent='Pilih provinsi sekolah terlebih dahulu.';choiceWarning.style.display='block';return false;}
@@ -505,8 +507,7 @@ academicIndex=Math.max(0,Math.min(100,academicIndex));
    Maksimum 85 adalah batas tampilan internal FJIS, bukan standar SNBP. */
 const rank=+document.getElementById('schoolRank').value;
 const rankIndex=rank<=10?4:rank<=20?3.8:rank<=30?3.5:rank<=50?3.2:rank<=100?2.8:rank<=300?2:rank<=500?1.4:rank<=750?0.8:rank<=1000?0.4:0;
-const alumniIndex=Math.min(4,(+document.getElementById('alumniCount').value||0)*0.5);
-const profileIndex=Math.min(84,Math.max(55,55+(academicIndex*0.27)+rankIndex+alumniIndex+Math.min(2,achievementPoints/15)+(portfolioIndex?1:0)));
+const profileIndex=Math.min(84,Math.max(55,55+(academicIndex*0.27)+rankIndex+Math.min(2,achievementPoints/15)+(portfolioIndex?1:0)));
 const reportContribution=avg*(tkaReady&&tkaValues.length?0.70:(support!==null?0.80:1));
 const supportContribution=support===null?0:support*0.20;
 const tkaContribution=tkaReady&&tkaValues.length?tkaIndex*0.10:0;
@@ -515,7 +516,7 @@ document.getElementById('result').style.display='block';
 document.getElementById('score').textContent=profileIndex.toFixed(2);
 const ptn1=document.getElementById('ptn1').value,prodi1=document.getElementById('prodi1').value,prov1=document.getElementById('ptnProv1').value;
 const ptn2=document.getElementById('ptn2').value,prodi2=document.getElementById('prodi2').value,prov2=document.getElementById('ptnProv2').value;
-function targetAssessment(ptnName,prodiName){
+function targetAssessment(ptnName,prodiName,choiceNumber){
   const d=ptnMap.get(ptnName); if(!d)return {fit:0,competition:0,label:'Data PTN tidak ditemukan',detail:'Tidak ada data katalog.'};
   const n=String(prodiName||'').toLowerCase();
   const highDemand=/(kedokteran|kedokteran gigi|informatika|ilmu komputer|sains data|sistem informasi|teknik industri|manajemen|akuntansi|psikologi|ilmu komunikasi|hubungan internasional|arsitektur|farmasi)/.test(n);
@@ -523,28 +524,53 @@ function targetAssessment(ptnName,prodiName){
   const fieldDemand=highDemand?10:moderateDemand?5:0;
   const historical=FJIS_SNBP_HISTORY[ptnName]?.[prodiName];
   const applicantPerSeat=historical?historical[1]/historical[0]:null;
-  const prodiCompetition=historical?Math.max(55,Math.min(100,Math.round(100-(100/applicantPerSeat)*2.5))):Math.min(100,d.competition+fieldDemand);
+  const seatRate=historical?historical[0]/historical[1]*100:null;
+  const prodiCompetition=historical?Math.max(0,Math.min(100,Math.round(100-seatRate*2.5))):Math.min(100,d.competition+fieldDemand);
   const supportText=((document.getElementById('m1').value||'')+' '+(document.getElementById('m2').value||'')).toLowerCase();
   let relevance=0;
   if(/kedokteran|farmasi|biologi|kimia/.test(n)&&/biologi|kimia/.test(supportText)) relevance=5;
   if(/informatika|ilmu komputer|sistem informasi|teknik/.test(n)&&/matematika|fisika|informatika/.test(supportText)) relevance=5;
   if(/manajemen|akuntansi|ekonomi/.test(n)&&/ekonomi|matematika/.test(supportText)) relevance=5;
   if(/hukum|ilmu komunikasi|hubungan internasional|sosiologi/.test(n)&&/bahasa|sosiologi|sejarah|ekonomi|ppkn/.test(supportText)) relevance=5;
-  const gap=profileIndex-(prodiCompetition-25);
-  const fit=Math.min(35,Math.max(2,Math.round(3+(gap*.35)+(relevance*.5)+Math.min(2,achievementPoints/15)+(portfolioIndex?1:0))));
-  const label=historical?(applicantPerSeat>=35?'Sangat ketat':applicantPerSeat>=25?'Ketat':applicantPerSeat>=15?'Menengah-tinggi':'Menengah'):(prodiCompetition>=92?'Sangat ketat':prodiCompetition>=84?'Ketat':prodiCompetition>=76?'Menengah-tinggi':prodiCompetition>=66?'Menengah':'Relatif lebih longgar');
+  const label=historical?(seatRate<=3?'Sangat ketat':seatRate<=5?'Ketat':seatRate<=10?'Menengah-tinggi':seatRate<=20?'Menengah':'Relatif lebih longgar'):(prodiCompetition>=92?'Sangat ketat':prodiCompetition>=84?'Ketat':prodiCompetition>=76?'Menengah-tinggi':prodiCompetition>=66?'Menengah':'Relatif lebih longgar');
   const demandLabel=highDemand?'tinggi':moderateDemand?'menengah':'dasar';
-  const historyText=historical?'Data historis: '+historical[1].toLocaleString('id-ID')+' peminat 2025 / '+historical[0]+' kursi SNBP 2026 = '+applicantPerSeat.toFixed(1)+' peminat per kursi. ':'Benchmark berbasis kampus dan kelompok bidang prodi (data rasio prodi belum ditanamkan). ';
-  const detail=historyText+(historical?'':('Indeks pembanding PTN '+d.competition+'/100 + minat bidang '+demandLabel+' (+'+fieldDemand+'). '))+(relevance>=5?'Mapel pendukung cocok dengan bidang prodi.':relevance===0?'Belum terlihat kecocokan mapel pendukung yang kuat.':'Kecocokan mapel pendukung sedang.')+' Kecocokan 2–35% adalah indeks internal, bukan peluang diterima.';
   const qs=FJIS_QS_WUR_2026[ptnName];
-  const qsText=qs?'QS WUR 2026 tingkat kampus: <a href="'+qs.url+'" target="_blank" rel="noopener noreferrer">'+qs.rank+'</a> (konteks institusi; tidak dipakai menghitung persaingan SNBP).':'Data QS WUR 2026 kampus ini belum dimasukkan ke katalog lokal; QS tidak dipakai menghitung persaingan SNBP.';
-  return {fit,competition:prodiCompetition,label,detail,qsText};
+  const rank=+document.getElementById('schoolRank').value;
+  const rankAdj=rank<=10?8:rank<=20?6:rank<=30?5:rank<=50?4:rank<=100?2:rank<=300?0:rank<=500?-2:rank<=750?-5:rank<=1000?-8:-11;
+  const alumniId=choiceNumber===1?'alumniCount1':'alumniCount2';
+  const alumniRaw=document.getElementById(alumniId)?.value||'';
+  const alumniProvided=alumniRaw!=='';
+  const alumni=+(alumniRaw||0);
+  const alumniAdj=alumniProvided?Math.min(6,Math.log2(alumni+1)*2):0;
+  const qsRank=qs?parseInt(qs.rank.replace(/[^0-9]/g,''),10):null;
+  const qsAdj=qsRank?(qsRank<=200?3:qsRank<=300?2:qsRank<=500?1:0):0;
+  const academicAdj=Math.max(-18,Math.min(12,(academicIndex-80)*.65));
+  const achievementAdj=Math.min(6,achievementPoints*.2);
+  const portfolioAdj=portfolioIndex?2:0;
+  const competitionPenalty=historical?(seatRate<=3?24:seatRate<=5?19:seatRate<=8?15:seatRate<=12?11:seatRate<=20?6:2):Math.max(0,Math.min(22,Math.round((d.competition+fieldDemand-55)*.5)));
+  const fit=Math.max(3,Math.min(60,Math.round(30+academicAdj+rankAdj+alumniAdj+achievementAdj+portfolioAdj+(relevance?2:0)-qsAdj-competitionPenalty)));
+  const fitBand=fit>=45?'profilmu relatif seimbang dengan target ini':fit>=30?'target ini masih mungkin, tetapi ada beberapa risiko yang perlu diperhatikan':fit>=18?'target ini cukup berisiko untuk profil yang tercatat':'target ini sangat berisiko; siapkan alternatif yang lebih realistis';
+  const schoolBand=rank<=10?'Top 10':rank<=20?'Top 20':rank<=30?'Top 30':rank<=50?'Top 50':rank<=100?'Top 100':rank<=300?'Top 300':rank<=500?'Top 500':rank<=750?'Top 750':rank<=1000?'Top 1000':'di luar Top 1000';
+  const rankText='Peringkat sekolah yang kamu masukkan berada di '+schoolBand+'; faktor ini diberi bobot terbatas karena peringkat sekolah bukan komponen peluang resmi SNBP.';
+  const alumniText=!alumniProvided?'Data alumni sekolah untuk '+ptnName+' belum kamu isi, jadi faktor ini tidak ikut menambah atau mengurangi estimasi.':alumni?('Dalam 3 tahun terakhir, kamu mencatat '+alumni+' alumni sekolah diterima di '+ptnName+'. Ini memberi konteks pengalaman sekolah di kampus tersebut, tetapi bukan jaminan untuk angkatanmu.'):'Kamu mengisi 0 alumni sekolah diterima di '+ptnName+' dalam 3 tahun terakhir. Itu membuat rekam jejak sekolah di kampus ini terbatas, bukan berarti kamu otomatis tidak punya peluang.';
+  const historyText=historical?'SNPMB mencatat '+historical[0]+' kursi SNBP 2026 dan '+historical[1].toLocaleString('id-ID')+' peminat pada 2025 untuk prodi ini: sekitar '+applicantPerSeat.toFixed(1)+' peminat per kursi. Rasio kursi 2026 terhadap peminat 2025 sekitar '+seatRate.toFixed(2)+'%; ini pembanding lintas tahun, bukan peluang pribadimu. ':'Jumlah kursi dan peminat spesifik prodi ini belum tersedia dalam katalog lokal, jadi tingkat persaingannya hanya perkiraan dari profil kampus dan kelompok bidang '+demandLabel+'. Keyakinan estimasi lebih rendah sampai rasio resmi prodi ditambahkan. ';
+  const matchText=relevance?'Nilai mapel pendukung yang kamu isi cocok dengan bidang prodi dan menambah dukungan pada analisis.':'Dari nama mapel pendukung yang kamu isi, belum terlihat kecocokan yang cukup kuat dengan bidang prodi ini.';
+  const qsText=qs?'QS WUR 2026 kampus ini '+qs.rank+'; ranking institusi hanya memberi penyesuaian kecil pada model, karena QS tidak mengukur keketatan SNBP per prodi.':'Ranking QS WUR 2026 kampus ini belum dimasukkan; model tidak menebak ranking yang tidak tersedia.';
+  const detail='Dengan rata-rata rapor '+avg.toFixed(2)+' dan rata-rata mapel pendukung '+(support===null?'belum diisi':support.toFixed(2))+', '+fitBand+'. '+rankText+' '+alumniText+' '+matchText+' '+(tkaReady?'Rata-rata TKA-mu '+tkaScore.toFixed(1)+' dari 800 ikut menjadi konteks akademik tambahan, bukan bobot resmi yang ditetapkan SNPMB.':'Nilai TKA belum tersedia, jadi faktor itu tidak dipakai dan tidak diasumsikan rendah.');
+  let recommendation=fit<18?'Saran jujur: jangan mengandalkan target ini sebagai satu-satunya rencana. Cari alternatif yang tetap kamu minati dengan rasio peminat per kursi lebih rendah, dan prioritaskan perbaikan nilai mapel pendukung yang relevan.':fit<30?'Saran: perlakukan ini sebagai target berisiko. Pasangkan dengan pilihan yang lebih realistis, dan pastikan pilihan kedua memang kampus/prodi yang siap kamu ambil.':fit<45?'Saran: target ini masih menantang. Pertahankan persiapan akademik dan cek kembali rekam nilai mapel yang paling dekat dengan prodi tujuan.':'Saran: profil yang kamu isi cukup mendukung target ini, tetapi jangan menganggapnya aman; seleksi dan kuota tetap kompetitif.';
+  if(historical){
+    const lighter=Object.entries(FJIS_SNBP_HISTORY[ptnName]||{}).filter(([name,data])=>name!==prodiName&&(data[0]/data[1]*100)>seatRate).sort((a,b)=>(b[1][0]/b[1][1])-(a[1][0]/a[1][1])).slice(0,2);
+    if(lighter.length)recommendation+=' Pada kampus yang sama, data yang tersedia menunjukkan rasio lebih longgar untuk '+lighter.map(([name,data])=>name+' ('+data[1].toLocaleString('id-ID')+' peminat / '+data[0]+' kursi)').join(' dan ')+'. Pertimbangkan hanya jika bidangnya memang sesuai minatmu.';
+  }
+  return {fit,competition:prodiCompetition,label,detail,qsText,historyText,seatRate,alumni,alumniAdj,rankAdj,qsAdj,competitionPenalty,fitBand,recommendation};
 }
-const a1=targetAssessment(ptn1,prodi1);
-let targetHtml='<div class="ptn-result"><h3>Pilihan 1</h3><div class="muted"><b>'+ptn1+'</b> · '+prodi1+' · '+prov1+'</div><div class="muted">Indeks persaingan internal target: '+a1.competition+'/100 · '+a1.label+'</div><div class="muted"><b>Indeks kecocokan internal: '+a1.fit+'%</b> <span class="muted">(bukan peluang diterima)</span></div><div class="muted">'+a1.detail+'</div><div class="muted">'+a1.qsText+'</div></div>';
+const a1=targetAssessment(ptn1,prodi1,1);
+let targetHtml='<div class="ptn-result"><h3>Pilihan 1</h3><div class="muted"><b>'+ptn1+'</b> · '+prodi1+' · '+prov1+'</div><div class="muted">Persaingan prodi: '+a1.label+(a1.seatRate!==null?' · rasio kursi/peminat historis '+a1.seatRate.toFixed(2)+'%':' · indeks pembanding FJIS '+a1.competition+'/100')+'</div><div class="muted"><b>Estimasi kecocokan internal FJIS: '+a1.fit+'%</b> <span class="muted">(bukan peluang resmi SNPMB)</span></div><div class="muted">'+a1.historyText+'</div><div class="muted">'+a1.detail+'</div><div class="muted"><b>Saran untuk pilihan ini:</b> '+a1.recommendation+'</div><div class="muted">'+a1.qsText+'</div></div>';
+let a2=null;
 if(choiceCount.value==='2'){
-  const a2=targetAssessment(ptn2,prodi2);
-  targetHtml+='<div class="ptn-result"><h3>Pilihan 2</h3><div class="muted"><b>'+ptn2+'</b> · '+prodi2+' · '+prov2+'</div><div class="muted">Indeks persaingan internal target: '+a2.competition+'/100 · '+a2.label+'</div><div class="muted"><b>Indeks kecocokan internal: '+a2.fit+'%</b> <span class="muted">(bukan peluang diterima)</span></div><div class="muted">'+a2.detail+'</div><div class="muted">'+a2.qsText+'</div></div>';
+  a2=targetAssessment(ptn2,prodi2,2);
+  const secondContext=a2.fit>a1.fit?'Dari dua target yang kamu pilih, estimasi pilihan 2 lebih tinggi. Ini bisa menjadi alternatif yang lebih realistis, selama kamu memang bersedia kuliah di prodi dan PTN ini.':'Pilihan 2 juga masih berisiko dibanding profilmu; pertimbangkan prodi alternatif dengan rasio peminat per kursi yang lebih longgar dan tetap sesuai minatmu.';
+  targetHtml+='<div class="ptn-result"><h3>Pilihan 2</h3><div class="muted"><b>'+ptn2+'</b> · '+prodi2+' · '+prov2+'</div><div class="muted">Persaingan prodi: '+a2.label+(a2.seatRate!==null?' · rasio kursi/peminat historis '+a2.seatRate.toFixed(2)+'%':' · indeks pembanding FJIS '+a2.competition+'/100')+'</div><div class="muted"><b>Estimasi kecocokan internal FJIS: '+a2.fit+'%</b> <span class="muted">(bukan peluang resmi SNPMB)</span></div><div class="muted">'+a2.historyText+'</div><div class="muted">'+a2.detail+'</div><div class="muted"><b>Saran untuk pilihan ini:</b> '+a2.recommendation+'</div><div class="muted">'+a2.qsText+'</div><div class="warning">'+secondContext+' Urutan seleksi mengikuti aturan SNPMB: pilihan 2 diproses jika kamu tidak lulus di pilihan 1.</div></div>';
 }
 document.getElementById('targetResults').innerHTML=targetHtml;
 document.getElementById('r1').textContent=avg.toFixed(2);document.getElementById('r2').textContent=support===null?'Belum diisi':support.toFixed(2);document.getElementById('r3').textContent=count+' · indikator prestasi '+achievementPoints+'/30';
@@ -552,7 +578,18 @@ document.getElementById('c1').textContent=reportContribution.toFixed(2);
 document.getElementById('c2').textContent=supportContribution.toFixed(2);
 document.getElementById('c3').textContent=tkaReady&&tkaValues.length?tkaContribution.toFixed(2):'Tidak digunakan'; document.getElementById('tkaClass').textContent=tkaReady&&tkaValues.length?'Rata-rata internal '+tkaScore.toFixed(2)+' / 800 · '+tkaBand+' (kategori resmi selain Istimewa tidak dipetakan oleh aplikasi ini)' :'TKA tidak digunakan';
 let label=profileIndex>=80?'Profil relatif kuat':profileIndex>=72?'Profil cukup kompetitif':profileIndex>=65?'Profil perlu diperkuat':'Profil masih perlu diperkuat';
-document.getElementById('text').textContent=label+'. '+(achievementPoints>=20?'Prestasi yang tercatat juga cukup menonjol.':achievementPoints>=10?'Ada komponen prestasi yang dapat diperhitungkan dalam evaluasi.':'Belum banyak poin prestasi yang tercatat.')+' '+(portfolioIndex?'Portofolio relevan tercatat. ':'')+(tkaReady&&tkaScore>0?'TKA ikut dalam indeks internal. ':'')+'PTN dan prodi sekarang dipilih dari katalog lokal FJIS. Tingkat persaingan PTN diberi indeks internal agar target yang sangat kompetitif tidak diperlakukan sama dengan target yang relatif lebih longgar. Indeks ini bukan ranking resmi, bukan cutoff, dan bukan persentase peluang diterima. Gunakan hasil ini sebagai alat evaluasi, bukan prediksi kelulusan.';
+const schoolRankValue=+document.getElementById('schoolRank').value;
+const schoolRankLabel=schoolRankValue<=10?'Top 10':schoolRankValue<=20?'Top 20':schoolRankValue<=30?'Top 30':schoolRankValue<=50?'Top 50':schoolRankValue<=100?'Top 100':schoolRankValue<=300?'Top 300':schoolRankValue<=500?'Top 500':schoolRankValue<=750?'Top 750':schoolRankValue<=1000?'Top 1000':'di luar Top 1000';
+const alumniOneRaw=document.getElementById('alumniCount1').value,alumniTwoRaw=document.getElementById('alumniCount2').value;
+const alumniOne=alumniOneRaw===''?null:+alumniOneRaw,alumniTwo=alumniTwoRaw===''?null:+alumniTwoRaw;
+let narrative='Rata-rata rapormu dari Semester 1 sampai 5 adalah '+avg.toFixed(2)+' dari 100. '+(support===null?'Nilai mapel pendukung belum diisi, jadi kesesuaian akademik prodi belum bisa dinilai dengan baik.':'Rata-rata nilai mapel pendukung yang kamu masukkan '+support.toFixed(2)+' dari 100; sistem mencocokkan nama mapelnya dengan bidang prodi, tetapi bobot resminya ditentukan tiap PTN.');
+narrative+=' Peringkat sekolah yang kamu pilih adalah '+schoolRankLabel+'. '+(schoolRankValue<=20?'Itu sinyal konteks sekolah yang relatif kuat dalam model ini.':schoolRankValue>=1000?'Ini konteks yang kurang menguntungkan dibanding sekolah berperingkat lebih tinggi, tetapi tidak otomatis menutup peluangmu.':'Peringkat ini memberi dukungan terbatas, bukan penentu tunggal.');
+narrative+=' Untuk pilihan 1, '+(alumniOne===null?'data alumni yang diterima di '+ptn1+' belum kamu isi.':('kamu mencatat '+alumniOne+' alumni diterima di '+ptn1+' dalam tiga tahun terakhir'+(alumniOne===0?'—jadi rekam jejak sekolah ke kampus itu belum terlihat di data yang kamu isi.':', yang memberi sedikit konteks rekam jejak sekolah.')));
+if(choiceCount.value==='2')narrative+=' Untuk pilihan 2, '+(alumniTwo===null?'data alumni yang diterima di '+ptn2+' belum kamu isi.':('jumlah alumni yang kamu catat di '+ptn2+' adalah '+alumniTwo+'.'))+' '+(a2.fit>a1.fit?'Model membaca pilihan 2 sebagai alternatif yang lebih sesuai/lebih longgar daripada pilihan 1.':'Pilihan 2 belum terlihat lebih ringan daripada pilihan 1 dari data yang tersedia.');
+narrative+=tkaReady?' Rata-rata TKA-mu '+tkaScore.toFixed(1)+' dari 800; nilainya '+(tkaScore>=600?'cukup mendukung profil akademik internal.':tkaScore>=400?'menunjukkan dasar yang sedang dan masih bisa diperkuat.':'berada di sisi rendah pada skala yang dimasukkan, sehingga bagian akademik ini perlu diperkuat.'):' Hasil TKA belum kamu masukkan, jadi sistem tidak menganggapnya nol atau menyimpulkan nilainya kurang.';
+narrative+=' '+(achievementPoints>=20?'Prestasi yang dicatat memberi dukungan tambahan yang cukup terlihat.':achievementPoints>=10?'Prestasi yang dicatat memberi dukungan, meski bukan pengganti rapor dan kecocokan prodi.':'Data prestasi yang diisi masih sedikit, jadi belum banyak bukti prestasi yang bisa ikut mendukung profilmu.')+(portfolioIndex?' Portofolio relevan juga tercatat.':'');
+narrative+=' Skor ringkasan '+profileIndex.toFixed(2)+' adalah indeks profil internal, bukan nilai rapor atau peluang masuk. Persentase per pilihan adalah estimasi kecocokan internal FJIS (rentang 3–60%), bukan peluang resmi atau hasil model yang divalidasi dari data kelulusan individu. Angka dibentuk dari profil akademik, peringkat sekolah, riwayat alumni yang kamu masukkan, kesesuaian mapel, dan rasio persaingan prodi bila tersedia. Periksa alasan dan saran spesifik tiap target di bawah, lalu pilih hanya prodi yang memang siap kamu jalani.';
+document.getElementById('text').textContent=narrative;
 document.getElementById('result').scrollIntoView({behavior:'smooth',block:'start'})};
 </script>
 </body>
