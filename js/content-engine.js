@@ -4271,6 +4271,34 @@ const FJISContent = {
    GLOBAL ACCESS
    ========================================================= */
 
+FJISContent.renderStudySidebar = async function (container, options = {}) {
+    if (!container) return;
+    const classNumber=String(options.classNumber||"10"), semester=String(options.semester||"1"), subjectKey=String(options.subject||""), chapterKey=String(options.chapter||""), subchapterKey=String(options.subchapter||"");
+    const enc=v=>encodeURIComponent(String(v??"")), norm=v=>this.normalize(String(v??""));
+    const nameOf=x=>String(x&&(x.title||x.name||x.label)||""), sid=x=>String(x&&(x.folder||x.code||x.slug||x.file||x.name||x.id)||""), iid=(x,i,p)=>String(x&&(x.id||x.slug||x.code||x.number)||p+"-"+(i+1));
+    const heading=text=>{const n=document.createElement("div");n.className="study-nav-label";n.textContent=text;container.append(n)};
+    try{
+        const classData=await this.loadClass(classNumber);if(!classData)throw Error("Data kelas belum ditemukan.");
+        const semesterData=this.getSemester(classData,semester), subjects=this.getClassSubjects(classData,semester)||[];
+        container.replaceChildren();heading("Mata pelajaran");const subjectGroup=document.createElement("div");subjectGroup.className="study-nav-group";
+        subjects.forEach(item=>{const id=sid(item);if(!id)return;const a=document.createElement("a");a.textContent=nameOf(item)||id;a.href="materi.html?class="+enc(classNumber)+"&semester="+enc(semester)+"&subject="+enc(id);if(norm(id)===norm(subjectKey))a.setAttribute("aria-current","page");subjectGroup.append(a)});
+        if(!subjects.length){const empty=document.createElement("div");empty.className="study-nav-empty";empty.textContent="Mata pelajaran belum tersedia.";subjectGroup.append(empty)}container.append(subjectGroup);if(!subjectKey)return;
+        const meta=this.getSubjectMetadata(classData,semester,subjectKey)||this.findSubject(semesterData,subjectKey)||{name:subjectKey};const subjectData=await this.loadSubject(classNumber,semester,subjectKey);if(!subjectData)throw Error("Data mata pelajaran belum ditemukan.");
+        const chapters=this.getSubjectChapters(subjectData,semester)||[];heading("Bab · "+(nameOf(meta)||subjectKey));const group=document.createElement("div");group.className="study-nav-group";
+        chapters.forEach((chapter,i)=>{const id=iid(chapter,i,"bab"),sem=String(typeof this.getChapterSemester==="function"?this.getChapterSemester(chapter,semester)||semester:semester),details=document.createElement("details");details.className="study-nav-chapter";details.open=norm(id)===norm(chapterKey);const summary=document.createElement("summary");summary.textContent=nameOf(chapter)||"Bab "+(i+1);details.append(summary);const nested=document.createElement("div");nested.className="study-nav-nested";const open=document.createElement("a");open.className="study-nav-nested-link";open.textContent="Buka bab";open.href="bab.html?class="+enc(classNumber)+"&semester="+enc(sem)+"&subject="+enc(subjectKey)+"&chapter="+enc(id);nested.append(open);
+            (this.getSubchapters(chapter)||[]).forEach((sub,j)=>{const subId=iid(sub,j,"subbab"),a=document.createElement("a");a.className="study-nav-nested-link";a.textContent=nameOf(sub)||"Subbab "+(j+1);a.href="materi-belajar.html?class="+enc(classNumber)+"&semester="+enc(sem)+"&subject="+enc(subjectKey)+"&chapter="+enc(id)+"&subchapter="+enc(subId);if(norm(subId)===norm(subchapterKey)){a.setAttribute("aria-current","page");details.open=true}nested.append(a)});details.append(nested);group.append(details)});
+        if(!chapters.length){const empty=document.createElement("div");empty.className="study-nav-empty";empty.textContent="Bab belum tersedia.";group.append(empty)}container.append(group);
+    }catch(error){console.error("FJIS sidebar materi:",error);container.innerHTML='<div class="study-nav-empty">Navigasi belum bisa dimuat. Periksa JSON kelas dan Content Engine.</div>'}
+};
+const fjisOriginalRenderMaterial=FJISContent.renderMaterial.bind(FJISContent);
+FJISContent.renderMaterial=function(container,material,context={}){
+    fjisOriginalRenderMaterial(container,material,context);
+    const article=container&&container.querySelector(".material-content");if(!article||!material||typeof material!=="object")return;
+    const map=material.conceptMap||material.mindMap||material.petaKonsep;
+    if(map!==undefined&&map!==null){const card=document.createElement("section"),title=document.createElement("h2"),body=document.createElement("div");card.className="material-card glass-card material-concept-map";title.textContent="Peta Konsep";body.className="material-text";body.innerHTML=FJISContent.formatMaterialValue(map);card.append(title,body);const sections=article.querySelector(".material-sections");article.insertBefore(card,sections||article.lastElementChild)}
+    const links=[];Array.from(article.querySelectorAll("section.material-card")).forEach((card,i)=>{const h=card.querySelector("h2,h3");if(!h)return;const id="material-part-"+(i+1);card.id=id;links.push({id,title:h.textContent.trim()})});if(!links.length)return;
+    const nav=document.createElement("nav"),heading=document.createElement("strong"),list=document.createElement("div");nav.className="material-outline";nav.setAttribute("aria-label","Peta materi");heading.textContent="Peta materi · lompat ke bagian";list.className="material-outline-links";links.forEach(item=>{const a=document.createElement("a");a.href="#"+item.id;a.textContent=item.title;list.append(a)});nav.append(heading,list);const header=article.querySelector(".material-header");if(header&&header.nextSibling)article.insertBefore(nav,header.nextSibling);else article.prepend(nav)
+};
 window.FJISContent =
     FJISContent;
 
