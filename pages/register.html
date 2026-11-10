@@ -10,187 +10,6 @@ body{
   margin:0;
   font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
   background:linear-gradient(135deg,#f8f6f1,#eef4f1);
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-    
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
   color:#26332e;
   min-height:100vh;
   display:flex;
@@ -311,8 +130,8 @@ button{
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/12.4.0/firebase-app.js";
-import { getAuth, createUserWithEmailAndPassword, updateProfile, signOut } from "https://www.gstatic.com/firebasejs/12.4.0/firebase-auth.js";
-import { getFirestore, doc, setDoc } from "https://www.gstatic.com/firebasejs/12.4.0/firebase-firestore.js";
+import { getAuth, createUserWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/12.4.0/firebase-auth.js";
+import { getFirestore, doc, setDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/12.4.0/firebase-firestore.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyDH4Gdhb1ICZ-vne842Gn5Xp-m0ZHOMkgw",
@@ -320,12 +139,13 @@ const firebaseConfig = {
   projectId: "academy-fjis",
   storageBucket: "academy-fjis.firebasestorage.app",
   messagingSenderId: "176549388983",
-  appId: "1:176549388983:web:e4145fe81c0d1d01b7a332"
+  appId: "1:176549388983:web:e4145fe81c0d1d01b7a332",
+  measurementId: "G-Y10GNJ9LNM"
 };
-
 const firebaseApp = initializeApp(firebaseConfig);
 const firebaseAuth = getAuth(firebaseApp);
 const firebaseDb = getFirestore(firebaseApp);
+
 /* =========================================================
    FJIS ACADEMY — 20 NON-HUMAN MASCOT AVATARS
    Semua SVG inline supaya avatar bisa disimpan dan dipakai
@@ -665,120 +485,97 @@ form.addEventListener("submit", async function(e){
   const name = document.getElementById("name").value.trim();
   const email = document.getElementById("email").value.trim().toLowerCase();
   const password = document.getElementById("password").value;
-  const submitButton = form.querySelector('button[type="submit"]');
-  const originalButtonText = submitButton?.textContent || "Buat Akun";
 
-  if (name.length < 2) return showError("Nama minimal 2 karakter.");
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return showError("Format email belum benar.");
-  if (password.length < 6) return showError("Password minimal 6 karakter.");
-  if (!selectedAvatar) return showError("Pilih avatar dulu bro.");
+  if(name.length < 2) return showError("Nama minimal 2 karakter.");
+  if(password.length < 6) return showError("Password minimal 6 karakter.");
+  if(!selectedAvatar) return showError("Pilih avatar dulu bro.");
 
-  if (submitButton) {
-    submitButton.disabled = true;
-    submitButton.textContent = "Membuat akun...";
-  }
+  const now = new Date().toISOString();
+  const username = email.split("@")[0].replace(/[^a-zA-Z0-9._-]/g, "").slice(0, 40) || email.split("@")[0].slice(0, 40);
+  const submitButton = form.querySelector('[type="submit"]');
+  if (submitButton) { submitButton.disabled = true; submitButton.dataset.originalText = submitButton.textContent; submitButton.textContent = "Membuat akun..."; }
 
-  let firebaseUser = null;
+  let user;
+  const account = {
+    name,
+    email,
+    level: "Student Learner",
+    avatar: { id: selectedAvatar.id, name: selectedAvatar.name },
+    avatarSvg: selectedAvatar.svg,
+    createdAt: now,
+    progress: 0
+  };
   try {
     const credential = await createUserWithEmailAndPassword(firebaseAuth, email, password);
-    firebaseUser = credential.user;
-
-    await updateProfile(firebaseUser, { displayName: name });
-
-    const account = {
-      id: firebaseUser.uid,
+    user = credential.user;
+    account.id = user.uid;
+    await setDoc(doc(firebaseDb, "users", user.uid), account);
+    await setDoc(doc(firebaseDb, "userDirectory", user.uid), {
+      uid: user.uid,
+      username,
+      usernameLower: username.toLowerCase(),
       name,
-      email: firebaseUser.email || email,
-      level: "Student Learner",
-      avatar: {
-        id: selectedAvatar.id,
-        name: selectedAvatar.name
-      },
-      avatarSvg: selectedAvatar.svg,
-      createdAt: new Date().toISOString(),
-      progress: 0
-    };
-
-    await setDoc(doc(firebaseDb, "users", firebaseUser.uid), account, { merge: true });
-
-    // Simpan data profil yang aman untuk membantu mengisi form login.
-    // Password tidak disimpan di localStorage.
-    localStorage.setItem("fjis_user_name", name);
-    localStorage.setItem("fjis_user_email", email);
-    localStorage.setItem("fjis_user_avatar", JSON.stringify(account.avatar));
-    localStorage.setItem("fjis_user_avatar_svg", selectedAvatar.svg);
-    localStorage.setItem("fjis_progress", "0");
-    localStorage.removeItem("fjis_current_user");
-    localStorage.removeItem("fjis_logged_in");
-    localStorage.removeItem("fjis_session");
-
-    // Bersihkan hanya entri akun lokal lama yang cocok dengan email ini.
-    try {
-      const oldAccounts = JSON.parse(localStorage.getItem("fjis_accounts") || "[]");
-      if (Array.isArray(oldAccounts)) {
-        const remaining = oldAccounts.filter(item =>
-          String(item.email || "").trim().toLowerCase() !== email
-        );
-        if (remaining.length) localStorage.setItem("fjis_accounts", JSON.stringify(remaining));
-        else localStorage.removeItem("fjis_accounts");
-      }
-    } catch (cleanupError) {
-      console.warn("Data akun lokal lama tidak dapat dibersihkan:", cleanupError);
-    }
-
-    // Notifikasi opsional ke admin; tidak pernah mengirim password.
-    try {
-      await fetch(FJIS_REGISTRATION_ENDPOINT, {
-        method: "POST",
-        mode: "no-cors",
-        headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: JSON.stringify({
-          name: account.name,
-          email: account.email,
-          level: account.level,
-          avatar: account.avatar.name,
-          createdAt: account.createdAt
-        })
-      });
-    } catch (notificationError) {
-      console.warn("Notifikasi pendaftaran gagal:", notificationError);
-    }
-
-    try {
-      await signOut(firebaseAuth);
-    } catch (signOutError) {
-      console.warn("Sesi pendaftaran tidak dapat ditutup otomatis:", signOutError);
-    }
-
-    const params = new URLSearchParams(window.location.search);
-    const redirect = params.get("redirect");
-    const loginUrl = redirect
-      ? "./login.html?registered=1&redirect=" + encodeURIComponent(redirect)
-      : "./login.html?registered=1";
-    window.location.href = loginUrl;
+      nameLower: name.toLowerCase(),
+      avatarUrl: "",
+      online: false,
+      updatedAt: serverTimestamp()
+    });
   } catch (error) {
-    console.error("[FJIS] Firebase registration error:", error);
-
-    const messages = {
-      "auth/email-already-in-use": "Email ini sudah terdaftar di Firebase. Coba masuk dari halaman login.",
-      "auth/invalid-email": "Format email belum benar.",
-      "auth/weak-password": "Password terlalu lemah. Gunakan minimal 6 karakter.",
-      "auth/network-request-failed": "Koneksi internet bermasalah. Coba lagi.",
-      "auth/operation-not-allowed": "Pendaftaran email/password belum diaktifkan di Firebase Authentication.",
-      "auth/too-many-requests": "Terlalu banyak percobaan. Coba lagi beberapa saat."
-    };
-
-    if (firebaseUser && error?.code !== "auth/email-already-in-use") {
-      showError("Akun Firebase sudah dibuat, tetapi profil belum tersimpan. Periksa Firestore Rules untuk users/{uid}; jangan daftar ulang dengan email ini.");
-    } else {
-      showError(messages[error?.code] || "Pendaftaran gagal. Periksa koneksi dan pengaturan Firebase, lalu coba lagi.");
-    }
-  } finally {
-    if (submitButton && document.body.contains(submitButton)) {
-      submitButton.disabled = false;
-      submitButton.textContent = originalButtonText;
-    }
+    console.error("Firebase registration failed", error);
+    const message = error?.code === "auth/email-already-in-use"
+      ? "Email sudah terdaftar. Silakan masuk lewat halaman login."
+      : error?.code === "auth/weak-password"
+        ? "Password terlalu lemah. Gunakan minimal 6 karakter."
+        : error?.code === "auth/invalid-email"
+          ? "Format email belum benar."
+          : "Pendaftaran Firebase gagal. Periksa koneksi, Firebase Authentication, dan Firestore Rules.";
+    showError(message);
+    if (submitButton) { submitButton.disabled = false; submitButton.textContent = submitButton.dataset.originalText || "Daftar"; }
+    return;
   }
+
+  // Kompatibilitas dengan bagian project lama.
+  localStorage.setItem("fjis_user_name", name);
+  localStorage.setItem("fjis_user_email", email);
+  localStorage.setItem("fjis_user_avatar", JSON.stringify(account.avatar));
+  localStorage.setItem("fjis_user_avatar_svg", selectedAvatar.svg);
+  localStorage.setItem("fjis_progress", "0");
+  localStorage.setItem("fjis_registered", "1");
+
+  // Firebase Auth sudah membuat sesi. Simpan profil ringkas untuk kompatibilitas
+  // komponen dashboard lama; kata sandi tidak disimpan di browser.
+  localStorage.setItem("fjis_current_user", JSON.stringify({id:user.uid,name,email,level:account.level,avatar:account.avatar,avatarSvg:account.avatarSvg,createdAt:account.createdAt}));
+  localStorage.removeItem("fjis_logged_in");
+  localStorage.removeItem("fjis_session");
+
+  // Notifikasi pendaftaran ke Gmail admin.
+  // Password TIDAK pernah dikirim.
+  try {
+    await fetch(FJIS_REGISTRATION_ENDPOINT, {
+      method: "POST",
+      mode: "no-cors",
+      headers: {
+        "Content-Type": "text/plain;charset=utf-8"
+      },
+      body: JSON.stringify({
+        name: account.name,
+        email: account.email,
+        level: account.level,
+        avatar: account.avatar.name,
+        createdAt: account.createdAt
+      })
+    });
+  } catch (notificationError) {
+    // Registrasi lokal tetap berhasil walaupun notifikasi Gmail gagal.
+    console.warn("Notifikasi Gmail gagal:", notificationError);
+  }
+
+  const params = new URLSearchParams(window.location.search);
+  const redirect = params.get("redirect");
+  const loginUrl = redirect
+    ? "./login.html?registered=1&redirect=" + encodeURIComponent(redirect)
+    : "./login.html?registered=1";
+  window.location.href = loginUrl;
 });
 </script>
 </body>
