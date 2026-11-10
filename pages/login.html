@@ -488,7 +488,7 @@ import {
   browserLocalPersistence,
   browserSessionPersistence
 } from "https://www.gstatic.com/firebasejs/12.4.0/firebase-auth.js";
-import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/12.4.0/firebase-firestore.js";
+import { getFirestore, doc, getDoc, setDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/12.4.0/firebase-firestore.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyDH4Gdhb1ICZ-vne842Gn5Xp-m0ZHOMkgw",
@@ -588,6 +588,21 @@ loginForm?.addEventListener("submit", async event => {
     const accountName = String(
       account.name || name || (user.email || email).split("@")[0]
     ).trim() || "Student";
+    const directoryRef = doc(firebaseDb, "userDirectory", user.uid);
+    const directorySnap = await getDoc(directoryRef);
+    const oldDirectory = directorySnap.exists() ? directorySnap.data() : {};
+    const username = String(oldDirectory.username || account.username || (user.email || email).split("@")[0] || user.uid.slice(0, 8))
+      .replace(/^@/, "").replace(/[^a-zA-Z0-9._-]/g, "").trim().slice(0, 40) || user.uid.slice(0, 8);
+    await setDoc(directoryRef, {
+      uid: user.uid,
+      username,
+      usernameLower: oldDirectory.usernameLower || username.toLowerCase(),
+      name: accountName,
+      nameLower: accountName.toLowerCase(),
+      avatarUrl: "",
+      online: true,
+      updatedAt: serverTimestamp()
+    }, { merge: true });
 
     const currentUser = {
       id: user.uid,
