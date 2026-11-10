@@ -21,17 +21,29 @@
 footer{border-top:1px solid #e5e2da;background:#fff;padding:25px;text-align:center;color:#888;font-size:12px}
 @media(max-width:850px){.subtest-grid,.grid,.result-top,.choice-grid,.result-line{grid-template-columns:1fr 1fr}}@media(max-width:560px){.topbar{padding:14px 5%}.hero{padding:45px 5% 30px}.container{width:90%}.subtest-grid,.grid,.result-top,.choice-grid,.result-line{grid-template-columns:1fr}h1{font-size:34px}}
 .snbt-side{position:fixed;z-index:80;inset:0 auto 0 0;width:244px;overflow:auto;padding:18px 12px;background:#fff;border-right:1px solid #e5e2da}body{padding-left:244px}.snbt-side-brand{padding:8px 10px 16px;border-bottom:1px solid #eee9e0;margin-bottom:12px}.snbt-side-brand b,.snbt-side-brand small{display:block}.snbt-side-brand small{margin-top:4px;color:#777;font-size:11px}.snbt-nav-link,.snbt-sub-link{display:block;width:100%;padding:10px 11px;border:0;border-radius:9px;background:transparent;text-align:left;text-decoration:none;color:#413c34;font:inherit;font-size:13px;cursor:pointer}.snbt-nav-link:hover,.snbt-sub-link:hover,.snbt-nav-link.active,.snbt-sub-link.active{background:#f1efe8;color:#315c4b}.snbt-side-label{margin:16px 10px 6px;color:#888;font-size:10px;font-weight:800;letter-spacing:.1em}.snbt-group{margin:3px 0}.snbt-group>summary{padding:10px;border-radius:9px;color:#403b34;font-size:12px;font-weight:750;cursor:pointer;list-style:none}.snbt-group>summary::-webkit-details-marker{display:none}.snbt-group>summary::after{content:'＋';float:right;color:#8d877c}.snbt-group[open]>summary::after{content:'−'}.snbt-subnav{display:grid;gap:2px;margin-left:8px;padding-left:7px;border-left:1px solid #e8e4dc}.snbt-sub-link{padding:8px;font-size:11px}.snbt-learning{display:none;width:min(1180px,92%);margin:24px auto 60px}.snbt-learning.active{display:block}.snbt-learning-head,.snbt-topic-card,.snbt-video-card,.snbt-quiz-card{padding:20px;border:1px solid #e2dfd7;border-radius:15px;background:#fff;margin:12px 0}.snbt-learning-head p,.snbt-topic-card p,.snbt-video-card p,.snbt-quiz-card p{line-height:1.7;color:#5f5e59}.snbt-topic-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.snbt-topic-card h3{margin:0 0 8px}.snbt-topic-card ul,.snbt-steps{padding-left:20px;color:#54524d;font-size:13px;line-height:1.75}.snbt-example{padding:14px;border-radius:11px;background:#f7f6f1}.snbt-example strong{display:block;margin-bottom:5px}.snbt-example button,.snbt-quiz-options button{display:block;width:100%;margin:6px 0;padding:10px;border:1px solid #ddd8ce;border-radius:9px;background:#fff;text-align:left;cursor:pointer}.snbt-example button:hover,.snbt-quiz-options button:hover{border-color:#315c4b}.snbt-answer{display:none;margin-top:9px;padding:10px;border-radius:9px;background:#eaf2ec;color:#284736;font-size:12px;line-height:1.6}.snbt-answer.show{display:block}.snbt-quiz-options button.correct{border-color:#2e7d54;background:#edf7f0}.snbt-quiz-options button.wrong{border-color:#bd5b4b;background:#fff0ee}.snbt-status{font-size:12px;color:#777}.snbt-video-form{display:grid;grid-template-columns:1fr 1fr 1.4fr auto;gap:8px;margin-top:12px}.snbt-video-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}.snbt-video-item{padding:12px;border:1px solid #e5e2da;border-radius:12px;background:#fff}.snbt-video-item iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:8px}.snbt-callout{padding:12px;border:1px solid #ead7a8;border-radius:10px;background:#fff8e7;color:#6f581c;font-size:12px;line-height:1.6}.snbt-source{margin-top:18px;padding:13px;border-top:1px solid #eee9e0;color:#777;font-size:11px;line-height:1.6}.snbt-source a{color:#315c4b}.snbt-hide{display:none!important}
-body.snbt-in-learning .hero,body.snbt-in-learning>main:not(#snbtLearningView),body.snbt-in-learning>footer{display:none}
+body.snbt-home-view .hero,body.snbt-home-view>main:not(#snbtHomeView),body.snbt-home-view>footer{display:none}
+#snbtHomeView{display:none;width:min(1120px,92%);margin:28px auto 64px}
+body.snbt-home-view #snbtHomeView{display:block}
+.snbt-home-intro,.snbt-home-card{padding:22px;border:1px solid #e2dfd7;border-radius:16px;background:#fff}
+.snbt-home-intro{background:linear-gradient(135deg,#fff,#eef4ef)}
+.snbt-home-intro p{max-width:720px;color:#666}
+.snbt-home-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:16px}
+.snbt-home-card{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.snbt-home-card p{margin:0 0 8px;color:#666}
+.snbt-home-subtests{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:100%}
+.snbt-home-subtests button{padding:10px;border:1px solid #e5e2da;border-radius:9px;background:#fafaf8;color:#333;text-align:left;cursor:pointer}
+.snbt-home-subtests button:hover{border-color:#315c4b;color:#315c4b}
+@media(max-width:760px){.snbt-home-grid,.snbt-home-subtests{grid-template-columns:1fr}}
 @media(max-width:760px){body{padding-left:0;padding-top:56px}.snbt-side{inset:0 0 auto;width:100%;height:56px;display:flex;align-items:center;gap:6px;padding:5px 8px;overflow:visible;border-right:0;border-bottom:1px solid #e5e2da}.snbt-side-brand{flex:none;padding:5px 8px;border:0;margin:0}.snbt-side-brand small{display:none}.snbt-side-label{display:none}.snbt-side>nav{display:flex;align-items:center;gap:4px;overflow-x:auto}.snbt-group{position:relative;flex:none}.snbt-group>summary{white-space:nowrap;padding:9px}.snbt-subnav{position:absolute;z-index:90;top:100%;left:0;width:210px;max-height:70vh;overflow:auto;padding:8px;background:#fff;border:1px solid #e5e2da;border-radius:12px;box-shadow:0 10px 30px #0002}.snbt-learning{width:92%;margin:18px auto 40px}.snbt-topic-grid{grid-template-columns:1fr}.snbt-video-form{grid-template-columns:1fr}.topbar{position:sticky;top:56px;z-index:5}.snbt-learning-head,.snbt-topic-card,.snbt-video-card,.snbt-quiz-card{padding:15px}}
 </style>
 </head>
-<body>
+<body class="snbt-home-view">
 
 <style id="fjis-snbt-access-style">
 #fjisSnbtGate{
   position:fixed;inset:0;z-index:99999;
   background:#f7f6f2;
-  display:flex;align-items:center;justify-content:center;
+  display:none;align-items:center;justify-content:center;
   padding:24px;
 }
 .fjis-gate-card{
@@ -109,8 +121,6 @@ body.fjis-snbt-locked{overflow:hidden}
   const ACCESS_CODE = "FJIS-SNBT-2026";
   const ACCESS_KEY = "fjis_snbt_rasionalisasi_authorized_v1";
 
-  document.body.classList.add("fjis-snbt-locked");
-
   const gate = document.getElementById("fjisSnbtGate");
   const input = document.getElementById("fjisSnbtAccessCode");
   const button = document.getElementById("fjisSnbtAccessButton");
@@ -123,6 +133,7 @@ body.fjis-snbt-locked{overflow:hidden}
   function unlock(){
     gate.style.display = "none";
     document.body.classList.remove("fjis-snbt-locked");
+    document.dispatchEvent(new CustomEvent("fjis:snbt-rationalization-unlocked"));
   }
 
   let authorized = false;
@@ -132,14 +143,20 @@ body.fjis-snbt-locked{overflow:hidden}
     authorized = false;
   }
 
-  if (authorized) {
-    unlock();
-    return;
+  function openGate(){
+    gate.style.display = "flex";
+    document.body.classList.add("fjis-snbt-locked");
+    setTimeout(function(){ input.focus(); }, 50);
   }
 
-  setTimeout(function(){
-    input.focus();
-  }, 50);
+  document.addEventListener("click", function(event){
+    const trigger = event.target.closest('[data-snbt-view="rationalization"]');
+    if (!trigger || authorized) return;
+    event.preventDefault();
+    event.stopPropagation();
+    event.stopImmediatePropagation();
+    openGate();
+  }, true);
 
   function checkCode(){
     const value = normalize(input.value);
@@ -150,6 +167,7 @@ body.fjis-snbt-locked{overflow:hidden}
       } catch(e) {}
 
       error.style.display = "none";
+      authorized = true;
       unlock();
     } else {
       error.style.display = "block";
@@ -194,6 +212,18 @@ body.fjis-snbt-locked{overflow:hidden}
 </header>
 
 <main class="snbt-learning" id="snbtLearningView" aria-live="polite"></main>
+
+<main class="snbt-home" id="snbtHomeView">
+  <section class="snbt-home-intro"><span class="eyebrow">FJIS ACADEMY · SNBT</span><h1>Belajar dan siapkan pilihanmu</h1><p>Pilih fitur yang mau dibuka. Halaman ini jadi titik awal; materi, latihan, dan rasionalisasi baru tampil setelah kamu memilih menunya.</p></section>
+  <div class="snbt-home-grid">
+    <section class="snbt-home-card"><span class="eyebrow">BELAJAR</span><h2>Materi 7 subtes</h2><p>Pilih subtes untuk membuka ikhtisar materi, topik, contoh soal, pembahasan, latihan, dan media belajar.</p><div class="snbt-home-subtests">
+      <button type="button" data-snbt-subtest="pu">Penalaran Umum</button><button type="button" data-snbt-subtest="ppu">Pengetahuan & Pemahaman Umum</button><button type="button" data-snbt-subtest="pbm">Pemahaman Bacaan & Menulis</button><button type="button" data-snbt-subtest="pk">Pengetahuan Kuantitatif</button><button type="button" data-snbt-subtest="lbi">Literasi Bahasa Indonesia</button><button type="button" data-snbt-subtest="lbe">Literasi Bahasa Inggris</button><button type="button" data-snbt-subtest="pm">Penalaran Matematika</button>
+    </div></section>
+    <section class="snbt-home-card"><span class="eyebrow">LATIHAN</span><h2>Latihan 7 subtes</h2><p>Kerjakan latihan ringkas dari seluruh subtes dan lihat pembahasannya.</p><button class="btn secondary" type="button" data-snbt-view="practice">Buka latihan</button></section>
+    <section class="snbt-home-card"><span class="eyebrow">ANALISIS PILIHAN</span><h2>Rasionalisasi SNBT</h2><p>Masukkan skor tryout dan pilihan prodi untuk melihat analisis berdasarkan data yang tersedia.</p><button class="btn primary" type="button" data-snbt-view="rationalization">Buka rasionalisasi</button></section>
+  </div>
+</main>
+
 
 <section class="hero">
 <span class="eyebrow">SMA Kelas 12 · SNBT · FJIS v4</span>
@@ -630,14 +660,16 @@ const esc=value=>String(value??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt
 const view=document.getElementById("snbtLearningView"),authStatus={user:null},activeListeners={videos:null};let activeSubtest="pu",practiceScore=0,practiceDone=new Set();
 function quizMarkup(key,quiz){return `<div class="snbt-example"><strong>Contoh soal</strong><p>${esc(quiz.q)}</p><div class="snbt-quiz-options">${quiz.choices.map((choice,i)=>`<button type="button" data-quiz-key="${key}" data-choice="${i}" data-correct="${quiz.answer}">${String.fromCharCode(65+i)}. ${esc(choice)}</button>`).join("")}</div><div class="snbt-answer" data-explanation="${key}"><b>Pembahasan:</b> ${esc(quiz.explain)}</div></div>`}
 function videoPanel(key){return `<section class="snbt-video-card"><h2>Video dan media pembahasan</h2><p>Masukkan tautan video YouTube atau foto publik. Di paket Spark, HTML tidak mengunggah berkas langsung ke Firebase Storage; tautan yang disetujui akan tampil untuk pengguna yang login.</p><div class="snbt-callout">Kode akses khusus subtes diberikan hanya kepada pengunggah tepercaya. Masuk dengan akun FJIS untuk memasukkan kode.</div><div class="snbt-video-access"><label>Kode akses ${esc(subtests[key].name)}<input type="password" autocomplete="off" data-access-code="${key}" placeholder="Kode khusus subtes ini"></label><button class="btn secondary" type="button" data-unlock-subtest="${key}">Verifikasi kode</button><p class="snbt-status" data-access-status="${key}">${authStatus.user?"Masukkan kode untuk mengunggah tautan.":"Silakan login dulu agar bisa mengirim materi."}</p></div><div class="snbt-video-form snbt-hide" data-video-form="${key}"><input type="text" maxlength="120" placeholder="Judul video/foto" data-media-title="${key}"><select data-media-type="${key}"><option value="video">Video YouTube</option><option value="image">Foto pembahasan</option></select><input type="url" maxlength="500" placeholder="Tautan publik HTTPS" data-media-url="${key}"><textarea maxlength="500" placeholder="Deskripsi singkat" data-media-description="${key}"></textarea><button class="btn primary" type="button" data-publish-media="${key}">Bagikan</button></div><div class="snbt-video-list" data-video-list="${key}"><p class="snbt-status">Memuat materi komunitas…</p></div></section>`}
-function renderOverview(key){const item=subtests[key];activeSubtest=key;document.body.classList.add("snbt-in-learning");view.classList.add("active");view.innerHTML=`<header class="snbt-learning-head"><span class="eyebrow">${esc(item.group)} · SNBT</span><h1>${esc(item.name)}</h1><p>${esc(item.official)}</p><p><b>Format resmi SNPMB 2026:</b> ${esc(item.duration)}. Waktu ini mengikuti kerangka resmi, bukan target wajib untuk setiap sesi latihan.</p></header><section class="snbt-topic-grid">${item.topics.map(topic=>`<article class="snbt-topic-card"><h3>${esc(topic.title)}</h3><p>${esc(topic.body)}</p><ul>${topic.points.map(point=>`<li>${esc(point)}</li>`).join("")}</ul>${quizMarkup(key+":"+topic.id,topic)}</article>`).join("")}</section>${quizMarkup("practice:"+key,item.topics[0])}${videoPanel(key)}<div class="snbt-source">Dasar cakupan: <a href="https://snpmb.id/fr/" target="_blank" rel="noopener noreferrer">Kerangka Acuan UTBK-SNBT resmi SNPMB</a>. Semua contoh soal FJIS pada halaman ini dibuat sebagai latihan orisinal, bukan soal resmi atau bocoran.</div>`;markActive(key);loadVideos(key)}
-function renderTopic(key,topicId){const item=subtests[key],topic=item.topics.find(row=>row.id===topicId);if(!topic)return renderOverview(key);activeSubtest=key;document.body.classList.add("snbt-in-learning");view.classList.add("active");view.innerHTML=`<header class="snbt-learning-head"><button class="btn secondary" type="button" data-back-subtest="${key}">← Ikhtisar ${esc(item.name)}</button><span class="eyebrow">${esc(item.group)} · ${esc(item.name)}</span><h1>${esc(topic.title)}</h1><p>${esc(topic.body)}</p></header><article class="snbt-topic-card"><h2>Strategi yang perlu diingat</h2><ul>${topic.points.map(point=>`<li>${esc(point)}</li>`).join("")}</ul>${quizMarkup(key+":"+topic.id,topic)}</article>${videoPanel(key)}<div class="snbt-source">Rujukan kerangka resmi: <a href="https://snpmb.id/fr/" target="_blank" rel="noopener noreferrer">SNPMB · Framework UTBK</a>. Contoh soal dibuat orisinal untuk belajar.</div>`;markActive(key+":"+topicId);loadVideos(key)}
-function renderPractice(){document.body.classList.add("snbt-in-learning");view.classList.add("active");practiceScore=0;practiceDone.clear();view.innerHTML=`<header class="snbt-learning-head"><span class="eyebrow">LATIHAN TERARAH</span><h1>Latihan 7 subtes</h1><p>Pilih jawaban tiap soal untuk melihat pembahasan. Skor ini hanya latihan lokal dan tidak sama dengan skor UTBK resmi.</p><p id="practiceProgress">Terjawab: 0 dari 7 · Benar: 0</p></header>${Object.entries(subtests).map(([key,item])=>`<article class="snbt-quiz-card"><h2>${esc(item.name)}</h2>${quizMarkup("practice:"+key,item.topics[0])}</article>`).join("")}<div class="snbt-source"><a href="https://snpmb.id/fr/" target="_blank" rel="noopener noreferrer">Kerangka Acuan UTBK-SNBT resmi SNPMB</a>. Soal latihan ini dibuat FJIS, bukan soal resmi.</div>`;markActive("practice")}
+function renderOverview(key){const item=subtests[key];activeSubtest=key;document.body.classList.remove("snbt-home-view");document.body.classList.add("snbt-in-learning");view.classList.add("active");view.innerHTML=`<header class="snbt-learning-head"><span class="eyebrow">${esc(item.group)} · SNBT</span><h1>${esc(item.name)}</h1><p>${esc(item.official)}</p><p><b>Format resmi SNPMB 2026:</b> ${esc(item.duration)}. Waktu ini mengikuti kerangka resmi, bukan target wajib untuk setiap sesi latihan.</p></header><section class="snbt-topic-grid">${item.topics.map(topic=>`<article class="snbt-topic-card"><h3>${esc(topic.title)}</h3><p>${esc(topic.body)}</p><ul>${topic.points.map(point=>`<li>${esc(point)}</li>`).join("")}</ul>${quizMarkup(key+":"+topic.id,topic)}</article>`).join("")}</section>${quizMarkup("practice:"+key,item.topics[0])}${videoPanel(key)}<div class="snbt-source">Dasar cakupan: <a href="https://snpmb.id/fr/" target="_blank" rel="noopener noreferrer">Kerangka Acuan UTBK-SNBT resmi SNPMB</a>. Semua contoh soal FJIS pada halaman ini dibuat sebagai latihan orisinal, bukan soal resmi atau bocoran.</div>`;markActive(key);loadVideos(key)}
+function renderTopic(key,topicId){const item=subtests[key],topic=item.topics.find(row=>row.id===topicId);if(!topic)return renderOverview(key);activeSubtest=key;document.body.classList.remove("snbt-home-view");document.body.classList.add("snbt-in-learning");view.classList.add("active");view.innerHTML=`<header class="snbt-learning-head"><button class="btn secondary" type="button" data-back-subtest="${key}">← Ikhtisar ${esc(item.name)}</button><span class="eyebrow">${esc(item.group)} · ${esc(item.name)}</span><h1>${esc(topic.title)}</h1><p>${esc(topic.body)}</p></header><article class="snbt-topic-card"><h2>Strategi yang perlu diingat</h2><ul>${topic.points.map(point=>`<li>${esc(point)}</li>`).join("")}</ul>${quizMarkup(key+":"+topic.id,topic)}</article>${videoPanel(key)}<div class="snbt-source">Rujukan kerangka resmi: <a href="https://snpmb.id/fr/" target="_blank" rel="noopener noreferrer">SNPMB · Framework UTBK</a>. Contoh soal dibuat orisinal untuk belajar.</div>`;markActive(key+":"+topicId);loadVideos(key)}
+function renderPractice(){document.body.classList.remove("snbt-home-view");document.body.classList.add("snbt-in-learning");view.classList.add("active");practiceScore=0;practiceDone.clear();view.innerHTML=`<header class="snbt-learning-head"><span class="eyebrow">LATIHAN TERARAH</span><h1>Latihan 7 subtes</h1><p>Pilih jawaban tiap soal untuk melihat pembahasan. Skor ini hanya latihan lokal dan tidak sama dengan skor UTBK resmi.</p><p id="practiceProgress">Terjawab: 0 dari 7 · Benar: 0</p></header>${Object.entries(subtests).map(([key,item])=>`<article class="snbt-quiz-card"><h2>${esc(item.name)}</h2>${quizMarkup("practice:"+key,item.topics[0])}</article>`).join("")}<div class="snbt-source"><a href="https://snpmb.id/fr/" target="_blank" rel="noopener noreferrer">Kerangka Acuan UTBK-SNBT resmi SNPMB</a>. Soal latihan ini dibuat FJIS, bukan soal resmi.</div>`;markActive("practice")}
 function markActive(id){document.querySelectorAll("[data-snbt-subtest],[data-snbt-topic],[data-snbt-view]").forEach(button=>button.classList.toggle("active",button.dataset.snbtSubtest===id||button.dataset.snbtTopic===id||button.dataset.snbtView===id))}
-function showExisting(mode){document.body.classList.remove("snbt-in-learning");view.classList.remove("active");document.querySelectorAll("[data-snbt-view]").forEach(button=>button.classList.toggle("active",button.dataset.snbtView===mode));if(mode==="rationalization")document.querySelector(".hero")?.scrollIntoView({behavior:"smooth",block:"start"});else window.scrollTo({top:0,behavior:"smooth"})}
+function showExisting(mode){document.body.classList.remove("snbt-in-learning");view.classList.remove("active");document.body.classList.toggle("snbt-home-view",mode==="overview");document.querySelectorAll("[data-snbt-view]").forEach(button=>button.classList.toggle("active",button.dataset.snbtView===mode));if(mode==="rationalization")document.querySelector(".hero")?.scrollIntoView({behavior:"smooth",block:"start"});else window.scrollTo({top:0,behavior:"smooth"})}
 document.querySelectorAll("[data-snbt-subtest]").forEach(button=>button.addEventListener("click",()=>renderOverview(button.dataset.snbtSubtest)));
 document.querySelectorAll("[data-snbt-topic]").forEach(button=>button.addEventListener("click",()=>{const [key,topic]=button.dataset.snbtTopic.split(":");renderTopic(key,topic)}));
 document.querySelectorAll("[data-snbt-view]").forEach(button=>button.addEventListener("click",()=>{const mode=button.dataset.snbtView;if(mode==="practice")renderPractice();else showExisting(mode)}));
+document.addEventListener("fjis:snbt-rationalization-unlocked",()=>showExisting("rationalization"));
+document.querySelectorAll("[data-snbt-view=overview]").forEach(button=>button.classList.add("active"));
 view.addEventListener("click",event=>{
  const back=event.target.closest("[data-back-subtest]");if(back)return renderOverview(back.dataset.backSubtest);
  const option=event.target.closest("[data-quiz-key][data-choice]");if(option){const quizKey=option.dataset.quizKey,choice=Number(option.dataset.choice),answer=Number(option.dataset.correct),container=option.closest(".snbt-example"),buttons=container.querySelectorAll("[data-choice]");buttons.forEach(button=>{button.disabled=true;if(Number(button.dataset.choice)===answer)button.classList.add("correct")});if(choice!==answer)option.classList.add("wrong");container.querySelector(`[data-explanation="${CSS.escape(quizKey)}"]`)?.classList.add("show");if(quizKey.startsWith("practice:")){const key=quizKey.slice(9);if(!practiceDone.has(key)){practiceDone.add(key);if(choice===answer)practiceScore++;const progress=document.getElementById("practiceProgress");if(progress)progress.textContent=`Terjawab: ${practiceDone.size} dari 7 · Benar: ${practiceScore}`}}return}
