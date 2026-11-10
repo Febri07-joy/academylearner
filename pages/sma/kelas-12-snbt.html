@@ -40,6 +40,25 @@ body.snbt-home-view #snbtHomeView{display:block}
 
 /* Subtes SNBT: materi, video, dan progress */
 .snbt-topic-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px;margin:18px 0}.snbt-material-topic{text-align:left;display:flex;flex-direction:column;gap:10px;min-height:190px}.snbt-material-topic b{font-size:1.08rem}.snbt-topic-open{color:#315c4b;font-weight:700;margin-top:auto}.snbt-mini-progress{height:10px;border-radius:99px;background:#e9edf0;overflow:hidden;margin:12px 0}.snbt-mini-progress i{display:block;height:100%;background:#315c4b;border-radius:inherit}.snbt-progress-overview{display:grid;grid-template-columns:150px 1fr;align-items:center;gap:24px}.snbt-progress-ring{width:140px;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#315c4b var(--progress),#e8edf0 0);position:relative}.snbt-progress-ring:before{content:'';position:absolute;inset:12px;background:#fff;border-radius:50%}.snbt-progress-ring span{z-index:1;text-align:center;display:grid}.snbt-progress-ring b{font-size:1.7rem}.snbt-progress-ring small{font-size:.75rem;color:#69717a}.snbt-daily-chart{display:flex;align-items:end;gap:10px;min-height:190px;padding:16px 8px 0;border-bottom:1px solid #d9dfe4}.snbt-daily-bar{flex:1;height:160px;display:flex;flex-direction:column;align-items:center;justify-content:end;gap:5px;position:relative}.snbt-daily-bar i{display:block;width:min(42px,70%);min-height:2px;border-radius:8px 8px 0 0;background:#315c4b}.snbt-daily-bar small{font-size:.68rem;color:#69717a}.snbt-daily-bar b{font-size:.7rem}.snbt-mastery-card{margin:18px 0;background:#f3f7f4;border:1px solid #d6e3d9;border-radius:14px;padding:18px}.snbt-mastery-check{display:flex;align-items:flex-start;gap:12px;cursor:pointer;font-weight:700}.snbt-mastery-check input{width:auto;min-width:18px;margin-top:3px;accent-color:#315c4b}.snbt-steps{padding-left:24px;line-height:1.7}.snbt-topic-card{margin:18px 0}@media(max-width:600px){.snbt-progress-overview{grid-template-columns:1fr}.snbt-progress-ring{margin:auto}.snbt-daily-chart{gap:5px}.snbt-daily-bar b{font-size:.62rem}}
+
+/* Gaya form dan panel analisis v8 */
+
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#f7f6f1;color:#202020}
+.topbar{display:flex;justify-content:space-between;align-items:center;padding:16px 7%;background:#fff;border-bottom:1px solid #e5e2da;position:sticky;top:0;z-index:5}
+.brand{display:flex;gap:10px;align-items:center;text-decoration:none;color:#222}.brand-icon{font-size:25px}.brand-name{display:block;font-weight:700;font-size:14px}.brand-motto{display:block;color:#777;font-size:11px;margin-top:2px}
+.back-btn{text-decoration:none;color:#444;border:1px solid #ddd8ce;border-radius:10px;padding:8px 12px;font-size:12px;background:#fff}
+.hero{padding:58px 7% 38px;background:linear-gradient(180deg,#fff 0%,#f7f6f1 100%)}.eyebrow{font-size:12px;font-weight:700;color:#315c4b}h1{font-size:42px;margin:8px 0 10px}.hero p{max-width:780px;color:#666;line-height:1.7;font-size:14px}
+.container{width:min(1180px,86%);margin:0 auto 60px}.section{background:#fff;border:1px solid #e2dfd7;border-radius:16px;padding:24px;margin-top:18px}h2{font-size:19px;margin:0 0 7px}h3{font-size:15px;margin:0 0 7px}p{line-height:1.65;font-size:13px}.muted{color:#707070}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.subtest-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:16px}.field,.subtest{display:flex;flex-direction:column;gap:7px}label{font-size:12px;font-weight:700}input,select{width:100%;padding:11px 12px;border:1px solid #d9d5cc;border-radius:10px;background:#fff;font-size:13px;outline:none}input:focus,select:focus{border-color:#315c4b}.hint{font-size:10px;color:#888}
+.note{margin-top:15px;padding:13px 14px;border-radius:11px;background:#f7f6f1;border:1px solid #e5e2da;color:#666;font-size:12px;line-height:1.6}
+.choice{border:1px solid #e2dfd7;border-radius:13px;padding:16px;margin-top:12px;background:#fff}.choice-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.choice-no{font-weight:700;color:#315c4b;font-size:12px}.choice-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+.btn{border:0;border-radius:10px;padding:12px 16px;font-weight:700;cursor:pointer;font-size:13px}.primary{background:#315c4b;color:#fff}.secondary{background:#eeeae1;color:#333}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.error{color:#a33;font-size:12px;margin-top:10px}.result{display:none}.result-top{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.metric{padding:15px;border:1px solid #e2dfd7;border-radius:12px;background:#fafaf8}.metric span{display:block;font-size:10px;color:#777}.metric strong{display:block;font-size:22px;margin-top:4px}
+.result-choice{padding:18px;border:1px solid #e2dfd7;border-radius:13px;margin-top:12px}.result-line{display:grid;grid-template-columns:1.4fr .8fr .8fr .8fr;gap:12px;align-items:center}.pill{display:inline-block;padding:5px 8px;border-radius:99px;background:#eeeae1;font-size:10px;font-weight:700}.meter{height:8px;border-radius:99px;background:#e8e5de;overflow:hidden;margin-top:7px}.meter i{display:block;height:100%;background:#555}
+.small{font-size:11px;color:#777;line-height:1.6}.warning{background:#fff7e8;border-color:#ecd9ae;color:#74591d}
+footer{border-top:1px solid #e5e2da;background:#fff;padding:25px;text-align:center;color:#888;font-size:12px}
+@media(max-width:850px){.subtest-grid,.grid,.result-top,.choice-grid,.result-line{grid-template-columns:1fr 1fr}}@media(max-width:560px){.topbar{padding:14px 5%}.hero{padding:45px 5% 30px}.container{width:90%}.subtest-grid,.grid,.result-top,.choice-grid,.result-line{grid-template-columns:1fr}h1{font-size:34px}}
+
 </style>
 </head>
 <body class="snbt-home-view">
@@ -231,7 +250,7 @@ body.fjis-snbt-locked{overflow:hidden}
 
 
 <section class="hero">
-<span class="eyebrow">SMA Kelas 12 · SNBT · FJIS v4</span>
+<span class="eyebrow">SMA Kelas 12 · SNBT · FJIS v8</span>
 <h1>Rasionalisasi SNBT</h1>
 <p>
 Versi ini memisahkan kemampuan UTBK, tekanan kompetisi prodi, konteks universitas, dan kualitas data.
@@ -761,7 +780,94 @@ const masteryHistory=loadMasteryHistory();
 function localDay(date){return date.getFullYear()+'-'+String(date.getMonth()+1).padStart(2,'0')+'-'+String(date.getDate()).padStart(2,'0')}
 function masteredTopics(key,day){return (masteryHistory[key]&&masteryHistory[key][day])||[]}
 function masteryPercent(key,day){const total=subtests[key].topics.length;return total?Math.round(masteredTopics(key,day).length/total*100):0}
-function saveMastery(key,topicId,checked){const day=localDay(new Date());masteryHistory[key]=masteryHistory[key]||{};const list=new Set(masteredTopics(key,day));if(checked)list.add(topicId);else list.delete(topicId);masteryHistory[key][day]=Array.from(list);try{localStorage.setItem('fjs-snbt-mastery-v1',JSON.stringify(masteryHistory))}catch(e){}}
+function saveMastery(key,topicId,checked){const day=localDay(new Date());masteryHistory[key]=masteryHistory[key]||{};const list=new 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Set(masteredTopics(key,day));if(checked)list.add(topicId);else list.delete(topicId);masteryHistory[key][day]=Array.from(list);try{localStorage.setItem('fjs-snbt-mastery-v1',JSON.stringify(masteryHistory))}catch(e){}}
 function masteryPanel(key,topic){const day=localDay(new Date()),done=masteredTopics(key,day).includes(topic.id),pct=masteryPercent(key,day);return '<section class="snbt-mastery-card"><label class="snbt-mastery-check"><input type="checkbox" data-mastered-topic="'+key+':'+topic.id+'" '+(done?'checked':'')+'><span><b>Saya sudah memahami materi ini</b><small>Centang setelah kamu yakin bisa menjelaskan konsep dan mengerjakan contoh soalnya.</small></span></label><div class="snbt-mini-progress"><i style="width:'+pct+'%"></i></div><small>Progress materi hari ini: '+pct+'% ('+masteredTopics(key,day).length+'/'+subtests[key].topics.length+' topik)</small></section>'}
 function renderOverview(key){activeSubtest=key;document.body.classList.remove('snbt-home-view');document.body.classList.add('snbt-in-learning');view.classList.add('active');const item=subtests[key];view.innerHTML='<header class="snbt-learning-head"><span class="eyebrow">'+esc(item.group)+' · SNBT</span><h1>'+esc(item.name)+'</h1><p>'+esc(item.official)+'</p><p><b>Format SNPMB 2026:</b> '+esc(item.duration)+'</p></header><section class="snbt-choice-grid"><button class="snbt-choice-card" data-subtest-action="'+key+':materials"><b>📘 Materi</b><span>Pilih topik untuk belajar penjelasan, strategi, dan contoh soal.</span></button><button class="snbt-choice-card" data-subtest-action="'+key+':videos"><b>▶ Video pembahasan</b><span>Tonton materi yang dibagikan atau unggah video/foto jika punya akses.</span></button><button class="snbt-choice-card" data-subtest-action="'+key+':progress"><b>◔ Progress saya</b><span>Lihat checklist pemahaman, hasil latihan, grafik harian, dan fokus belajar.</span></button></section><div class="snbt-source">Cakupan mengacu pada <a href="https://snpmb.id/fr/" target="_blank" rel="noopener noreferrer">kerangka resmi SNPMB</a>. Soal latihan FJIS ditulis khusus, bukan soal resmi.</div>';markActive(key)}
 function renderMaterials(key){activeSubtest=key;const item=subtests[key],day=localDay(new Date()),pct=masteryPercent(key,day);view.innerHTML=viewHead(key,'MATERI','Pilih materi '+item.name,'Pilih satu topik untuk membuka penjelasan terstruktur, contoh soal, checklist pemahaman, dan latihan.')+'<section class="snbt-topic-card"><h2>Progress materi hari ini</h2><p>'+masteredTopics(key,day).length+' dari '+item.topics.length+' topik ditandai sudah dipahami.</p><div class="snbt-mini-progress"><i style="width:'+pct+'%"></i></div><small>'+pct+'% selesai hari ini</small></section><section class="snbt-topic-grid">'+item.topics.map(function(topic){const done=masteredTopics(key,day).includes(topic.id);return '<button class="snbt-choice-card snbt-material-topic" data-material-topic="'+key+':'+topic.id+'"><span class="eyebrow">'+(done?'✓ DIPAHAMI HARI INI':'MATERI')+'</span><b>'+esc(topic.title)+'</b><span>'+esc(topic.body)+'</span><span class="snbt-topic-open">Buka penjelasan →</span></button>'}).join('')+'</section><section class="snbt-topic-card"><h2>Latihan soal subtes</h2><p>Kerjakan satu paket berisi 10 soal, lalu pelajari jawaban dan evaluasi topik yang masih perlu diperkuat.</p><button class="btn primary" type="button" data-subtest-action="'+key+':practice">Mulai 10 soal latihan</button></section><div class="snbt-source">Topik dan cakupan mengacu pada <a href="https://snpmb.id/fr/" target="_blank" rel="noopener noreferrer">Kerangka Acuan UTBK-SNBT</a>. Semua latihan ditulis khusus untuk belajar.</div>';view.classList.add('active');document.body.classList.remove('snbt-home-view');document.body.classList.add('snbt-in-learning');markActive(key+':materials')}
@@ -809,3 +915,44 @@ onAuthStateChanged(auth,function(user){authStatus.user=user||null;if(view.classL
 </script>
 </body>
 </html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
