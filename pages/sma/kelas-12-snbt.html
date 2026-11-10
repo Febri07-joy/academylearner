@@ -1,430 +1,656 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>SNBT — FJIS Academy</title>
-
-    <style>
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
-
-        body {
-            font-family: Arial, Helvetica, sans-serif;
-            background: #f7f6f2;
-            color: #202020;
-            line-height: 1.6;
-        }
-
-        a {
-            color: inherit;
-            text-decoration: none;
-        }
-
-        .topbar {
-            width: 100%;
-            padding: 18px 7%;
-            background: rgba(255, 255, 255, 0.88);
-            border-bottom: 1px solid #e8e6df;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            backdrop-filter: blur(12px);
-        }
-
-        .brand {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
-
-        .brand-icon {
-            width: 42px;
-            height: 42px;
-            border-radius: 10px;
-            background: #fff;
-            border: 1px solid #dedbd2;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 21px;
-        }
-
-        .brand-text {
-            display: flex;
-            flex-direction: column;
-        }
-
-        .brand-name {
-            font-size: 17px;
-            font-weight: 700;
-            letter-spacing: 0.2px;
-        }
-
-        .brand-motto {
-            font-size: 11px;
-            color: #777;
-        }
-
-        .back-btn {
-            padding: 9px 15px;
-            border: 1px solid #ddd9d0;
-            border-radius: 9px;
-            background: #fff;
-            font-size: 13px;
-            transition: 0.2s ease;
-        }
-
-        .back-btn:hover {
-            background: #f0eee8;
-        }
-
-        .hero {
-            max-width: 1100px;
-            margin: 0 auto;
-            padding: 70px 7% 35px;
-        }
-
-        .eyebrow {
-            display: inline-block;
-            padding: 6px 11px;
-            border-radius: 20px;
-            background: #eceae4;
-            color: #555;
-            font-size: 12px;
-            font-weight: 600;
-            margin-bottom: 17px;
-        }
-
-        .hero h1 {
-            font-size: clamp(32px, 5vw, 52px);
-            line-height: 1.1;
-            margin-bottom: 17px;
-            letter-spacing: -1.5px;
-        }
-
-        .hero p {
-            max-width: 720px;
-            color: #666;
-            font-size: 16px;
-        }
-
-        .container {
-            max-width: 1100px;
-            margin: 0 auto;
-            padding: 10px 7% 70px;
-        }
-
-        .section-title {
-            margin-bottom: 22px;
-        }
-
-        .section-title h2 {
-            font-size: 23px;
-            margin-bottom: 5px;
-        }
-
-        .section-title p {
-            color: #777;
-            font-size: 14px;
-        }
-
-        .cards {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 18px;
-        }
-
-        .card {
-            background: rgba(255, 255, 255, 0.82);
-            border: 1px solid #e2dfd7;
-            border-radius: 16px;
-            padding: 25px;
-            min-height: 205px;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            transition:
-                transform 0.2s ease,
-                box-shadow 0.2s ease,
-                border-color 0.2s ease;
-        }
-
-        .card:hover {
-            transform: translateY(-3px);
-            border-color: #cbc7bc;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
-        }
-
-        .card-icon {
-            width: 45px;
-            height: 45px;
-            border-radius: 11px;
-            background: #f0eee8;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 21px;
-            margin-bottom: 18px;
-        }
-
-        .card h3 {
-            font-size: 18px;
-            margin-bottom: 8px;
-        }
-
-        .card p {
-            color: #737373;
-            font-size: 13px;
-            line-height: 1.6;
-        }
-
-        .card-link {
-            margin-top: 20px;
-            font-size: 13px;
-            font-weight: 600;
-            color: #333;
-        }
-
-        .card-link span {
-            margin-left: 5px;
-            transition: 0.2s ease;
-        }
-
-        .card:hover .card-link span {
-            margin-left: 9px;
-        }
-
-        .info-box {
-            margin-top: 30px;
-            padding: 22px 24px;
-            background: #fff;
-            border: 1px solid #e2dfd7;
-            border-radius: 14px;
-        }
-
-        .info-box h3 {
-            font-size: 16px;
-            margin-bottom: 7px;
-        }
-
-        .info-box p {
-            color: #707070;
-            font-size: 13px;
-        }
-
-        footer {
-            border-top: 1px solid #e5e2da;
-            padding: 25px 7%;
-            color: #888;
-            font-size: 12px;
-            text-align: center;
-            background: #fff;
-        }
-
-        @media (max-width: 900px) {
-            .cards {
-                grid-template-columns: repeat(2, 1fr);
-            }
-        }
-
-        @media (max-width: 800px) {
-            .hero {
-                padding-top: 50px;
-            }
-
-            .hero h1 {
-                font-size: 38px;
-            }
-        }
-
-        @media (max-width: 600px) {
-            .cards {
-                grid-template-columns: 1fr;
-            }
-        }
-
-        @media (max-width: 500px) {
-            .topbar {
-                padding: 15px 5%;
-            }
-
-            .brand-motto {
-                display: none;
-            }
-
-            .hero,
-            .container {
-                padding-left: 5%;
-                padding-right: 5%;
-            }
-
-            .back-btn {
-                font-size: 12px;
-                padding: 8px 11px;
-            }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FJIS Academy — Belajar dan Rasionalisasi SNBT</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#f7f6f1;color:#202020}
+.topbar{display:flex;justify-content:space-between;align-items:center;padding:16px 7%;background:#fff;border-bottom:1px solid #e5e2da;position:sticky;top:0;z-index:5}
+.brand{display:flex;gap:10px;align-items:center;text-decoration:none;color:#222}.brand-icon{font-size:25px}.brand-name{display:block;font-weight:700;font-size:14px}.brand-motto{display:block;color:#777;font-size:11px;margin-top:2px}
+.back-btn{text-decoration:none;color:#444;border:1px solid #ddd8ce;border-radius:10px;padding:8px 12px;font-size:12px;background:#fff}
+.hero{padding:58px 7% 38px;background:linear-gradient(180deg,#fff 0%,#f7f6f1 100%)}.eyebrow{font-size:12px;font-weight:700;color:#315c4b}h1{font-size:42px;margin:8px 0 10px}.hero p{max-width:780px;color:#666;line-height:1.7;font-size:14px}
+.container{width:min(1180px,86%);margin:0 auto 60px}.section{background:#fff;border:1px solid #e2dfd7;border-radius:16px;padding:24px;margin-top:18px}h2{font-size:19px;margin:0 0 7px}h3{font-size:15px;margin:0 0 7px}p{line-height:1.65;font-size:13px}.muted{color:#707070}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.subtest-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:16px}.field,.subtest{display:flex;flex-direction:column;gap:7px}label{font-size:12px;font-weight:700}input,select{width:100%;padding:11px 12px;border:1px solid #d9d5cc;border-radius:10px;background:#fff;font-size:13px;outline:none}input:focus,select:focus{border-color:#315c4b}.hint{font-size:10px;color:#888}
+.note{margin-top:15px;padding:13px 14px;border-radius:11px;background:#f7f6f1;border:1px solid #e5e2da;color:#666;font-size:12px;line-height:1.6}
+.choice{border:1px solid #e2dfd7;border-radius:13px;padding:16px;margin-top:12px;background:#fff}.choice-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.choice-no{font-weight:700;color:#315c4b;font-size:12px}.choice-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+.btn{border:0;border-radius:10px;padding:12px 16px;font-weight:700;cursor:pointer;font-size:13px}.primary{background:#315c4b;color:#fff}.secondary{background:#eeeae1;color:#333}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.error{color:#a33;font-size:12px;margin-top:10px}.result{display:none}.result-top{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.metric{padding:15px;border:1px solid #e2dfd7;border-radius:12px;background:#fafaf8}.metric span{display:block;font-size:10px;color:#777}.metric strong{display:block;font-size:22px;margin-top:4px}
+.result-choice{padding:18px;border:1px solid #e2dfd7;border-radius:13px;margin-top:12px}.result-line{display:grid;grid-template-columns:1.4fr .8fr .8fr .8fr;gap:12px;align-items:center}.pill{display:inline-block;padding:5px 8px;border-radius:99px;background:#eeeae1;font-size:10px;font-weight:700}.meter{height:8px;border-radius:99px;background:#e8e5de;overflow:hidden;margin-top:7px}.meter i{display:block;height:100%;background:#555}
+.small{font-size:11px;color:#777;line-height:1.6}.warning{background:#fff7e8;border-color:#ecd9ae;color:#74591d}
+footer{border-top:1px solid #e5e2da;background:#fff;padding:25px;text-align:center;color:#888;font-size:12px}
+@media(max-width:850px){.subtest-grid,.grid,.result-top,.choice-grid,.result-line{grid-template-columns:1fr 1fr}}@media(max-width:560px){.topbar{padding:14px 5%}.hero{padding:45px 5% 30px}.container{width:90%}.subtest-grid,.grid,.result-top,.choice-grid,.result-line{grid-template-columns:1fr}h1{font-size:34px}}
+.snbt-side{position:fixed;z-index:80;inset:0 auto 0 0;width:244px;overflow:auto;padding:18px 12px;background:#fff;border-right:1px solid #e5e2da}body{padding-left:244px}.snbt-side-brand{padding:8px 10px 16px;border-bottom:1px solid #eee9e0;margin-bottom:12px}.snbt-side-brand b,.snbt-side-brand small{display:block}.snbt-side-brand small{margin-top:4px;color:#777;font-size:11px}.snbt-nav-link,.snbt-sub-link{display:block;width:100%;padding:10px 11px;border:0;border-radius:9px;background:transparent;text-align:left;text-decoration:none;color:#413c34;font:inherit;font-size:13px;cursor:pointer}.snbt-nav-link:hover,.snbt-sub-link:hover,.snbt-nav-link.active,.snbt-sub-link.active{background:#f1efe8;color:#315c4b}.snbt-side-label{margin:16px 10px 6px;color:#888;font-size:10px;font-weight:800;letter-spacing:.1em}.snbt-group{margin:3px 0}.snbt-group>summary{padding:10px;border-radius:9px;color:#403b34;font-size:12px;font-weight:750;cursor:pointer;list-style:none}.snbt-group>summary::-webkit-details-marker{display:none}.snbt-group>summary::after{content:'＋';float:right;color:#8d877c}.snbt-group[open]>summary::after{content:'−'}.snbt-subnav{display:grid;gap:2px;margin-left:8px;padding-left:7px;border-left:1px solid #e8e4dc}.snbt-sub-link{padding:8px;font-size:11px}.snbt-learning{display:none;width:min(1180px,92%);margin:24px auto 60px}.snbt-learning.active{display:block}.snbt-learning-head,.snbt-topic-card,.snbt-video-card,.snbt-quiz-card{padding:20px;border:1px solid #e2dfd7;border-radius:15px;background:#fff;margin:12px 0}.snbt-learning-head p,.snbt-topic-card p,.snbt-video-card p,.snbt-quiz-card p{line-height:1.7;color:#5f5e59}.snbt-topic-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.snbt-topic-card h3{margin:0 0 8px}.snbt-topic-card ul,.snbt-steps{padding-left:20px;color:#54524d;font-size:13px;line-height:1.75}.snbt-example{padding:14px;border-radius:11px;background:#f7f6f1}.snbt-example strong{display:block;margin-bottom:5px}.snbt-example button,.snbt-quiz-options button{display:block;width:100%;margin:6px 0;padding:10px;border:1px solid #ddd8ce;border-radius:9px;background:#fff;text-align:left;cursor:pointer}.snbt-example button:hover,.snbt-quiz-options button:hover{border-color:#315c4b}.snbt-answer{display:none;margin-top:9px;padding:10px;border-radius:9px;background:#eaf2ec;color:#284736;font-size:12px;line-height:1.6}.snbt-answer.show{display:block}.snbt-quiz-options button.correct{border-color:#2e7d54;background:#edf7f0}.snbt-quiz-options button.wrong{border-color:#bd5b4b;background:#fff0ee}.snbt-status{font-size:12px;color:#777}.snbt-video-form{display:grid;grid-template-columns:1fr 1fr 1.4fr auto;gap:8px;margin-top:12px}.snbt-video-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}.snbt-video-item{padding:12px;border:1px solid #e5e2da;border-radius:12px;background:#fff}.snbt-video-item iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:8px}.snbt-callout{padding:12px;border:1px solid #ead7a8;border-radius:10px;background:#fff8e7;color:#6f581c;font-size:12px;line-height:1.6}.snbt-source{margin-top:18px;padding:13px;border-top:1px solid #eee9e0;color:#777;font-size:11px;line-height:1.6}.snbt-source a{color:#315c4b}.snbt-hide{display:none!important}
+body.snbt-in-learning .hero,body.snbt-in-learning>main:not(#snbtLearningView),body.snbt-in-learning>footer{display:none}
+@media(max-width:760px){body{padding-left:0;padding-top:56px}.snbt-side{inset:0 0 auto;width:100%;height:56px;display:flex;align-items:center;gap:6px;padding:5px 8px;overflow:visible;border-right:0;border-bottom:1px solid #e5e2da}.snbt-side-brand{flex:none;padding:5px 8px;border:0;margin:0}.snbt-side-brand small{display:none}.snbt-side-label{display:none}.snbt-side>nav{display:flex;align-items:center;gap:4px;overflow-x:auto}.snbt-group{position:relative;flex:none}.snbt-group>summary{white-space:nowrap;padding:9px}.snbt-subnav{position:absolute;z-index:90;top:100%;left:0;width:210px;max-height:70vh;overflow:auto;padding:8px;background:#fff;border:1px solid #e5e2da;border-radius:12px;box-shadow:0 10px 30px #0002}.snbt-learning{width:92%;margin:18px auto 40px}.snbt-topic-grid{grid-template-columns:1fr}.snbt-video-form{grid-template-columns:1fr}.topbar{position:sticky;top:56px;z-index:5}.snbt-learning-head,.snbt-topic-card,.snbt-video-card,.snbt-quiz-card{padding:15px}}
+</style>
 </head>
-
 <body>
 
-    <!-- TOPBAR -->
-    <header class="topbar">
-        <a href="kelas-12.html" class="brand">
-            <div class="brand-icon">📚</div>
+<style id="fjis-snbt-access-style">
+#fjisSnbtGate{
+  position:fixed;inset:0;z-index:99999;
+  background:#f7f6f2;
+  display:flex;align-items:center;justify-content:center;
+  padding:24px;
+}
+.fjis-gate-card{
+  width:min(460px,100%);
+  background:#fff;
+  border:1px solid #e2dfd7;
+  border-radius:18px;
+  padding:30px;
+  box-shadow:0 18px 55px rgba(0,0,0,.07);
+}
+.fjis-gate-icon{
+  width:52px;height:52px;border-radius:14px;
+  background:#f0eee8;display:flex;align-items:center;
+  justify-content:center;font-size:25px;margin-bottom:18px;
+}
+.fjis-gate-card h2{font-size:24px;margin-bottom:8px}
+.fjis-gate-card p{font-size:13px;color:#777;line-height:1.65;margin-bottom:18px}
+.fjis-gate-label{display:block;font-size:12px;font-weight:700;margin-bottom:7px}
+.fjis-gate-input{
+  width:100%;padding:13px 14px;border:1px solid #d9d5cc;
+  border-radius:10px;background:#fafaf8;font-size:14px;
+  outline:none;
+}
+.fjis-gate-input:focus{border-color:#315c4b}
+.fjis-gate-button{
+  width:100%;margin-top:12px;border:0;border-radius:10px;
+  padding:13px 16px;background:#315c4b;color:#fff;
+  font-size:13px;font-weight:700;cursor:pointer;
+}
+.fjis-gate-error{display:none;color:#a33;font-size:12px;margin-top:10px}
+.fjis-gate-note{
+  margin-top:16px;padding:12px 13px;border-radius:10px;
+  background:#f7f6f2;color:#777;font-size:11px;line-height:1.6
+}
+body.fjis-snbt-locked{overflow:hidden}
+</style>
 
-            <div class="brand-text">
-                <span class="brand-name">FJIS Academy</span>
-                <span class="brand-motto">Student Learner</span>
-            </div>
-        </a>
+<div id="fjisSnbtGate" aria-modal="true" role="dialog" aria-labelledby="fjisSnbtGateTitle">
+  <div class="fjis-gate-card">
+    <div class="fjis-gate-icon">🔐</div>
+    <h2 id="fjisSnbtGateTitle">Akses Rasionalisasi SNBT</h2>
+    <p>
+      Masukkan kode akses untuk membuka engine Rasionalisasi SNBT FJIS Academy.
+    </p>
 
-        <a href="kelas-12.html" class="back-btn">
-            ← Kelas 12
-        </a>
-    </header>
+    <label class="fjis-gate-label" for="fjisSnbtAccessCode">Kode akses</label>
+    <input
+      id="fjisSnbtAccessCode"
+      class="fjis-gate-input"
+      type="password"
+      autocomplete="off"
+      placeholder="Masukkan kode akses"
+    >
 
+    <button type="button" id="fjisSnbtAccessButton" class="fjis-gate-button">
+      Buka Rasionalisasi
+    </button>
 
-    <!-- HERO -->
-    <section class="hero">
-        <span class="eyebrow">SMA Kelas 12 · Persiapan PTN</span>
+    <div id="fjisSnbtAccessError" class="fjis-gate-error">
+      Kode akses tidak sesuai. Silakan coba lagi.
+    </div>
 
-        <h1>SNBT</h1>
+    <div class="fjis-gate-note">
+      Akses yang sudah berhasil dibuka akan tersimpan di browser ini,
+      sehingga kode tidak perlu dimasukkan kembali selama data akses lokal
+      belum dihapus.
+    </div>
+  </div>
+</div>
 
-        <p>
-            Ruang belajar dan persiapan SNBT untuk membantu kamu memahami
-            materi, berlatih secara terukur, dan mempersiapkan diri menghadapi
-            seleksi masuk perguruan tinggi.
-        </p>
-    </section>
+<script>
+(function(){
+  "use strict";
 
+  const ACCESS_CODE = "FJIS-SNBT-2026";
+  const ACCESS_KEY = "fjis_snbt_rasionalisasi_authorized_v1";
 
-    <!-- CONTENT -->
-    <main class="container">
+  document.body.classList.add("fjis-snbt-locked");
 
-        <div class="section-title">
-            <h2>Pilih aktivitas</h2>
+  const gate = document.getElementById("fjisSnbtGate");
+  const input = document.getElementById("fjisSnbtAccessCode");
+  const button = document.getElementById("fjisSnbtAccessButton");
+  const error = document.getElementById("fjisSnbtAccessError");
 
-            <p>
-                Belajar dari konsep dasar sampai latihan, tryout, dan analisis
-                pilihan PTN dan program studi.
-            </p>
+  function normalize(value){
+    return String(value || "").trim().toUpperCase();
+  }
+
+  function unlock(){
+    gate.style.display = "none";
+    document.body.classList.remove("fjis-snbt-locked");
+  }
+
+  let authorized = false;
+  try {
+    authorized = localStorage.getItem(ACCESS_KEY) === "1";
+  } catch(e) {
+    authorized = false;
+  }
+
+  if (authorized) {
+    unlock();
+    return;
+  }
+
+  setTimeout(function(){
+    input.focus();
+  }, 50);
+
+  function checkCode(){
+    const value = normalize(input.value);
+
+    if (value === ACCESS_CODE) {
+      try {
+        localStorage.setItem(ACCESS_KEY, "1");
+      } catch(e) {}
+
+      error.style.display = "none";
+      unlock();
+    } else {
+      error.style.display = "block";
+      input.value = "";
+      input.focus();
+    }
+  }
+
+  button.addEventListener("click", checkCode);
+
+  input.addEventListener("keydown", function(event){
+    if(event.key === "Enter"){
+      event.preventDefault();
+      checkCode();
+    }
+  });
+})();
+</script>
+
+<aside class="snbt-side" aria-label="Navigasi SNBT">
+  <div class="snbt-side-brand"><b>FJIS · SNBT</b><small>Belajar, latihan, rencanakan</small></div>
+  <nav aria-label="Menu materi SNBT">
+    <button class="snbt-nav-link" type="button" data-snbt-view="overview">⌂ Beranda SNBT</button>
+    <div class="snbt-side-label">TES POTENSI SKOLASTIK</div>
+    <details class="snbt-group"><summary>Penalaran Umum</summary><div class="snbt-subnav"><button class="snbt-sub-link" data-snbt-subtest="pu">Ikhtisar & latihan</button><button class="snbt-sub-link" data-snbt-topic="pu:induktif">Penalaran induktif</button><button class="snbt-sub-link" data-snbt-topic="pu:deduktif">Penalaran deduktif</button><button class="snbt-sub-link" data-snbt-topic="pu:kuantitatif">Penalaran kuantitatif</button></div></details>
+    <details class="snbt-group"><summary>Pengetahuan & Pemahaman Umum</summary><div class="snbt-subnav"><button class="snbt-sub-link" data-snbt-subtest="ppu">Ikhtisar & latihan</button><button class="snbt-sub-link" data-snbt-topic="ppu:konteks">Makna kata dalam konteks</button><button class="snbt-sub-link" data-snbt-topic="ppu:hubungan">Hubungan gagasan</button><button class="snbt-sub-link" data-snbt-topic="ppu:bacaan">Informasi & simpulan bacaan</button></div></details>
+    <details class="snbt-group"><summary>Pemahaman Bacaan & Menulis</summary><div class="snbt-subnav"><button class="snbt-sub-link" data-snbt-subtest="pbm">Ikhtisar & latihan</button><button class="snbt-sub-link" data-snbt-topic="pbm:pemilihan">Memilih gagasan</button><button class="snbt-sub-link" data-snbt-topic="pbm:penataan">Menata gagasan</button><button class="snbt-sub-link" data-snbt-topic="pbm:perbaikan">Memperbaiki gagasan</button></div></details>
+    <details class="snbt-group"><summary>Pengetahuan Kuantitatif</summary><div class="snbt-subnav"><button class="snbt-sub-link" data-snbt-subtest="pk">Ikhtisar & latihan</button><button class="snbt-sub-link" data-snbt-topic="pk:bilangan">Bilangan & rasio</button><button class="snbt-sub-link" data-snbt-topic="pk:aljabar">Aljabar</button><button class="snbt-sub-link" data-snbt-topic="pk:geometri">Geometri & pengukuran</button><button class="snbt-sub-link" data-snbt-topic="pk:data">Data & peluang</button></div></details>
+    <div class="snbt-side-label">TES LITERASI</div>
+    <details class="snbt-group"><summary>Literasi Bahasa Indonesia</summary><div class="snbt-subnav"><button class="snbt-sub-link" data-snbt-subtest="lbi">Ikhtisar & latihan</button><button class="snbt-sub-link" data-snbt-topic="lbi:informasi">Menemukan informasi</button><button class="snbt-sub-link" data-snbt-topic="lbi:inferensi">Inferensi & bukti</button><button class="snbt-sub-link" data-snbt-topic="lbi:evaluasi">Evaluasi & refleksi</button></div></details>
+    <details class="snbt-group"><summary>Literasi Bahasa Inggris</summary><div class="snbt-subnav"><button class="snbt-sub-link" data-snbt-subtest="lbe">Ikhtisar & latihan</button><button class="snbt-sub-link" data-snbt-topic="lbe:main-idea">Main idea & details</button><button class="snbt-sub-link" data-snbt-topic="lbe:vocabulary">Vocabulary in context</button><button class="snbt-sub-link" data-snbt-topic="lbe:inference">Inference & purpose</button></div></details>
+    <details class="snbt-group"><summary>Penalaran Matematika</summary><div class="snbt-subnav"><button class="snbt-sub-link" data-snbt-subtest="pm">Ikhtisar & latihan</button><button class="snbt-sub-link" data-snbt-topic="pm:formulate">Merumuskan masalah</button><button class="snbt-sub-link" data-snbt-topic="pm:employ">Menggunakan strategi</button><button class="snbt-sub-link" data-snbt-topic="pm:interpret">Menafsirkan hasil</button></div></details>
+    <div class="snbt-side-label">FITUR</div>
+    <button class="snbt-nav-link" type="button" data-snbt-view="practice">✎ Latihan 7 subtes</button>
+    <button class="snbt-nav-link" type="button" data-snbt-view="rationalization">◎ Rasionalisasi SNBT</button>
+  </nav>
+</aside>
+
+<header class="topbar">
+<a class="brand" href="kelas-12-snbt.html"><div class="brand-icon">📚</div><div><span class="brand-name">FJIS Academy</span><span class="brand-motto">Student Learner</span></div></a>
+<a class="back-btn" href="kelas-12-snbt.html">← SNBT</a>
+</header>
+
+<main class="snbt-learning" id="snbtLearningView" aria-live="polite"></main>
+
+<section class="hero">
+<span class="eyebrow">SMA Kelas 12 · SNBT · FJIS v4</span>
+<h1>Rasionalisasi SNBT</h1>
+<p>
+Versi ini memisahkan kemampuan UTBK, tekanan kompetisi prodi, konteks universitas, dan kualitas data.
+Analisis memisahkan profil UTBK, bidang studi, PTN, fakultas/prodi, jenjang,
+indikator kompetisi, dan kualitas data. Hasil adalah estimasi model internal FJIS. Sistem memisahkan indeks kecocokan dari estimasi peluang berbasis data historis. Tidak ada angka yang dianggap sebagai passing grade resmi.
+</p>
+</section>
+
+<main class="container">
+<section class="section">
+<h2>1. Skor UTBK per Subtes</h2>
+<p class="muted">Isi 7 skor UTBK. Sistem membaca kekuatan dan kelemahan subtes, bukan sekadar rata-rata.</p>
+<div class="subtest-grid">
+<div class="subtest"><label>Penalaran Umum</label><input class="score" data-key="pu" type="number" min="0" max="1000" step="0.01" placeholder="0–1000"><div class="hint">PU</div></div><div class="subtest"><label>Pengetahuan & Pemahaman Umum</label><input class="score" data-key="ppu" type="number" min="0" max="1000" step="0.01" placeholder="0–1000"><div class="hint">PPU</div></div><div class="subtest"><label>Pemahaman Bacaan & Menulis</label><input class="score" data-key="pbm" type="number" min="0" max="1000" step="0.01" placeholder="0–1000"><div class="hint">PBM</div></div><div class="subtest"><label>Pengetahuan Kuantitatif</label><input class="score" data-key="pk" type="number" min="0" max="1000" step="0.01" placeholder="0–1000"><div class="hint">PK</div></div><div class="subtest"><label>Literasi Bahasa Indonesia</label><input class="score" data-key="lbi" type="number" min="0" max="1000" step="0.01" placeholder="0–1000"><div class="hint">LBI</div></div><div class="subtest"><label>Literasi Bahasa Inggris</label><input class="score" data-key="lbe" type="number" min="0" max="1000" step="0.01" placeholder="0–1000"><div class="hint">LBE</div></div><div class="subtest"><label>Penalaran Matematika</label><input class="score" data-key="pm" type="number" min="0" max="1000" step="0.01" placeholder="0–1000"><div class="hint">PM</div></div>
+</div>
+<div class="note">Nilai ini adalah skor tryout yang kamu masukkan pada skala 0–1000. Bobot tiap subtes ditentukan oleh model internal FJIS per bidang prodi, bukan bobot resmi SNPMB. Materi UTBK resmi mencakup 7 subtes; prodi seni/olahraga dapat meminta portofolio. Lihat <a href="https://snpmb.id/utbk-snbt/informasi-umum" target="_blank" rel="noopener noreferrer">aturan dan materi SNBT resmi</a>.</div>
+</section>
+
+<section class="section">
+<h2>2. Jumlah Pilihan dan Aturan Jenjang</h2>
+<div class="field"><label>Jumlah pilihan SNBT</label><select id="choiceCount"><option value="1">1 pilihan</option><option value="2" selected>2 pilihan</option><option value="3">3 pilihan</option><option value="4">4 pilihan</option></select></div>
+<div class="note"><b>Aturan resmi 2026:</b> 1–2 pilihan bebas jenjang. Untuk 3 pilihan, komposisi harus 2 akademik + 1 vokasi, 1 akademik + 2 vokasi, atau 3 vokasi dengan minimal 1 D3. Untuk 4 pilihan, komposisi harus 2 akademik + 2 vokasi (minimal 1 D3), atau 1 akademik + 3 vokasi (minimal 1 D3). Urutan pilihan menyatakan prioritas; jadi pilihan keempat tetap memiliki urutan prioritas. Sistem akan memfilter jenjang agar komposisinya tetap mungkin. Cek <a href="https://snpmb.id/utbk-snbt/informasi-umum" target="_blank" rel="noopener noreferrer">ketentuan pilihan prodi SNPMB</a>.</div>
+</section>
+
+<section class="section">
+<h2>3. Pilihan PTN → Program Studi</h2>
+<p class="muted">
+Pilih PTN lalu prodi untuk setiap urutan pilihan. Bobot subtes dihitung dari bidang prodi masing-masing, sehingga target hukum dan teknik tidak memakai bobot yang sama. Program yang belum tercatat di data lokal tidak akan ditebak.
+</p>
+<div id="choices"></div>
+<div id="choiceError" class="error"></div>
+</section>
+
+<section class="section">
+<div class="actions"><button class="btn primary" id="analyze">Analisis Pilihan</button><button class="btn secondary" id="reset">Reset</button></div>
+</section>
+
+<section class="section result" id="result">
+<h2>4. Hasil Analisis FJIS</h2>
+<p class="muted">Setiap pilihan dianalisis sendiri. <b>Indeks FJIS</b> adalah skor kecocokan 0–100, sedangkan <b>estimasi peluang model</b> dihitung terpisah dari rasio diterima/peminat atau daya tampung/peminat. Angka tersebut bukan peluang resmi SNPMB/PTN.</p>
+<div class="result-top">
+<div class="metric"><span>Rata-rata 7 subtes</span><strong id="rawAvg">—</strong></div>
+<div class="metric"><span>Rata-rata skor berbobot semua target</span><strong id="weighted">—</strong></div>
+<div class="metric"><span>Subtes terkuat</span><strong id="strongest">—</strong></div>
+<div class="metric"><span>Subtes terlemah</span><strong id="weakest">—</strong></div>
+</div>
+<div id="resultList"></div>
+<div class="note warning">
+<b>Penting:</b> FJIS tidak boleh menyimpulkan “pasti lolos” atau “pasti gagal”.
+Tingkat persaingan masuk berubah setiap tahun dan syarat penerimaan ditentukan PTN/prodi.
+Jika data daya tampung, historis, atau akreditasi belum tersedia, sistem harus menyatakan
+data tersebut belum tersedia—bukan membuat angka.
+</div>
+</section>
+
+<section class="section">
+<h2>Metode Keketatan & Pengaman Hasil</h2>
+<p class="small">
+FJIS menggunakan dua jenis data: <b>data resmi pendaftar+diterima</b> bila tersedia, atau
+<b>daya tampung SNBT + peminat terbaru</b> sebagai indikator tekanan kursi bila angka diterima
+per prodi tidak tersedia. Sistem tidak mengubah data daya tampung menjadi "angka diterima".
+Jika data kompetisi prodi belum tersedia, sistem tidak membuat persentase peluang. Indeks juga dibatasi agar
+profil biasa tidak terlihat terlalu optimistis. Untuk prodi dengan data penerimaan historis, rasio diterima/peminat menjadi jangkar;
+untuk prodi tanpa jumlah diterima, sistem hanya memakai daya tampung sebagai proksi tekanan kursi dan menandainya secara eksplisit. Akreditasi tidak ditebak.
+</p>
+<h2>Dasar data dan status katalog</h2>
+<p class="small">Daftar kampus lokal memuat 76 PTN akademik dan 638 opsi prodi di 22 kampus. Daftar prodi lokal lengkap untuk 10 kampus prioritas, sebagian untuk 12 kampus lain, dan belum tersedia untuk 54 kampus. Data peminat/kursi atau diterima berisi 135 baris pada 12 kampus, jadi prodi tanpa data tidak mendapat estimasi persentase. Katalog ini belum mencakup PTN vokasi (termasuk politeknik) dan PTKIN; pilihan D3/D4 di institusi tersebut belum tersedia di aplikasi. SNPMB 2026 mencakup 76 PTN akademik, 44 PTN vokasi, dan 26 PTKIN. Daya tampung tidak disamakan dengan jumlah diterima. Rujuk <a href="https://snpmb.id/utbk-snbt/daya-tampung-snbt" target="_blank" rel="noopener noreferrer">katalog daya tampung SNBT resmi</a>.</p>
+</section>
+</main>
+<footer>FJIS Academy · Student Learner · Rasionalisasi SNBT</footer>
+
+<script>
+const PTNS = [{"code":"111","name":"Universitas Syiah Kuala","province":"Aceh"},{"code":"112","name":"Universitas Malikussaleh","province":"Aceh"},{"code":"113","name":"Universitas Teuku Umar","province":"Aceh"},{"code":"114","name":"Universitas Samudra","province":"Aceh"},{"code":"115","name":"Institut Seni Budaya Indonesia Aceh","province":"Aceh"},{"code":"121","name":"Universitas Sumatera Utara","province":"Sumatera Utara"},{"code":"122","name":"Universitas Negeri Medan","province":"Sumatera Utara"},{"code":"131","name":"Universitas Riau","province":"Riau"},{"code":"133","name":"Universitas Maritim Raja Ali Haji","province":"Kepulauan Riau"},{"code":"141","name":"Universitas Andalas","province":"Sumatera Barat"},{"code":"142","name":"Universitas Negeri Padang","province":"Sumatera Barat"},{"code":"143","name":"Institut Seni Indonesia Padang Panjang","province":"Sumatera Barat"},{"code":"151","name":"Universitas Jambi","province":"Jambi"},{"code":"161","name":"Universitas Bengkulu","province":"Bengkulu"},{"code":"171","name":"Universitas Sriwijaya","province":"Sumatera Selatan"},{"code":"181","name":"Universitas Bangka Belitung","province":"Kepulauan Bangka Belitung"},{"code":"191","name":"Universitas Lampung","province":"Lampung"},{"code":"192","name":"Institut Teknologi Sumatera","province":"Lampung"},{"code":"311","name":"Universitas Sultan Ageng Tirtayasa","province":"Banten"},{"code":"321","name":"Universitas Indonesia","province":"Jawa Barat"},{"code":"323","name":"Universitas Negeri Jakarta","province":"DKI Jakarta"},{"code":"324","name":"Universitas Pembangunan Nasional Veteran Jakarta","province":"DKI Jakarta"},{"code":"331","name":"Universitas Singaperbangsa Karawang","province":"Jawa Barat"},{"code":"332","name":"Institut Teknologi Bandung","province":"Jawa Barat"},{"code":"333","name":"Universitas Padjadjaran","province":"Jawa Barat"},{"code":"334","name":"Universitas Pendidikan Indonesia","province":"Jawa Barat"},{"code":"335","name":"Institut Seni Budaya Indonesia Bandung","province":"Jawa Barat"},{"code":"341","name":"Institut Pertanian Bogor","province":"Jawa Barat"},{"code":"342","name":"Universitas Siliwangi","province":"Jawa Barat"},{"code":"351","name":"Universitas Jenderal Soedirman","province":"Jawa Tengah"},{"code":"352","name":"Universitas Tidar","province":"Jawa Tengah"},{"code":"353","name":"Universitas Sebelas Maret","province":"Jawa Tengah"},{"code":"354","name":"Institut Seni Indonesia Surakarta","province":"Jawa Tengah"},{"code":"355","name":"Universitas Diponegoro","province":"Jawa Tengah"},{"code":"356","name":"Universitas Negeri Semarang","province":"Jawa Tengah"},{"code":"361","name":"Universitas Gadjah Mada","province":"DI Yogyakarta"},{"code":"362","name":"Universitas Negeri Yogyakarta","province":"DI Yogyakarta"},{"code":"363","name":"Universitas Pembangunan Nasional Veteran Yogyakarta","province":"DI Yogyakarta"},{"code":"364","name":"Institut Seni Indonesia Yogyakarta","province":"DI Yogyakarta"},{"code":"371","name":"Universitas Jember","province":"Jawa Timur"},{"code":"372","name":"Universitas Brawijaya","province":"Jawa Timur"},{"code":"373","name":"Universitas Negeri Malang","province":"Jawa Timur"},{"code":"381","name":"Universitas Airlangga","province":"Jawa Timur"},{"code":"382","name":"Institut Teknologi Sepuluh Nopember","province":"Jawa Timur"},{"code":"383","name":"Universitas Negeri Surabaya","province":"Jawa Timur"},{"code":"384","name":"Universitas Trunojoyo Madura","province":"Jawa Timur"},{"code":"385","name":"Universitas Pembangunan Nasional Veteran Jawa Timur","province":"Jawa Timur"},{"code":"511","name":"Universitas Tanjungpura","province":"Kalimantan Barat"},{"code":"521","name":"Universitas Palangka Raya","province":"Kalimantan Tengah"},{"code":"531","name":"Universitas Lambung Mangkurat","province":"Kalimantan Selatan"},{"code":"541","name":"Universitas Mulawarman","province":"Kalimantan Timur"},{"code":"542","name":"Institut Teknologi Kalimantan","province":"Kalimantan Timur"},{"code":"551","name":"Universitas Borneo Tarakan","province":"Kalimantan Utara"},{"code":"611","name":"Universitas Udayana","province":"Bali"},{"code":"612","name":"Universitas Pendidikan Ganesha","province":"Bali"},{"code":"613","name":"Institut Seni Indonesia Denpasar","province":"Bali"},{"code":"621","name":"Universitas Mataram","province":"Nusa Tenggara Barat"},{"code":"631","name":"Universitas Nusa Cendana","province":"Nusa Tenggara Timur"},{"code":"632","name":"Universitas Timor","province":"Nusa Tenggara Timur"},{"code":"711","name":"Universitas Hasanuddin","province":"Sulawesi Selatan"},{"code":"712","name":"Universitas Negeri Makassar","province":"Sulawesi Selatan"},{"code":"721","name":"Universitas Sam Ratulangi","province":"Sulawesi Utara"},{"code":"722","name":"Universitas Negeri Manado","province":"Sulawesi Utara"},{"code":"731","name":"Universitas Tadulako","province":"Sulawesi Tengah"},{"code":"741","name":"Universitas Sulawesi Barat","province":"Sulawesi Barat"},{"code":"751","name":"Universitas Halu Oleo","province":"Sulawesi Tenggara"},{"code":"752","name":"Universitas Negeri Gorontalo","province":"Gorontalo"},{"code":"753","name":"Universitas Sembilanbelas November Kolaka","province":"Sulawesi Tenggara"},{"code":"811","name":"Universitas Pattimura","province":"Maluku"},{"code":"821","name":"Universitas Khairun","province":"Maluku Utara"},{"code":"911","name":"Universitas Cenderawasih","province":"Papua"},{"code":"912","name":"Universitas Musamus","province":"Papua Selatan"},{"code":"913","name":"Institut Seni Budaya Indonesia Tanah Papua","province":"Papua"},{"code":"921","name":"Universitas Papua","province":"Papua Barat"},{"code":"329","name":"Universitas Terbuka","province":"Banten"},{"code":"718","name":"Institut Teknologi BJ. Habibie Sulawesi Selatan","province":"Sulawesi Selatan"}];
+const PROGRAMS = {"Universitas Indonesia":[["S1","Pendidikan Dokter","Kesehatan & Kedokteran"],["S1","Pendidikan Dokter Gigi","Kesehatan & Kedokteran"],["S1","Matematika","Teknik, Sains & Komputasi"],["S1","Fisika","Teknik, Sains & Komputasi"],["S1","Kimia","Teknik, Sains & Komputasi"],["S1","Biologi","Teknik, Sains & Komputasi"],["S1","Farmasi","Kesehatan & Kedokteran"],["S1","Geografi","Teknik, Sains & Komputasi"],["S1","Teknik Sipil","Teknik, Sains & Komputasi"],["S1","Teknik Mesin","Teknik, Sains & Komputasi"],["S1","Teknik Elektro","Teknik, Sains & Komputasi"],["S1","Teknik Metalurgi dan Material","Teknik, Sains & Komputasi"],["S1","Arsitektur","Teknik, Sains & Komputasi"],["S1","Teknik Kimia","Teknik, Sains & Komputasi"],["S1","Ilmu Keperawatan","Kesehatan & Kedokteran"],["S1","Ilmu Komputer","Teknik, Sains & Komputasi"],["S1","Ilmu Kesehatan Masyarakat","Kesehatan & Kedokteran"],["S1","Teknik Industri","Teknik, Sains & Komputasi"],["S1","Teknik Perkapalan","Teknik, Sains & Komputasi"],["S1","Teknik Lingkungan","Teknik, Sains & Komputasi"],["S1","Teknik Komputer","Teknik, Sains & Komputasi"],["S1","Sistem Informasi","Teknik, Sains & Komputasi"],["S1","Arsitektur Interior","Teknik, Sains & Komputasi"],["S1","Teknologi Bioproses","Teknik, Sains & Komputasi"],["S1","Gizi","Kesehatan & Kedokteran"],["S1","Kesehatan Lingkungan","Kesehatan & Kedokteran"],["S1","Keselamatan dan Kesehatan Kerja","Kesehatan & Kedokteran"],["S1","Geofisika","Teknik, Sains & Komputasi"],["S1","Geologi","Teknik, Sains & Komputasi"],["S1","Statistika","Teknik, Sains & Komputasi"],["S1","Aktuaria","Teknik, Sains & Komputasi"],["S1","Teknik Biomedis","Teknik, Sains & Komputasi"],["S1","Ilmu Hukum","Hukum & Ilmu Politik"],["S1","Arkeologi Indonesia","Teknik, Sains & Komputasi"],["S1","Ilmu Sejarah","Sosial, Humaniora & Pendidikan"],["S1","Ilmu Psikologi","Sosial, Humaniora & Pendidikan"],["S1","Ilmu Komunikasi","Sosial, Humaniora & Pendidikan"],["S1","Ilmu Politik","Hukum & Ilmu Politik"],["S1","Ilmu Administrasi Negara","Teknik, Sains & Komputasi"],["S1","Kriminologi","Hukum & Ilmu Politik"],["S1","Sosiologi","Sosial, Humaniora & Pendidikan"],["S1","Ilmu Kesejahteraan Sosial","Sosial, Humaniora & Pendidikan"],["S1","Antropologi Sosial","Sosial, Humaniora & Pendidikan"],["S1","Ilmu Ekonomi","Ekonomi, Bisnis & Manajemen"],["S1","Ilmu Administrasi Niaga","Teknik, Sains & Komputasi"],["S1","Ilmu Administrasi Fiskal","Teknik, Sains & Komputasi"],["S1","Manajemen","Ekonomi, Bisnis & Manajemen"],["S1","Akuntansi","Ekonomi, Bisnis & Manajemen"],["S1","Ilmu Hubungan Internasional","Bahasa, Sastra & Hubungan Internasional"],["S1","Ilmu Perpustakaan","Sosial, Humaniora & Pendidikan"],["S1","Ilmu Filsafat","Teknik, Sains & Komputasi"],["S1","Sastra Indonesia","Bahasa, Sastra & Hubungan Internasional"],["S1","Sastra Daerah untuk Sastra Jawa","Bahasa, Sastra & Hubungan Internasional"],["S1","Sastra Jepang","Bahasa, Sastra & Hubungan Internasional"],["S1","Sastra Cina","Bahasa, Sastra & Hubungan Internasional"],["S1","Sastra Arab","Bahasa, Sastra & Hubungan Internasional"],["S1","Sastra Perancis","Bahasa, Sastra & Hubungan Internasional"],["S1","Sastra Inggris","Bahasa, Sastra & Hubungan Internasional"],["S1","Sastra Jerman","Bahasa, Sastra & Hubungan Internasional"],["S1","Sastra Belanda","Bahasa, Sastra & Hubungan Internasional"],["S1","Sastra Rusia","Bahasa, Sastra & Hubungan Internasional"],["S1","Bahasa dan Kebudayaan Korea","Bahasa, Sastra & Hubungan Internasional"],["S1","Ilmu Ekonomi Islam","Ekonomi, Bisnis & Manajemen"],["S1","Bisnis Islam","Ekonomi, Bisnis & Manajemen"],["S1","Kecerdasan Artifisial","Teknik, Sains & Komputasi"],["D4","Manajemen Bisnis Pariwisata","Ekonomi, Bisnis & Manajemen"],["D4","Terapi Okupasi","Kesehatan & Kedokteran"],["D4","Fisioterapi","Kesehatan & Kedokteran"],["D4","Manajemen Rekod dan Arsip","Ekonomi, Bisnis & Manajemen"],["D4","Bisnis Kreatif","Ekonomi, Bisnis & Manajemen"],["D4","Produksi Media","Teknik, Sains & Komputasi"],["D3","Administrasi Perpajakan","Teknik, Sains & Komputasi"],["D3","Administrasi Perkantoran","Teknik, Sains & Komputasi"],["D3","Administrasi Rumah Sakit","Teknik, Sains & Komputasi"],["D3","Penyiaran Multimedia","Teknik, Sains & Komputasi"],["D3","Administrasi Asuransi dan Aktuaria","Teknik, Sains & Komputasi"],["D3","Hubungan Masyarakat","Teknik, Sains & Komputasi"],["D3","Periklanan Kreatif","Teknik, Sains & Komputasi"],["D3","Akuntansi","Ekonomi, Bisnis & Manajemen"],["D3","Administrasi Keuangan dan Perbankan","Ekonomi, Bisnis & Manajemen"]],"Institut Teknologi Bandung":[["S1","Fakultas Ilmu dan Teknologi Kebumian (FITB)","Teknik, Sains & Komputasi"],["S1","Fakultas Teknik Pertambangan dan Perminyakan (FTTM)","Teknik, Sains & Komputasi"],["S1","Sekolah Farmasi (SF)","Kesehatan & Kedokteran"],["S1","Sekolah Ilmu dan Teknologi Hayati - Sains (SITH-S)","Teknik, Sains & Komputasi"],["S1","Fakultas Teknik Mesin dan Dirgantara (FTMD)","Teknik, Sains & Komputasi"],["S1","Sekolah Ilmu dan Teknologi Hayati - Rekayasa (SITH-R)","Teknik, Sains & Komputasi"],["S1","Fakultas Teknologi Industri - Kampus Cirebon (FTI-C)","Teknik, Sains & Komputasi"],["S1","Fakultas Teknik Pertambangan dan Perminyakan - Kampus Cirebon (FTTM-C)","Teknik, Sains & Komputasi"],["S1","Fakultas Ilmu dan Teknologi Kebumian - Kampus Cirebon (FITB-C)","Teknik, Sains & Komputasi"],["S1","FMIPA - Matematika","Teknik, Sains & Komputasi"],["S1","FMIPA - IPA","Teknik, Sains & Komputasi"],["S1","Sekolah Teknik Elektro dan Informatika - Komputasi (STEI-K)","Teknik, Sains & Komputasi"],["S1","Sekolah Teknik Elektro dan Informatika - Rekayasa (STEI-R)","Teknik, Sains & Komputasi"],["S1","Fakultas Seni Rupa dan Desain (FSRD)","Seni, Desain & Olahraga"],["S1","Sekolah Bisnis dan Manajemen (SBM)","Ekonomi, Bisnis & Manajemen"],["S1","Fakultas Seni Rupa dan Desain - Kampus Cirebon (FSRD-C)","Seni, Desain & Olahraga"],["S1","Fakultas Teknik Sipil dan Lingkungan - Infrastruktur Sipil, Lingkungan, dan Kelautan","Teknik, Sains & Komputasi"],["S1","Fakultas Teknik Sipil dan Lingkungan - Infrastruktur Sumber Daya Air dan Sanitasi Lingkungan","Teknik, Sains & Komputasi"],["S1","Fakultas Teknologi Industri - Sistem dan Proses (FTI-SP)","Teknik, Sains & Komputasi"],["S1","Fakultas Teknologi Industri - Rekayasa Industri (FTI-RI)","Teknik, Sains & Komputasi"],["S1","Sekolah Ilmu dan Teknologi Hayati - Kampus Cirebon (SITH-C)","Teknik, Sains & Komputasi"],["S1","Arsitektur","Teknik, Sains & Komputasi"],["S1","Perencanaan Wilayah dan Kota","Teknik, Sains & Komputasi"],["S1","Perencanaan Wilayah dan Kota - Kampus Cirebon","Teknik, Sains & Komputasi"]],"Institut Pertanian Bogor":[["S1","Biologi","Teknik, Sains & Komputasi"],["S1","Teknologi Pangan","Sains & Komputasi"],["S1","Agribisnis","Ekonomi, Bisnis & Manajemen"],["S1","Akuntansi","Ekonomi, Bisnis & Manajemen"],["S1","Manajemen","Ekonomi, Bisnis & Manajemen"],["S1","Kedokteran Hewan","Kesehatan & Kedokteran"],["S1","Statistika","Teknik, Sains & Komputasi"],["S1","Ilmu Komputer","Teknik, Sains & Komputasi"]],"Universitas Gadjah Mada":[["S1","Biologi","Teknik, Sains & Komputasi"],["S1","Farmasi","Kesehatan & Kedokteran"],["S1","Geografi Lingkungan","Teknik, Sains & Komputasi"],["S1","Kartografi dan Penginderaan Jauh","Teknik, Sains & Komputasi"],["S1","Pembangunan Wilayah","Teknik, Sains & Komputasi"],["S1","Kedokteran","Kesehatan & Kedokteran"],["S1","Ilmu Keperawatan","Kesehatan & Kedokteran"],["S1","Gizi","Kesehatan & Kedokteran"],["S1","Kedokteran Gigi","Kesehatan & Kedokteran"],["S1","Kedokteran Hewan","Kesehatan & Kedokteran"],["S1","Fisika","Teknik, Sains & Komputasi"],["S1","Kimia","Teknik, Sains & Komputasi"],["S1","Matematika","Teknik, Sains & Komputasi"],["S1","Ilmu Komputer","Teknik, Sains & Komputasi"],["S1","Statistika","Teknik, Sains & Komputasi"],["S1","Geofisika","Teknik, Sains & Komputasi"],["S1","Elektronika dan Instrumentasi","Teknik, Sains & Komputasi"],["S1","Agronomi","Teknik, Sains & Komputasi"],["S1","Ilmu Tanah","Teknik, Sains & Komputasi"],["S1","Ekonomi Pertanian dan Agribisnis","Ekonomi, Bisnis & Manajemen"],["S1","Proteksi Tanaman","Teknik, Sains & Komputasi"],["S1","Penyuluhan dan Komunikasi Pertanian","Sosial, Humaniora & Pendidikan"],["S1","Akuakultur","Teknik, Sains & Komputasi"],["S1","Teknologi Hasil Perikanan","Teknik, Sains & Komputasi"],["S1","Manajemen Sumberdaya Akuatik","Ekonomi, Bisnis & Manajemen"],["S1","Mikrobiologi Pertanian","Teknik, Sains & Komputasi"],["S1","Ilmu dan Industri Peternakan","Teknik, Sains & Komputasi"],["S1","Arsitektur","Teknik, Sains & Komputasi"],["S1","Perencanaan Wilayah dan Kota","Teknik, Sains & Komputasi"],["S1","Teknik Geodesi","Teknik, Sains & Komputasi"],["S1","Teknik Geologi","Teknik, Sains & Komputasi"],["S1","Teknik Kimia","Teknik, Sains & Komputasi"],["S1","Teknik Elektro","Teknik, Sains & Komputasi"],["S1","Teknik Mesin","Teknik, Sains & Komputasi"],["S1","Teknik Sipil","Teknik, Sains & Komputasi"],["S1","Teknik Nuklir","Teknik, Sains & Komputasi"],["S1","Teknik Fisika","Teknik, Sains & Komputasi"],["S1","Teknik Industri","Teknik, Sains & Komputasi"],["S1","Teknik Pertanian","Teknik, Sains & Komputasi"],["S1","Teknologi Pangan dan Hasil Pertanian","Teknik, Sains & Komputasi"],["S1","Teknologi Industri Pertanian","Teknik, Sains & Komputasi"],["S1","Higiene Gigi","Teknik, Sains & Komputasi"],["S1","Kehutanan","Teknik, Sains & Komputasi"],["S1","Teknologi Informasi","Teknik, Sains & Komputasi"],["S1","Ilmu Aktuaria","Teknik, Sains & Komputasi"],["S1","Teknik Biomedis","Teknik, Sains & Komputasi"],["S1","Teknik Infrastruktur Lingkungan","Teknik, Sains & Komputasi"],["S1","Ilmu Ekonomi","Ekonomi, Bisnis & Manajemen"],["S1","Manajemen","Ekonomi, Bisnis & Manajemen"],["S1","Akuntansi","Ekonomi, Bisnis & Manajemen"],["S1","Filsafat","Teknik, Sains & Komputasi"],["S1","Hukum","Hukum & Ilmu Politik"],["S1","Antropologi Budaya","Sosial, Humaniora & Pendidikan"],["S1","Arkeologi","Teknik, Sains & Komputasi"],["S1","Sejarah","Sosial, Humaniora & Pendidikan"],["S1","Sastra Arab","Bahasa, Sastra & Hubungan Internasional"],["S1","Bahasa dan Sastra Indonesia","Bahasa, Sastra & Hubungan Internasional"],["S1","Sastra Inggris","Bahasa, Sastra & Hubungan Internasional"],["S1","Bahasa Sastra dan Budaya Jawa","Bahasa, Sastra & Hubungan Internasional"],["S1","Bahasa dan Sastra Perancis","Bahasa, Sastra & Hubungan Internasional"],["S1","Bahasa dan Kebudayaan Jepang","Bahasa, Sastra & Hubungan Internasional"],["S1","Bahasa dan Kebudayaan Korea","Bahasa, Sastra & Hubungan Internasional"],["S1","Manajemen dan Kebijakan Publik","Ekonomi, Bisnis & Manajemen"],["S1","Ilmu Hubungan Internasional","Bahasa, Sastra & Hubungan Internasional"],["S1","Politik dan Pemerintahan","Hukum & Ilmu Politik"],["S1","Pembangunan Sosial dan Kesejahteraan","Sosial, Humaniora & Pendidikan"],["S1","Ilmu Komunikasi","Sosial, Humaniora & Pendidikan"],["S1","Sosiologi","Sosial, Humaniora & Pendidikan"],["S1","Psikologi","Sosial, Humaniora & Pendidikan"],["S1","Pariwisata","Teknik, Sains & Komputasi"],["S1","Teknik Sumber Daya Air","Teknik, Sains & Komputasi"],["D4","Manajemen Informasi Kesehatan","Kesehatan & Kedokteran"],["D4","Teknologi Rekayasa Perangkat Lunak","Teknik, Sains & Komputasi"],["D4","Teknologi Rekayasa Elektro","Teknik, Sains & Komputasi"],["D4","Teknologi Rekayasa Instrumentasi dan Kontrol","Teknik, Sains & Komputasi"],["D4","Teknologi Rekayasa Internet","Teknik, Sains & Komputasi"],["D4","Teknik Pengelolaan dan Pemeliharaan Infrastruktur Sipil","Teknik, Sains & Komputasi"],["D4","Teknologi Rekayasa Mesin","Teknik, Sains & Komputasi"],["D4","Teknik Pengelolaan dan Perawatan Alat Berat","Teknik, Sains & Komputasi"],["D4","Pengelolaan Hutan","Teknik, Sains & Komputasi"],["D4","Teknologi Veteriner","Teknik, Sains & Komputasi"],["D4","Pengembangan Produk Agroindustri","Teknik, Sains & Komputasi"],["D4","Teknologi Survei dan Pemetaan Dasar","Teknik, Sains & Komputasi"],["D4","Sistem Informasi Geografis","Teknik, Sains & Komputasi"],["D4","Teknologi Rekayasa Pelaksanaan Bangunan Sipil","Teknik, Sains & Komputasi"],["D4","Manajemen dan Penilaian Properti","Ekonomi, Bisnis & Manajemen"],["D4","Perbankan","Ekonomi, Bisnis & Manajemen"],["D4","Akuntansi Sektor Publik","Ekonomi, Bisnis & Manajemen"],["D4","Pembangunan Ekonomi Kewilayahan","Ekonomi, Bisnis & Manajemen"],["D4","Pengelolaan Arsip dan Rekaman Informasi","Teknik, Sains & Komputasi"],["D4","Bahasa Inggris","Bahasa, Sastra & Hubungan Internasional"],["D4","Bisnis Perjalanan Wisata","Ekonomi, Bisnis & Manajemen"],["D4","Bahasa Jepang untuk Komunikasi Bisnis dan Profesional","Ekonomi, Bisnis & Manajemen"]],"Institut Teknologi Sepuluh Nopember":[["D4","Analitika Logistik Terapan","Teknik, Sains & Komputasi"],["S1","Kimia","Teknik, Sains & Komputasi"],["S1","Fisika","Teknik, Sains & Komputasi"],["S1","Matematika","Teknik, Sains & Komputasi"],["S1","Arsitektur","Teknik, Sains & Komputasi"],["S1","Teknik Sipil","Teknik, Sains & Komputasi"],["S1","Teknik Mesin","Teknik, Sains & Komputasi"],["S1","Teknik Elektro","Teknik, Sains & Komputasi"],["S1","Teknologi Informasi","Teknik, Sains & Komputasi"],["S1","Informatika","Teknik, Sains & Komputasi"]],"Universitas Airlangga":[["S1","Kedokteran","Kesehatan & Kedokteran"],["S1","Kedokteran Gigi","Kesehatan & Kedokteran"],["S1","Farmasi","Kesehatan & Kedokteran"],["S1","Kedokteran Hewan","Kesehatan & Kedokteran"],["S1","Matematika","Teknik, Sains & Komputasi"],["S1","Biologi","Teknik, Sains & Komputasi"],["S1","Fisika","Teknik, Sains & Komputasi"],["S1","Kimia","Teknik, Sains & Komputasi"],["S1","Kesehatan Masyarakat","Kesehatan & Kedokteran"],["S1","Keperawatan","Kesehatan & Kedokteran"],["S1","Akuakultur","Teknik, Sains & Komputasi"],["S1","Kebidanan","Kesehatan & Kedokteran"],["S1","Teknik Biomedis","Teknik, Sains & Komputasi"],["S1","Teknik Lingkungan","Teknik, Sains & Komputasi"],["S1","Sistem Informasi","Teknik, Sains & Komputasi"],["S1","Statistika","Teknik, Sains & Komputasi"],["S1","Gizi","Kesehatan & Kedokteran"],["S1","Kedokteran Hewan FIKKIA Banyuwangi","Kesehatan & Kedokteran"],["S1","Kesehatan Masyarakat FIKKIA Banyuwangi","Kesehatan & Kedokteran"],["S1","Akuakultur FIKKIA Banyuwangi","Teknik, Sains & Komputasi"],["S1","Teknologi Hasil Perikanan","Teknik, Sains & Komputasi"],["S1","Teknik Industri","Teknik, Sains & Komputasi"],["S1","Teknik Elektro","Teknik, Sains & Komputasi"],["S1","Rekayasa Nanoteknologi","Teknik, Sains & Komputasi"],["S1","Teknologi Sains Data","Teknik, Sains & Komputasi"],["S1","Teknik Robotika dan Kecerdasan Buatan","Teknik, Sains & Komputasi"],["S1","Ilmu Hukum","Hukum & Ilmu Politik"],["S1","Administrasi Publik","Teknik, Sains & Komputasi"],["S1","Psikologi","Sosial, Humaniora & Pendidikan"],["S1","Sosiologi","Sosial, Humaniora & Pendidikan"],["S1","Ilmu Politik","Hukum & Ilmu Politik"],["S1","Ilmu Hubungan Internasional","Bahasa, Sastra & Hubungan Internasional"],["S1","Antropologi","Sosial, Humaniora & Pendidikan"],["S1","Ekonomi Pembangunan","Ekonomi, Bisnis & Manajemen"],["S1","Manajemen","Ekonomi, Bisnis & Manajemen"],["S1","Akuntansi","Ekonomi, Bisnis & Manajemen"],["S1","Ilmu Komunikasi","Sosial, Humaniora & Pendidikan"],["S1","Ilmu Sejarah","Sosial, Humaniora & Pendidikan"],["S1","Ilmu Informasi dan Perpustakaan","Sosial, Humaniora & Pendidikan"],["S1","Bahasa dan Sastra Inggris","Bahasa, Sastra & Hubungan Internasional"],["S1","Bahasa dan Sastra Indonesia","Bahasa, Sastra & Hubungan Internasional"],["S1","Bahasa dan Sastra Jepang","Bahasa, Sastra & Hubungan Internasional"],["S1","Ekonomi Islam","Ekonomi, Bisnis & Manajemen"],["S1","Kedokteran FIKKIA Banyuwangi","Kesehatan & Kedokteran"],["D4","Keselamatan dan Kesehatan Kerja","Kesehatan & Kedokteran"],["D4","Manajemen Perhotelan","Ekonomi, Bisnis & Manajemen"],["D4","Destinasi Pariwisata","Teknik, Sains & Komputasi"],["D4","Teknologi Laboratorium Medis","Teknik, Sains & Komputasi"],["D4","Perbankan dan Keuangan","Ekonomi, Bisnis & Manajemen"],["D4","Teknologi Rekayasa Instrumentasi dan Kontrol","Teknik, Sains & Komputasi"],["D4","Manajemen Perkantoran Digital","Ekonomi, Bisnis & Manajemen"],["D4","Pengobat Tradisional","Teknik, Sains & Komputasi"],["D4","Fisioterapi","Kesehatan & Kedokteran"],["D4","Teknologi Radiologi Pencitraan","Teknik, Sains & Komputasi"],["D4","Teknik Informatika","Teknik, Sains & Komputasi"],["D4","Teknologi Kesehatan Gigi","Kesehatan & Kedokteran"],["D4","Teknologi Veteriner","Teknik, Sains & Komputasi"],["D4","Kearsipan dan Informasi Digital","Teknik, Sains & Komputasi"],["D4","Akuntansi Bisnis Digital","Ekonomi, Bisnis & Manajemen"],["D3","Bahasa Inggris","Bahasa, Sastra & Hubungan Internasional"],["D3","Perpajakan","Teknik, Sains & Komputasi"],["S1","Keperawatan (D3, Gresik)","Kesehatan & Kedokteran"]],"Universitas Brawijaya":[["S1","Manajemen Sumberdaya Perairan","Ekonomi, Bisnis & Manajemen"],["S1","Budidaya Perairan","Teknik, Sains & Komputasi"],["S1","Teknik Sipil","Teknik, Sains & Komputasi"],["S1","Teknik Mesin","Teknik, Sains & Komputasi"],["S1","Teknik Elektro","Teknik, Sains & Komputasi"],["S1","Arsitektur","Teknik, Sains & Komputasi"],["S1","Teknik Pengairan","Teknik, Sains & Komputasi"],["S1","Kedokteran","Kesehatan & Kedokteran"],["S1","Teknologi Pangan","Teknik, Sains & Komputasi"],["S1","Biologi","Teknik, Sains & Komputasi"],["S1","Fisika","Teknik, Sains & Komputasi"],["S1","Kimia","Teknik, Sains & Komputasi"],["S1","Matematika","Teknik, Sains & Komputasi"],["S1","Pemanfaatan Sumberdaya Perikanan","Teknik, Sains & Komputasi"],["S1","Teknologi Hasil Perikanan","Teknik, Sains & Komputasi"],["S1","Agrobisnis Perikanan","Ekonomi, Bisnis & Manajemen"],["S1","Teknik Pertanian dan Biosistem","Teknik, Sains & Komputasi"],["S1","Statistika","Teknik, Sains & Komputasi"],["S1","Perencanaan Wilayah dan Kota","Teknik, Sains & Komputasi"],["S1","Teknik Industri Pertanian","Teknik, Sains & Komputasi"],["S1","Ilmu Keperawatan","Kesehatan & Kedokteran"],["S1","Ilmu Gizi","Kesehatan & Kedokteran"],["S1","Teknik Industri","Teknik, Sains & Komputasi"],["S1","Teknik Informatika","Teknik, Sains & Komputasi"],["S1","Agroekoteknologi","Teknik, Sains & Komputasi"],["S1","Agribisnis","Ekonomi, Bisnis & Manajemen"],["S1","Peternakan","Teknik, Sains & Komputasi"],["S1","Pendidikan Dokter Hewan","Kesehatan & Kedokteran"],["S1","Pendidikan Dokter Gigi","Kesehatan & Kedokteran"],["S1","Ilmu Kelautan","Teknik, Sains & Komputasi"],["S1","Kebidanan","Kesehatan & Kedokteran"],["S1","Farmasi","Kesehatan & Kedokteran"],["S1","Teknik Komputer","Teknik, Sains & Komputasi"],["S1","Sistem Informasi","Teknik, Sains & Komputasi"],["S1","Teknik Kimia","Teknik, Sains & Komputasi"],["S1","Instrumentasi","Teknik, Sains & Komputasi"],["S1","Teknik Geofisika","Teknik, Sains & Komputasi"],["S1","Bioteknologi","Teknik, Sains & Komputasi"],["S1","Teknologi Bioproses","Teknik, Sains & Komputasi"],["S1","Teknik Lingkungan","Teknik, Sains & Komputasi"],["S1","Pendidikan Teknologi Informasi","Sosial, Humaniora & Pendidikan"],["S1","Teknologi Informasi","Teknik, Sains & Komputasi"],["S1","Agroekoteknologi PSDKU Kediri","Teknik, Sains & Komputasi"],["S1","Agribisnis PSDKU Kediri","Ekonomi, Bisnis & Manajemen"],["S1","Peternakan PSDKU Kediri","Teknik, Sains & Komputasi"],["S1","Akuakultur PSDKU Kediri","Teknik, Sains & Komputasi"],["S1","Sosial Ekonomi Perikanan PSDKU Kediri","Ekonomi, Bisnis & Manajemen"],["S1","Kehutanan","Teknik, Sains & Komputasi"],["S1","Ilmu Aktuaria","Teknik, Sains & Komputasi"],["S1","Ilmu Hukum","Hukum & Ilmu Politik"],["S1","Ekonomi Pembangunan","Ekonomi, Bisnis & Manajemen"],["S1","Administrasi Publik","Teknik, Sains & Komputasi"],["S1","Administrasi Bisnis","Ekonomi, Bisnis & Manajemen"],["S1","Manajemen","Ekonomi, Bisnis & Manajemen"],["S1","Akuntansi","Ekonomi, Bisnis & Manajemen"],["S1","Sosiologi","Sosial, Humaniora & Pendidikan"],["S1","Ilmu Komunikasi","Sosial, Humaniora & Pendidikan"],["S1","Psikologi","Sosial, Humaniora & Pendidikan"],["S1","Hubungan Internasional","Bahasa, Sastra & Hubungan Internasional"],["S1","Sastra Inggris","Bahasa, Sastra & Hubungan Internasional"],["S1","Sastra Jepang","Bahasa, Sastra & Hubungan Internasional"],["S1","Bahasa dan Sastra Perancis","Bahasa, Sastra & Hubungan Internasional"],["S1","Ilmu Politik","Hukum & Ilmu Politik"],["S1","Ilmu Pemerintahan","Hukum & Ilmu Politik"],["S1","Perpajakan","Teknik, Sains & Komputasi"],["S1","Ekonomi Islam","Ekonomi, Bisnis & Manajemen"],["S1","Ekonomi, Keuangan dan Perbankan","Ekonomi, Bisnis & Manajemen"],["S1","Ilmu Perpustakaan","Sosial, Humaniora & Pendidikan"],["S1","Pariwisata","Teknik, Sains & Komputasi"],["S1","Pendidikan Bahasa Inggris","Bahasa, Sastra & Hubungan Internasional"],["S1","Pendidikan Bahasa Jepang","Bahasa, Sastra & Hubungan Internasional"],["S1","Pendidikan Bahasa dan Sastra Indonesia","Bahasa, Sastra & Hubungan Internasional"],["S1","Administrasi Pendidikan","Sosial, Humaniora & Pendidikan"],["S1","Seni Rupa Murni","Seni, Desain & Olahraga"],["S1","Sastra Cina","Bahasa, Sastra & Hubungan Internasional"],["S1","Antropologi","Sosial, Humaniora & Pendidikan"],["S1","Kewirausahaan","Ekonomi, Bisnis & Manajemen"],["S1","Sains Data","Teknik, Sains & Komputasi"],["S1","Bioinformatika","Teknik, Sains & Komputasi"],["S1","Industri Peternakan Cerdas","Teknik, Sains & Komputasi"],["D4","Desain Grafis","Seni, Desain & Olahraga"],["D4","Manajemen Perhotelan","Ekonomi, Bisnis & Manajemen"],["D3","Keuangan dan Perbankan","Ekonomi, Bisnis & Manajemen"],["D3","Administrasi Bisnis","Ekonomi, Bisnis & Manajemen"],["D3","Teknologi Informasi","Teknik, Sains & Komputasi"]],"Universitas Padjadjaran":[["S1","Pendidikan Dokter","Kesehatan & Kedokteran"],["S1","Matematika","Teknik, Sains & Komputasi"],["S1","Kimia","Teknik, Sains & Komputasi"],["S1","Fisika","Teknik, Sains & Komputasi"],["S1","Biologi","Teknik, Sains & Komputasi"],["S1","Statistika","Teknik, Sains & Komputasi"],["S1","Agroteknologi","Teknik, Sains & Komputasi"],["S1","Agribisnis","Ekonomi, Bisnis & Manajemen"],["S1","Pendidikan Dokter Gigi","Kesehatan & Kedokteran"],["S1","Ilmu Peternakan","Teknik, Sains & Komputasi"],["S1","Perikanan","Teknik, Sains & Komputasi"],["S1","Ilmu Keperawatan","Kesehatan & Kedokteran"],["S1","Ilmu Kelautan","Teknik, Sains & Komputasi"],["S1","Teknologi Pangan","Teknik, Sains & Komputasi"],["S1","Teknik Pertanian","Teknik, Sains & Komputasi"],["S1","Farmasi","Kesehatan & Kedokteran"],["S1","Teknik Geologi","Teknik, Sains & Komputasi"],["S1","Psikologi","Sosial, Humaniora & Pendidikan"],["S1","Geofisika","Teknik, Sains & Komputasi"],["S1","Teknik Informatika","Teknik, Sains & Komputasi"],["S1","Teknologi Industri Pertanian","Teknik, Sains & Komputasi"],["S1","Teknik Elektro","Teknik, Sains & Komputasi"],["S1","Kedokteran Hewan","Kesehatan & Kedokteran"],["S1","Ilmu Aktuaria","Teknik, Sains & Komputasi"],["S1","Perikanan PSDKU Pangandaran","Teknik, Sains & Komputasi"],["S1","Peternakan PSDKU Pangandaran","Teknik, Sains & Komputasi"],["S1","Keperawatan PSDKU Pangandaran","Kesehatan & Kedokteran"],["S1","Ilmu Hukum","Hukum & Ilmu Politik"],["S1","Akuntansi","Ekonomi, Bisnis & Manajemen"],["S1","Ilmu Ekonomi","Ekonomi, Bisnis & Manajemen"],["S1","Manajemen","Ekonomi, Bisnis & Manajemen"],["S1","Administrasi Publik","Teknik, Sains & Komputasi"],["S1","Ilmu Hubungan Internasional","Bahasa, Sastra & Hubungan Internasional"],["S1","Ilmu Kesejahteraan Sosial","Sosial, Humaniora & Pendidikan"],["S1","Ilmu Pemerintahan","Hukum & Ilmu Politik"],["S1","Antropologi","Sosial, Humaniora & Pendidikan"],["S1","Ilmu Administrasi Bisnis","Ekonomi, Bisnis & Manajemen"],["S1","Sastra Indonesia","Bahasa, Sastra & Hubungan Internasional"],["S1","Sastra Sunda","Bahasa, Sastra & Hubungan Internasional"],["S1","Ilmu Sejarah","Sosial, Humaniora & Pendidikan"],["S1","Sastra Inggris","Bahasa, Sastra & Hubungan Internasional"],["S1","Sastra Perancis","Bahasa, Sastra & Hubungan Internasional"],["S1","Sastra Jepang","Bahasa, Sastra & Hubungan Internasional"],["S1","Sastra Rusia","Bahasa, Sastra & Hubungan Internasional"],["S1","Sastra Jerman","Bahasa, Sastra & Hubungan Internasional"],["S1","Sastra Arab","Bahasa, Sastra & Hubungan Internasional"],["S1","Ilmu Komunikasi","Sosial, Humaniora & Pendidikan"],["S1","Perpustakaan dan Sains Informasi","Sosial, Humaniora & Pendidikan"],["S1","Sosiologi","Sosial, Humaniora & Pendidikan"],["S1","Ilmu Politik","Hukum & Ilmu Politik"],["S1","Hubungan Masyarakat","Teknik, Sains & Komputasi"],["S1","Ekonomi Islam","Ekonomi, Bisnis & Manajemen"],["S1","Manajemen Komunikasi","Ekonomi, Bisnis & Manajemen"],["S1","Jurnalistik","Teknik, Sains & Komputasi"],["S1","Televisi dan Film","Seni, Desain & Olahraga"],["S1","Bisnis Digital","Ekonomi, Bisnis & Manajemen"],["S1","Administrasi Bisnis PSDKU Pangandaran","Ekonomi, Bisnis & Manajemen"],["S1","Ilmu Komunikasi PSDKU Pangandaran","Sosial, Humaniora & Pendidikan"],["S1","Rekayasa Kosmetik","Teknik, Sains & Komputasi"],["D4","Akuntansi Perpajakan","Ekonomi, Bisnis & Manajemen"],["D4","Akuntansi Sektor Publik","Ekonomi, Bisnis & Manajemen"],["D4","Bisnis Internasional","Ekonomi, Bisnis & Manajemen"],["D4","Pemasaran Digital","Teknik, Sains & Komputasi"],["D4","Kebidanan","Kesehatan & Kedokteran"],["D4","Teknologi Industri Kimia","Teknik, Sains & Komputasi"],["D4","Agroteknopreneur","Teknik, Sains & Komputasi"],["D4","Administrasi Keuangan Publik","Teknik, Sains & Komputasi"],["D4","Administrasi Pemerintahan","Hukum & Ilmu Politik"],["D4","Bisnis Logistik","Ekonomi, Bisnis & Manajemen"],["D4","Kearsipan Digital","Teknik, Sains & Komputasi"],["D4","Bahasa dan Budaya Tiongkok","Bahasa, Sastra & Hubungan Internasional"],["D4","Manajemen Produksi Media","Ekonomi, Bisnis & Manajemen"],["D4","Pariwisata Bahari","Teknik, Sains & Komputasi"]],"Universitas Diponegoro":[["S1","Psikologi","Sosial, Humaniora & Pendidikan"],["S1","Akuntansi","Ekonomi, Bisnis & Manajemen"],["S1","Manajemen","Ekonomi, Bisnis & Manajemen"],["S1","Hukum","Hukum & Ilmu Politik"],["S1","Kedokteran","Kesehatan & Kedokteran"],["S1","Teknik Sipil","Teknik, Sains & Komputasi"],["S1","Informatika","Teknik, Sains & Komputasi"]],"Universitas Sebelas Maret":[["S1","Psikologi","Sosial, Humaniora & Pendidikan"],["S1","Akuntansi","Ekonomi, Bisnis & Manajemen"],["S1","Manajemen","Ekonomi, Bisnis & Manajemen"],["S1","Hukum","Hukum & Ilmu Politik"],["S1","Kedokteran","Kesehatan & Kedokteran"],["S1","Teknik Sipil","Teknik, Sains & Komputasi"],["S1","Informatika","Teknik, Sains & Komputasi"]],"Universitas Hasanuddin":[["S1","Akuntansi","Ekonomi, Bisnis & Manajemen"],["S1","Manajemen","Ekonomi, Bisnis & Manajemen"],["S1","Hukum","Hukum & Ilmu Politik"],["S1","Kedokteran","Kesehatan & Kedokteran"],["S1","Teknik Sipil","Teknik, Sains & Komputasi"],["S1","Teknik Informatika","Teknik, Sains & Komputasi"]],"Universitas Sumatera Utara":[["S1","Pendidikan Dokter","Kesehatan & Kedokteran"],["S1","Teknik Sipil","Teknik, Sains & Komputasi"],["S1","Teknik Mesin","Teknik, Sains & Komputasi"],["S1","Teknik Elektro","Teknik, Sains & Komputasi"],["S1","Teknik Industri","Teknik, Sains & Komputasi"],["S1","Teknik Kimia","Teknik, Sains & Komputasi"],["S1","Pendidikan Dokter Gigi","Kesehatan & Kedokteran"],["S1","Matematika","Teknik, Sains & Komputasi"],["S1","Kimia","Teknik, Sains & Komputasi"],["S1","Farmasi","Kesehatan & Kedokteran"],["S1","Fisika","Teknik, Sains & Komputasi"],["S1","Ilmu Kesehatan Masyarakat","Kesehatan & Kedokteran"],["S1","Agroekoteknologi","Teknik, Sains & Komputasi"],["S1","Keteknikan Pertanian","Teknik, Sains & Komputasi"],["S1","Biologi","Teknik, Sains & Komputasi"],["S1","Agribisnis","Ekonomi, Bisnis & Manajemen"],["S1","Ilmu dan Teknologi Pangan","Teknik, Sains & Komputasi"],["S1","Peternakan","Teknik, Sains & Komputasi"],["S1","Arsitektur","Teknik, Sains & Komputasi"],["S1","Ilmu Keperawatan","Kesehatan & Kedokteran"],["S1","Kehutanan","Teknik, Sains & Komputasi"],["S1","Ilmu Komputer","Teknik, Sains & Komputasi"],["S1","Teknologi Informasi","Teknik, Sains & Komputasi"],["S1","Manajemen Sumber Daya Perairan","Ekonomi, Bisnis & Manajemen"],["S1","Teknik Lingkungan","Teknik, Sains & Komputasi"],["S1","Gizi","Kesehatan & Kedokteran"],["S1","Ilmu Hukum","Hukum & Ilmu Politik"],["S1","Ilmu Sejarah","Sosial, Humaniora & Pendidikan"],["S1","Antropologi Sosial","Sosial, Humaniora & Pendidikan"],["S1","Akuntansi","Ekonomi, Bisnis & Manajemen"],["S1","Sosiologi","Sosial, Humaniora & Pendidikan"],["S1","Ilmu Kesejahteraan Sosial","Sosial, Humaniora & Pendidikan"],["S1","Ilmu Administrasi Negara","Teknik, Sains & Komputasi"],["S1","Ilmu Komunikasi","Sosial, Humaniora & Pendidikan"],["S1","Manajemen","Ekonomi, Bisnis & Manajemen"],["S1","Ekonomi Pembangunan","Ekonomi, Bisnis & Manajemen"],["S1","Ilmu Politik","Hukum & Ilmu Politik"],["S1","Sastra Indonesia","Bahasa, Sastra & Hubungan Internasional"],["S1","Sastra Daerah untuk Sastra Melayu","Bahasa, Sastra & Hubungan Internasional"],["S1","Sastra Inggris","Bahasa, Sastra & Hubungan Internasional"],["S1","Sastra Daerah untuk Sastra Batak","Bahasa, Sastra & Hubungan Internasional"],["S1","Sastra Arab","Bahasa, Sastra & Hubungan Internasional"],["S1","Etnomusikologi","Seni, Desain & Olahraga"],["S1","Sastra Jepang","Bahasa, Sastra & Hubungan Internasional"],["S1","Ilmu Perpustakaan","Sosial, Humaniora & Pendidikan"],["S1","Sastra Cina","Bahasa, Sastra & Hubungan Internasional"],["S1","Ilmu Administrasi Niaga/Bisnis","Ekonomi, Bisnis & Manajemen"],["S1","Psikologi","Sosial, Humaniora & Pendidikan"],["S1","Kewirausahaan","Ekonomi, Bisnis & Manajemen"],["S1","Ekonomi Islam","Ekonomi, Bisnis & Manajemen"],["S1","Teknik Pertambangan","Teknik, Sains & Komputasi"],["S1","Teknik Logistik","Teknik, Sains & Komputasi"],["S1","Perencanaan Wilayah dan Kota","Teknik, Sains & Komputasi"],["D4","Perbankan dan Keuangan","Ekonomi, Bisnis & Manajemen"],["D4","Administrasi Perkantoran Digital","Teknik, Sains & Komputasi"],["D4","Akuntansi Sektor Publik","Ekonomi, Bisnis & Manajemen"],["D4","Statistika","Teknik, Sains & Komputasi"],["D4","Kimia Terapan","Teknik, Sains & Komputasi"],["D4","Manajemen Bisnis Pariwisata","Ekonomi, Bisnis & Manajemen"],["D4","Teknologi Rekayasa Instrumentasi","Teknik, Sains & Komputasi"],["D3","Metrologi dan Instrumentasi","Teknik, Sains & Komputasi"],["D3","Administrasi Perpajakan","Teknik, Sains & Komputasi"],["D3","Bahasa Jepang","Bahasa, Sastra & Hubungan Internasional"],["D3","Analis Farmasi dan Makanan","Kesehatan & Kedokteran"],["D3","Bahasa Inggris","Bahasa, Sastra & Hubungan Internasional"],["D3","Teknik Informatika","Teknik, Sains & Komputasi"]],"Universitas Andalas":[["S1","Akuntansi","Ekonomi, Bisnis & Manajemen"],["S1","Manajemen","Ekonomi, Bisnis & Manajemen"],["S1","Hukum","Hukum & Ilmu Politik"],["S1","Kedokteran","Kesehatan & Kedokteran"],["S1","Teknik Sipil","Teknik, Sains & Komputasi"],["S1","Informatika","Teknik, Sains & Komputasi"]],"Universitas Udayana":[["S1","Akuntansi","Ekonomi, Bisnis & Manajemen"],["S1","Manajemen","Ekonomi, Bisnis & Manajemen"],["S1","Hukum","Hukum & Ilmu Politik"],["S1","Kedokteran","Kesehatan & Kedokteran"],["S1","Teknik Sipil","Teknik, Sains & Komputasi"],["S1","Informatika","Teknik, Sains & Komputasi"]],"Universitas Pendidikan Indonesia":[["S1","Ilmu Komputer","Teknik, Sains & Komputasi"],["S1","Pendidikan Fisika","Sosial, Humaniora & Pendidikan"],["S1","Pendidikan Biologi","Sosial, Humaniora & Pendidikan"],["S1","Pendidikan Bahasa Inggris","Bahasa, Sastra & Hubungan Internasional"],["S1","Pendidikan Bahasa Indonesia","Bahasa, Sastra & Hubungan Internasional"],["S1","Pendidikan Matematika","Sosial, Humaniora & Pendidikan"]],"Universitas Negeri Jakarta":[["S1","Manajemen","Ekonomi, Bisnis & Manajemen"],["S1","Ilmu Komputer","Teknik, Sains & Komputasi"],["S1","Pendidikan Bahasa Indonesia","Bahasa, Sastra & Hubungan Internasional"],["S1","Pendidikan Bahasa Inggris","Bahasa, Sastra & Hubungan Internasional"],["S1","Pendidikan Matematika","Sosial, Humaniora & Pendidikan"]],"Universitas Negeri Yogyakarta":[["S1","Manajemen","Ekonomi, Bisnis & Manajemen"],["S1","Pendidikan Teknik Informatika","Teknik, Sains & Komputasi"],["S1","Pendidikan Bahasa Inggris","Bahasa, Sastra & Hubungan Internasional"],["S1","Pendidikan Matematika","Sosial, Humaniora & Pendidikan"]],"Universitas Negeri Malang":[["S1","Manajemen","Ekonomi, Bisnis & Manajemen"],["S1","Pendidikan Bahasa Inggris","Bahasa, Sastra & Hubungan Internasional"],["S1","Pendidikan Matematika","Sosial, Humaniora & Pendidikan"],["S1","Teknik Informatika","Teknik, Sains & Komputasi"]],"Institut Teknologi Sumatera":[["S1","Fisika","Teknik, Sains & Komputasi"],["S1","Matematika","Teknik, Sains & Komputasi"],["S1","Teknik Elektro","Teknik, Sains & Komputasi"],["S1","Teknik Sipil","Teknik, Sains & Komputasi"],["S1","Teknik Informatika","Teknik, Sains & Komputasi"]],"Universitas Pembangunan Nasional Veteran Jakarta":[["S1","Teknik Mesin","Teknik, Sains & Komputasi"],["S1","Teknik Perkapalan","Teknik, Sains & Komputasi"],["S1","Teknik Industri","Teknik, Sains & Komputasi"],["S1","Informatika","Teknik, Sains & Komputasi"],["S1","Sistem Informasi","Teknik, Sains & Komputasi"],["S1","Kedokteran","Kesehatan & Kedokteran"],["S1","Keperawatan","Kesehatan & Kedokteran"],["S1","Kesehatan Masyarakat","Kesehatan & Kedokteran"],["S1","Gizi","Kesehatan & Kedokteran"],["S1","Teknik Elektro","Teknik, Sains & Komputasi"],["S1","Farmasi","Kesehatan & Kedokteran"],["S1","Fisioterapi","Kesehatan & Kedokteran"],["S1","Manajemen","Ekonomi, Bisnis & Manajemen"],["S1","Akuntansi","Ekonomi, Bisnis & Manajemen"],["S1","Hubungan Internasional","Bahasa, Sastra & Hubungan Internasional"],["S1","Ilmu Komunikasi","Sosial, Humaniora & Pendidikan"],["S1","Hukum","Hukum & Ilmu Politik"],["S1","Ekonomi Pembangunan","Ekonomi, Bisnis & Manajemen"],["S1","Ekonomi Syariah","Ekonomi, Bisnis & Manajemen"],["S1","Ilmu Politik","Hukum & Ilmu Politik"],["S1","Sains Informasi","Teknik, Sains & Komputasi"],["S1","Kajian Film Televisi dan Media","Seni, Desain & Olahraga"],["S1","Sains Data","Teknik, Sains & Komputasi"],["S1","Biologi","Teknik, Sains & Komputasi"],["S1","Hukum Bisnis","Hukum & Ilmu Politik"],["D3","Keperawatan","Kesehatan & Kedokteran"],["D3","Fisioterapi","Kesehatan & Kedokteran"],["D3","Sistem Informasi","Teknik, Sains & Komputasi"],["D3","Perbankan dan Keuangan","Ekonomi, Bisnis & Manajemen"],["D3","Akuntansi","Ekonomi, Bisnis & Manajemen"]],"Universitas Pembangunan Nasional Veteran Yogyakarta":[["S1","Teknik Geologi","Teknik, Sains & Komputasi"],["S1","Teknik Pertambangan","Teknik, Sains & Komputasi"],["S1","Teknik Perminyakan","Teknik, Sains & Komputasi"],["S1","Teknik Lingkungan","Teknik, Sains & Komputasi"],["S1","Teknik Geofisika","Teknik, Sains & Komputasi"],["S1","Teknik Kimia","Teknik, Sains & Komputasi"],["S1","Teknik Industri","Teknik, Sains & Komputasi"],["S1","Teknik Informatika","Teknik, Sains & Komputasi"],["S1","Agroteknologi","Teknik, Sains & Komputasi"],["S1","Agribisnis","Ekonomi, Bisnis & Manajemen"],["S1","Metalurgi","Teknik, Sains & Komputasi"],["S1","Ilmu Tanah","Teknik, Sains & Komputasi"],["S1","Sistem Informasi","Teknik, Sains & Komputasi"],["S1","Teknik Geomatika","Teknik, Sains & Komputasi"],["S1","Manajemen","Ekonomi, Bisnis & Manajemen"],["S1","Akuntansi","Ekonomi, Bisnis & Manajemen"],["S1","Ekonomi Pembangunan","Ekonomi, Bisnis & Manajemen"],["S1","Ilmu Hubungan Internasional","Bahasa, Sastra & Hubungan Internasional"],["S1","Ilmu Administrasi Bisnis","Ekonomi, Bisnis & Manajemen"],["S1","Ilmu Komunikasi","Sosial, Humaniora & Pendidikan"],["S1","Hubungan Masyarakat","Teknik, Sains & Komputasi"],["D3","Teknik Kimia","Teknik, Sains & Komputasi"]],"Universitas Pembangunan Nasional Veteran Jawa Timur":[["S1","Agribisnis","Ekonomi, Bisnis & Manajemen"],["S1","Agroteknologi","Teknik, Sains & Komputasi"],["S1","Teknik Kimia","Teknik, Sains & Komputasi"],["S1","Teknik Industri","Teknik, Sains & Komputasi"],["S1","Teknologi Pangan","Teknik, Sains & Komputasi"],["S1","Informatika","Teknik, Sains & Komputasi"],["S1","Sistem Informasi","Teknik, Sains & Komputasi"],["S1","Arsitektur","Teknik, Sains & Komputasi"],["S1","Teknik Lingkungan","Teknik, Sains & Komputasi"],["S1","Teknik Sipil","Teknik, Sains & Komputasi"],["S1","Desain Komunikasi Visual","Seni, Desain & Olahraga"],["S1","Sains Data","Teknik, Sains & Komputasi"],["S1","Teknik Mesin","Teknik, Sains & Komputasi"],["S1","Ekonomi Pembangunan","Ekonomi, Bisnis & Manajemen"],["S1","Manajemen","Ekonomi, Bisnis & Manajemen"],["S1","Akuntansi","Ekonomi, Bisnis & Manajemen"],["S1","Administrasi Publik","Teknik, Sains & Komputasi"],["S1","Administrasi Bisnis","Ekonomi, Bisnis & Manajemen"],["S1","Ilmu Komunikasi","Sosial, Humaniora & Pendidikan"],["S1","Hubungan Internasional","Bahasa, Sastra & Hubungan Internasional"],["S1","Hukum","Hukum & Ilmu Politik"],["S1","Pariwisata","Teknik, Sains & Komputasi"],["S1","Kewirausahaan","Ekonomi, Bisnis & Manajemen"],["S1","Fisika","Teknik, Sains & Komputasi"],["S1","Desain Interior","Seni, Desain & Olahraga"],["S1","Linguistik Indonesia","Bahasa, Sastra & Hubungan Internasional"],["S1","Bisnis Digital","Ekonomi, Bisnis & Manajemen"],["S1","Kedokteran","Kesehatan & Kedokteran"],["D4","Bahasa Inggris untuk Komunikasi Bisnis dan Profesional","Ekonomi, Bisnis & Manajemen"]]};
+
+const WEIGHTS = {
+engineering:{pu:10,ppu:8,pbm:7,pk:18,lbi:8,lbe:7,pm:42},
+health:{pu:10,ppu:8,pbm:10,pk:15,lbi:17,lbe:8,pm:32},
+social:{pu:16,ppu:16,pbm:18,pk:7,lbi:20,lbe:12,pm:11},
+business:{pu:14,ppu:13,pbm:10,pk:18,lbi:15,lbe:10,pm:20},
+law:{pu:15,ppu:19,pbm:20,pk:7,lbi:20,lbe:10,pm:9},
+language:{pu:10,ppu:16,pbm:18,pk:5,lbi:21,lbe:22,pm:8},
+arts:{pu:14,ppu:14,pbm:18,pk:8,lbi:20,lbe:16,pm:10}
+};
+
+const FIELD_NAMES = {
+engineering:"Teknik, Sains & Komputasi",health:"Kesehatan & Kedokteran",
+social:"Sosial, Humaniora & Pendidikan",business:"Ekonomi, Bisnis & Manajemen",
+law:"Hukum & Ilmu Politik",language:"Bahasa, Sastra & Hubungan Internasional",
+arts:"Seni, Desain & Olahraga"
+};
+
+const SUBTEST_NAMES={pu:"Penalaran Umum",ppu:"PPU",pbm:"PBM",pk:"Pengetahuan Kuantitatif",lbi:"Literasi Bahasa Indonesia",lbe:"Literasi Bahasa Inggris",pm:"Penalaran Matematika"};
+
+function ptnOptions(){
+  return '<option value="">Pilih PTN</option>'+PTNS.map(x=>`<option value="${x.name}">${x.name} — ${x.province}</option>`).join('');
+}
+
+function permutations(values){
+  if(values.length<2)return [values];
+  const out=[];
+  values.forEach((value,index)=>permutations(values.filter((_,i)=>i!==index)).forEach(rest=>out.push([value,...rest])));
+  return out;
+}
+function buildDegreePatterns(){
+  const out={1:[['S1'],['D4'],['D3']],2:[]};
+  for(const first of ['S1','D4','D3'])for(const second of ['S1','D4','D3'])out[2].push([first,second]);
+  for(const total of [3,4]){
+    out[total]=[];
+    const academicCounts=total===3?[2,1,0]:[2,1];
+    for(const academicCount of academicCounts){
+      const vocationalCount=total-academicCount;
+      const minimumD3=total===3&&academicCount>0?0:1;
+      for(let d3Count=minimumD3;d3Count<=vocationalCount;d3Count++){
+        const base=[...Array(academicCount).fill('S1'),...Array(d3Count).fill('D3'),...Array(vocationalCount-d3Count).fill('D4')];
+        for(const pattern of permutations(base))if(!out[total].some(existing=>existing.join('|')===pattern.join('|')))out[total].push(pattern);
+      }
+    }
+  }
+  return out;
+}
+const DEGREE_PATTERNS=buildDegreePatterns();
+function allowedDegreesForChoice(prior,total){
+  const patterns=DEGREE_PATTERNS[total]||[];
+  return [...new Set(patterns.filter(pattern=>prior.every((degree,index)=>pattern[index]===degree)).map(pattern=>pattern[prior.length]))].filter(Boolean);
+}
+function selectedDegreesBefore(index){
+  return [...document.querySelectorAll('.choice')].slice(0,index-1).map(row=>row.querySelector('.jenjang').value).filter(Boolean);
+}
+function fieldKeyForProgram(fieldName,programName){
+  const n=String(programName||'').toLowerCase();
+  if(/kedokteran|farmasi|keperawatan|kesehatan|fisioterapi|terapi okupasi|gizi|kebidanan|dokter/.test(n))return 'health';
+  if(/hukum|kriminologi|ilmu politik|pemerintahan/.test(n))return 'law';
+  if(/manajemen|akuntansi|ekonomi|bisnis|kewirausahaan|perbankan|agribisnis/.test(n))return 'business';
+  if(/sastra|bahasa|linguistik|hubungan internasional/.test(n))return 'language';
+  if(/seni|desain|musik|tari|teater|film|olahraga|karawitan/.test(n))return 'arts';
+  if(/teknik|informatika|komputer|sains|statistika|matematika|fisika|kimia|biologi|geologi|aktuaria/.test(n))return 'engineering';
+  if(/pendidikan|psikologi|komunikasi|sosiologi|sejarah|antropologi|perpustakaan|kesejahteraan/.test(n))return 'social';
+  const f=String(fieldName||'').toLowerCase();
+  if(f.includes('kesehatan'))return 'health';
+  if(f.includes('hukum'))return 'law';
+  if(f.includes('bisnis')||f.includes('ekonomi'))return 'business';
+  if(f.includes('bahasa')||f.includes('sastra'))return 'language';
+  if(f.includes('seni'))return 'arts';
+  if(f.includes('teknik')||f.includes('komputasi')||f.includes('sains'))return 'engineering';
+  return 'social';
+}
+
+function renderChoices(){
+  const count=Number(document.getElementById('choiceCount').value);
+  const box=document.getElementById('choices');
+  box.innerHTML='';
+  for(let i=1;i<=count;i++){
+    box.insertAdjacentHTML('beforeend',`
+      <div class="choice">
+        <div class="choice-head"><span class="choice-no">PILIHAN ${i}</span><span class="pill">Prioritas ${i}</span></div>
+        <div class="choice-grid">
+          <div class="field"><label>PTN</label><select class="ptn" data-i="${i}">${ptnOptions()}</select></div>
+          <div class="field"><label>Program Studi</label><select class="prodi" data-i="${i}" disabled><option value="">Pilih PTN terlebih dahulu</option></select></div>
+          <div class="field"><label>Jenjang</label><select class="jenjang" data-i="${i}" disabled><option>—</option></select></div>
         </div>
+        <div class="small catalog-status" id="status-${i}">Belum memilih PTN.</div>
+      </div>`);
+  }
+  document.querySelectorAll('.ptn').forEach(el=>el.addEventListener('change',()=>{
+    const i=Number(el.dataset.i);const prodi=document.querySelector(`.prodi[data-i="${i}"]`);prodi.value='';
+    updatePrograms(i,false);refreshFollowingChoices(i+1);
+  }));
+  document.querySelectorAll('.prodi').forEach(el=>el.addEventListener('change',()=>{
+    const i=Number(el.dataset.i);syncDegree(i);refreshFollowingChoices(i+1);
+  }));
+}
+
+function updatePrograms(i,preserve=true){
+  const ptn=document.querySelector(`.ptn[data-i="${i}"]`).value;
+  const prodi=document.querySelector(`.prodi[data-i="${i}"]`);
+  const prior=selectedDegreesBefore(i),allowed=allowedDegreesForChoice(prior,Number(document.getElementById('choiceCount').value));
+  const status=document.getElementById(`status-${i}`);const oldValue=preserve?prodi.value:'';
+  const list=PROGRAMS[ptn]||[];
+  const options=list.map((item,index)=>({item,index})).filter(x=>allowed.includes(x.item[0]));
+  prodi.innerHTML='';
+  if(!ptn){prodi.disabled=true;prodi.innerHTML='<option value="">Pilih PTN terlebih dahulu</option>';syncDegree(i);status.textContent='Belum memilih PTN.';return;}
+  if(!list.length){prodi.disabled=true;prodi.innerHTML='<option value="">Data prodi belum dimuat</option>';syncDegree(i);status.textContent='PTN ini ada dalam daftar, tetapi program SNBT belum masuk katalog lokal. Pilihan tidak bisa dianalisis tanpa data prodi.';return;}
+  if(!options.length){prodi.disabled=true;prodi.innerHTML='<option value="">Tidak ada jenjang yang sesuai aturan pilihan</option>';syncDegree(i);status.textContent='Pilihan sebelumnya membatasi jenjang; ubah pilihan terdahulu untuk melanjutkan.';return;}
+  prodi.disabled=false;prodi.innerHTML='<option value="">Pilih program studi</option>'+options.map(({item,index})=>`<option value="${index}">${item[1]} · ${item[0]}</option>`).join('');
+  if(oldValue&&options.some(x=>String(x.index)===oldValue))prodi.value=oldValue;
+  syncDegree(i);
+  const count=options.length,statCount=Object.keys(COMPETITION[ptn]||{}).length;status.textContent=`${count} program lokal tersedia untuk jenjang yang masih memenuhi aturan. Data peminat/kursi historis tertanam untuk ${statCount} nama prodi di kampus ini; jika prodi pilihanmu tidak punya data, persentase model tidak akan ditampilkan.`;
+}
+function syncDegree(i){
+  const prodi=document.querySelector(`.prodi[data-i="${i}"]`),jenjang=document.querySelector(`.jenjang[data-i="${i}"]`);
+  const ptn=document.querySelector(`.ptn[data-i="${i}"]`).value;
+  const idx=prodi.value===''?-1:Number(prodi.value),item=idx>=0?(PROGRAMS[ptn]||[])[idx]:null;
+  jenjang.innerHTML=item?`<option value="${item[0]}">${item[0]}</option>`:'<option value="">—</option>';
+  jenjang.disabled=!item;
+}
+function refreshFollowingChoices(start){
+  const count=Number(document.getElementById('choiceCount').value);
+  for(let i=start;i<=count;i++)updatePrograms(i,true);
+}
+
+document.getElementById('choiceCount').addEventListener('change',renderChoices);
+
+function getScores(){
+ const scores={};
+ document.querySelectorAll('.score').forEach(x=>scores[x.dataset.key]=Number(x.value));
+ return scores;
+}
 
 
-        <div class="cards">
+/*
+  DATA KOMPETISI SNBT
+  - official: pendaftar + diterima dari sumber resmi kampus.
+  - capacity_based: daya tampung SNBT 2026 + peminat SNBT 2025.
+  Data daya tampung TIDAK disebut "diterima"; data tersebut hanya digunakan untuk mengukur tekanan kursi.
+*/
+const NATIONAL_UTBK_STATS = {
+  2025: {
+    D3: {min:293.92, mean:529.39, max:731.21},
+    D4: {min:284.16, mean:541.47, max:774.38},
+    S1: {min:200.00, mean:545.78, max:819.85}
+  }
+};
 
-            <!-- MATERI -->
-            <a href="kelas-12-snbt-materi.html" class="card">
-                <div>
-                    <div class="card-icon">📖</div>
+// Catatan penting: SNPMB tidak menerbitkan passing grade/ambang skor resmi per prodi.
+// Karena itu FJIS hanya membuat BENCHMARK MODEL berdasarkan statistik UTBK nasional + tekanan kompetisi.
+// Benchmark ini bukan angka kelulusan resmi.
+function degreeStats(degree){
+  return NATIONAL_UTBK_STATS[2025][degree] || NATIONAL_UTBK_STATS[2025].S1;
+}
 
-                    <h3>Materi SNBT</h3>
+const COMPETITION = {"Universitas Indonesia": {"HUBUNGAN MASYARAKAT": {"applicants": 4950, "accepted": 30, "year": 2025, "quality": "official"}, "AKUNTANSI": {"applicants": 2720, "accepted": 106, "year": 2025, "quality": "official"}, "ADMINISTRASI PERPAJAKAN": {"applicants": 2965, "accepted": 30, "year": 2025, "quality": "official"}, "PERIKLANAN KREATIF": {"applicants": 2943, "accepted": 30, "year": 2025, "quality": "official"}, "ADMINISTRASI RUMAH SAKIT": {"applicants": 3016, "accepted": 31, "year": 2025, "quality": "official"}, "PENYIARAN MULTIMEDIA": {"applicants": 2908, "accepted": 30, "year": 2025, "quality": "official"}, "ADMINISTRASI KEUANGAN DAN PERBANKAN": {"applicants": 2767, "accepted": 32, "year": 2025, "quality": "official"}, "ADMINISTRASI PERKANTORAN": {"applicants": 2389, "accepted": 30, "year": 2025, "quality": "official"}, "ADMINISTRASI ASURANSI & AKTUARIA": {"applicants": 1846, "accepted": 30, "year": 2025, "quality": "official"}, "BISNIS KREATIF": {"applicants": 4167, "accepted": 47, "year": 2025, "quality": "official"}, "PRODUKSI MEDIA": {"applicants": 3374, "accepted": 47, "year": 2025, "quality": "official"}, "FISIOTERAPI": {"applicants": 2905, "accepted": 47, "year": 2025, "quality": "official"}, "MANAJEMEN BISNIS PARIWISATA": {"applicants": 2219, "accepted": 47, "year": 2025, "quality": "official"}, "MANAJEMEN REKOD DAN ARSIP": {"applicants": 2188, "accepted": 47, "year": 2025, "quality": "official"}, "TERAPI OKUPASI": {"applicants": 2173, "accepted": 47, "year": 2025, "quality": "official"}, "KRIMINOLOGI": {"applicants": 1583, "accepted": 18, "year": 2025, "quality": "official"}, "ILMU HUBUNGAN INTERNASIONAL": {"applicants": 1281, "accepted": 18, "year": 2025, "quality": "official"}, "ILMU KOMUNIKASI": {"applicants": 2412, "accepted": 48, "year": 2025, "quality": "official"}, "KESELAMATAN DAN KESEHATAN KERJA": {"applicants": 1287, "accepted": 27, "year": 2025, "quality": "official"}, "SASTRA INGGRIS": {"applicants": 969, "accepted": 24, "year": 2025, "quality": "official"}, "PENDIDIKAN DOKTER": {"applicants": 3330, "accepted": 90, "year": 2025, "quality": "official"}, "SASTRA CINA": {"applicants": 881, "accepted": 24, "year": 2025, "quality": "official"}, "BAHASA DAN KEBUDAYAAN KOREA": {"applicants": 610, "accepted": 17, "year": 2025, "quality": "official"}, "ILMU PSIKOLOGI": {"applicants": 3506, "accepted": 99, "year": 2025, "quality": "official"}, "ILMU KESEJAHTERAAN SOSIAL": {"applicants": 873, "accepted": 25, "year": 2025, "quality": "official"}, "BISNIS ISLAM": {"applicants": 625, "accepted": 18, "year": 2025, "quality": "official"}, "SASTRA JEPANG": {"applicants": 821, "accepted": 24, "year": 2025, "quality": "official"}, "ILMU POLITIK": {"applicants": 819, "accepted": 25, "year": 2025, "quality": "official"}, "GIZI": {"applicants": 645, "accepted": 20, "year": 2025, "quality": "official"}, "ILMU ADMINISTRASI NIAGA": {"applicants": 1799, "accepted": 57, "year": 2025, "quality": "official"}, "ARSITEKTUR INTERIOR": {"applicants": 621, "accepted": 20, "year": 2025, "quality": "official"}, "TEKNIK BIOMEDIS": {"applicants": 447, "accepted": 15, "year": 2025, "quality": "official"}, "ILMU KOMPUTER": {"applicants": 2132, "accepted": 75, "year": 2025, "quality": "official"}, "SASTRA JERMAN": {"applicants": 441, "accepted": 17, "year": 2025, "quality": "official"}, "ILMU HUKUM": {"applicants": 4434, "accepted": 171, "year": 2025, "quality": "official"}, "ILMU ADMINISTRASI NEGARA": {"applicants": 1448, "accepted": 57, "year": 2025, "quality": "official"}, "ILMU PERPUSTAKAAN": {"applicants": 608, "accepted": 24, "year": 2025, "quality": "official"}, "TEKNIK INDUSTRI": {"applicants": 1963, "accepted": 78, "year": 2025, "quality": "official"}, "SISTEM INFORMASI": {"applicants": 1863, "accepted": 75, "year": 2025, "quality": "official"}, "SOSIOLOGI": {"applicants": 589, "accepted": 24, "year": 2025, "quality": "official"}, "MANAJEMEN": {"applicants": 2782, "accepted": 114, "year": 2025, "quality": "official"}, "TEKNIK KOMPUTER": {"applicants": 1018, "accepted": 42, "year": 2025, "quality": "official"}, "ILMU KESEHATAN MASYARAKAT": {"applicants": 1527, "accepted": 63, "year": 2025, "quality": "official"}, "ANTROPOLOGI SOSIAL": {"applicants": 573, "accepted": 24, "year": 2025, "quality": "official"}, "ILMU EKONOMI ISLAM": {"applicants": 421, "accepted": 18, "year": 2025, "quality": "official"}, "SASTRA ARAB": {"applicants": 558, "accepted": 24, "year": 2025, "quality": "official"}, "ARSITEKTUR": {"applicants": 824, "accepted": 37, "year": 2025, "quality": "official"}, "ILMU ADMINISTRASI FISKAL": {"applicants": 1250, "accepted": 57, "year": 2025, "quality": "official"}, "ILMU AKTUARIA": {"applicants": 569, "accepted": 26, "year": 2025, "quality": "official"}, "FARMASI": {"applicants": 1154, "accepted": 55, "year": 2025, "quality": "official"}, "TEKNIK SIPIL": {"applicants": 1258, "accepted": 60, "year": 2025, "quality": "official"}, "GEOLOGI": {"applicants": 563, "accepted": 27, "year": 2025, "quality": "official"}, "SASTRA INDONESIA": {"applicants": 519, "accepted": 25, "year": 2025, "quality": "official"}, "PENDIDIKAN DOKTER GIGI": {"applicants": 1114, "accepted": 54, "year": 2025, "quality": "official"}, "TEKNIK BIOPROSES": {"applicants": 610, "accepted": 30, "year": 2025, "quality": "official"}, "ILMU SEJARAH": {"applicants": 501, "accepted": 25, "year": 2025, "quality": "official"}, "STATISTIKA": {"applicants": 519, "accepted": 26, "year": 2025, "quality": "official"}, "TEKNIK LINGKUNGAN": {"applicants": 775, "accepted": 39, "year": 2025, "quality": "official"}, "TEKNIK PERKAPALAN": {"applicants": 768, "accepted": 39, "year": 2025, "quality": "official"}, "TEKNIK METALURGI & MATERIAL": {"applicants": 990, "accepted": 51, "year": 2025, "quality": "official"}, "TEKNIK MESIN": {"applicants": 1152, "accepted": 60, "year": 2025, "quality": "official"}, "KESEHATAN LINGKUNGAN": {"applicants": 343, "accepted": 18, "year": 2025, "quality": "official"}, "SASTRA BELANDA": {"applicants": 445, "accepted": 24, "year": 2025, "quality": "official"}, "ILMU EKONOMI": {"applicants": 1147, "accepted": 63, "year": 2025, "quality": "official"}, "TEKNIK ELEKTRO": {"applicants": 916, "accepted": 51, "year": 2025, "quality": "official"}, "SASTRA PERANCIS": {"applicants": 289, "accepted": 17, "year": 2025, "quality": "official"}, "ILMU KEPERAWATAN": {"applicants": 1218, "accepted": 73, "year": 2025, "quality": "official"}, "GEOFISIKA": {"applicants": 401, "accepted": 26, "year": 2025, "quality": "official"}, "ILMU FILSAFAT": {"applicants": 363, "accepted": 24, "year": 2025, "quality": "official"}, "TEKNIK KIMIA": {"applicants": 765, "accepted": 51, "year": 2025, "quality": "official"}, "ARKEOLOGI": {"applicants": 342, "accepted": 24, "year": 2025, "quality": "official"}, "GEOGRAFI": {"applicants": 580, "accepted": 42, "year": 2025, "quality": "official"}, "MATEMATIKA": {"applicants": 401, "accepted": 30, "year": 2025, "quality": "official"}, "SASTRA RUSIA": {"applicants": 310, "accepted": 24, "year": 2025, "quality": "official"}, "KIMIA": {"applicants": 526, "accepted": 42, "year": 2025, "quality": "official"}, "BIOLOGI": {"applicants": 372, "accepted": 37, "year": 2025, "quality": "official"}, "FISIKA": {"applicants": 316, "accepted": 43, "year": 2025, "quality": "official"}, "SASTRA DAERAH UNTUK SASTRA JAWA": {"applicants": 146, "accepted": 24, "year": 2025, "quality": "official"}}, "Universitas Gadjah Mada": {"Teknologi Informasi": {"capacity": 30, "applicants": 1459, "year": 2025, "quality": "capacity_based"}, "Ilmu Komputer": {"capacity": 27, "applicants": 1237, "year": 2025, "quality": "capacity_based"}, "Pendidikan Dokter": {"capacity": 53, "applicants": 3155, "year": 2025, "quality": "capacity_based"}, "Psikologi": {"capacity": 68, "applicants": 3601, "year": 2025, "quality": "capacity_based"}, "Manajemen": {"capacity": 45, "applicants": 2262, "year": 2025, "quality": "capacity_based"}, "Akuntansi": {"capacity": 45, "applicants": 2121, "year": 2025, "quality": "capacity_based"}, "Ilmu Komunikasi": {"capacity": 25, "applicants": 1668, "year": 2025, "quality": "capacity_based"}, "Ilmu Hubungan Internasional": {"capacity": 24, "applicants": 1248, "year": 2025, "quality": "capacity_based"}}, "Universitas Sumatera Utara": {"Pendidikan Dokter": {"capacity": 81, "applicants": 1633, "year": 2025, "quality": "capacity_based"}, "Ilmu Komputer": {"capacity": 50, "applicants": 1654, "year": 2025, "quality": "capacity_based"}, "Teknologi Informasi": {"capacity": 48, "applicants": 1253, "year": 2025, "quality": "capacity_based"}, "Teknik Informatika": {"capacity": 46, "applicants": 3142, "year": 2025, "quality": "capacity_based"}, "Teknik Industri": {"capacity": 53, "applicants": 1570, "year": 2025, "quality": "capacity_based"}, "Farmasi": {"capacity": 58, "applicants": 1662, "year": 2025, "quality": "capacity_based"}, "Psikologi": {"capacity": 84, "applicants": 1716, "year": 2025, "quality": "capacity_based"}, "Ilmu Hukum": {"capacity": 201, "applicants": 3123, "year": 2025, "quality": "capacity_based"}, "Manajemen": {"capacity": 80, "applicants": 1815, "year": 2025, "quality": "capacity_based"}, "Akuntansi": {"capacity": 83, "applicants": 1754, "year": 2025, "quality": "capacity_based"}, "Ilmu Komunikasi": {"capacity": 39, "applicants": 1359, "year": 2025, "quality": "capacity_based"}}, "Institut Teknologi Bandung": {"Teknik Informatika": {"capacity": 67, "applicants": 3526, "year": 2025, "quality": "capacity_based"}, "Manajemen": {"capacity": 55, "applicants": 2483, "year": 2025, "quality": "capacity_based"}, "Teknik Pertambangan dan Perminyakan": {"capacity": 115, "applicants": 4975, "year": 2025, "quality": "capacity_based"}}, "Universitas Brawijaya": {"Teknik Informatika": {"capacity": 84, "applicants": 1951, "year": 2025, "quality": "capacity_based"}, "Teknik Sipil": {"capacity": 56, "applicants": 1238, "year": 2025, "quality": "capacity_based"}, "Kedokteran": {"capacity": 98, "applicants": 3295, "year": 2025, "quality": "capacity_based"}, "Farmasi": {"capacity": 55, "applicants": 1695, "year": 2025, "quality": "capacity_based"}, "Psikologi": {"capacity": 87, "applicants": 2358, "year": 2025, "quality": "capacity_based"}, "Ilmu Komunikasi": {"capacity": 84, "applicants": 2187, "year": 2025, "quality": "capacity_based"}, "Manajemen": {"capacity": 114, "applicants": 1969, "year": 2025, "quality": "capacity_based"}, "Sistem Informasi": {"capacity": 84, "applicants": 1353, "year": 2025, "quality": "capacity_based"}}, "Universitas Diponegoro": {"Keselamatan dan Kesehatan Kerja": {"capacity": 41, "applicants": 2565, "year": 2025, "quality": "capacity_based"}, "Kedokteran Gigi": {"capacity": 15, "applicants": 986, "year": 2025, "quality": "capacity_based"}, "Bisnis Digital": {"capacity": 36, "applicants": 1873, "year": 2025, "quality": "capacity_based"}, "Farmasi": {"capacity": 30, "applicants": 1151, "year": 2025, "quality": "capacity_based"}, "Informatika": {"capacity": 50, "applicants": 1295, "year": 2025, "quality": "capacity_based"}, "Psikologi": {"capacity": 80, "applicants": 1928, "year": 2025, "quality": "capacity_based"}}, "Universitas Padjadjaran": {"Teknik Informatika": {"capacity": 35, "applicants": 1977, "year": 2025, "quality": "capacity_based"}, "Bisnis Digital": {"capacity": 37, "applicants": 2089, "year": 2025, "quality": "capacity_based"}}, "Institut Teknologi Sepuluh Nopember": {"Bisnis Digital": {"capacity": 18, "applicants": 783, "year": 2025, "quality": "capacity_based"}, "Kedokteran": {"capacity": 15, "applicants": 546, "year": 2025, "quality": "capacity_based"}, "Rekayasa Kecerdasan Artifisial": {"capacity": 18, "applicants": 552, "year": 2025, "quality": "capacity_based"}, "Teknik Informatika": {"capacity": 60, "applicants": 1431, "year": 2025, "quality": "capacity_based"}, "Teknik Industri": {"capacity": 40, "applicants": 846, "year": 2025, "quality": "capacity_based"}, "Sains Data": {"capacity": 10, "applicants": 188, "year": 2025, "quality": "capacity_based"}}, "Institut Pertanian Bogor": {"Kecerdasan Buatan": {"capacity": 21, "applicants": 930, "year": 2025, "quality": "capacity_based"}, "Kedokteran": {"capacity": 15, "applicants": 826, "year": 2025, "quality": "capacity_based"}, "Ilmu Komputer": {"capacity": 51, "applicants": 1532, "year": 2025, "quality": "capacity_based"}}, "Universitas Airlangga": {"Kedokteran": {"capacity": 90, "applicants": 3138, "year": 2025, "quality": "capacity_based"}, "Keperawatan": {"capacity": 60, "applicants": 5215, "year": 2025, "quality": "capacity_based"}, "Fisioterapi": {"capacity": 36, "applicants": 2402, "year": 2025, "quality": "capacity_based"}, "Farmasi": {"capacity": 60, "applicants": 2500, "year": 2025, "quality": "capacity_based"}}, "Universitas Hasanuddin": {"Teknik Informatika": {"capacity": 64, "applicants": 1961, "year": 2025, "quality": "capacity_based"}, "Pendidikan Dokter": {"capacity": 132, "applicants": 3172, "year": 2025, "quality": "capacity_based"}, "Farmasi": {"capacity": 91, "applicants": 1746, "year": 2025, "quality": "capacity_based"}}, "Universitas Sebelas Maret": {"Farmasi": {"capacity": 26, "applicants": 4952, "year": 2025, "quality": "capacity_based"}, "Keselamatan dan Kesehatan Kerja": {"capacity": 43, "applicants": 5660, "year": 2025, "quality": "capacity_based"}, "Manajemen Administrasi": {"capacity": 27, "applicants": 3881, "year": 2025, "quality": "capacity_based"}}};
 
-                    <p>
-                        Pelajari materi dan konsep yang diperlukan
-                        untuk menghadapi SNBT secara bertahap.
-                    </p>
-                </div>
+const QS_CONTEXT = {"Universitas Indonesia": {"rank": "189", "band": 189}, "Universitas Gadjah Mada": {"rank": "224", "band": 224}, "Institut Teknologi Bandung": {"rank": "255", "band": 255}, "Universitas Airlangga": {"rank": "287", "band": 287}, "Institut Pertanian Bogor": {"rank": "399", "band": 399}, "Universitas Padjadjaran": {"rank": "515", "band": 515}, "Universitas Diponegoro": {"rank": "624", "band": 624}, "Universitas Brawijaya": {"rank": "680", "band": 680}, "Universitas Hasanuddin": {"rank": "951–1000", "band": 975}, "Universitas Sumatera Utara": {"rank": "1001–1200", "band": 1100}, "Universitas Sebelas Maret": {"rank": "1001–1200", "band": 1100}, "Universitas Pendidikan Indonesia": {"rank": "1201–1400", "band": 1300}};
 
-                <div class="card-link">
-                    Buka materi <span>→</span>
-                </div>
-            </a>
+function normalizeProgramKey(value){
+  return String(value||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase().replace(/&/g,' DAN ').replace(/[^A-Z0-9]+/g,' ').trim().replace(/\s+/g,' ');
+}
+function competitionInfo(ptn, prodi, degree){
+  const map=COMPETITION[ptn]||{};
+  const key=Object.keys(map).find(name=>normalizeProgramKey(name)===normalizeProgramKey(prodi));
+  if(!key)return null;
+  const degrees=[...new Set((PROGRAMS[ptn]||[]).filter(x=>normalizeProgramKey(x[1])===normalizeProgramKey(prodi)).map(x=>x[0]))];
+  // Statistik yang hanya dikunci dengan nama prodi tidak dipinjam lintas jenjang.
+  if(degrees.length>1&&!map[key].degree)return null;
+  if(map[key].degree&&map[key].degree!==degree)return null;
+  return map[key];
+}
+function competitionMetrics(ptn, prodi, degree){
+  const d=competitionInfo(ptn,prodi,degree);
+  if(!d) return null;
+  const hasAccepted=d.quality==='official' && Number.isFinite(d.accepted);
+  const denominator=hasAccepted ? d.accepted : d.capacity;
+  if(!Number.isFinite(d.applicants) || !Number.isFinite(denominator) || denominator<=0) return null;
+  const rate=(denominator/d.applicants)*100;
+  const ratio=d.applicants/denominator;
+  let level=rate<2?'Sangat ketat':rate<4?'Ketat':rate<7?'Cukup ketat':'Relatif lebih longgar';
+  return {...d,hasAccepted,rate,ratio,level};
+}
 
+function logistic(x){ return 1/(1+Math.exp(-x)); }
 
-            <!-- LATIHAN -->
-            <a href="#" class="card">
-                <div>
-                    <div class="card-icon">✏️</div>
+function modelBenchmark(comp, degree, uni){
+  const st=degreeStats(degree);
+  if(!comp) return null;
+  // Tekanan kompetisi menaikkan benchmark secara bertahap; bukan passing grade resmi.
+  const pressure=Math.min(55,14*Math.log2(Math.max(1,comp.ratio)));
+  let uniAdj=0;
+  if(uni){
+    if(uni.band<=300) uniAdj=7;
+    else if(uni.band<=700) uniAdj=4;
+    else if(uni.band<=1000) uniAdj=2;
+    else uniAdj=1;
+  }
+  return Math.max(500,Math.min(690,st.mean+pressure+uniAdj));
+}
 
-                    <h3>Latihan Soal</h3>
-
-                    <p>
-                        Kerjakan soal berdasarkan materi dan
-                        tingkatkan kemampuan melalui latihan terstruktur.
-                    </p>
-                </div>
-
-                <div class="card-link">
-                    Mulai latihan <span>→</span>
-                </div>
-            </a>
-
-
-            <!-- TRYOUT -->
-            <a href="#" class="card">
-                <div>
-                    <div class="card-icon">⏱️</div>
-
-                    <h3>Tryout SNBT</h3>
-
-                    <p>
-                        Simulasikan pengerjaan SNBT dengan sistem
-                        tryout dan evaluasi hasil belajar.
-                    </p>
-                </div>
-
-                <div class="card-link">
-                    Buka tryout <span>→</span>
-                </div>
-            </a>
-
-
-            <!-- RASIONALISASI -->
-            <a href="kelas-12-snbt-rasionalisasi.html" class="card">
-                <div>
-                    <div class="card-icon">📊</div>
-
-                    <h3>Rasionalisasi SNBT</h3>
-
-                    <p>
-                        Masukkan skor setiap subtes UTBK, pilih bidang program
-                        studi, lalu susun pilihan PTN dan prodi untuk melihat
-                        analisis berdasarkan skor, peminat, daya tampung,
-                        dan tingkat keketatan program studi.
-                    </p>
-                </div>
-
-                <div class="card-link">
-                    Mulai rasionalisasi <span>→</span>
-                </div>
-            </a>
-
-        </div>
+function estimateChance(weighted, comp, benchmark){
+  if(!comp || !benchmark) return null;
+  const baseRate=comp.rate/100;
+  // Faktor skor dibuat konservatif: skor rendah tetap dibatasi oleh tingkat penerimaan historis.
+  const scoreFactor=0.2 + (1.6*logistic((weighted-benchmark)/35));
+  return Math.max(0.05,Math.min(20,baseRate*scoreFactor*100));
+}
 
 
-        <!-- INFO -->
-        <div class="info-box">
-            <h3>💡 Catatan</h3>
+function analyze(){
+ const err=document.getElementById('choiceError');err.textContent='';
+ const scores=getScores(); const keys=Object.keys(SUBTEST_NAMES);
+ if([...document.querySelectorAll('.score')].some(x=>x.value===''||!Number.isFinite(scores[x.dataset.key])||scores[x.dataset.key]<0||scores[x.dataset.key]>1000)){err.textContent='Isi seluruh 7 nilai tryout pada rentang 0–1000.';return;}
+ const rows=[...document.querySelectorAll('.choice')];
+ const selections=[];
+ for(let i=0;i<rows.length;i++){
+   const ptn=rows[i].querySelector('.ptn').value;
+   const prodiEl=rows[i].querySelector('.prodi');
+   const idx=prodiEl.value===''?-1:Number(prodiEl.value);
+   if(!ptn||prodiEl.disabled||!PROGRAMS[ptn]||!PROGRAMS[ptn][idx]){err.textContent=`Pilihan ${i+1} belum memiliki PTN + prodi yang datanya tersedia.`;return;}
+   const item=PROGRAMS[ptn][idx];
+   selections.push({ptn,degree:item[0],prodi:item[1],field:item[2]});
+ }
+ const degreeSequence=selections.map(s=>s.degree),patterns=DEGREE_PATTERNS[selections.length]||[];
+ if(!patterns.some(pattern=>pattern.every((degree,index)=>degree===degreeSequence[index]))){err.textContent='Kombinasi jenjang pilihan tidak sesuai aturan SNBT 2026. Periksa komposisi Sarjana, D4, dan D3.';return;}
+ const seen=new Set();
+ for(const s of selections){const k=s.ptn+'|'+s.prodi;if(seen.has(k)){err.textContent='Ada PTN + prodi yang sama lebih dari sekali.';return;}seen.add(k);}
+ const raw=keys.reduce((a,k)=>a+scores[k],0)/7;
+ let strongest=keys.reduce((a,b)=>scores[a]>scores[b]?a:b);
+ let weakest=keys.reduce((a,b)=>scores[a]<scores[b]?a:b);
+ document.getElementById('rawAvg').textContent=raw.toFixed(1);
+ const assessments=selections.map((s,i)=>{
+   const fieldKey=fieldKeyForProgram(s.field,s.prodi),w=WEIGHTS[fieldKey];
+   const weighted=keys.reduce((a,k)=>a+scores[k]*(w[k]/100),0);
+   const comp=competitionMetrics(s.ptn,s.prodi,s.degree);
+   const uni=QS_CONTEXT[s.ptn]||null;
+   const benchmark=modelBenchmark(comp,s.degree,uni);
+   const st=degreeStats(s.degree);
+   const academicScore=30+65*logistic((weighted-st.mean)/75);
+   const competitionPenalty=comp?Math.max(0,Math.min(12,2*Math.log2(Math.max(1,comp.ratio)))):0;
+   const campusPenalty=uni?(uni.band<=300?2:uni.band<=700?1.5:1):0;
+   const benchmarkPenalty=benchmark?Math.min(10,Math.max(0,(benchmark-weighted)/12)):0;
+   const index=Math.max(18,Math.min(comp?(comp.quality==='official'?95:86):58,academicScore-competitionPenalty-campusPenalty-benchmarkPenalty));
+   const chance=estimateChance(weighted,comp,benchmark);
+   const label=index>=85?'Sangat kuat':index>=78?'Kuat':index>=70?'Cukup kompetitif':index>=62?'Perlu diperkuat':index>=55?'Menjadi tantangan tinggi':index>=45?'Masih jauh dari target kompetitif':'Target ini sangat berat dengan profil saat ini';
+   const weightGap=benchmark===null?null:Math.max(0,benchmark-weighted);
+   const priorities=keys.map(k=>({key:k,score:scores[k],weight:w[k],gap:Math.max(0,raw-scores[k]),priority:Math.max(0,raw-scores[k])*w[k]})).sort((a,b)=>b.priority-a.priority);
+   if(!priorities.some(x=>x.priority>0))priorities.sort((a,b)=>b.weight-a.weight);
+   const planDelta=weightGap===null?30:Math.max(15,Math.min(50,Math.ceil(weightGap*.4)));
+   const studyPlan=priorities.slice(0,3).map(x=>{
+     const target=Math.min(1000,Math.ceil(x.score+planDelta));
+     const gain=(target-x.score)*x.weight/100;
+     return {...x,target,gain};
+   });
+   const subjectDetails=keys.map(k=>{
+     const subjectGap=weightGap===null?null:weightGap/(w[k]/100);
+     const soloTarget=subjectGap===null?null:scores[k]+subjectGap;
+     const thirtyPointImpact=(30*w[k]/100).toFixed(1);
+     const soloText=soloTarget===null?`Benchmark prodi belum ada; kenaikan 30 poin pada subtes ini menambah skor berbobot ${thirtyPointImpact}`:weightGap===0?'Skor berbobot sudah mencapai benchmark model':soloTarget<=1000?`Jika subtes ini saja yang naik: ${Math.ceil(soloTarget)} (+${Math.ceil(subjectGap)} poin); kenaikan 30 poin memberi +${thirtyPointImpact} skor berbobot`:'Tidak realistis ditutup oleh subtes ini saja; kenaikan 30 poin memberi +'+thirtyPointImpact+' skor berbobot, jadi gabungkan beberapa subtes';
+     return `<div class="small">${SUBTEST_NAMES[k]}: ${scores[k].toFixed(1)} · bobot bidang ${(w[k]).toFixed(0)}% · ${soloText}</div>`;
+   }).join('');
+   return {...s,position:i+1,fieldKey,weighted,comp,uni,benchmark,index,chance,label,weightGap,studyPlan,subjectDetails,st};
+ });
+ document.getElementById('weighted').textContent=(assessments.reduce((sum,x)=>sum+x.weighted,0)/assessments.length).toFixed(1)+' rata-rata lintas target';
+ document.getElementById('strongest').textContent=SUBTEST_NAMES[strongest];
+ document.getElementById('weakest').textContent=SUBTEST_NAMES[weakest];
 
-            <p>
-                Bagian materi, latihan soal, tryout, dan rasionalisasi
-                dikembangkan secara terpisah agar struktur SNBT tetap rapi
-                dan mudah dikembangkan tanpa mencampurkan data antarbagian.
-            </p>
-        </div>
+ const list=document.getElementById('resultList');list.innerHTML='';
+ assessments.forEach((a,i)=>{
+   const {ptn,degree,prodi,field,fieldKey,weighted,comp,uni,benchmark,index,chance,label,weightGap,studyPlan,subjectDetails,st}=a;
+   const priorityText=studyPlan.map(x=>`${SUBTEST_NAMES[x.key]} ${x.score.toFixed(0)} → ${x.target} (+${(x.target-x.score).toFixed(0)}; dampak berbobot +${x.gain.toFixed(1)})`).join(' · ');
+   const performance=weighted>=st.mean+40?'Skor berbobotmu sudah jauh di atas rata-rata nasional jenjang ini, tetapi persaingan prodi tetap menentukan.':weighted>=st.mean?'Skor berbobotmu berada di sekitar atau di atas rata-rata nasional jenjang ini; target tetap kompetitif bila rasio peminat tinggi.':'Skor berbobotmu masih di bawah rata-rata nasional jenjang ini; fokus latihan pada subtes berbobot besar yang masih di bawah rata-rata pribadimu.';
+   const dataNote=comp?(comp.quality==='official'?`${comp.accepted.toLocaleString('id-ID')} diterima dari ${comp.applicants.toLocaleString('id-ID')} peminat pada ${comp.year}; penerimaan historis ${(comp.rate).toFixed(2)}%.`:`${comp.applicants.toLocaleString('id-ID')} peminat pada ${comp.year} dan ${comp.capacity.toLocaleString('id-ID')} kursi SNBT 2026; rasio kursi/peminat ${(comp.rate).toFixed(2)}%. Ini proksi tekanan kursi, bukan jumlah diterima.`):'Data peminat dan kursi/diterima prodi ini belum tersedia pada katalog lokal. Persentase peluang tidak dihitung.';
+   const benchmarkText=benchmark?`${benchmark.toFixed(0)} skor berbobot sebagai benchmark FJIS untuk jenjang ${degree}; bukan passing grade resmi.`:'Belum tersedia karena data kompetisi prodi belum ada.';
+   const targetStrong=benchmark?Math.min(1000,benchmark+30):null,targetVeryStrong=benchmark?Math.min(1000,benchmark+60):null;
+   const chanceText=chance===null?'Belum dihitung — data kompetisi belum tersedia':`${chance.toFixed(1)}% (estimasi model FJIS)`;
+   const confidence=comp?(comp.quality==='official'?'Lebih kuat: memakai jumlah diterima historis':'Sedang: memakai daya tampung sebagai proksi'):'Rendah: belum ada data kompetisi prodi';
+   const comparison=assessments.length>1?(()=>{const easier=assessments.filter(x=>x.position!==a.position&&x.comp&&a.comp&&x.comp.ratio<a.comp.ratio).sort((x,y)=>x.comp.ratio-y.comp.ratio)[0];return easier?`Dibanding pilihan ${easier.position} (${easier.comp.ratio.toFixed(1)} ${easier.comp.hasAccepted?'peminat per penerimaan':'peminat per kursi'}), rasio target ini ${a.comp.ratio.toFixed(1)}; angka lebih tinggi berarti tekanan persaingan lebih berat.`:'Perbandingan antar-pilihan belum lengkap karena setidaknya satu pilihan belum memiliki data peminat/kursi yang sebanding.';})():'Kamu memasukkan satu pilihan; belum ada target kedua/ketiga/keempat sebagai pembanding.';
+   const advice=weightGap===null?`Saran: belum ada peminat/kursi prodi untuk menghitung persentase. Untuk target latihan berikutnya, dorong subtes yang paling tertinggal/berbobot: ${priorityText}. Kenaikan target 30 poin adalah sasaran latihan bertahap, bukan syarat masuk.`:weightGap>0?`Saran latihan: prioritaskan ${priorityText}. Angka kenaikan ini adalah target latihan internal untuk mendekati benchmark model, bukan syarat masuk resmi.`:`Skor berbobotmu sudah mencapai benchmark FJIS; pertahankan semua subtes dan cek prodi lain hanya bila memang lebih sesuai minat.`;
+   const qsText=uni?`QS WUR 2026 kampus: ${uni.rank}; dipakai sebagai konteks kecil, bukan penentu keketatan prodi.`:'Peringkat QS kampus belum ada di katalog lokal dan tidak ditebak.';
+   const choiceRankText=`Pilihan ${i+1} adalah urutan prioritas SNBT. ${i===0?'Pastikan target pertama memang yang paling kamu inginkan.':`SNPMB menempatkan urutan ini sebagai prioritas ke-${i+1}, bukan pilihan tanpa urutan.`}`;
+   list.insertAdjacentHTML('beforeend',`
+    <div class="result-choice">
+      <div class="result-line">
+        <div><b>Pilihan ${i+1} · ${prodi}</b><div class="small">${ptn} · ${degree} · ${FIELD_NAMES[fieldKey]}</div></div>
+        <div><span class="small">Indeks FJIS</span><br><b>${index.toFixed(1)} / 100</b></div>
+        <div><span class="small">Estimasi model</span><br><b>${chanceText}</b></div>
+        <div><span class="small">Interpretasi</span><br><b>${label}</b></div>
+      </div>
+      <div class="meter"><i style="width:${index}%"></i></div>
+      <p class="small"><b>Benchmark / ambang model skor:</b> ${benchmarkText}</p>
+      <p class="small"><b>Target kuat model:</b> ${targetStrong===null?'—':targetStrong.toFixed(0)} · <b>Target sangat kuat:</b> ${targetVeryStrong===null?'—':targetVeryStrong.toFixed(0)}. Keduanya target model, bukan jaminan lolos.</p>
+      <p class="small"><b>Keketatan prodi:</b> ${comp ? comp.level : 'Belum tersedia'}</p>
+      <p class="small"><b>Data kompetisi:</b> ${dataNote}</p>
+      <p class="small"><b>Tekanan kompetisi:</b> ${comp ? `${comp.ratio.toFixed(1)} peminat per ${comp.hasAccepted?'penerimaan historis':'kursi'}` : 'tidak dihitung'}. Semakin besar rasio, semakin ketat.</p>
+      <p class="small"><b>Bobot internal bidang:</b> PU ${WEIGHTS[fieldKey].pu}% · PPU ${WEIGHTS[fieldKey].ppu}% · PBM ${WEIGHTS[fieldKey].pbm}% · PK ${WEIGHTS[fieldKey].pk}% · LBI ${WEIGHTS[fieldKey].lbi}% · LBE ${WEIGHTS[fieldKey].lbe}% · PM ${WEIGHTS[fieldKey].pm}%. Bobot ini khusus analisis FJIS.</p>
+      <div class="note"><b>Rincian tiap subtes</b>${subjectDetails}</div>
+      <p class="small"><b>Rata-rata tryout:</b> ${raw.toFixed(1)} · <b>Skor berbobot untuk prodi ini:</b> ${weighted.toFixed(1)}. ${performance}</p>
+      <p class="small"><b>Rencana peningkatan:</b> ${advice}</p>
+      <p class="small"><b>Urutan pilihan:</b> ${choiceRankText}</p>
+      <p class="small"><b>Perbandingan dengan pilihan lain:</b> ${comparison}</p>
+      <p class="small"><b>Kepercayaan data:</b> ${confidence}</p>
+      <p class="small"><b>Universitas:</b> ${qsText}</p>
+      <p class="small"><b>Batas penting:</b> SNPMB tidak menerbitkan passing grade resmi per prodi. Estimasi model FJIS bukan probabilitas resmi diterima; seleksi dipengaruhi skor peserta lain, kuota, urutan pilihan, dan mekanisme seleksi tahun berjalan.</p>
+    </div>`);
+ });
+ document.getElementById('result').style.display='block';
+ document.getElementById('result').scrollIntoView({behavior:'smooth',block:'start'});
+}
 
-    </main>
+document.getElementById('analyze').addEventListener('click',analyze);
+document.getElementById('reset').addEventListener('click',()=>location.reload());
+renderChoices();
+</script>
+<script type="module">
+import {initializeApp,getApps} from "https://www.gstatic.com/firebasejs/12.4.0/firebase-app.js";
+import {getAuth,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/12.4.0/firebase-auth.js";
+import {getFirestore,collection,doc,getDoc,setDoc,addDoc,query,where,onSnapshot,serverTimestamp} from "https://www.gstatic.com/firebasejs/12.4.0/firebase-firestore.js";
 
-
-    <!-- FOOTER -->
-    <footer>
-        FJIS Academy · Student Learner
-    </footer>
-
-
-    <!-- APP -->
-    <script src="../../js/app.js"></script>
-    <script src="../../js/navigation.js"></script>
-
+const firebaseConfig={apiKey:"AIzaSyDH4Gdhb1ICZ-vne842Gn5Xp-m0ZHOMkgw",authDomain:"academy-fjis.firebaseapp.com",projectId:"academy-fjis",storageBucket:"academy-fjis.firebasestorage.app",messagingSenderId:"176549388983",appId:"1:176549388983:web:e4145fe81c0d1d01b7a332",measurementId:"G-Y10GNJ9LNM"};
+const app=getApps().length?getApps()[0]:initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);
+const subtests={
+pu:{name:"Penalaran Umum",group:"Tes Potensi Skolastik",official:"Menilai cara menyelesaikan masalah baru melalui penalaran induktif, deduktif, dan kuantitatif. Angka dipakai sebagai alat bernalar, bukan sekadar hitung panjang.",duration:"30 soal: induktif 10, deduktif 10, kuantitatif 10 · total 30 menit",topics:[
+{id:"induktif",title:"Penalaran induktif",body:"Amati beberapa fakta, cari pola yang paling didukung data, lalu tarik simpulan yang tidak melampaui bukti. Bedakan pola yang konsisten dari kebetulan; satu contoh belum cukup membuktikan aturan universal.",points:["Cari perubahan antarangka, bentuk, urutan, atau hubungan sebab-akibat.","Uji pola pada lebih dari satu pasangan data.","Simpulan induktif bersifat paling mungkin, bukan kepastian logis."],q:"Pola bilangan 4, 7, 10, 13, … berlanjut dengan angka berapa?",choices:["15","16","17","18"],answer:1,explain:"Selisih setiap angka adalah 3: 7−4=3, 10−7=3, 13−10=3. Jadi angka berikutnya 13+3=16."},
+{id:"deduktif",title:"Penalaran deduktif",body:"Gunakan premis yang diberikan untuk memperoleh simpulan yang mesti benar. Jangan menambah asumsi dari pengalaman pribadi. Periksa kuantor seperti semua, sebagian, tidak satu pun, dan hubungan jika–maka.",points:["Jika P maka Q; P benar berarti Q benar.","Q benar tidak otomatis membuktikan P (kekeliruan membenarkan akibat).", "Pada silogisme, pastikan simpulan mengikuti kedua premis."],q:"Semua peserta yang lulus verifikasi mendapat kartu. Rani lulus verifikasi. Apa simpulan yang pasti?",choices:["Rani pasti mendapat kartu","Rani mungkin tidak mendapat kartu","Semua pemegang kartu bernama Rani","Rani lulus ujian"],answer:0,explain:"Premis berbentuk ‘semua yang lulus verifikasi mendapat kartu’. Rani termasuk kelompok itu, maka Rani mendapat kartu. Tidak ada informasi tentang kelulusan ujian."},
+{id:"kuantitatif",title:"Penalaran kuantitatif",body:"Gunakan operasi aritmetika dasar, rasio, perubahan, atau tabel sederhana untuk menemukan hubungan angka. Fokus pada model dan estimasi; pilih operasi yang sesuai sebelum menghitung.",points:["Terjemahkan perbandingan ke rasio atau persamaan.","Perhatikan satuan dan apa yang ditanyakan.","Estimasi dapat menyaring pilihan, lalu hitung tepat."],q:"Tiga buku harganya Rp45.000. Dengan harga satuan sama, berapa harga lima buku?",choices:["Rp60.000","Rp65.000","Rp75.000","Rp90.000"],answer:2,explain:"Harga satu buku = 45.000÷3 = 15.000. Lima buku = 5×15.000 = Rp75.000."}]},
+ppu:{name:"Pengetahuan dan Pemahaman Umum",group:"Tes Potensi Skolastik",official:"Mengukur pengetahuan leksikal, informasi, dan pengetahuan umum dalam konteks sosial-budaya Indonesia serta kemampuan menganalisis hubungan kata, frasa, dan kalimat berdasarkan bacaan.",duration:"20 soal · 15 menit",topics:[
+{id:"konteks",title:"Makna kata dalam konteks",body:"Makna kata ditentukan oleh kalimat dan topik bacaan. Kata yang sama dapat bermakna literal atau kiasan; pilih makna yang menjaga hubungan kalimat, bukan sekadar sinonim yang terasa mirip.",points:["Baca satu kalimat sebelum dan sesudah kata sasaran.","Ganti kata dengan opsi; periksa apakah makna paragraf tetap masuk akal.","Bedakan makna denotatif, konotatif, dan istilah bidang."],q:"Dalam kalimat ‘kebijakan itu menjadi angin segar bagi usaha kecil’, makna ‘angin segar’ adalah …",choices:["udara yang lebih dingin","harapan atau keadaan yang membawa perbaikan","angin dari arah laut","perubahan cuaca mendadak"],answer:1,explain:"Konteks kebijakan yang membantu usaha kecil memakai ungkapan ‘angin segar’ secara kiasan, yaitu harapan atau perbaikan."},
+{id:"hubungan",title:"Hubungan kata, frasa, dan kalimat",body:"Soal menguji hubungan makna dan logika: sebab-akibat, pertentangan, penjelasan, perbandingan, atau rujukan. Kata penghubung harus cocok dengan hubungan gagasan yang benar-benar dinyatakan.",points:["Tentukan fungsi kalimat: alasan, akibat, kontras, contoh, atau simpulan.","Lacak kata rujukan seperti ini, tersebut, mereka, dan hal itu.","Jangan memilih konjungsi hanya karena terdengar formal."],q:"‘Jalur sepeda diperluas. ___, lebih banyak warga memilih bersepeda ke kantor.’ Penghubung paling tepat adalah …",choices:["Namun","Akibatnya","Sebaliknya","Meskipun"],answer:1,explain:"Kalimat kedua menyatakan dampak dari perluasan jalur sepeda, sehingga ‘Akibatnya’ menunjukkan hubungan sebab-akibat."},
+{id:"bacaan",title:"Informasi dan simpulan bacaan",body:"Temukan informasi eksplisit, gabungkan dua petunjuk, dan bedakan fakta teks dari pendapat sendiri. Pengetahuan umum diuji melalui konteks bacaan; informasi yang tidak disebutkan tidak boleh dianggap pasti.",points:["Tandai klaim utama dan bukti pendukung.","Simpulan harus mencakup informasi yang tersedia, tidak lebih luas.","Untuk bacaan sosial-budaya, gunakan definisi dan hubungan yang diberikan teks."],q:"Teks: ‘Kunjungan perpustakaan naik setelah jam buka diperpanjang. Survei juga menunjukkan banyak pengunjung datang sepulang kerja.’ Simpulan paling didukung adalah …",choices:["Semua pekerja gemar membaca","Jam buka lebih panjang mungkin memudahkan warga berkunjung","Perpustakaan sebelumnya selalu tutup","Kunjungan naik hanya karena promosi"],answer:1,explain:"Teks menghubungkan jam buka yang lebih panjang dengan waktu kunjungan sepulang kerja. Kata ‘mungkin’ menjaga simpulan tetap sesuai bukti."}]},
+pbm:{name:"Pemahaman Bacaan dan Menulis",group:"Tes Potensi Skolastik",official:"Mengukur pemahaman membaca dan kemampuan menulis melalui pemilihan gagasan, penataan gagasan, serta perbaikan gagasan.",duration:"20 soal · 25 menit",topics:[
+{id:"pemilihan",title:"Memilih dan melengkapi gagasan",body:"Tentukan gagasan utama, judul, diksi, atau bagian kalimat yang paling mendukung arah paragraf. Jawaban terbaik mencakup inti bacaan tanpa terlalu luas atau terlalu sempit.",points:["Cari kalimat yang mengendalikan isi paragraf.","Judul harus mewakili seluruh bacaan.","Kata yang dipilih harus tepat makna dan cocok dengan konteks."],q:"Paragraf membahas manfaat ruang hijau kota untuk menurunkan suhu, menyerap air, dan menyediakan tempat beraktivitas. Judul paling tepat adalah …",choices:["Sejarah Kota Modern","Peran Ruang Hijau bagi Kehidupan Kota","Jenis Tanaman Hias","Cara Membangun Gedung"],answer:1,explain:"Pilihan itu merangkum tiga manfaat yang menjadi pokok paragraf, sedangkan opsi lain terlalu sempit atau tidak sesuai."},
+{id:"penataan",title:"Menata gagasan dan kalimat",body:"Susun urutan informasi dari pengenalan topik, penjelasan, bukti, hingga simpulan. Perhatikan rujukan kata, kronologi, dan hubungan antarkalimat agar paragraf mengalir.",points:["Kalimat topik biasanya memperkenalkan gagasan yang dijelaskan sesudahnya.","Kata ‘hal tersebut’ harus memiliki rujukan sebelumnya.","Gabungkan kalimat hanya jika hubungan subjek-predikat tetap jelas."],q:"Urutan logis: (1) Karena itu, warga mulai menghemat air. (2) Musim kemarau membuat persediaan air menurun. (3) Pemerintah mengimbau penggunaan air seperlunya.",choices:["1–2–3","2–3–1","3–1–2","2–1–3"],answer:1,explain:"Kondisi kemarau (2) memberi latar, imbauan pemerintah (3) menjadi respons, lalu ‘Karena itu’ pada (1) menyatakan tindak lanjut."},
+{id:"perbaikan",title:"Menyunting dan memperbaiki gagasan",body:"Perbaiki ejaan, kata serapan, kata gabung, tanda baca, kehematan, dan diksi. Kalimat efektif menyampaikan satu hubungan dengan jelas tanpa unsur mubazir.",points:["Cek bentuk baku dan konsistensi imbuhan.","Hilangkan pengulangan makna yang tidak diperlukan.","Pastikan tanda baca mendukung struktur kalimat."],q:"Kalimat paling efektif adalah …",choices:["Para peserta-peserta diminta untuk agar segera berkumpul.","Peserta diminta segera berkumpul.","Kepada peserta diminta agar supaya berkumpul.","Peserta-peserta semuanya diminta berkumpul bersama."],answer:1,explain:"‘Peserta’ sudah bermakna jamak sesuai konteks umum; ‘diminta segera berkumpul’ menyampaikan instruksi tanpa kata ganda seperti untuk–agar atau agar–supaya."}]},
+pk:{name:"Pengetahuan Kuantitatif",group:"Tes Potensi Skolastik",official:"Mengukur berpikir logis, sistematis, kritis, analitis, kreatif, dan argumentatif melalui konsep matematika: bilangan, aljabar, geometri-pengukuran, analisis data, dan peluang.",duration:"20 soal · 20 menit",topics:[
+{id:"bilangan",title:"Bilangan, rasio, dan persentase",body:"Gunakan operasi bilangan, pecahan, rasio, perbandingan, dan persentase. Persentase selalu dihitung dari nilai acuan yang tepat; perubahan berulang tidak boleh dijumlahkan sembarangan.",points:["Ubah rasio ke jumlah bagian yang sama.","Persentase perubahan = perubahan ÷ nilai awal × 100%.","Jaga konsistensi satuan."],q:"Harga Rp200.000 mendapat diskon 15%. Harga setelah diskon adalah …",choices:["Rp170.000","Rp175.000","Rp185.000","Rp230.000"],answer:0,explain:"Diskon = 15%×200.000 = 30.000. Harga akhir = 200.000−30.000 = Rp170.000."},
+{id:"aljabar",title:"Aljabar dan persamaan",body:"Nyatakan hubungan dalam variabel, sederhanakan ekspresi, dan selesaikan persamaan dengan menjaga kesetaraan kedua sisi. Substitusi kembali untuk memeriksa hasil.",points:["Pindahkan suku dengan melakukan operasi yang sama pada kedua ruas.","Perhatikan distribusi perkalian terhadap kurung.","Uji solusi ke persamaan awal."],q:"Jika 3x + 5 = 20, nilai x adalah …",choices:["3","5","7","15"],answer:1,explain:"Kurangi kedua ruas dengan 5: 3x=15. Bagi 3: x=5. Cek: 3×5+5=20."},
+{id:"geometri",title:"Geometri dan pengukuran",body:"Pahami keliling, luas, volume, sudut, skala, dan hubungan bentuk. Buat sketsa sederhana, tulis ukuran beserta satuan, lalu pilih rumus sesuai besaran yang diminta.",points:["Luas persegi panjang = panjang×lebar.","Keliling dan luas mengukur hal berbeda.","Saat skala berubah, panjang dan luas berubah dengan faktor berbeda."],q:"Taman persegi panjang berukuran 8 m × 5 m. Luasnya adalah …",choices:["13 m²","26 m²","40 m²","80 m²"],answer:2,explain:"Luas = panjang×lebar = 8×5 = 40 meter persegi."},
+{id:"data",title:"Analisis data dan peluang",body:"Baca tabel/diagram, bandingkan nilai, gunakan rata-rata atau median yang sesuai, dan hitung peluang kejadian sederhana. Pastikan jumlah seluruh kemungkinan menjadi penyebut peluang.",points:["Rata-rata = jumlah data ÷ banyak data.","Median adalah nilai tengah setelah data diurutkan.","Peluang = hasil yang diinginkan ÷ semua hasil setara."],q:"Sebuah kotak berisi 3 bola merah dan 2 bola biru. Peluang mengambil bola biru dalam satu pengambilan adalah …",choices:["2/3","2/5","3/5","1/2"],answer:1,explain:"Ada 2 bola biru dari total 3+2=5 bola. Peluangnya 2/5."}]},
+lbi:{name:"Literasi dalam Bahasa Indonesia",group:"Tes Literasi",official:"Mengukur kemampuan menemukan, memahami, menilai, dan merefleksi informasi dalam teks Indonesia. Teks dapat berkonteks sains, sosial-humaniora, dan personal; bukan sekadar tes tata bahasa.",duration:"30 soal · 42,5 menit",topics:[
+{id:"informasi",title:"Menemukan gagasan dan informasi",body:"Identifikasi tujuan teks, gagasan utama, rincian, definisi, dan hubungan antarbagian. Teks sains, sosial-humaniora, dan personal dapat menyajikan informasi secara eksplisit maupun melalui struktur paragraf.",points:["Baca pertanyaan untuk tahu informasi yang dicari.","Temukan bukti pada bagian teks, bukan dari pengetahuan luar.","Bedakan topik umum dari gagasan utama penulis."],q:"Teks: ‘Penutup tanah dari daun kering menjaga kelembapan dan mengurangi penguapan. Cara ini juga menekan pertumbuhan gulma.’ Gagasan utama teks adalah …",choices:["Daun kering sulit ditemukan","Manfaat penutup tanah dari daun kering","Gulma tumbuh di semua lahan","Penguapan selalu merusak tanaman"],answer:1,explain:"Kedua kalimat menyebut manfaat bahan yang sama, sehingga gagasan utamanya adalah manfaat penutup tanah dari daun kering."},
+{id:"inferensi",title:"Inferensi dan bukti",body:"Inferensi menggabungkan petunjuk teks untuk memperoleh simpulan yang masuk akal. Evaluasi klaim berdasarkan bukti dan bedakan korelasi, sebab-akibat, fakta, serta opini.",points:["Simpulan tersirat harus ditopang beberapa petunjuk.","Jangan mengubah kemungkinan menjadi kepastian.","Untuk klaim sebab-akibat, periksa apakah teks benar-benar mendukung hubungan itu."],q:"Teks: ‘Setelah halte baru dibuka, jumlah penumpang pada rute tersebut bertambah. Pada periode yang sama, tarif parkir pusat kota juga naik.’ Simpulan paling hati-hati adalah …",choices:["Halte pasti menjadi satu-satunya penyebab","Perubahan jumlah penumpang terjadi bersamaan dengan dua perubahan; penyebab tunggal belum dapat dipastikan","Tarif parkir menurunkan jumlah penumpang","Semua warga beralih ke angkutan umum"],answer:1,explain:"Dua hal berubah pada periode yang sama. Teks belum membuktikan faktor mana yang menyebabkan kenaikan, sehingga simpulan hati-hati tidak menetapkan sebab tunggal."},
+{id:"evaluasi",title:"Evaluasi argumen dan refleksi",body:"Nilai apakah bukti relevan dan cukup, apakah contoh mewakili, serta sudut pandang atau tujuan penulis. Refleksi membandingkan isi teks dengan konteks tanpa mengabaikan bukti yang tersedia.",points:["Tanyakan klaim apa yang ingin dibuktikan penulis.","Bedakan bukti empiris, ilustrasi, dan anekdot.","Periksa apakah kesimpulan lebih luas daripada data."],q:"Survei kepuasan dilakukan hanya kepada 20 pelanggan yang dipilih dari satu toko. Klaim ‘semua konsumen di kota puas’ lemah karena …",choices:["Survei tidak memakai angka","Sampelnya kecil dan tidak mewakili seluruh konsumen kota","Toko menjual banyak barang","Kepuasan tidak dapat ditanyakan"],answer:1,explain:"Sampel dari satu toko dan berjumlah kecil belum mewakili seluruh konsumen kota; cakupan klaim terlalu luas."}]},
+lbe:{name:"Literasi dalam Bahasa Inggris",group:"Tes Literasi",official:"Measures the ability to find, understand, evaluate, and reflect on information in English texts across science, social-humanities, and personal contexts; it is not merely a grammar test.",duration:"20 soal · 20 menit",topics:[
+{id:"main-idea",title:"Main idea and supporting details",body:"Read for the writer’s central claim, paragraph purpose, and supporting evidence. A correct main idea covers the whole passage; a detail supports it but does not replace it.",points:["Identify repeated concepts and the topic sentence.","Separate the main claim from examples.","Check that an option is neither too broad nor too narrow."],q:"Passage: ‘Urban trees provide shade, absorb rainwater, and create habitats for birds. These benefits make tree planting an important part of city planning.’ What is the main idea?",choices:["Birds live only in cities","Urban trees support healthier city environments","Rainwater always causes flooding","City planning should focus only on parks"],answer:1,explain:"The passage combines shade, water absorption, and habitat benefits to support the broader point that trees improve city environments."},
+{id:"vocabulary",title:"Vocabulary in context and cohesion",body:"Infer a word’s meaning from nearby clues, contrast, examples, or restatement. Track pronouns and connectors so that the relationship between sentences stays clear.",points:["Replace the word with an option and reread the sentence.","Notice contrast markers such as however and although.","Resolve pronouns to the noun they refer to."],q:"‘The first trial was inconclusive; therefore, researchers repeated the experiment.’ The word ‘inconclusive’ most nearly means …",choices:["not giving a clear result","extremely expensive","completed successfully","unrelated to the topic"],answer:0,explain:"The word ‘therefore’ signals that the first trial did not settle the question, so researchers repeated it."},
+{id:"inference",title:"Inference, tone, and purpose",body:"Infer what the author implies without adding unsupported facts. Determine whether the text informs, argues, compares, warns, or explains, and use evidence to identify tone.",points:["Support every inference with a phrase or idea in the passage.","Tone is conveyed by wording and stance, not one isolated word.","Purpose describes what the author wants the text to do."],q:"‘The pilot program is promising, but its results come from only one neighborhood. A broader trial is needed before expansion.’ The author’s stance is best described as …",choices:["uncritically enthusiastic","cautiously supportive","strongly opposed","uninterested"],answer:1,explain:"‘Promising’ shows support, while the limitation and call for a broader trial show caution."}]},
+pm:{name:"Penalaran Matematika",group:"Tes Literasi",official:"Menggunakan matematika untuk memahami situasi nyata: merumuskan situasi menjadi model, menerapkan konsep/strategi, lalu menafsirkan dan mengevaluasi hasil dalam konteks pribadi, pekerjaan, sosial, atau ilmiah.",duration:"20 soal · 42,5 menit",topics:[
+{id:"formulate",title:"Merumuskan masalah",body:"Pilih informasi relevan, tetapkan variabel dan satuan, lalu ubah cerita menjadi tabel, diagram, rasio, atau persamaan. Model harus mewakili kondisi cerita sebelum dihitung.",points:["Tulis apa yang diketahui dan apa yang ditanya.","Tentukan variabel dengan satuan.","Bangun persamaan/representasi dari hubungan dalam cerita."],q:"Tiket dewasa Rp20.000 dan tiket pelajar Rp12.000. Sebanyak 10 tiket menghasilkan Rp152.000. Jika d jumlah tiket dewasa dan p jumlah tiket pelajar, model yang tepat adalah …",choices:["d+p=10 dan 20.000d+12.000p=152.000","d−p=10 dan 20.000d+12.000p=152.000","d+p=152.000 dan 20.000d+12.000p=10","20.000(d+p)=152.000"],answer:0,explain:"Jumlah tiket memberi persamaan d+p=10. Total harga memberi persamaan 20.000d+12.000p=152.000."},
+{id:"employ",title:"Menggunakan konsep dan strategi",body:"Setelah model dibuat, pilih operasi, rumus, grafik, atau pendekatan perkiraan yang sesuai. Hitung secara efisien, tetapi tunjukkan alasan strategi dan jaga satuan.",points:["Gunakan tabel untuk membandingkan beberapa pilihan.","Sederhanakan rasio sebelum menghitung.","Periksa pembulatan dan satuan pada hasil."],q:"Sebuah mesin mengemas 18 kotak dalam 6 menit dengan laju tetap. Berapa kotak dikemas dalam 15 menit?",choices:["36","40","45","54"],answer:2,explain:"Laju mesin = 18÷6=3 kotak per menit. Dalam 15 menit: 3×15=45 kotak."},
+{id:"interpret",title:"Menafsirkan dan mengevaluasi hasil",body:"Kembalikan hasil hitungan ke konteks. Periksa apakah nilai mungkin terjadi, memenuhi batasan, dan menjawab pertanyaan; solusi numerik yang melanggar konteks harus ditolak.",points:["Cek kisaran hasil dan batas minimum/maksimum.","Gunakan satuan sesuai konteks.","Jelaskan apa arti angka, bukan hanya menuliskannya."],q:"Sebuah bus menampung paling banyak 40 penumpang. Ada 93 peserta yang harus diangkut dengan bus penuh. Jumlah bus minimum adalah …",choices:["2","2,3","3","4"],answer:2,explain:"93÷40=2,325. Karena jumlah bus harus bilangan bulat dan semua orang terangkut, hasil dibulatkan ke atas menjadi 3 bus."}]}
+};
+const esc=value=>String(value??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+const view=document.getElementById("snbtLearningView"),authStatus={user:null},activeListeners={videos:null};let activeSubtest="pu",practiceScore=0,practiceDone=new Set();
+function quizMarkup(key,quiz){return `<div class="snbt-example"><strong>Contoh soal</strong><p>${esc(quiz.q)}</p><div class="snbt-quiz-options">${quiz.choices.map((choice,i)=>`<button type="button" data-quiz-key="${key}" data-choice="${i}" data-correct="${quiz.answer}">${String.fromCharCode(65+i)}. ${esc(choice)}</button>`).join("")}</div><div class="snbt-answer" data-explanation="${key}"><b>Pembahasan:</b> ${esc(quiz.explain)}</div></div>`}
+function videoPanel(key){return `<section class="snbt-video-card"><h2>Video dan media pembahasan</h2><p>Masukkan tautan video YouTube atau foto publik. Di paket Spark, HTML tidak mengunggah berkas langsung ke Firebase Storage; tautan yang disetujui akan tampil untuk pengguna yang login.</p><div class="snbt-callout">Kode akses khusus subtes diberikan hanya kepada pengunggah tepercaya. Masuk dengan akun FJIS untuk memasukkan kode.</div><div class="snbt-video-access"><label>Kode akses ${esc(subtests[key].name)}<input type="password" autocomplete="off" data-access-code="${key}" placeholder="Kode khusus subtes ini"></label><button class="btn secondary" type="button" data-unlock-subtest="${key}">Verifikasi kode</button><p class="snbt-status" data-access-status="${key}">${authStatus.user?"Masukkan kode untuk mengunggah tautan.":"Silakan login dulu agar bisa mengirim materi."}</p></div><div class="snbt-video-form snbt-hide" data-video-form="${key}"><input type="text" maxlength="120" placeholder="Judul video/foto" data-media-title="${key}"><select data-media-type="${key}"><option value="video">Video YouTube</option><option value="image">Foto pembahasan</option></select><input type="url" maxlength="500" placeholder="Tautan publik HTTPS" data-media-url="${key}"><textarea maxlength="500" placeholder="Deskripsi singkat" data-media-description="${key}"></textarea><button class="btn primary" type="button" data-publish-media="${key}">Bagikan</button></div><div class="snbt-video-list" data-video-list="${key}"><p class="snbt-status">Memuat materi komunitas…</p></div></section>`}
+function renderOverview(key){const item=subtests[key];activeSubtest=key;document.body.classList.add("snbt-in-learning");view.classList.add("active");view.innerHTML=`<header class="snbt-learning-head"><span class="eyebrow">${esc(item.group)} · SNBT</span><h1>${esc(item.name)}</h1><p>${esc(item.official)}</p><p><b>Format resmi SNPMB 2026:</b> ${esc(item.duration)}. Waktu ini mengikuti kerangka resmi, bukan target wajib untuk setiap sesi latihan.</p></header><section class="snbt-topic-grid">${item.topics.map(topic=>`<article class="snbt-topic-card"><h3>${esc(topic.title)}</h3><p>${esc(topic.body)}</p><ul>${topic.points.map(point=>`<li>${esc(point)}</li>`).join("")}</ul>${quizMarkup(key+":"+topic.id,topic)}</article>`).join("")}</section>${quizMarkup("practice:"+key,item.topics[0])}${videoPanel(key)}<div class="snbt-source">Dasar cakupan: <a href="https://snpmb.id/fr/" target="_blank" rel="noopener noreferrer">Kerangka Acuan UTBK-SNBT resmi SNPMB</a>. Semua contoh soal FJIS pada halaman ini dibuat sebagai latihan orisinal, bukan soal resmi atau bocoran.</div>`;markActive(key);loadVideos(key)}
+function renderTopic(key,topicId){const item=subtests[key],topic=item.topics.find(row=>row.id===topicId);if(!topic)return renderOverview(key);activeSubtest=key;document.body.classList.add("snbt-in-learning");view.classList.add("active");view.innerHTML=`<header class="snbt-learning-head"><button class="btn secondary" type="button" data-back-subtest="${key}">← Ikhtisar ${esc(item.name)}</button><span class="eyebrow">${esc(item.group)} · ${esc(item.name)}</span><h1>${esc(topic.title)}</h1><p>${esc(topic.body)}</p></header><article class="snbt-topic-card"><h2>Strategi yang perlu diingat</h2><ul>${topic.points.map(point=>`<li>${esc(point)}</li>`).join("")}</ul>${quizMarkup(key+":"+topic.id,topic)}</article>${videoPanel(key)}<div class="snbt-source">Rujukan kerangka resmi: <a href="https://snpmb.id/fr/" target="_blank" rel="noopener noreferrer">SNPMB · Framework UTBK</a>. Contoh soal dibuat orisinal untuk belajar.</div>`;markActive(key+":"+topicId);loadVideos(key)}
+function renderPractice(){document.body.classList.add("snbt-in-learning");view.classList.add("active");practiceScore=0;practiceDone.clear();view.innerHTML=`<header class="snbt-learning-head"><span class="eyebrow">LATIHAN TERARAH</span><h1>Latihan 7 subtes</h1><p>Pilih jawaban tiap soal untuk melihat pembahasan. Skor ini hanya latihan lokal dan tidak sama dengan skor UTBK resmi.</p><p id="practiceProgress">Terjawab: 0 dari 7 · Benar: 0</p></header>${Object.entries(subtests).map(([key,item])=>`<article class="snbt-quiz-card"><h2>${esc(item.name)}</h2>${quizMarkup("practice:"+key,item.topics[0])}</article>`).join("")}<div class="snbt-source"><a href="https://snpmb.id/fr/" target="_blank" rel="noopener noreferrer">Kerangka Acuan UTBK-SNBT resmi SNPMB</a>. Soal latihan ini dibuat FJIS, bukan soal resmi.</div>`;markActive("practice")}
+function markActive(id){document.querySelectorAll("[data-snbt-subtest],[data-snbt-topic],[data-snbt-view]").forEach(button=>button.classList.toggle("active",button.dataset.snbtSubtest===id||button.dataset.snbtTopic===id||button.dataset.snbtView===id))}
+function showExisting(mode){document.body.classList.remove("snbt-in-learning");view.classList.remove("active");document.querySelectorAll("[data-snbt-view]").forEach(button=>button.classList.toggle("active",button.dataset.snbtView===mode));if(mode==="rationalization")document.querySelector(".hero")?.scrollIntoView({behavior:"smooth",block:"start"});else window.scrollTo({top:0,behavior:"smooth"})}
+document.querySelectorAll("[data-snbt-subtest]").forEach(button=>button.addEventListener("click",()=>renderOverview(button.dataset.snbtSubtest)));
+document.querySelectorAll("[data-snbt-topic]").forEach(button=>button.addEventListener("click",()=>{const [key,topic]=button.dataset.snbtTopic.split(":");renderTopic(key,topic)}));
+document.querySelectorAll("[data-snbt-view]").forEach(button=>button.addEventListener("click",()=>{const mode=button.dataset.snbtView;if(mode==="practice")renderPractice();else showExisting(mode)}));
+view.addEventListener("click",event=>{
+ const back=event.target.closest("[data-back-subtest]");if(back)return renderOverview(back.dataset.backSubtest);
+ const option=event.target.closest("[data-quiz-key][data-choice]");if(option){const quizKey=option.dataset.quizKey,choice=Number(option.dataset.choice),answer=Number(option.dataset.correct),container=option.closest(".snbt-example"),buttons=container.querySelectorAll("[data-choice]");buttons.forEach(button=>{button.disabled=true;if(Number(button.dataset.choice)===answer)button.classList.add("correct")});if(choice!==answer)option.classList.add("wrong");container.querySelector(`[data-explanation="${CSS.escape(quizKey)}"]`)?.classList.add("show");if(quizKey.startsWith("practice:")){const key=quizKey.slice(9);if(!practiceDone.has(key)){practiceDone.add(key);if(choice===answer)practiceScore++;const progress=document.getElementById("practiceProgress");if(progress)progress.textContent=`Terjawab: ${practiceDone.size} dari 7 · Benar: ${practiceScore}`}}return}
+ const unlock=event.target.closest("[data-unlock-subtest]");if(unlock)return unlockUploader(unlock.dataset.unlockSubtest);
+ const publish=event.target.closest("[data-publish-media]");if(publish)return publishMedia(publish.dataset.publishMedia);
+});
+let currentVideoStop=null;
+function authMessage(key,text){const node=view.querySelector(`[data-access-status="${CSS.escape(key)}"]`);if(node)node.textContent=text}
+async function unlockUploader(key){if(!authStatus.user){authMessage(key,"Login ke Firebase dulu. Kode saja tidak membuat akun uploader.");return}const code=view.querySelector(`[data-access-code="${CSS.escape(key)}"]`)?.value.trim();if(!code){authMessage(key,"Masukkan kode akses subtes.");return}try{const grantRef=doc(db,"snbtUploadGrants",authStatus.user.uid,"subtests",key);const existing=await getDoc(grantRef);if(existing.exists()){view.querySelector(`[data-video-form="${CSS.escape(key)}"]`)?.classList.remove("snbt-hide");authMessage(key,"Akses pengunggah untuk subtes ini sudah aktif.");return}await setDoc(grantRef,{uid:authStatus.user.uid,subtestId:key,code,createdAt:serverTimestamp()});view.querySelector(`[data-video-form="${CSS.escape(key)}"]`)?.classList.remove("snbt-hide");authMessage(key,"Kode benar. Bagikan tautan video/foto untuk subtes ini.")}catch(error){console.error("SNBT uploader code",error);authMessage(key,"Kode ditolak atau Firestore Rules belum dipublish. Pastikan akun login dan kode sesuai subtes.")}}
+function youtubeId(url){try{const parsed=new URL(url);if(parsed.hostname==="youtu.be")return parsed.pathname.slice(1).split("/")[0];if(parsed.hostname.endsWith("youtube.com")){if(parsed.pathname==="/watch")return parsed.searchParams.get("v");const match=parsed.pathname.match(/^\/(?:embed|shorts)\/([^/]+)/);return match?.[1]||null}}catch{}return null}
+async function publishMedia(key){if(!authStatus.user){authMessage(key,"Login ke Firebase dulu.");return}const title=view.querySelector(`[data-media-title="${CSS.escape(key)}"]`)?.value.trim(),type=view.querySelector(`[data-media-type="${CSS.escape(key)}"]`)?.value,url=view.querySelector(`[data-media-url="${CSS.escape(key)}"]`)?.value.trim(),description=view.querySelector(`[data-media-description="${CSS.escape(key)}"]`)?.value.trim()||"";if(!title||!url){authMessage(key,"Isi judul dan tautan media.");return}let parsed;try{parsed=new URL(url)}catch{authMessage(key,"Tautan tidak valid.");return}if(parsed.protocol!=="https:"){authMessage(key,"Gunakan tautan HTTPS yang bisa dibuka publik.");return}if(type==="video"&&!youtubeId(url)){authMessage(key,"Untuk video, masukkan tautan YouTube publik.");return}try{await addDoc(collection(db,"snbtVideoLessons"),{subtestId:key,title,mediaType:type,mediaUrl:url,description,uploaderUid:authStatus.user.uid,createdAt:serverTimestamp()});authMessage(key,"Materi berhasil dibagikan ke pengguna login lainnya.");view.querySelector(`[data-media-title="${CSS.escape(key)}"]`).value="";view.querySelector(`[data-media-url="${CSS.escape(key)}"]`).value="";view.querySelector(`[data-media-description="${CSS.escape(key)}"]`).value=""}catch(error){console.error("publish SNBT media",error);authMessage(key,"Gagal membagikan. Periksa kode uploader dan Firestore Rules terbaru.")}}
+function loadVideos(key){currentVideoStop?.();const host=view.querySelector(`[data-video-list="${CSS.escape(key)}"]`);if(!host)return;if(!authStatus.user){host.innerHTML='<p class="snbt-status">Login untuk melihat materi komunitas.</p>';return}host.innerHTML='<p class="snbt-status">Memuat video/foto…</p>';currentVideoStop=onSnapshot(query(collection(db,"snbtVideoLessons"),where("subtestId","==",key)),snapshot=>{const items=snapshot.docs.map(item=>({id:item.id,...item.data()})).sort((a,b)=>(b.createdAt?.toMillis?.()||0)-(a.createdAt?.toMillis?.()||0));host.innerHTML=items.length?items.map(item=>{const id=item.mediaType==="video"?youtubeId(item.mediaUrl):null;const media=id?`<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}" title="${esc(item.title)}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>`:item.mediaType==="image"?`<a href="${esc(item.mediaUrl)}" target="_blank" rel="noopener noreferrer"><img src="${esc(item.mediaUrl)}" alt="${esc(item.title)}" loading="lazy" style="width:100%;max-height:260px;object-fit:contain;border-radius:8px"></a>`:`<a href="${esc(item.mediaUrl)}" target="_blank" rel="noopener noreferrer">Buka materi</a>`;return `<article class="snbt-video-item">${media}<h3>${esc(item.title)}</h3><p>${esc(item.description||"")}</p><small>Diunggah pengajar terverifikasi</small></article>`}).join(""):'<p class="snbt-status">Belum ada video atau foto pembahasan untuk subtes ini.</p>'},error=>{console.error("SNBT media listener",error);host.innerHTML='<p class="snbt-status">Materi komunitas belum bisa dimuat. Periksa Firestore Rules.</p>'})}
+onAuthStateChanged(auth,user=>{authStatus.user=user||null;if(view.classList.contains("active"))loadVideos(activeSubtest)});
+</script>
 </body>
 </html>
