@@ -2035,5 +2035,86 @@ export const SNBT_SOURCES=[
     "name": "KBBI VI Daring — Badan Bahasa",
     "url": "https://kbbi.kemendikdasmen.go.id/Beranda",
     "scope": "Rujukan resmi makna dan kebakuan kosakata."
+  },
+  {
+    "name": "Framework Asesmen Kompetensi Minimum — Pusmendik",
+    "url": "https://pusmendik.kemdikbud.go.id/an/Framework_AKM_31032022.pdf",
+    "scope": "Rujukan pengayaan strategi literasi membaca dan numerasi; bukan kisi-kisi UTBK."
+  },
+  {
+    "name": "Asesmen Kompetensi Minimum — Pusmendik",
+    "url": "https://pusmendik.kemdikbud.go.id/an/page/news_detail/asesmen-kompetensi-minimum",
+    "scope": "Konteks pengembangan kemampuan membaca dan numerasi lintas bidang."
   }
 ];
+
+// Dua soal orisinal per rincian submateri. Soal dibuat khusus untuk latihan FJIS,
+// bukan soal resmi, bocoran, ataupun reproduksi soal penerbit/bimbel.
+function snbtChoices(answer, distractors){
+  const values=[answer,...distractors].slice(0,5);
+  return {choices:values.map(String),answer:0};
+}
+function snbtExample(key, topicIndex, partIndex, variant, part){
+  const n=topicIndex*4+partIndex+variant+1;
+  const context=part.title;
+  if(key==='pk'||key==='pm'){
+    let q,answer,why,wrong;
+    if(key==='pk'){
+      const type=topicIndex;
+      if(type===0){const a=17+n,b=5+(n%4),r=(a*3+b)%b;q=`Dalam menyelesaikan soal ${context.toLowerCase()}, bilangan ${a} dikalikan 3 lalu ditambah ${b}. Berapa sisa hasilnya ketika dibagi ${b}?`;answer=r;why=`Hitung berurutan: ${a} dikali 3 = ${a*3}. Tambahkan ${b}, lalu bagi dengan ${b}. Karena ${a*3}+${b} = ${Math.floor((a*3+b)/b)} kali ${b} ditambah sisa ${r}, jawabannya ${r}.`}
+      else if(type===1){const p=20+(n%5)*5,base=240+20*n;const afterFirst=base*(100-p)/100;answer=afterFirst*0.9;wrong=[base*(1-(p+10)/100),afterFirst+10,base-answer];q=`Sebuah alat berharga Rp${base}. Toko memberi potongan ${p}%, lalu potongan tambahan 10% dari harga setelah potongan pertama. Berapa harga akhirnya?`;why=`Potongan berurutan tidak dijumlahkan langsung. Setelah potongan ${p}%, harga menjadi Rp${afterFirst}. Potongan kedua sebesar 10% × Rp${afterFirst} = Rp${afterFirst*0.1}; harga akhir Rp${afterFirst} − Rp${afterFirst*0.1} = Rp${answer}.`}
+      else if(type===2){const x=3+(n%6),a=2+(n%3),b=4+n%7,target=a*x+b;answer=2*x+b;wrong=[a*x-b,a*(x+b),x+a+b];q=`Nilai x memenuhi ${a}x + ${b} = ${target}. Berapa nilai 2x + ${b}?`;why=`Kurangi kedua ruas dengan ${b}: ${a}x = ${target-b}. Bagi dengan ${a}, diperoleh x = ${x}. Maka 2x + ${b} = 2 × ${x} + ${b} = ${answer}.`}
+      else if(type===3){const x=2+n%8,m=3+n%4,c=5+n%9;answer=m*x+c;wrong=[m*(x+c),m*x-c,x+m+c];q=`Sebuah aturan menghitung keluaran dengan cara mengalikan masukan dengan ${m}, lalu menambahkan ${c}. Jika masukannya ${x}, berapa keluarannya?`;why=`Ikuti urutan aturan: ${m} × ${x} = ${m*x}, lalu tambahkan ${c}. Hasil akhirnya ${m*x} + ${c} = ${answer}. Jangan mengalikan konstanta dengan seluruh penjumlahan.`}
+      else if(type===4){const l=5+n%8,w=4+n%6;answer=l*w;wrong=[2*l+2*w,l+w,l*w*2];q=`Sebuah bidang berbentuk persegi panjang memiliki panjang ${l} cm dan lebar ${w} cm. Berapa luasnya?`;why=`Luas persegi panjang diperoleh dari panjang dikali lebar, yaitu ${l} × ${w} = ${answer} sentimeter persegi. Keliling memakai penjumlahan sisi, sehingga tidak sesuai yang ditanyakan.`}
+      else if(type===5){const km=2+n%8;answer=km*1000;wrong=[km*100,km*10,km*10000];q=`Jarak pada peta dan konversi satuan sering muncul dalam ${context.toLowerCase()}. Berapa meter dalam ${km} kilometer?`;why=`Satu kilometer sama dengan 1.000 meter. Maka ${km} × 1.000 = ${answer} meter. Tulis satuan pada setiap langkah agar faktor 10 tidak tertukar.`}
+      else if(type===6){const a=60+n,b=70+n%9,c=80+n%7;answer=(a+b+c)/3;wrong=[a+b+c,(a+b)/2,(a+c)/2];q=`Tiga hasil pengukuran adalah ${a}, ${b}, dan ${c}. Jika yang diminta rata-rata aritmetika, berapa nilainya?`;why=`Rata-rata adalah jumlah seluruh nilai dibagi banyak data. Jumlahnya ${a+b+c}; dibagi 3 menghasilkan ${answer}. Jangan membagi hanya dengan dua pasangan data.`}
+      else {const total=8+n%6,chosen=2+n%3;answer=`${chosen}/${total}`;wrong=[`${chosen+1}/${total}`,`${chosen}/${total+1}`,`${total-chosen}/${total}`];q=`Dari ${total} kartu yang sama peluangnya, tepat ${chosen} kartu memenuhi syarat. Berapa peluang memilih satu kartu yang memenuhi syarat?`;why=`Peluang kejadian = banyak hasil yang memenuhi dibagi seluruh hasil yang mungkin, yaitu ${chosen} dari ${total}. Pecahan tidak perlu disederhanakan untuk menyatakan peluang.`}
+    } else {
+      const type=topicIndex;
+      if(type===0||type===1){const rate=12+n%9,hours=3+n%5;answer=rate*hours;wrong=[rate+hours,rate*(hours+1),rate*hours*2];q=`Sebuah layanan memproses ${rate} berkas per jam. Dengan laju tetap, berapa berkas selesai dalam ${hours} jam? Jelaskan hubungan laju dan waktu dalam ${context.toLowerCase()}.`;why=`Laju per jam dikalikan lama waktu: ${rate} × ${hours} = ${answer} berkas. Perkalian ini berlaku karena lajunya tetap sepanjang interval.`}
+      else if(type===2||type===6){const a=32+n%17,b=48+n%19;answer=b-a;wrong=[b,a+b,a];q=`Sebuah tabel menunjukkan nilai awal ${a} dan nilai akhir ${b}. Berapa perubahan absolutnya, dan apa maknanya?`;why=`Perubahan absolut = nilai akhir dikurangi nilai awal, ${b} − ${a} = ${answer}. Hasil positif berarti kenaikan; besar perubahan ini berbeda dari persentase perubahan.`}
+      else if(type===3){const base=180+10*n,p=10+(n%5)*5;answer=base*(100+p)/100;wrong=[base+p,base*(100-p)/100,base*p/100];q=`Biaya Rp${base} naik ${p}%. Berapa biaya baru?`;why=`Kenaikan ${p}% berarti nilai awal ditambah ${p}% dari nilai awal. Tambahannya Rp${base*p/100}; nilai baru Rp${answer}.`}
+      else if(type===4||type===8){const fixed=40+5*n,unit=8+n%7;answer=fixed+unit*6;wrong=[(fixed+unit)*6,fixed*6+unit,fixed+unit];q=`Sebuah kegiatan menanggung biaya tetap Rp${fixed} ribu dan biaya Rp${unit} ribu per peserta. Jika ada 6 peserta, berapa total biayanya?`;why=`Pisahkan biaya tetap dan variabel. Biaya variabelnya ${unit} × 6 = ${unit*6} ribu; tambahkan biaya tetap ${fixed} ribu, total ${answer} ribu.`}
+      else if(type===5){const l=6+n%8,w=4+n%7;answer=l*w;wrong=[2*l+2*w,l+w,l*w/2];q=`Denah ruang menunjukkan panjang ${l} meter dan lebar ${w} meter. Berapa luas lantai yang harus ditutup?`;why=`Luas persegi panjang = panjang × lebar = ${l} × ${w} = ${answer} meter persegi. Pastikan satuannya luas, bukan meter.`}
+      else if(type===7){const total=10+n%8,good=2+n%5;answer=`${good}/${total}`;wrong=[`${total}/${good}`,`${good}/${total-good}`,`${total-good}/${total}`];q=`Dari ${total} kemungkinan yang setara, ${good} menghasilkan kejadian yang dicari. Berapa peluangnya?`;why=`Peluang = kejadian yang diinginkan dibagi seluruh kemungkinan = ${good}/${total}. Komplemen adalah kemungkinan yang tidak diinginkan, bukan jawaban untuk pertanyaan ini.`}
+    }
+    const candidates=[answer,...(wrong||[answer+1,answer-1,answer+2,answer+3])].map(String);while(candidates.length<5)candidates.push(String(Number(candidates.at(-1))+1));return {q,choices:candidates.slice(0,5),answer:0,explain:why};
+  }
+  if(key==='lbi'||key==='lbe'){
+    const english=key==='lbe';
+    const passage=english
+      ? `A public library extended its evening hours for three months. Visits after 6 p.m. increased, but total monthly visits stayed nearly unchanged. Staff interviews suggested that many visitors simply changed their arrival time. The library has not yet compared the cost of longer hours with borrowing outcomes.`
+      : `Sebuah perpustakaan memperpanjang jam layanan sore selama tiga bulan. Kunjungan setelah pukul 18.00 meningkat, tetapi jumlah kunjungan bulanan hampir tidak berubah. Wawancara petugas menunjukkan sebagian pengunjung hanya mengubah waktu kedatangannya. Perpustakaan belum membandingkan biaya tambahan dengan jumlah buku yang dipinjam.`;
+    const q=variant===0?(english?`Read the passage in the context of “${context}”. Which conclusion is best supported?`:`Bacalah stimulus berikut untuk menerapkan konsep “${context}”. Simpulan mana yang paling didukung?`):(english?`Which additional information would best help evaluate whether the policy improved the library's outcomes?`:`Informasi tambahan mana yang paling membantu menilai apakah kebijakan itu memperbaiki hasil layanan perpustakaan?`);
+    const choices=variant===0?(english
+      ? [`The change shifted some visits to later hours, but its effect on total visits is unclear.`,`The policy definitely increased the number of people using the library.`,`Longer hours caused visitors to borrow more books.`,`The library should close earlier because costs are unknown.`,`Every visitor prefers evening service.`]
+      : [`Perubahan itu menggeser sebagian waktu kunjungan, tetapi dampaknya pada total kunjungan belum jelas.`,`Kebijakan itu terbukti menambah jumlah pengguna perpustakaan.`,`Jam layanan lebih panjang menyebabkan peminjaman buku meningkat.`,`Perpustakaan sebaiknya tutup lebih awal karena biaya belum diketahui.`,`Semua pengunjung lebih menyukai layanan malam.`]):(english
+      ? [`Borrowing and visit data before and after the change, compared with a similar library whose hours did not change.`,`A list of the library's opening hours only.`,`The number of staff members who prefer evening shifts.`,`One visitor's opinion about the new schedule.`,`The library's logo and building age.`]
+      : [`Data jumlah kunjungan dan peminjaman sebelum serta sesudah perubahan, dibandingkan dengan perpustakaan serupa yang jamnya tidak berubah.`,`Daftar jam buka perpustakaan saja.`,`Jumlah petugas yang menyukai jadwal malam.`,`Pendapat satu pengunjung tentang jadwal baru.`,`Logo dan usia gedung perpustakaan.`]);
+    const explain=variant===0?(english?`The passage reports more visits after 6 p.m. but nearly unchanged monthly totals, and says some users shifted their time. It gives no borrowing comparison. Therefore only the first option stays within the evidence; the others add an unsupported cause, outcome, recommendation, or universal claim.`:`Teks menyebut kunjungan malam bertambah, tetapi total bulanan hampir tetap dan sebagian orang menggeser waktu datang. Data peminjaman tidak dibandingkan. Karena itu opsi pertama paling sesuai bukti. Opsi lain menambah sebab, hasil, saran, atau klaim universal yang tidak diberikan.`):(english?`A comparable library helps estimate what might have happened without the policy, while before-and-after visit and borrowing outcomes show whether use changed. The other choices do not establish an outcome or comparison.`:`Perbandingan sebelum-sesudah menunjukkan perubahan hasil, sedangkan perpustakaan serupa yang tidak mengubah jam membantu memperkirakan apa yang mungkin terjadi tanpa kebijakan. Opsi lain tidak mengukur hasil atau menyediakan pembanding yang memadai.`);
+    return {q:passage+'\n\n'+q,choices,answer:0,explain};
+  }
+  if(key==='pu'){
+    const a=3+n%9,d=2+n%5;const seq=[a,a+d,a+2*d,a+3*d];const answer=a+4*d;
+    return {q:`Dalam latihan ${context.toLowerCase()}, seorang peserta mengamati urutan ${seq.join(', ')}, lalu mengusulkan bahwa setiap suku bertambah dengan selisih tetap. Jika aturan itu paling sederhana dan cocok dengan semua data, suku berikutnya adalah ...`,choices:[String(answer),String(answer+d),String(answer-1),String(answer+2*d),String(seq[3]*2)],answer:0,explain:`Hitung selisih berurutan: ${d}, ${d}, dan ${d}. Dengan aturan selisih tetap, suku selanjutnya adalah ${seq[3]} + ${d} = ${answer}. Ini kesimpulan induktif yang didukung data, bukan kepastian untuk semua urutan yang mungkin; soal mengunci aturan paling sederhana yang cocok.`};
+  }
+  if(key==='ppu'||key==='pbm'){
+    const terms=[['menelaah','mengkaji secara cermat','Peneliti menelaah dokumen sebelum menyusun simpulan.'],['mengimbau','mengajak atau menyerukan','Dinas mengimbau warga agar menghemat air selama musim kering.'],['berimbang','memuat sisi-sisi secara proporsional','Laporan itu menyajikan keterangan kedua pihak secara berimbang.'],['kendala','hal yang membatasi kelancaran','Hujan deras menjadi kendala bagi perjalanan menuju lokasi.'],['signifikan','cukup berarti dalam konteks tertentu','Perbedaan hasil kedua kelompok cukup signifikan menurut ukuran penelitian.']];
+    const [word,meaning,sentence]=terms[n%terms.length];
+    const q=key==='ppu'?`Dalam kalimat “${sentence}”, makna kata “${word}” yang paling tepat adalah ...`:`Perhatikan kalimat tidak efektif: “Para peserta-peserta diminta agar untuk membaca petunjuk terlebih dahulu.” Perbaikan yang paling hemat dan tetap baku adalah ...`;
+    const correct=key==='ppu'?meaning:`Peserta diminta membaca petunjuk terlebih dahulu.`;
+    const choices=key==='ppu'?[meaning,'melakukan sesuatu dengan tergesa-gesa','menyampaikan pendapat tanpa data','mengubah data agar sesuai dugaan','menghentikan pembahasan sebelum selesai']:[correct,`Para peserta diminta agar untuk membaca petunjuk terlebih dahulu.`,`Peserta-peserta diminta membaca petunjuk terlebih dahulu.`,`Petunjuk dibaca peserta meminta terlebih dahulu.`,`Peserta diminta membaca terlebih dahulu petunjuk-petunjuknya semua.`];
+    return {q,choices,answer:0,explain:key==='ppu'?`Makna dipilih dari hubungan kata dengan konteks kalimat, bukan kemiripan bunyi. “${word}” pada konteks ini sepadan dengan “${meaning}”; opsi lain bertentangan atau tidak didukung.`:`Kata “para” sudah menandai jamak sehingga “peserta-peserta” berlebihan; “diminta” tidak perlu diikuti “agar untuk”. Opsi pertama menghapus pengulangan itu dan tetap mempertahankan makna kalimat.`};
+  }
+  const passage=`“Program membaca diadakan selama enam pekan. Catatan fasilitator menunjukkan peserta yang hadir rutin lebih sering menyelesaikan bacaan. Namun, peserta memilih sendiri jadwal kehadirannya dan tidak ada kelompok pembanding.”`;
+  return {q:`${passage}\n\nGunakan konsep “${context}”. Pernyataan mana yang paling cermat?`,choices:['Kehadiran rutin berkaitan dengan penyelesaian bacaan, tetapi data ini belum membuktikan bahwa kehadiran adalah satu-satunya penyebab.','Program pasti menjadi satu-satunya penyebab seluruh peserta menyelesaikan bacaan.','Tidak ada peserta yang menyelesaikan bacaan.','Kelompok pembanding tidak diperlukan untuk menilai sebab-akibat.','Semua peserta memiliki kebiasaan membaca yang sama.'],answer:0,explain:'Data menunjukkan keterkaitan, tetapi peserta memilih sendiri jadwal dan penelitian tidak memakai kelompok pembanding. Perbedaan motivasi atau kebiasaan awal dapat ikut berpengaruh. Karena itu simpulan hati-hati adalah asosiasi, bukan sebab tunggal yang pasti.'};
+}
+for(const [key,subject] of Object.entries(SNBT_MATERIALS)){
+  subject.topics.forEach((topic,topicIndex)=>{
+    topic.subtopics.forEach((part,partIndex)=>{
+      const original=part.detail||'';
+      part.detail=original+`\n\nCara belajar: tetapkan dulu apa yang diminta pada submateri “${part.title}”. Tandai informasi yang benar-benar diberikan, lalu hubungkan setiap langkah dengan konsep yang sedang dipelajari. Setelah memperoleh hasil, periksa kembali apakah alasanmu mengikuti data dan apakah jawaban menjawab pertanyaan yang tepat.\n\nKesalahan yang perlu dihindari: menebak dari kata kunci, menambahkan asumsi yang tidak ada pada stimulus, atau memilih opsi yang terdengar masuk akal tetapi tidak didukung informasi. Biasakan menjelaskan mengapa opsi benar dan mengapa pilihan yang paling menggoda tetap keliru.`;
+      part.examples=[0,1].map(function(variant){const example=snbtExample(key,topicIndex,partIndex,variant,part);const correct=example.choices[example.answer];const shift=(topicIndex+partIndex+variant)%example.choices.length;const choices=example.choices.slice(shift).concat(example.choices.slice(0,shift));return {...example,choices,answer:choices.indexOf(correct)};});
+    });
+  });
+}
