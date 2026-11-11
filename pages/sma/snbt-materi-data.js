@@ -16,10 +16,22 @@ export const SNBT_MATERIALS={
         "body": "Induksi bergerak dari beberapa fakta khusus menuju dugaan aturan umum. Bentuk stimulus dapat berupa deret angka, susunan objek, tabel, situasi, atau beberapa pernyataan. Cari perubahan yang konsisten: selisih, rasio, pergantian operasi, pola posisi, atau kombinasi aturan. Jangan menganggap pola benar hanya karena cocok pada dua data; uji pada seluruh data.",
         "masteryLabel": "Saya bisa menjelaskan konsep ini dengan kata-kata sendiri dan membedakan kapan konsep ini berlaku.",
         "subtopics": [
-          "Selisih dan rasio antarunsur",
-          "Pola bertingkat dan operasi berselang-seling",
-          "Pola posisi, pengelompokan, dan siklus",
-          "Uji aturan pada seluruh data"
+          {
+            "title": "Selisih dan rasio antarunsur",
+            "detail": "Hitung selisih antara setiap pasangan berurutan; selisih tetap menunjukkan pola tambah atau kurang yang tetap."
+          },
+          {
+            "title": "Pola bertingkat dan operasi berselang-seling",
+            "detail": "Jika selisih berubah teratur, bandingkan selisih tingkat berikutnya; pola itu sering menjelaskan deret kuadrat atau pertumbuhan bertahap."
+          },
+          {
+            "title": "Pola posisi, pengelompokan, dan siklus",
+            "detail": "Rasio digunakan saat setiap nilai diperoleh dengan mengalikan nilai sebelumnya; pastikan rasionya konsisten pada seluruh pasangan."
+          },
+          {
+            "title": "Uji aturan pada seluruh data",
+            "detail": "Jangan berhenti pada satu kecocokan. Uji aturan pada semua angka dan pilih penjelasan paling sederhana yang sesuai semua data."
+          }
         ],
         "masteryCriteria": [
           "Dapat menjelaskan konsep tanpa menyalin definisi.",
@@ -38,10 +50,22 @@ export const SNBT_MATERIALS={
         "body": "Generalisasi menyimpulkan kecenderungan dari contoh yang tersedia. Klasifikasi mencari ciri bersama atau objek yang menyimpang. Analogi membandingkan hubungan, bukan sekadar kemiripan kata. Bedakan kesimpulan yang pasti, mungkin, dan tidak didukung data. Sampel kecil tidak cukup untuk klaim universal.",
         "masteryLabel": "Saya bisa menjelaskan konsep ini dengan kata-kata sendiri dan membedakan kapan konsep ini berlaku.",
         "subtopics": [
-          "Generalisasi dari sampel",
-          "Kekuatan dan keterwakilan sampel",
-          "Klasifikasi berdasarkan ciri relevan",
-          "Analogi berdasarkan relasi fungsi"
+          {
+            "title": "Generalisasi dari sampel",
+            "detail": "Generalisasi hanya kuat jika kasus yang diamati cukup beragam dan mewakili kelompok yang dibicarakan."
+          },
+          {
+            "title": "Kekuatan dan keterwakilan sampel",
+            "detail": "Sampel kecil atau dipilih sepihak membuat simpulan untuk seluruh populasi rapuh; cari batas data sebelum menerima klaim."
+          },
+          {
+            "title": "Klasifikasi berdasarkan ciri relevan",
+            "detail": "Untuk klasifikasi, cari ciri yang diperlukan dan cukup menurut aturan soal; ciri kebetulan tidak menentukan keanggotaan."
+          },
+          {
+            "title": "Analogi berdasarkan relasi fungsi",
+            "detail": "Dalam analogi, sebutkan hubungan pasangan pertama dengan tepat, lalu cari pasangan kedua yang memiliki hubungan sama."
+          }
         ],
         "masteryCriteria": [
           "Dapat menjelaskan konsep tanpa menyalin definisi.",
@@ -60,10 +84,22 @@ export const SNBT_MATERIALS={
         "body": "Kenali urutan waktu, mekanisme sebab, variabel pengganggu, dan hubungan korelasi. Dua hal yang berubah bersama belum tentu salah satunya menyebabkan yang lain. Perhatikan apakah teks menyatakan sebab, hubungan, atau sekadar kebersamaan.",
         "masteryLabel": "Saya bisa menjelaskan konsep ini dengan kata-kata sendiri dan membedakan kapan konsep ini berlaku.",
         "subtopics": [
-          "Urutan waktu dan mekanisme",
-          "Korelasi dan sebab-akibat",
-          "Variabel perancu dan penjelasan alternatif",
-          "Kecukupan bukti kausal"
+          {
+            "title": "Urutan waktu dan mekanisme",
+            "detail": "Urutan waktu penting: penyebab harus terjadi sebelum akibat, tetapi urutan saja belum membuktikan sebab."
+          },
+          {
+            "title": "Korelasi dan sebab-akibat",
+            "detail": "Korelasi menunjukkan perubahan bersama; faktor ketiga dapat menyebabkan keduanya tanpa hubungan sebab langsung."
+          },
+          {
+            "title": "Variabel perancu dan penjelasan alternatif",
+            "detail": "Mekanisme sebab yang masuk akal harus menjelaskan bagaimana perubahan pertama menghasilkan perubahan berikutnya."
+          },
+          {
+            "title": "Kecukupan bukti kausal",
+            "detail": "Bukti kausal lebih meyakinkan bila membandingkan kondisi setara, mengendalikan faktor lain, dan berulang pada data berbeda."
+          }
         ],
         "masteryCriteria": [
           "Dapat menjelaskan konsep tanpa menyalin definisi.",
@@ -82,10 +118,22 @@ export const SNBT_MATERIALS={
         "body": "Deduksi bergerak dari aturan/premis menuju konsekuensi logis. Premis dianggap benar untuk keperluan penalaran. Tugas peserta adalah menilai apakah kesimpulan wajib mengikuti premis, bukan apakah premis benar di dunia nyata.",
         "masteryLabel": "Saya bisa menjelaskan konsep ini dengan kata-kata sendiri dan membedakan kapan konsep ini berlaku.",
         "subtopics": [
-          "Premis, aturan, dan simpulan",
-          "Validitas bentuk argumen",
-          "Simpulan pasti versus mungkin",
-          "Membatasi diri pada informasi premis"
+          {
+            "title": "Premis, aturan, dan simpulan",
+            "detail": "Premis adalah informasi yang diberikan sebagai dasar; jangan menolaknya hanya karena terasa tidak sesuai kenyataan."
+          },
+          {
+            "title": "Validitas bentuk argumen",
+            "detail": "Simpulan valid harus mengikuti aturan dan fakta yang tersedia pada soal, tanpa menambah syarat baru."
+          },
+          {
+            "title": "Simpulan pasti versus mungkin",
+            "detail": "Kepastian simpulan bergantung pada bentuk premis: “pasti” lebih kuat daripada “mungkin” atau “cenderung”."
+          },
+          {
+            "title": "Membatasi diri pada informasi premis",
+            "detail": "Tuliskan hubungan antar-premis secara ringkas untuk melihat apakah simpulan memang wajib atau hanya masuk akal."
+          }
         ],
         "masteryCriteria": [
           "Dapat menjelaskan konsep tanpa menyalin definisi.",
@@ -97,17 +145,29 @@ export const SNBT_MATERIALS={
         "letter": "E",
         "title": "Implikasi, negasi, dan bentuk argumen",
         "paragraphs": [
-          "Pahami 'jika P maka Q' (P → Q), negasi, 'dan' (konjungsi), 'atau' (disjungsi), serta kontraposisi. Modus ponens: P→Q, P, maka Q. Modus tollens: P→Q, bukan Q, maka bukan P. Kekeliruan umum: menyimpulkan P hanya karena Q benar (afirmasi konsekuen).",
+          "Pahami pernyataan bersyarat “jika P, maka Q”; artinya ketika P terjadi, Q harus mengikuti. Modus ponens menyatakan bahwa bila P terjadi, Q mengikuti. Modus tollens menyatakan bahwa bila Q tidak terjadi, P juga tidak terjadi. Membalik aturan menjadi “jika Q, maka P” tidak otomatis sah.",
           "Dalam pernyataan bersyarat “jika P maka Q”, P adalah syarat cukup bagi Q dan Q merupakan syarat perlu bagi P. Bentuk kontrapositif “jika bukan Q maka bukan P” setara secara logis. Membaliknya menjadi “jika Q maka P” tidak setara, karena Q mungkin mempunyai penyebab lain.",
           "Pahami negasi atas pernyataan majemuk: negasi “P dan Q” berarti setidaknya satu tidak benar; negasi “P atau Q” berarti keduanya tidak benar pada makna inklusif. Kenali modus ponens dan modus tollens sebagai pola sah, serta kekeliruan afirmasi konsekuen dan penyangkalan anteseden."
         ],
-        "body": "Pahami 'jika P maka Q' (P → Q), negasi, 'dan' (konjungsi), 'atau' (disjungsi), serta kontraposisi. Modus ponens: P→Q, P, maka Q. Modus tollens: P→Q, bukan Q, maka bukan P. Kekeliruan umum: menyimpulkan P hanya karena Q benar (afirmasi konsekuen).",
+        "body": "Pahami pernyataan bersyarat “jika P, maka Q”; artinya ketika P terjadi, Q harus mengikuti. Modus ponens menyatakan bahwa bila P terjadi, Q mengikuti. Modus tollens menyatakan bahwa bila Q tidak terjadi, P juga tidak terjadi. Membalik aturan menjadi “jika Q, maka P” tidak otomatis sah.",
         "masteryLabel": "Saya bisa menjelaskan konsep ini dengan kata-kata sendiri dan membedakan kapan konsep ini berlaku.",
         "subtopics": [
-          "Implikasi dan kontraposisi",
-          "Modus ponens dan modus tollens",
-          "Negasi konjungsi dan disjungsi",
-          "Afirmasi konsekuen dan penyangkalan anteseden"
+          {
+            "title": "Implikasi dan kontraposisi",
+            "detail": "Pernyataan “jika P, maka Q” berarti setiap keadaan yang memenuhi P juga memenuhi Q; tidak otomatis berlaku sebaliknya."
+          },
+          {
+            "title": "Modus ponens dan modus tollens",
+            "detail": "Kontraposisi menyatakan: bila Q tidak terjadi, P juga tidak terjadi. Bentuk ini setara dengan aturan bersyarat awal."
+          },
+          {
+            "title": "Negasi konjungsi dan disjungsi",
+            "detail": "Modus ponens: syarat P terpenuhi, maka akibat Q mengikuti. Modus tollens: akibat Q gagal, maka syarat P gagal."
+          },
+          {
+            "title": "Afirmasi konsekuen dan penyangkalan anteseden",
+            "detail": "Jangan menyimpulkan P hanya karena Q benar; Q bisa muncul melalui sebab lain. Jangan menyimpulkan bukan Q hanya karena P belum terbukti."
+          }
         ],
         "masteryCriteria": [
           "Dapat menjelaskan konsep tanpa menyalin definisi.",
@@ -126,10 +186,22 @@ export const SNBT_MATERIALS={
         "body": "Pahami 'semua', 'sebagian', 'tidak satu pun', dan hubungan himpunan. 'Semua A adalah B' tidak berarti 'semua B adalah A'. 'Sebagian A adalah B' tidak berarti semua A termasuk B. Buat diagram himpunan bila hubungan kalimat membingungkan.",
         "masteryLabel": "Saya bisa menjelaskan konsep ini dengan kata-kata sendiri dan membedakan kapan konsep ini berlaku.",
         "subtopics": [
-          "Semua, sebagian, dan tidak satu pun",
-          "Hubungan himpunan dan diagram",
-          "Rantai inklusi kelompok",
-          "Negasi kuantor dan irisan"
+          {
+            "title": "Semua, sebagian, dan tidak satu pun",
+            "detail": "“Semua A adalah B” berarti anggota A masuk kelompok B; anggota B belum tentu semuanya anggota A."
+          },
+          {
+            "title": "Hubungan himpunan dan diagram",
+            "detail": "“Sebagian A adalah B” berarti sedikitnya ada satu anggota bersama, bukan mayoritas atau semua anggota."
+          },
+          {
+            "title": "Rantai inklusi kelompok",
+            "detail": "Diagram lingkaran dapat membantu melihat apakah kelompok saling masuk, beririsan, atau terpisah."
+          },
+          {
+            "title": "Negasi kuantor dan irisan",
+            "detail": "Negasi “semua A adalah B” berarti ada setidaknya satu A yang bukan B; negasi “sebagian” berarti tidak ada anggota yang memenuhi hubungan itu."
+          }
         ],
         "masteryCriteria": [
           "Dapat menjelaskan konsep tanpa menyalin definisi.",
@@ -148,10 +220,22 @@ export const SNBT_MATERIALS={
         "body": "Bagian ini memakai angka dan relasi kuantitas dengan aritmetika dasar: tambah, kurang, kali, bagi; rasio; selisih; perbandingan; estimasi; dan interpretasi angka. Utamakan struktur hubungan sebelum melakukan hitungan.",
         "masteryLabel": "Saya bisa menjelaskan konsep ini dengan kata-kata sendiri dan membedakan kapan konsep ini berlaku.",
         "subtopics": [
-          "Rasio, laju, dan perbandingan",
-          "Persentase dan perubahan relatif",
-          "Estimasi dan operasi dasar",
-          "Membaca tabel, satuan, dan penyebut"
+          {
+            "title": "Rasio, laju, dan perbandingan",
+            "detail": "Rasio membandingkan dua besaran; sederhanakan hanya jika kedua besaran memakai satuan dan dasar yang sepadan."
+          },
+          {
+            "title": "Persentase dan perubahan relatif",
+            "detail": "Laju adalah jumlah suatu besaran untuk setiap satuan besaran lain, misalnya jarak per waktu; satuan harus ikut dihitung."
+          },
+          {
+            "title": "Estimasi dan operasi dasar",
+            "detail": "Persentase perubahan dihitung dari nilai awal. Bedakan perubahan 5 persen dari perubahan 5 poin persentase."
+          },
+          {
+            "title": "Membaca tabel, satuan, dan penyebut",
+            "detail": "Untuk tabel, samakan periode dan penyebut. Estimasi membantu memeriksa kewajaran sebelum menetapkan hasil hitung."
+          }
         ],
         "masteryCriteria": [
           "Dapat menjelaskan konsep tanpa menyalin definisi.",
@@ -185,10 +269,22 @@ export const SNBT_MATERIALS={
         "body": "Denotasi adalah makna lugas; konotasi adalah nilai rasa/asosiasi. Makna kontekstual ditentukan oleh kalimat dan situasi. Satu kata dapat memiliki arti berbeda pada bidang berbeda. Periksa kata di sekitarnya dan tujuan kalimat.",
         "masteryLabel": "Saya bisa menjelaskan konsep ini dengan kata-kata sendiri dan membedakan kapan konsep ini berlaku.",
         "subtopics": [
-          "Denotasi dan konotasi",
-          "Makna kontekstual",
-          "Makna lugas, kiasan, dan istilah bidang",
-          "Kolokasi dan nuansa pemakaian"
+          {
+            "title": "Denotasi dan konotasi",
+            "detail": "Makna denotatif adalah arti langsung; makna konotatif menambahkan asosiasi atau rasa tertentu pada kata."
+          },
+          {
+            "title": "Makna kontekstual",
+            "detail": "Makna kontekstual ditentukan kalimat dan topik. Pilih arti yang membuat hubungan kalimat tetap masuk akal."
+          },
+          {
+            "title": "Makna lugas, kiasan, dan istilah bidang",
+            "detail": "Kata dapat bermakna kiasan atau teknis. Petunjuk biasanya muncul lewat definisi, contoh, kontras, atau bidang bahasan."
+          },
+          {
+            "title": "Kolokasi dan nuansa pemakaian",
+            "detail": "Nuansa kata juga dipengaruhi pasangan katanya. Padanan yang mirip belum tentu dapat menggantikan kata asal di semua kalimat."
+          }
         ],
         "masteryCriteria": [
           "Dapat menjelaskan konsep tanpa menyalin definisi.",
@@ -207,10 +303,22 @@ export const SNBT_MATERIALS={
         "body": "Sinonim memiliki makna mirip tetapi belum tentu dapat saling menggantikan di semua konteks. Antonim menunjukkan pertentangan. Homonim memiliki bentuk sama tetapi makna berbeda; polisemi memiliki beberapa makna yang masih berhubungan. Hipernim adalah kategori umum, hiponim adalah anggota khusus.",
         "masteryLabel": "Saya bisa menjelaskan konsep ini dengan kata-kata sendiri dan membedakan kapan konsep ini berlaku.",
         "subtopics": [
-          "Sinonim dan antonim",
-          "Homonim dan polisemi",
-          "Hipernim dan hiponim",
-          "Relasi makna dalam konteks kalimat"
+          {
+            "title": "Sinonim dan antonim",
+            "detail": "Sinonim memiliki arti berdekatan tetapi dapat berbeda tingkat formalitas dan nuansa. Uji dalam kalimat lengkap."
+          },
+          {
+            "title": "Homonim dan polisemi",
+            "detail": "Antonim dapat berlawanan mutlak atau bertingkat; “panas” dan “dingin” memiliki derajat, sedangkan beberapa pasangan tidak."
+          },
+          {
+            "title": "Hipernim dan hiponim",
+            "detail": "Homonim berbentuk sama dengan arti yang tidak berhubungan; polisemi memiliki beberapa arti yang masih berkaitan."
+          },
+          {
+            "title": "Relasi makna dalam konteks kalimat",
+            "detail": "Hipernim adalah kelompok umum dan hiponim anggota khususnya. Hubungan kategori ini membantu memahami cakupan istilah."
+          }
         ],
         "masteryCriteria": [
           "Dapat menjelaskan konsep tanpa menyalin definisi.",
@@ -229,10 +337,22 @@ export const SNBT_MATERIALS={
         "body": "Pelajari kata dasar, afiksasi (prefiks, sufiks, infiks, konfiks), reduplikasi, pemajemukan, dan kata serapan. Imbuhan dapat mengubah kelas kata atau makna. Bedakan kata depan yang ditulis terpisah dengan imbuhan yang melekat.",
         "masteryLabel": "Saya bisa menjelaskan konsep ini dengan kata-kata sendiri dan membedakan kapan konsep ini berlaku.",
         "subtopics": [
-          "Kata dasar dan afiksasi",
-          "Prefiks, sufiks, infiks, konfiks",
-          "Reduplikasi dan pemajemukan",
-          "Kata depan dan imbuhan"
+          {
+            "title": "Kata dasar dan afiksasi",
+            "detail": "Kata dasar menjadi pangkal pembentukan kata. Imbuhan dapat mengubah kelas kata, makna, atau peran pelaku dan tindakan."
+          },
+          {
+            "title": "Prefiks, sufiks, infiks, konfiks",
+            "detail": "Prefiks berada di awal, sufiks di akhir, infiks di tengah, dan konfiks mengapit bentuk dasar. Perhatikan makna setelah imbuhan ditambahkan."
+          },
+          {
+            "title": "Reduplikasi dan pemajemukan",
+            "detail": "Reduplikasi dapat menunjukkan jamak, ragam, intensitas, atau makna khusus; pemajemukan membentuk satu kesatuan makna."
+          },
+          {
+            "title": "Kata depan dan imbuhan",
+            "detail": "Kata depan seperti “di” penanda tempat ditulis terpisah; imbuhan pembentuk kata kerja melekat pada kata dasarnya."
+          }
         ],
         "masteryCriteria": [
           "Dapat menjelaskan konsep tanpa menyalin definisi.",
@@ -251,10 +371,22 @@ export const SNBT_MATERIALS={
         "body": "Kenali nomina, verba, adjektiva, adverbia, pronomina, numeralia, preposisi, dan konjungsi. Kelas kata menjelaskan jenis kata; fungsi sintaksis menjelaskan perannya dalam kalimat. Satu kelas kata dapat menempati fungsi berbeda.",
         "masteryLabel": "Saya bisa menjelaskan konsep ini dengan kata-kata sendiri dan membedakan kapan konsep ini berlaku.",
         "subtopics": [
-          "Nomina, verba, adjektiva, adverbia",
-          "Pronomina, numeralia, preposisi, konjungsi",
-          "Subjek, predikat, objek, pelengkap, keterangan",
-          "Perbedaan kelas kata dan fungsi sintaksis"
+          {
+            "title": "Nomina, verba, adjektiva, adverbia",
+            "detail": "Nomina menamai benda atau konsep; verba menyatakan tindakan atau keadaan; adjektiva menyatakan sifat."
+          },
+          {
+            "title": "Pronomina, numeralia, preposisi, konjungsi",
+            "detail": "Adverbia menerangkan, pronomina menggantikan nama, numeralia menyatakan jumlah, sedangkan preposisi dan konjungsi menghubungkan unsur."
+          },
+          {
+            "title": "Subjek, predikat, objek, pelengkap, keterangan",
+            "detail": "Subjek adalah pokok yang dibicarakan; predikat menyatakan tindakan atau keadaan; objek dan pelengkap melengkapi predikat."
+          },
+          {
+            "title": "Perbedaan kelas kata dan fungsi sintaksis",
+            "detail": "Kelas kata menjawab “jenis katanya apa”, sedangkan fungsi sintaksis menjawab “perannya apa” pada kalimat tertentu."
+          }
         ],
         "masteryCriteria": [
           "Dapat menjelaskan konsep tanpa menyalin definisi.",
@@ -273,10 +405,22 @@ export const SNBT_MATERIALS={
         "body": "Frasa adalah gabungan kata tanpa hubungan predikatif; klausa memiliki predikat; kalimat menyampaikan pikiran utuh. Pahami inti frasa, pewatas, pola subjek-predikat-objek-pelengkap-keterangan, kalimat tunggal dan majemuk.",
         "masteryLabel": "Saya bisa menjelaskan konsep ini dengan kata-kata sendiri dan membedakan kapan konsep ini berlaku.",
         "subtopics": [
-          "Frasa dan inti frasa",
-          "Klausa dan predikasi",
-          "Kalimat tunggal dan majemuk",
-          "Pola hubungan antarklausa"
+          {
+            "title": "Frasa dan inti frasa",
+            "detail": "Frasa memiliki inti dan pewatas tetapi tidak membentuk hubungan predikat yang lengkap. Cari kata yang menjadi pusat maknanya."
+          },
+          {
+            "title": "Klausa dan predikasi",
+            "detail": "Klausa memiliki predikasi; kalimat menyampaikan pikiran relatif lengkap dengan struktur serta tanda akhir yang sesuai."
+          },
+          {
+            "title": "Kalimat tunggal dan majemuk",
+            "detail": "Kalimat tunggal memiliki satu predikat utama; kalimat majemuk menghubungkan dua klausa atau lebih."
+          },
+          {
+            "title": "Pola hubungan antarklausa",
+            "detail": "Konjungsi subordinatif menandai hubungan bertingkat seperti sebab atau syarat; konjungsi koordinatif menghubungkan unsur setara."
+          }
         ],
         "masteryCriteria": [
           "Dapat menjelaskan konsep tanpa menyalin definisi.",
@@ -295,10 +439,22 @@ export const SNBT_MATERIALS={
         "body": "Kata seperti 'ini', 'itu', 'tersebut', 'ia', dan 'mereka' merujuk pada unsur lain. Tentukan rujukan paling dekat yang sesuai makna dan jumlahnya. Pahami hubungan penambahan, pertentangan, sebab-akibat, syarat, tujuan, dan simpulan.",
         "masteryLabel": "Saya bisa menjelaskan konsep ini dengan kata-kata sendiri dan membedakan kapan konsep ini berlaku.",
         "subtopics": [
-          "Rujukan pronomina dan anteseden",
-          "Konjungsi dan relasi antarkalimat",
-          "Kohesi gramatikal dan leksikal",
-          "Koherensi serta kepaduan paragraf"
+          {
+            "title": "Rujukan pronomina dan anteseden",
+            "detail": "Anteseden adalah unsur yang dirujuk kata seperti “ia”, “mereka”, “ini”, atau “tersebut”; cocokkan jumlah dan maknanya."
+          },
+          {
+            "title": "Konjungsi dan relasi antarkalimat",
+            "detail": "Konjungsi seperti “namun”, “karena”, dan “selain itu” memberi petunjuk pertentangan, sebab, atau tambahan."
+          },
+          {
+            "title": "Kohesi gramatikal dan leksikal",
+            "detail": "Kohesi tampak melalui kata rujukan, pengulangan terkendali, dan penghubung; koherensi adalah kesinambungan makna."
+          },
+          {
+            "title": "Koherensi serta kepaduan paragraf",
+            "detail": "Kepaduan harus dibuktikan dari alur ide. Kedekatan posisi kata saja tidak menjamin rujukannya tepat."
+          }
         ],
         "masteryCriteria": [
           "Dapat menjelaskan konsep tanpa menyalin definisi.",
@@ -317,10 +473,22 @@ export const SNBT_MATERIALS={
         "body": "Bacaan dapat membawa konteks masyarakat, budaya, sejarah, sains populer, ekonomi, dan kewargaan. Pengetahuan umum membantu memahami konteks, tetapi jawaban tetap harus selaras dengan informasi bacaan dan tidak boleh menambahkan asumsi yang tidak tersedia.",
         "masteryLabel": "Saya bisa menjelaskan konsep ini dengan kata-kata sendiri dan membedakan kapan konsep ini berlaku.",
         "subtopics": [
-          "Istilah sosial-budaya Indonesia",
-          "Konteks sejarah, masyarakat, ekonomi, sains populer",
-          "Informasi eksplisit dan pengetahuan latar",
-          "Batas penggunaan asumsi dari luar teks"
+          {
+            "title": "Istilah sosial-budaya Indonesia",
+            "detail": "Konteks sosial-budaya mencakup istilah, kebiasaan, lembaga, sejarah, dan wacana masyarakat Indonesia."
+          },
+          {
+            "title": "Konteks sejarah, masyarakat, ekonomi, sains populer",
+            "detail": "Bacaan dapat menggabungkan konteks ekonomi, sejarah, ilmu populer, kewargaan, atau budaya; identifikasi bidang sebelum menafsirkan istilah."
+          },
+          {
+            "title": "Informasi eksplisit dan pengetahuan latar",
+            "detail": "Pengetahuan latar membantu memahami bacaan, tetapi jawaban soal tetap harus sejalan dengan informasi yang diberikan."
+          },
+          {
+            "title": "Batas penggunaan asumsi dari luar teks",
+            "detail": "Pisahkan fakta teks dari asumsi luar. Jika suatu informasi tidak didukung bacaan, jangan perlakukan sebagai simpulan pasti."
+          }
         ],
         "masteryCriteria": [
           "Dapat menjelaskan konsep tanpa menyalin definisi.",
@@ -354,10 +522,22 @@ export const SNBT_MATERIALS={
         "body": "Tentukan topik, gagasan utama, dan gagasan penjelas. Judul harus mewakili keseluruhan isi, tidak terlalu sempit atau terlalu luas. Kalimat pelengkap harus meneruskan ide paragraf, bukan membuka topik yang tidak berkaitan.",
         "masteryLabel": "Saya bisa menjelaskan konsep ini dengan kata-kata sendiri dan membedakan kapan konsep ini berlaku.",
         "subtopics": [
-          "Topik dan gagasan utama",
-          "Gagasan penjelas dan pelengkap",
-          "Judul yang mewakili seluruh paragraf",
-          "Kecocokan kalimat dengan fokus paragraf"
+          {
+            "title": "Topik dan gagasan utama",
+            "detail": "Topik menyebut hal yang dibahas; gagasan utama menyatakan inti pesan tentang topik itu."
+          },
+          {
+            "title": "Gagasan penjelas dan pelengkap",
+            "detail": "Gagasan penjelas memberi alasan, data, uraian, atau ilustrasi yang menguatkan inti paragraf."
+          },
+          {
+            "title": "Judul yang mewakili seluruh paragraf",
+            "detail": "Judul harus mencakup isi dominan, tidak hanya satu detail dan tidak memperluas bahasan tanpa dukungan."
+          },
+          {
+            "title": "Kecocokan kalimat dengan fokus paragraf",
+            "detail": "Kalimat pelengkap harus melanjutkan gagasan dan hubungan logis paragraf, bukan memperkenalkan isu yang terpisah."
+          }
         ],
         "masteryCriteria": [
           "Dapat menjelaskan konsep tanpa menyalin definisi.",
@@ -376,10 +556,22 @@ export const SNBT_MATERIALS={
         "body": "Diksi harus tepat makna, sesuai ragam, dan tidak menimbulkan tafsir ganda. Bedakan kata baku dan tidak baku, kata umum dan khusus, serta istilah teknis dan kata sehari-hari. Periksa kolokasi: pasangan kata yang lazim digunakan bersama.",
         "masteryLabel": "Saya bisa menjelaskan konsep ini dengan kata-kata sendiri dan membedakan kapan konsep ini berlaku.",
         "subtopics": [
-          "Ketepatan makna dan ragam",
-          "Kata baku dan tidak baku",
-          "Kata umum, khusus, dan istilah",
-          "Kolokasi, konotasi, dan ambiguitas"
+          {
+            "title": "Ketepatan makna dan ragam",
+            "detail": "Pilih kata yang paling tepat maknanya pada konteks, bukan sekadar kata yang terdengar resmi."
+          },
+          {
+            "title": "Kata baku dan tidak baku",
+            "detail": "Kata baku mengikuti bentuk yang diakui; ragam formal dan percakapan memiliki pilihan berbeda."
+          },
+          {
+            "title": "Kata umum, khusus, dan istilah",
+            "detail": "Kata umum mencakup banyak hal, sedangkan kata khusus menunjuk kategori yang lebih sempit dan tepat."
+          },
+          {
+            "title": "Kolokasi, konotasi, dan ambiguitas",
+            "detail": "Perhatikan kolokasi, konotasi, dan kemungkinan makna ganda agar kalimat tidak janggal atau menyesatkan."
+          }
         ],
         "masteryCriteria": [
           "Dapat menjelaskan konsep tanpa menyalin definisi.",
@@ -398,10 +590,22 @@ export const SNBT_MATERIALS={
         "body": "Temukan subjek dan predikat utama. Kalimat efektif memiliki gagasan jelas, struktur logis, dan tidak mengandung unsur yang mubazir. Hindari subjek ganda yang tidak perlu, predikat tidak jelas, atau keterangan yang salah tempat.",
         "masteryLabel": "Saya bisa menjelaskan konsep ini dengan kata-kata sendiri dan membedakan kapan konsep ini berlaku.",
         "subtopics": [
-          "Subjek dan predikat inti",
-          "Objek, pelengkap, dan keterangan",
-          "Kesejajaran struktur",
-          "Kejelasan rujukan serta hubungan logis"
+          {
+            "title": "Subjek dan predikat inti",
+            "detail": "Temukan subjek dan predikat utama lebih dahulu; keduanya membentuk inti pernyataan kalimat."
+          },
+          {
+            "title": "Objek, pelengkap, dan keterangan",
+            "detail": "Objek biasanya melengkapi verba transitif; pelengkap menyempurnakan makna predikat dan tidak selalu dapat dipasifkan."
+          },
+          {
+            "title": "Kesejajaran struktur",
+            "detail": "Daftar dan perincian harus sejajar bentuknya, misalnya sama-sama kata benda atau sama-sama kata kerja."
+          },
+          {
+            "title": "Kejelasan rujukan serta hubungan logis",
+            "detail": "Periksa rujukan pronomina dan hubungan pelaku-tindakan agar pembaca tahu siapa melakukan apa."
+          }
         ],
         "masteryCriteria": [
           "Dapat menjelaskan konsep tanpa menyalin definisi.",
@@ -420,10 +624,22 @@ export const SNBT_MATERIALS={
         "body": "Dua kalimat dapat digabung dengan konjungsi yang menunjukkan hubungan tepat: sebab, akibat, pertentangan, syarat, tujuan, atau penambahan. Variasi kalimat dapat mengubah susunan tanpa mengubah inti makna. Pastikan subjek dan rujukan tetap jelas.",
         "masteryLabel": "Saya bisa menjelaskan konsep ini dengan kata-kata sendiri dan membedakan kapan konsep ini berlaku.",
         "subtopics": [
-          "Sebab, akibat, syarat, tujuan, kontras",
-          "Penggabungan klausa setara dan bertingkat",
-          "Variasi susunan tanpa mengubah makna",
-          "Konjungsi dan tanda baca yang sesuai"
+          {
+            "title": "Sebab, akibat, syarat, tujuan, kontras",
+            "detail": "Konjungsi sebab, akibat, syarat, tujuan, dan pertentangan menyatakan hubungan berbeda; pilih sesuai isi."
+          },
+          {
+            "title": "Penggabungan klausa setara dan bertingkat",
+            "detail": "Dua kalimat dapat digabung jika hubungan maknanya jelas dan subjek yang dirujuk tetap terbaca."
+          },
+          {
+            "title": "Variasi susunan tanpa mengubah makna",
+            "detail": "Variasi susunan boleh mengubah penekanan, tetapi tidak boleh mengubah pelaku, waktu, atau kesimpulan."
+          },
+          {
+            "title": "Konjungsi dan tanda baca yang sesuai",
+            "detail": "Gunakan tanda baca sesuai struktur kalimat; jangan mengandalkan jeda lisan saja."
+          }
         ],
         "masteryCriteria": [
           "Dapat menjelaskan konsep tanpa menyalin definisi.",
@@ -442,10 +658,22 @@ export const SNBT_MATERIALS={
         "body": "Paragraf yang padu memiliki alur logis: pengenalan gagasan, penjelasan/contoh, lalu penegasan atau simpulan bila diperlukan. Gunakan penanda rujukan dan konjungsi sebagai petunjuk, tetapi tetap uji alur maknanya.",
         "masteryLabel": "Saya bisa menjelaskan konsep ini dengan kata-kata sendiri dan membedakan kapan konsep ini berlaku.",
         "subtopics": [
-          "Urutan umum-khusus dan sebab-akibat",
-          "Fungsi pembuka, penjelas, dan simpulan",
-          "Rujukan antar kalimat",
-          "Kepaduan alur paragraf"
+          {
+            "title": "Urutan umum-khusus dan sebab-akibat",
+            "detail": "Urutan umum ke khusus membawa gagasan besar ke rincian; urutan waktu mengikuti kejadian."
+          },
+          {
+            "title": "Fungsi pembuka, penjelas, dan simpulan",
+            "detail": "Hubungan sebab-akibat menyusun alasan sebelum konsekuensi, kecuali penulis sengaja membuka dengan akibat."
+          },
+          {
+            "title": "Rujukan antar kalimat",
+            "detail": "Kalimat pembuka memperkenalkan fokus, kalimat penjelas mengembangkan, dan kalimat penutup merangkum atau menguatkan."
+          },
+          {
+            "title": "Kepaduan alur paragraf",
+            "detail": "Kata seperti “hal tersebut” harus memiliki rujukan yang jelas pada kalimat sebelumnya."
+          }
         ],
         "masteryCriteria": [
           "Dapat menjelaskan konsep tanpa menyalin definisi.",
@@ -464,10 +692,22 @@ export const SNBT_MATERIALS={
         "body": "Pelajari penulisan huruf kapital untuk nama diri, lembaga, geografi, dan awal kalimat; penulisan kata depan di/ke/dari; imbuhan di-/ke-; bentuk baku; dan penyesuaian kata serapan. Gunakan EYD Edisi V dan KBBI sebagai rujukan kebahasaan.",
         "masteryLabel": "Saya bisa menjelaskan konsep ini dengan kata-kata sendiri dan membedakan kapan konsep ini berlaku.",
         "subtopics": [
-          "Huruf kapital dan huruf miring",
-          "Kata dasar, turunan, dan kata depan",
-          "Angka, singkatan, dan unsur serapan",
-          "Pemeriksaan kaidah melalui EYD V"
+          {
+            "title": "Huruf kapital dan huruf miring",
+            "detail": "Huruf kapital dipakai menurut fungsi nama diri, nama lembaga, dan awal kalimat; bukan untuk semua kata penting."
+          },
+          {
+            "title": "Kata dasar, turunan, dan kata depan",
+            "detail": "Kata depan penanda tempat ditulis terpisah, sedangkan imbuhan pembentuk kata melekat pada kata dasar."
+          },
+          {
+            "title": "Angka, singkatan, dan unsur serapan",
+            "detail": "Perhatikan penulisan angka, singkatan, kata turunan, dan unsur serapan menurut pedoman yang berlaku."
+          },
+          {
+            "title": "Pemeriksaan kaidah melalui EYD V",
+            "detail": "Jika ragu terhadap bentuk baku atau ejaan, cocokkan dengan pedoman resmi EYD V dan KBBI."
+          }
         ],
         "masteryCriteria": [
           "Dapat menjelaskan konsep tanpa menyalin definisi.",
@@ -486,10 +726,22 @@ export const SNBT_MATERIALS={
         "body": "Pahami penulisan gabungan kata, tanda koma, titik dua, titik koma, tanda petik, dan tanda hubung sesuai fungsi. Konjungsi intrakalimat dan antarkalimat memiliki penempatan berbeda. Jangan menggunakan koma hanya berdasarkan jeda saat membaca.",
         "masteryLabel": "Saya bisa menjelaskan konsep ini dengan kata-kata sendiri dan membedakan kapan konsep ini berlaku.",
         "subtopics": [
-          "Kata gabung serangkai dan terpisah",
-          "Konjungsi intrakalimat dan antarkalimat",
-          "Fungsi koma, titik dua, titik koma, tanda petik",
-          "Tanda baca berdasarkan struktur, bukan jeda"
+          {
+            "title": "Kata gabung serangkai dan terpisah",
+            "detail": "Kata gabung dapat ditulis terpisah atau serangkai sesuai bentuk baku dan aturan pembentukannya."
+          },
+          {
+            "title": "Konjungsi intrakalimat dan antarkalimat",
+            "detail": "Konjungsi intrakalimat menghubungkan unsur di dalam satu kalimat; konjungsi antarkalimat mengawali hubungan kalimat baru."
+          },
+          {
+            "title": "Fungsi koma, titik dua, titik koma, tanda petik",
+            "detail": "Koma, titik dua, titik koma, tanda petik, dan tanda hubung memiliki fungsi masing-masing."
+          },
+          {
+            "title": "Tanda baca berdasarkan struktur, bukan jeda",
+            "detail": "Tanda baca harus membantu struktur dan makna, bukan ditempatkan hanya karena terasa perlu berhenti."
+          }
         ],
         "masteryCriteria": [
           "Dapat menjelaskan konsep tanpa menyalin definisi.",
@@ -508,10 +760,22 @@ export const SNBT_MATERIALS={
         "body": "Hilangkan pleonasme, pengulangan tidak perlu, dan kata yang tidak menambah makna. Pastikan hubungan pelaku-tindakan logis, kesejajaran bentuk dalam perincian, dan rujukan tidak ambigu.",
         "masteryLabel": "Saya bisa menjelaskan konsep ini dengan kata-kata sendiri dan membedakan kapan konsep ini berlaku.",
         "subtopics": [
-          "Pleonasme dan pengulangan mubazir",
-          "Kelogisan pelaku dan tindakan",
-          "Keparalelan unsur perincian",
-          "Penyuntingan makna, struktur, diksi, dan ejaan"
+          {
+            "title": "Pleonasme dan pengulangan mubazir",
+            "detail": "Pleonasme mengulang makna yang sudah terkandung pada kata lain; hapus bagian yang tidak menambah informasi."
+          },
+          {
+            "title": "Kelogisan pelaku dan tindakan",
+            "detail": "Kelogisan menuntut pelaku, tindakan, sebab, dan akibat memiliki hubungan yang masuk akal."
+          },
+          {
+            "title": "Keparalelan unsur perincian",
+            "detail": "Paralelisme membuat unsur setara memakai bentuk gramatikal yang sejalan."
+          },
+          {
+            "title": "Penyuntingan makna, struktur, diksi, dan ejaan",
+            "detail": "Sunting berurutan: pertahankan maksud, rapikan struktur, pilih diksi tepat, hemat kata, lalu cek ejaan."
+          }
         ],
         "masteryCriteria": [
           "Dapat menjelaskan konsep tanpa menyalin definisi.",
@@ -545,10 +809,22 @@ export const SNBT_MATERIALS={
         "body": "Kuasai bilangan bulat, rasional, desimal, persen, pecahan, bilangan prima, faktor, kelipatan, FPB, KPK, pangkat, akar, nilai mutlak, pembulatan, dan notasi ilmiah. Pahami urutan operasi dan sifat komutatif, asosiatif, serta distributif.",
         "masteryLabel": "Saya bisa menjelaskan konsep ini dengan kata-kata sendiri dan membedakan kapan konsep ini berlaku.",
         "subtopics": [
-          "Bilangan bulat dan rasional",
-          "Pecahan, desimal, persen",
-          "Faktor, kelipatan, FPB, dan KPK",
-          "Pangkat, akar, nilai mutlak, dan estimasi"
+          {
+            "title": "Bilangan bulat dan rasional",
+            "detail": "Bilangan bulat mencakup bilangan positif, negatif, dan nol; urutan operasinya tetap mengikuti tanda kurung, pangkat, kali/bagi, lalu tambah/kurang."
+          },
+          {
+            "title": "Pecahan, desimal, persen",
+            "detail": "Pecahan dan desimal menyatakan bagian. Untuk membandingkan pecahan, samakan penyebut atau ubah ke bentuk setara."
+          },
+          {
+            "title": "Faktor, kelipatan, FPB, dan KPK",
+            "detail": "Faktor membagi suatu bilangan tanpa sisa; kelipatan merupakan hasil pengalian berulang. FPB dan KPK membantu menyederhanakan pembagian atau menyamakan periode."
+          },
+          {
+            "title": "Pangkat, akar, nilai mutlak, dan estimasi",
+            "detail": "Pangkat adalah perkalian berulang; akar mencari bilangan yang bila dikalikan dengan dirinya menghasilkan nilai tertentu. Estimasi memeriksa kewajaran."
+          }
         ],
         "masteryCriteria": [
           "Dapat menjelaskan konsep tanpa menyalin definisi.",
@@ -567,10 +843,22 @@ export const SNBT_MATERIALS={
         "body": "Rasio membandingkan dua besaran; proporsi menyatakan kesetaraan rasio. Pahami perbandingan senilai dan berbalik nilai, skala peta, persentase bagian terhadap keseluruhan, diskon, kenaikan, dan penurunan.",
         "masteryLabel": "Saya bisa menjelaskan konsep ini dengan kata-kata sendiri dan membedakan kapan konsep ini berlaku.",
         "subtopics": [
-          "Rasio dan proporsi",
-          "Perbandingan senilai dan berbalik nilai",
-          "Skala dan laju",
-          "Persentase bagian serta perubahan bertahap"
+          {
+            "title": "Rasio dan proporsi",
+            "detail": "Rasio menyatakan perbandingan dua besaran, sedangkan proporsi menyatakan dua rasio bernilai sebanding."
+          },
+          {
+            "title": "Perbandingan senilai dan berbalik nilai",
+            "detail": "Perbandingan senilai meningkat bersama; berbalik nilai berubah berlawanan dengan hasil kali tetap pada kondisi yang sesuai."
+          },
+          {
+            "title": "Skala dan laju",
+            "detail": "Skala membandingkan jarak gambar dengan jarak sebenarnya. Laju menghubungkan dua besaran berbeda, seperti kilometer untuk setiap jam."
+          },
+          {
+            "title": "Persentase bagian serta perubahan bertahap",
+            "detail": "Persentase bagian memakai keseluruhan sebagai dasar; persentase perubahan memakai nilai awal, yang perlu disebut jelas."
+          }
         ],
         "masteryCriteria": [
           "Dapat menjelaskan konsep tanpa menyalin definisi.",
@@ -589,10 +877,22 @@ export const SNBT_MATERIALS={
         "body": "Kuasai variabel, koefisien, konstanta, operasi bentuk aljabar, faktorisasi, substitusi, persamaan linear, pertidaksamaan, sistem persamaan linear, persamaan kuadrat, dan fungsi dasar. Perhatikan domain serta makna solusi.",
         "masteryLabel": "Saya bisa menjelaskan konsep ini dengan kata-kata sendiri dan membedakan kapan konsep ini berlaku.",
         "subtopics": [
-          "Variabel, koefisien, dan suku sejenis",
-          "Operasi aljabar dan pemfaktoran",
-          "Persamaan dan sistem persamaan",
-          "Pertidaksamaan, domain, dan verifikasi solusi"
+          {
+            "title": "Variabel, koefisien, dan suku sejenis",
+            "detail": "Variabel mewakili nilai yang belum diketahui; koefisien mengalikan variabel; konstanta tidak bergantung pada variabel."
+          },
+          {
+            "title": "Operasi aljabar dan pemfaktoran",
+            "detail": "Suku sejenis memiliki bagian variabel yang sama. Sifat distributif membantu mengalikan faktor ke seluruh suku dalam kurung."
+          },
+          {
+            "title": "Persamaan dan sistem persamaan",
+            "detail": "Persamaan menyatakan dua bentuk bernilai sama. Lakukan operasi yang sama pada kedua ruas agar keseimbangan terjaga."
+          },
+          {
+            "title": "Pertidaksamaan, domain, dan verifikasi solusi",
+            "detail": "Pada pertidaksamaan, mengalikan atau membagi kedua ruas dengan bilangan negatif membalik arah tanda; periksa solusi pada syarat awal."
+          }
         ],
         "masteryCriteria": [
           "Dapat menjelaskan konsep tanpa menyalin definisi.",
@@ -604,17 +904,29 @@ export const SNBT_MATERIALS={
         "letter": "D",
         "title": "Fungsi, grafik, dan pola",
         "paragraphs": [
-          "Pahami notasi f(x), nilai fungsi, domain dan range sederhana, gradien, titik potong, hubungan linear, serta membaca grafik. Barisan aritmetika memiliki beda tetap; barisan geometri memiliki rasio tetap.",
+          "Pahami cara memasukkan nilai masukan ke aturan fungsi untuk memperoleh keluarannya, domain dan range sederhana, gradien, titik potong, hubungan linear, serta cara membaca grafik. Barisan aritmetika memiliki beda tetap; barisan geometri memiliki rasio tetap.",
           "Fungsi memasangkan setiap masukan pada tepat satu keluaran. Notasi fungsi, domain, range, nilai fungsi, gradien, titik potong, dan bentuk grafik menjelaskan perilaku hubungan. Kenali hubungan linear, kuadrat, eksponensial dasar, serta fungsi potongan sederhana sesuai stimulus.",
           "Barisan dapat dipahami melalui beda tetap, rasio tetap, atau pola yang berubah teratur. Grafik membantu membaca kecenderungan, titik perpotongan, dan perubahan nilai. Bedakan perubahan nilai keluaran dari perubahan masukan. Jangan menyimpulkan sifat global dari potongan grafik yang tidak ditampilkan."
         ],
-        "body": "Pahami notasi f(x), nilai fungsi, domain dan range sederhana, gradien, titik potong, hubungan linear, serta membaca grafik. Barisan aritmetika memiliki beda tetap; barisan geometri memiliki rasio tetap.",
+        "body": "Pahami cara memasukkan nilai masukan ke aturan fungsi untuk memperoleh keluaran, domain dan range sederhana, gradien, titik potong, hubungan linear, serta cara membaca grafik. Barisan aritmetika memiliki beda tetap; barisan geometri memiliki rasio tetap.",
         "masteryLabel": "Saya bisa menjelaskan konsep ini dengan kata-kata sendiri dan membedakan kapan konsep ini berlaku.",
         "subtopics": [
-          "Notasi fungsi dan nilai fungsi",
-          "Domain, range, serta grafik",
-          "Gradien dan titik potong",
-          "Barisan aritmetika, geometri, dan pola"
+          {
+            "title": "Notasi fungsi dan nilai fungsi",
+            "detail": "Fungsi memasangkan tiap masukan dengan tepat satu keluaran; domain adalah masukan yang dibolehkan dan range adalah keluaran yang mungkin."
+          },
+          {
+            "title": "Domain, range, serta grafik",
+            "detail": "Nilai fungsi diperoleh dengan memasukkan nilai masukan ke aturan lalu menghitung keluaran. Hindari mencampur nama fungsi dengan hasilnya."
+          },
+          {
+            "title": "Gradien dan titik potong",
+            "detail": "Gradien menunjukkan perubahan keluaran untuk perubahan masukan; titik potong menunjukkan posisi grafik memotong sumbu."
+          },
+          {
+            "title": "Barisan aritmetika, geometri, dan pola",
+            "detail": "Barisan aritmetika bertambah dengan beda tetap; barisan geometri dikalikan dengan rasio tetap. Uji pola pada lebih dari dua langkah."
+          }
         ],
         "masteryCriteria": [
           "Dapat menjelaskan konsep tanpa menyalin definisi.",
@@ -633,10 +945,22 @@ export const SNBT_MATERIALS={
         "body": "Kuasai garis dan sudut, segitiga, segiempat, poligon, lingkaran, kesebangunan, kekongruenan, Pythagoras, koordinat, keliling, luas, volume, dan luas permukaan. Buat sketsa serta samakan satuan sebelum menghitung.",
         "masteryLabel": "Saya bisa menjelaskan konsep ini dengan kata-kata sendiri dan membedakan kapan konsep ini berlaku.",
         "subtopics": [
-          "Garis, sudut, dan bangun datar",
-          "Kesebangunan, kekongruenan, dan Pythagoras",
-          "Lingkaran dan koordinat",
-          "Luas, keliling, volume, dan luas permukaan"
+          {
+            "title": "Garis, sudut, dan bangun datar",
+            "detail": "Garis dan sudut menggambarkan posisi serta besar bukaan; jumlah sudut dalam bangun mengikuti sifat bangunnya."
+          },
+          {
+            "title": "Kesebangunan, kekongruenan, dan Pythagoras",
+            "detail": "Kesebangunan berarti bentuk sama dengan ukuran sebanding; kekongruenan berarti bentuk dan ukurannya sama."
+          },
+          {
+            "title": "Lingkaran dan koordinat",
+            "detail": "Teorema Pythagoras berlaku pada segitiga siku-siku: kuadrat sisi miring sama dengan jumlah kuadrat kedua sisi siku-sikunya."
+          },
+          {
+            "title": "Luas, keliling, volume, dan luas permukaan",
+            "detail": "Luas mengukur daerah, keliling mengukur batas, dan volume mengukur isi. Pilih rumus setelah mengenali bentuk dan besaran yang ditanyakan."
+          }
         ],
         "masteryCriteria": [
           "Dapat menjelaskan konsep tanpa menyalin definisi.",
@@ -648,17 +972,29 @@ export const SNBT_MATERIALS={
         "letter": "F",
         "title": "Pengukuran dan satuan",
         "paragraphs": [
-          "Konversi panjang, luas, volume, waktu, massa, dan kecepatan. Ingat bahwa konversi luas dan volume mengikuti pangkat satuan: 1 m² = 10.000 cm² dan 1 m³ = 1.000.000 cm³.",
+          "Konversi panjang, luas, volume, waktu, massa, dan kecepatan. Ingat bahwa konversi luas dan volume mengikuti pangkat satuan: satu meter persegi sama dengan sepuluh ribu sentimeter persegi, sedangkan satu meter kubik sama dengan satu juta sentimeter kubik.",
           "Pengukuran menghubungkan bilangan dengan satuan panjang, luas, volume, massa, waktu, dan laju. Konversi satuan mengikuti hubungan dasar; satuan luas dan volume berubah menurut pangkat dimensinya. Memeriksa dimensi dapat mengungkap rumus atau hasil yang tidak masuk akal.",
           "Kecepatan adalah jarak per waktu, kepadatan menghubungkan massa dan volume, dan laju lain mengikuti pola besaran per satuan. Tulis satuan pada setiap langkah, terutama saat menggabungkan kilometer dengan meter atau jam dengan menit. Pembulatan akhir mengikuti konteks, batas ketelitian, dan instruksi yang tersedia."
         ],
-        "body": "Konversi panjang, luas, volume, waktu, massa, dan kecepatan. Ingat bahwa konversi luas dan volume mengikuti pangkat satuan: 1 m² = 10.000 cm² dan 1 m³ = 1.000.000 cm³.",
+        "body": "Konversi panjang, luas, volume, waktu, massa, dan kecepatan. Ingat bahwa konversi luas dan volume mengikuti pangkat satuan: satu meter persegi sama dengan sepuluh ribu sentimeter persegi, sedangkan satu meter kubik sama dengan satu juta sentimeter kubik.",
         "masteryLabel": "Saya bisa menjelaskan konsep ini dengan kata-kata sendiri dan membedakan kapan konsep ini berlaku.",
         "subtopics": [
-          "Konversi panjang, luas, dan volume",
-          "Massa, waktu, dan kecepatan",
-          "Dimensi dan konsistensi satuan",
-          "Pembulatan serta ketelitian hasil"
+          {
+            "title": "Konversi panjang, luas, dan volume",
+            "detail": "Panjang berubah menurut satuan dasar; satu kilometer sama dengan seribu meter dan satu meter sama dengan seratus sentimeter."
+          },
+          {
+            "title": "Massa, waktu, dan kecepatan",
+            "detail": "Satuan luas dikuadratkan: satu meter persegi sama dengan sepuluh ribu sentimeter persegi. Satuan volume dipangkatkan tiga."
+          },
+          {
+            "title": "Dimensi dan konsistensi satuan",
+            "detail": "Kecepatan menghubungkan jarak dengan waktu; gunakan satuan yang konsisten sebelum menghitung atau membandingkan."
+          },
+          {
+            "title": "Pembulatan serta ketelitian hasil",
+            "detail": "Periksa dimensi hasil. Jika yang dicari luas, hasil harus memakai satuan luas, bukan satuan panjang. Bulatkan di tahap akhir."
+          }
         ],
         "masteryCriteria": [
           "Dapat menjelaskan konsep tanpa menyalin definisi.",
@@ -677,10 +1013,22 @@ export const SNBT_MATERIALS={
         "body": "Baca tabel, diagram batang/garis/lingkaran; hitung mean, median, modus, jangkauan, dan bandingkan sebaran. Mean sensitif terhadap nilai ekstrem; median lebih tahan terhadap pencilan. Pastikan sumbu grafik dan satuan dibaca benar.",
         "masteryLabel": "Saya bisa menjelaskan konsep ini dengan kata-kata sendiri dan membedakan kapan konsep ini berlaku.",
         "subtopics": [
-          "Tabel dan diagram",
-          "Mean, median, modus",
-          "Rentang, sebaran, pencilan",
-          "Rata-rata tertimbang dan interpretasi sampel"
+          {
+            "title": "Tabel dan diagram",
+            "detail": "Tabel dan diagram menyajikan frekuensi, perbandingan, atau perubahan; baca judul, label, satuan, serta skala sumbu."
+          },
+          {
+            "title": "Mean, median, modus",
+            "detail": "Mean adalah jumlah seluruh nilai dibagi banyak data; median adalah nilai tengah setelah data diurutkan; modus paling sering muncul."
+          },
+          {
+            "title": "Rentang, sebaran, pencilan",
+            "detail": "Rentang membandingkan nilai terbesar dan terkecil. Pencilan dapat menggeser mean, sehingga median kadang lebih mewakili pusat data."
+          },
+          {
+            "title": "Rata-rata tertimbang dan interpretasi sampel",
+            "detail": "Rata-rata gabungan harus menimbang jumlah anggota tiap kelompok. Jangan merata-ratakan dua mean tanpa memperhitungkan ukuran kelompok."
+          }
         ],
         "masteryCriteria": [
           "Dapat menjelaskan konsep tanpa menyalin definisi.",
@@ -692,17 +1040,29 @@ export const SNBT_MATERIALS={
         "letter": "H",
         "title": "Peluang dan pencacahan dasar",
         "paragraphs": [
-          "Pahami ruang sampel, kejadian, peluang sederhana, komplemen, gabungan/irisan, frekuensi relatif, serta prinsip pencacahan. Untuk hasil yang sama mungkin, peluang = hasil yang mendukung/seluruh hasil.",
+          "Pahami ruang sampel, kejadian, peluang sederhana, komplemen, gabungan/irisan, frekuensi relatif, serta prinsip pencacahan. Jika seluruh hasil sama mungkin, peluang suatu kejadian dihitung dengan membagi jumlah hasil yang mendukung kejadian dengan jumlah seluruh hasil yang mungkin.",
           "Peluang menyatakan ukuran kemungkinan kejadian pada ruang sampel. Untuk hasil yang sama mungkin, peluang kejadian adalah banyak hasil yang mendukung dibagi banyak seluruh hasil. Komplemen menyatakan kejadian tidak terjadi. Gabungan dan irisan menjelaskan kejadian A atau B serta A dan B.",
           "Prinsip pencacahan membantu menghitung kemungkinan tanpa mendaftar satu per satu. Perkalian dipakai untuk tahapan pilihan yang berurutan; aturan penjumlahan dipakai untuk pilihan saling terpisah, dengan perhatian pada tumpang tindih. Bedakan peluang teoretis dari frekuensi pengamatan dan jangan menafsirkan peluang sebagai kepastian hasil tunggal."
         ],
-        "body": "Pahami ruang sampel, kejadian, peluang sederhana, komplemen, gabungan/irisan, frekuensi relatif, serta prinsip pencacahan. Untuk hasil yang sama mungkin, peluang = hasil yang mendukung/seluruh hasil.",
+        "body": "Pahami ruang sampel, kejadian, peluang sederhana, komplemen, gabungan/irisan, frekuensi relatif, serta prinsip pencacahan. Jika seluruh hasil sama mungkin, peluang suatu kejadian dihitung dengan membagi jumlah hasil yang mendukung kejadian dengan jumlah seluruh hasil yang mungkin.",
         "masteryLabel": "Saya bisa menjelaskan konsep ini dengan kata-kata sendiri dan membedakan kapan konsep ini berlaku.",
         "subtopics": [
-          "Ruang sampel dan kejadian",
-          "Peluang, komplemen, irisan, gabungan",
-          "Aturan pencacahan dasar",
-          "Peluang teoretis versus frekuensi relatif"
+          {
+            "title": "Ruang sampel dan kejadian",
+            "detail": "Ruang sampel memuat seluruh hasil yang mungkin; kejadian adalah satu atau lebih hasil yang memenuhi kondisi."
+          },
+          {
+            "title": "Peluang, komplemen, irisan, gabungan",
+            "detail": "Jika semua hasil sama mungkin, peluang didapat dari banyak hasil yang mendukung kejadian dibagi banyak seluruh hasil."
+          },
+          {
+            "title": "Aturan pencacahan dasar",
+            "detail": "Aturan pencacahan menghitung pilihan bertahap dengan perkalian, dan pilihan yang saling lepas dengan penjumlahan. Periksa tumpang tindih."
+          },
+          {
+            "title": "Peluang teoretis versus frekuensi relatif",
+            "detail": "Frekuensi relatif adalah proporsi dari pengamatan. Peluang teoretis menggambarkan kecenderungan jangka panjang, bukan kepastian satu percobaan."
+          }
         ],
         "masteryCriteria": [
           "Dapat menjelaskan konsep tanpa menyalin definisi.",
@@ -736,10 +1096,22 @@ export const SNBT_MATERIALS={
         "body": "Informasi tersurat dinyatakan secara langsung. Temukan nama, waktu, tempat, angka, definisi, tahapan, atau alasan yang disebutkan. Perhatikan kata pembatas seperti 'sebagian', 'umumnya', 'paling', dan 'kecuali'.",
         "masteryLabel": "Saya bisa menjelaskan konsep ini dengan kata-kata sendiri dan membedakan kapan konsep ini berlaku.",
         "subtopics": [
-          "Nama, waktu, tempat, dan angka",
-          "Definisi, alasan, tahapan, dan kondisi",
-          "Kata pembatas dan negasi",
-          "Pencocokan opsi dengan bukti tekstual"
+          {
+            "title": "Nama, waktu, tempat, dan angka",
+            "detail": "Detail tersurat mencakup nama, waktu, tempat, angka, definisi, tahapan, alasan, dan kondisi yang disebut langsung."
+          },
+          {
+            "title": "Definisi, alasan, tahapan, dan kondisi",
+            "detail": "Gunakan kata kunci pertanyaan untuk mencari bagian bacaan, lalu baca kalimat di sekitarnya."
+          },
+          {
+            "title": "Kata pembatas dan negasi",
+            "detail": "Kata seperti “sebagian”, “umumnya”, “hanya”, dan “kecuali” membatasi cakupan informasi."
+          },
+          {
+            "title": "Pencocokan opsi dengan bukti tekstual",
+            "detail": "Opsi harus cocok dengan bukti teks; tambahan yang terasa masuk akal tetapi tidak tertulis tetap tidak didukung."
+          }
         ],
         "masteryCriteria": [
           "Dapat menjelaskan konsep tanpa menyalin definisi.",
@@ -758,10 +1130,22 @@ export const SNBT_MATERIALS={
         "body": "Ide pokok merangkum gagasan utama paragraf/teks. Tujuan penulis dapat berupa menjelaskan, membandingkan, mengkritik, mengajak, melaporkan, atau merefleksikan. Struktur membantu melihat fungsi tiap paragraf.",
         "masteryLabel": "Saya bisa menjelaskan konsep ini dengan kata-kata sendiri dan membedakan kapan konsep ini berlaku.",
         "subtopics": [
-          "Topik dan ide pokok paragraf",
-          "Tujuan penulis",
-          "Struktur dan fungsi paragraf",
-          "Judul dan simpulan yang proporsional"
+          {
+            "title": "Topik dan ide pokok paragraf",
+            "detail": "Topik adalah pokok bahasan, sedangkan ide pokok merangkum hal yang dinyatakan tentang pokok itu."
+          },
+          {
+            "title": "Tujuan penulis",
+            "detail": "Tujuan penulis dapat menjelaskan, membandingkan, melaporkan, mengkritik, mengajak, atau merefleksikan."
+          },
+          {
+            "title": "Struktur dan fungsi paragraf",
+            "detail": "Struktur teks menunjukkan fungsi paragraf: masalah, klaim, bukti, penjelasan, solusi, atau simpulan."
+          },
+          {
+            "title": "Judul dan simpulan yang proporsional",
+            "detail": "Judul terbaik mewakili keseluruhan isi tanpa terlalu sempit atau menambah klaim yang tidak dibahas."
+          }
         ],
         "masteryCriteria": [
           "Dapat menjelaskan konsep tanpa menyalin definisi.",
@@ -780,10 +1164,22 @@ export const SNBT_MATERIALS={
         "body": "Inferensi adalah kesimpulan yang tidak ditulis langsung tetapi didukung petunjuk teks. Simpulan yang baik tidak lebih luas daripada bukti. Bedakan 'mungkin terjadi' dengan 'pasti terjadi'.",
         "masteryLabel": "Saya bisa menjelaskan konsep ini dengan kata-kata sendiri dan membedakan kapan konsep ini berlaku.",
         "subtopics": [
-          "Petunjuk eksplisit dan implisit",
-          "Hubungan beberapa informasi",
-          "Tingkat kepastian simpulan",
-          "Batas inferensi agar tidak berlebihan"
+          {
+            "title": "Petunjuk eksplisit dan implisit",
+            "detail": "Inferensi menghubungkan petunjuk teks untuk memperoleh simpulan yang tidak dinyatakan secara langsung."
+          },
+          {
+            "title": "Hubungan beberapa informasi",
+            "detail": "Gabungkan informasi yang relevan dan pertahankan tingkat kepastian yang sama dengan teks."
+          },
+          {
+            "title": "Tingkat kepastian simpulan",
+            "detail": "Simpulan tidak boleh lebih luas dari populasi, waktu, atau kondisi yang didukung data."
+          },
+          {
+            "title": "Batas inferensi agar tidak berlebihan",
+            "detail": "Uji pilihan dengan menunjukkan bagian bacaan yang menjadi bukti dan mencari kata yang membuat klaim terlalu mutlak."
+          }
         ],
         "masteryCriteria": [
           "Dapat menjelaskan konsep tanpa menyalin definisi.",
@@ -802,10 +1198,22 @@ export const SNBT_MATERIALS={
         "body": "Tentukan arti istilah melalui definisi, contoh, kontras, atau penjelasan di sekitarnya. Rujukan pronomina harus cocok secara makna dan tata bahasa. Istilah sains/sosial dapat memiliki arti khusus.",
         "masteryLabel": "Saya bisa menjelaskan konsep ini dengan kata-kata sendiri dan membedakan kapan konsep ini berlaku.",
         "subtopics": [
-          "Makna istilah dari konteks",
-          "Istilah khusus saintek dan sosial-humaniora",
-          "Anteseden pronomina",
-          "Rujukan frasa demonstratif"
+          {
+            "title": "Makna istilah dari konteks",
+            "detail": "Istilah teknis dapat berbeda dari arti sehari-hari; gunakan definisi dan bidang bahasan sebagai petunjuk."
+          },
+          {
+            "title": "Istilah khusus saintek dan sosial-humaniora",
+            "detail": "Baca kalimat sebelum dan sesudah kata untuk melihat contoh, kontras, atau penjelasan penulis."
+          },
+          {
+            "title": "Anteseden pronomina",
+            "detail": "Rujukan pronomina harus cocok dengan anteseden dalam jumlah, jenis, dan peran dalam bacaan."
+          },
+          {
+            "title": "Rujukan frasa demonstratif",
+            "detail": "Jangan memilih arti kamus yang membuat hubungan paragraf menjadi tidak logis."
+          }
         ],
         "masteryCriteria": [
           "Dapat menjelaskan konsep tanpa menyalin definisi.",
@@ -824,10 +1232,22 @@ export const SNBT_MATERIALS={
         "body": "Hubungkan sebab-akibat, perbandingan, pertentangan, urutan, masalah-solusi, klaim-bukti, serta informasi dari tabel/grafik. Jika dua paragraf berbeda sudut pandang, petakan posisi masing-masing.",
         "masteryLabel": "Saya bisa menjelaskan konsep ini dengan kata-kata sendiri dan membedakan kapan konsep ini berlaku.",
         "subtopics": [
-          "Sebab-akibat dan perbandingan",
-          "Klaim, alasan, dan bukti",
-          "Integrasi tabel, grafik, dan bacaan",
-          "Hubungan antarparagraf dan perubahan sudut pandang"
+          {
+            "title": "Sebab-akibat dan perbandingan",
+            "detail": "Hubungan sebab-akibat, perbandingan, kontras, urutan, dan masalah-solusi perlu dibedakan."
+          },
+          {
+            "title": "Klaim, alasan, dan bukti",
+            "detail": "Klaim adalah pernyataan yang diajukan; alasan dan bukti menjelaskan mengapa klaim layak dipercaya."
+          },
+          {
+            "title": "Integrasi tabel, grafik, dan bacaan",
+            "detail": "Saat membaca tabel atau grafik bersama teks, samakan kategori, satuan, periode, dan populasi."
+          },
+          {
+            "title": "Hubungan antarparagraf dan perubahan sudut pandang",
+            "detail": "Paragraf yang berbeda dapat menambah, membatasi, mengoreksi, atau memberi bukti bagi gagasan sebelumnya."
+          }
         ],
         "masteryCriteria": [
           "Dapat menjelaskan konsep tanpa menyalin definisi.",
@@ -846,10 +1266,22 @@ export const SNBT_MATERIALS={
         "body": "Identifikasi klaim, alasan, bukti, sumber data, cakupan sampel, dan asumsi. Bukti kuat relevan, cukup, dan dapat dipercaya. Waspadai generalisasi dari sampel kecil, data tanpa pembanding, dan korelasi yang dianggap sebab-akibat.",
         "masteryLabel": "Saya bisa menjelaskan konsep ini dengan kata-kata sendiri dan membedakan kapan konsep ini berlaku.",
         "subtopics": [
-          "Relevansi dan kecukupan bukti",
-          "Sumber, sampel, dan metode",
-          "Generalisasi dan korelasi",
-          "Asumsi yang menopang klaim"
+          {
+            "title": "Relevansi dan kecukupan bukti",
+            "detail": "Bukti dinilai dari relevansi, kecukupan, sumber, metode, dan kesesuaian dengan cakupan klaim."
+          },
+          {
+            "title": "Sumber, sampel, dan metode",
+            "detail": "Sampel kecil atau tidak mewakili tidak cukup untuk menyimpulkan sifat seluruh populasi."
+          },
+          {
+            "title": "Generalisasi dan korelasi",
+            "detail": "Korelasi tidak membuktikan sebab; cari urutan waktu, mekanisme, dan faktor lain yang mungkin menjelaskan data."
+          },
+          {
+            "title": "Asumsi yang menopang klaim",
+            "detail": "Asumsi adalah penghubung yang tidak selalu dinyatakan antara bukti dan klaim; uji apakah asumsi itu wajar."
+          }
         ],
         "masteryCriteria": [
           "Dapat menjelaskan konsep tanpa menyalin definisi.",
@@ -868,10 +1300,22 @@ export const SNBT_MATERIALS={
         "body": "Fakta dapat diperiksa; opini berisi penilaian. Bias muncul ketika informasi dipilih/ditampilkan secara tidak seimbang. Perhatikan kata emosional, sumber pendanaan, kepentingan penulis, dan hal yang tidak dibahas.",
         "masteryLabel": "Saya bisa menjelaskan konsep ini dengan kata-kata sendiri dan membedakan kapan konsep ini berlaku.",
         "subtopics": [
-          "Fakta dan opini",
-          "Bias seleksi informasi",
-          "Sudut pandang dan kepentingan",
-          "Informasi yang dihilangkan atau dibatasi"
+          {
+            "title": "Fakta dan opini",
+            "detail": "Fakta dapat diperiksa; opini berisi penilaian atau tafsiran. Satu paragraf bisa memuat keduanya."
+          },
+          {
+            "title": "Bias seleksi informasi",
+            "detail": "Bias dapat tampak dari pemilihan data, bahasa emosional, pihak yang dikutip, atau konteks yang dihilangkan."
+          },
+          {
+            "title": "Sudut pandang dan kepentingan",
+            "detail": "Sudut pandang menentukan informasi yang ditekankan; identifikasi siapa berbicara dan kepentingannya."
+          },
+          {
+            "title": "Informasi yang dihilangkan atau dibatasi",
+            "detail": "Simpulan tentang bias harus menunjuk ciri teks, bukan sekadar menebak niat penulis."
+          }
         ],
         "masteryCriteria": [
           "Dapat menjelaskan konsep tanpa menyalin definisi.",
@@ -890,10 +1334,22 @@ export const SNBT_MATERIALS={
         "body": "Saintek dapat membahas konsep dasar biologi, fisika, kimia, lingkungan, dan teknologi. Sosial-humaniora dapat memuat ekonomi, sejarah, geografi, masyarakat, dan budaya. Konteks personal dapat berupa narasi dan apresiasi sastra: tema, tokoh, suasana, sudut pandang, citraan, dan konflik.",
         "masteryLabel": "Saya bisa menjelaskan konsep ini dengan kata-kata sendiri dan membedakan kapan konsep ini berlaku.",
         "subtopics": [
-          "Konteks biologi, fisika, kimia",
-          "Konteks ekonomi, sejarah, sosiogeografi",
-          "Teks personal dan apresiasi sastra",
-          "Pemahaman konteks tanpa mengandalkan hafalan"
+          {
+            "title": "Konteks biologi, fisika, kimia",
+            "detail": "Teks saintek dapat membawa konsep kimia, fisika, biologi, lingkungan, dan teknologi melalui bacaan."
+          },
+          {
+            "title": "Konteks ekonomi, sejarah, sosiogeografi",
+            "detail": "Teks sosial-humaniora dapat berisi ekonomi, sejarah, masyarakat, budaya, dan sosiogeografi."
+          },
+          {
+            "title": "Teks personal dan apresiasi sastra",
+            "detail": "Teks personal atau sastra dapat menuntut pemahaman tema, tokoh, konflik, suasana, dan sudut pandang."
+          },
+          {
+            "title": "Pemahaman konteks tanpa mengandalkan hafalan",
+            "detail": "Pengetahuan bidang membantu memahami istilah, tetapi jawaban harus bertumpu pada informasi yang disajikan."
+          }
         ],
         "masteryCriteria": [
           "Dapat menjelaskan konsep tanpa menyalin definisi.",
@@ -927,10 +1383,22 @@ export const SNBT_MATERIALS={
         "body": "Main idea adalah pesan utama paragraf/teks; topic adalah pokok bahasan; best title merangkum isi secara proporsional. Judul yang baik tidak terlalu sempit dan tidak menambahkan informasi yang tidak dibahas.",
         "masteryLabel": "Saya bisa menjelaskan konsep ini dengan kata-kata sendiri dan membedakan kapan konsep ini berlaku.",
         "subtopics": [
-          "Topic dan main idea",
-          "Main idea per paragraf dan seluruh teks",
-          "Best title dan cakupan isi",
-          "Paraphrase gagasan utama"
+          {
+            "title": "Topic dan main idea",
+            "detail": "Topic menyebut pokok bahasan; main idea menyatakan pesan utama yang disampaikan tentang topik."
+          },
+          {
+            "title": "Main idea per paragraf dan seluruh teks",
+            "detail": "Ringkas tiap paragraf lalu cari gagasan yang mengikat rincian dan arah bacaan."
+          },
+          {
+            "title": "Best title dan cakupan isi",
+            "detail": "Best title harus meliputi gagasan utama tanpa menonjolkan detail kecil sebagai keseluruhan."
+          },
+          {
+            "title": "Paraphrase gagasan utama",
+            "detail": "Hati-hati terhadap pilihan terlalu luas atau terlalu sempit dibanding cakupan teks."
+          }
         ],
         "masteryCriteria": [
           "Dapat menjelaskan konsep tanpa menyalin definisi.",
@@ -949,10 +1417,22 @@ export const SNBT_MATERIALS={
         "body": "Cari informasi yang dinyatakan langsung: angka, nama, alasan, urutan, definisi, atau contoh. Kata dalam pertanyaan dapat diparafrasekan di teks, jadi cari makna yang sama, bukan hanya kata identik.",
         "masteryLabel": "Saya bisa menjelaskan konsep ini dengan kata-kata sendiri dan membedakan kapan konsep ini berlaku.",
         "subtopics": [
-          "Scanning untuk detail",
-          "Paraphrase kata kunci",
-          "Angka, waktu, sebab, dan urutan",
-          "Negasi dan batas detail"
+          {
+            "title": "Scanning untuk detail",
+            "detail": "Scanning mencari detail tertentu seperti nama, angka, lokasi, alasan, definisi, atau urutan."
+          },
+          {
+            "title": "Paraphrase kata kunci",
+            "detail": "Pertanyaan dapat memakai parafrasa, jadi cari makna sepadan bukan hanya kata yang sama."
+          },
+          {
+            "title": "Angka, waktu, sebab, dan urutan",
+            "detail": "Setelah menemukan lokasi detail, baca kalimat di sekitarnya untuk memastikan rujukan dan syaratnya."
+          },
+          {
+            "title": "Negasi dan batas detail",
+            "detail": "Perhatikan negasi, waktu, perbandingan, serta kata pembatas sebelum memilih pernyataan."
+          }
         ],
         "masteryCriteria": [
           "Dapat menjelaskan konsep tanpa menyalin definisi.",
@@ -971,10 +1451,22 @@ export const SNBT_MATERIALS={
         "body": "Inference adalah kesimpulan logis dari petunjuk; implication adalah hal yang tersirat. Opsi harus didukung teks. Hindari jawaban yang terlalu absolut seperti always/never jika teks hanya menunjukkan kecenderungan.",
         "masteryLabel": "Saya bisa menjelaskan konsep ini dengan kata-kata sendiri dan membedakan kapan konsep ini berlaku.",
         "subtopics": [
-          "Inference dari petunjuk",
-          "Implication dan konsekuensi",
-          "Modalitas dan tingkat kepastian",
-          "Menguji cakupan opsi"
+          {
+            "title": "Inference dari petunjuk",
+            "detail": "Inference adalah simpulan logis dari petunjuk; implication adalah akibat yang tersirat."
+          },
+          {
+            "title": "Implication dan konsekuensi",
+            "detail": "Modal seperti may, might, likely, dan must menyatakan tingkat kepastian yang berbeda."
+          },
+          {
+            "title": "Modalitas dan tingkat kepastian",
+            "detail": "Jangan mengubah kemungkinan menjadi kepastian atau satu kecenderungan menjadi aturan universal."
+          },
+          {
+            "title": "Menguji cakupan opsi",
+            "detail": "Pilih simpulan terkuat yang tetap didukung teks dan tidak memasukkan asumsi luar."
+          }
         ],
         "masteryCriteria": [
           "Dapat menjelaskan konsep tanpa menyalin definisi.",
@@ -993,10 +1485,22 @@ export const SNBT_MATERIALS={
         "body": "Tentukan arti kata dari kalimat, contoh, definisi, kontras, sinonim, atau akar kata. Perhatikan prefix/suffix dan perubahan kelas kata. Satu kata dapat memiliki arti berbeda sesuai konteks.",
         "masteryLabel": "Saya bisa menjelaskan konsep ini dengan kata-kata sendiri dan membedakan kapan konsep ini berlaku.",
         "subtopics": [
-          "Makna kata berdasarkan konteks",
-          "Petunjuk definisi, kontras, dan contoh",
-          "Prefix, suffix, dan word class",
-          "Makna ganda serta kolokasi"
+          {
+            "title": "Makna kata berdasarkan konteks",
+            "detail": "Gunakan definisi, contoh, kontras, sinonim, dan hubungan kalimat untuk menafsirkan kosakata."
+          },
+          {
+            "title": "Petunjuk definisi, kontras, dan contoh",
+            "detail": "Prefix dan suffix dapat mengubah makna atau kelas kata; identifikasi bentuk katanya."
+          },
+          {
+            "title": "Prefix, suffix, dan word class",
+            "detail": "Satu kata dapat memiliki makna berbeda sesuai tata bahasa dan bidang bacaan."
+          },
+          {
+            "title": "Makna ganda serta kolokasi",
+            "detail": "Ganti kata dengan arti yang dipilih dan cek apakah hubungan kalimat tetap masuk akal."
+          }
         ],
         "masteryCriteria": [
           "Dapat menjelaskan konsep tanpa menyalin definisi.",
@@ -1015,10 +1519,22 @@ export const SNBT_MATERIALS={
         "body": "Tentukan acuan it, they, this, these, such, former, latter, which, dan who. Pahami transition signals: however (kontras), therefore (akibat), moreover (tambahan), although (konsesi), for example (contoh).",
         "masteryLabel": "Saya bisa menjelaskan konsep ini dengan kata-kata sendiri dan membedakan kapan konsep ini berlaku.",
         "subtopics": [
-          "Pronoun dan antecedent",
-          "This, these, such, former, latter",
-          "Transition signals",
-          "Cohesion dan alur antar kalimat"
+          {
+            "title": "Pronoun dan antecedent",
+            "detail": "Temukan antecedent kata ganti dengan mencocokkan jumlah dan maknanya dengan kandidat."
+          },
+          {
+            "title": "This, these, such, former, latter",
+            "detail": "This dan these dapat merujuk pada gagasan sebelumnya, bukan hanya benda terdekat."
+          },
+          {
+            "title": "Transition signals",
+            "detail": "However menandai kontras; therefore akibat; moreover tambahan; although konsesi."
+          },
+          {
+            "title": "Cohesion dan alur antar kalimat",
+            "detail": "Transition signal membantu menemukan hubungan, tetapi isi kalimat tetap perlu diperiksa."
+          }
         ],
         "masteryCriteria": [
           "Dapat menjelaskan konsep tanpa menyalin definisi.",
@@ -1037,10 +1553,22 @@ export const SNBT_MATERIALS={
         "body": "Purpose menjelaskan alasan penulis menulis: inform, explain, argue, persuade, compare, criticize, atau entertain. Tone/attitude menunjukkan sikap: neutral, cautious, optimistic, skeptical, critical, concerned, dan sebagainya.",
         "masteryLabel": "Saya bisa menjelaskan konsep ini dengan kata-kata sendiri dan membedakan kapan konsep ini berlaku.",
         "subtopics": [
-          "Purpose: inform, explain, argue, persuade",
-          "Tone dan attitude",
-          "Pilihan kata serta modal verbs",
-          "Sikap keseluruhan teks"
+          {
+            "title": "Purpose: inform, explain, argue, persuade",
+            "detail": "Purpose menjelaskan fungsi tulisan, misalnya memberi informasi, menjelaskan, membandingkan, atau meyakinkan."
+          },
+          {
+            "title": "Tone dan attitude",
+            "detail": "Tone menunjukkan sikap, seperti netral, berhati-hati, skeptis, optimistis, atau kritis."
+          },
+          {
+            "title": "Pilihan kata serta modal verbs",
+            "detail": "Nilai sikap dari keseluruhan pilihan kata, bukti, dan simpulan; jangan hanya terpaku pada satu kata."
+          },
+          {
+            "title": "Sikap keseluruhan teks",
+            "detail": "Bedakan tujuan penulis dari dampak yang mungkin dirasakan pembaca."
+          }
         ],
         "masteryCriteria": [
           "Dapat menjelaskan konsep tanpa menyalin definisi.",
@@ -1059,10 +1587,22 @@ export const SNBT_MATERIALS={
         "body": "Kenali klaim, alasan, data, contoh, counterargument, dan simpulan. Nilai apakah bukti benar-benar mendukung klaim. Bedakan fakta, opini, asumsi, dan generalisasi.",
         "masteryLabel": "Saya bisa menjelaskan konsep ini dengan kata-kata sendiri dan membedakan kapan konsep ini berlaku.",
         "subtopics": [
-          "Claim, reason, dan evidence",
-          "Counterargument dan qualification",
-          "Relevansi sumber dan kecukupan bukti",
-          "Asumsi serta generalisasi"
+          {
+            "title": "Claim, reason, dan evidence",
+            "detail": "Claim adalah gagasan yang ingin didukung; reason dan evidence memberi dasar pendukung."
+          },
+          {
+            "title": "Counterargument dan qualification",
+            "detail": "Periksa apakah bukti langsung relevan dan berasal dari sumber yang sesuai."
+          },
+          {
+            "title": "Relevansi sumber dan kecukupan bukti",
+            "detail": "Counterargument menunjukkan pandangan tandingan; perhatikan apakah penulis menjawabnya secara memadai."
+          },
+          {
+            "title": "Asumsi serta generalisasi",
+            "detail": "Testimoni tunggal atau korelasi terbatas tidak mendukung klaim universal tanpa bukti tambahan."
+          }
         ],
         "masteryCriteria": [
           "Dapat menjelaskan konsep tanpa menyalin definisi.",
@@ -1081,10 +1621,22 @@ export const SNBT_MATERIALS={
         "body": "Pelajari subject-verb agreement; tenses sebagai penanda waktu; active/passive voice; pronouns; conjunctions; relative clauses; modals; conditionals; comparison; parallel structure. Fokus pada fungsi grammar dalam memahami siapa melakukan apa, kapan, dan dengan hubungan apa.",
         "masteryLabel": "Saya bisa menjelaskan konsep ini dengan kata-kata sendiri dan membedakan kapan konsep ini berlaku.",
         "subtopics": [
-          "Subject-verb agreement dan tense",
-          "Active/passive serta fokus pelaku",
-          "Pronoun, conjunction, relative clause",
-          "Modals, conditional, comparison, parallelism"
+          {
+            "title": "Subject-verb agreement dan tense",
+            "detail": "Subject-verb agreement membantu mengenali subjek dan predikat pada kalimat panjang."
+          },
+          {
+            "title": "Active/passive serta fokus pelaku",
+            "detail": "Tense memberi konteks waktu; active dan passive mengubah fokus pelaku atau penerima tindakan."
+          },
+          {
+            "title": "Pronoun, conjunction, relative clause",
+            "detail": "Pronoun, conjunction, dan relative clause menjelaskan rujukan serta hubungan antargagasan."
+          },
+          {
+            "title": "Modals, conditional, comparison, parallelism",
+            "detail": "Modal dan conditional menandai kemungkinan atau syarat; pahami fungsi kalimat sebelum menilai grammar."
+          }
         ],
         "masteryCriteria": [
           "Dapat menjelaskan konsep tanpa menyalin definisi.",
@@ -1103,10 +1655,22 @@ export const SNBT_MATERIALS={
         "body": "Latih teks sains/teknologi, lingkungan, ekonomi, sejarah, masyarakat, budaya, serta narasi personal/sastra. Kenali struktur deskriptif, eksplanasi, argumentatif, perbandingan, dan problem-solution.",
         "masteryLabel": "Saya bisa menjelaskan konsep ini dengan kata-kata sendiri dan membedakan kapan konsep ini berlaku.",
         "subtopics": [
-          "Teks sains, sosial, dan personal",
-          "Descriptive, explanatory, argumentative",
-          "Comparison dan problem-solution",
-          "Narrative serta struktur informasi"
+          {
+            "title": "Teks sains, sosial, dan personal",
+            "detail": "Teks deskriptif menggambarkan, eksplanatori menerangkan, argumentatif mendukung klaim, dan naratif menyusun peristiwa."
+          },
+          {
+            "title": "Descriptive, explanatory, argumentative",
+            "detail": "Struktur perbandingan menyoroti persamaan atau perbedaan; problem-solution menghubungkan masalah dengan tindakan."
+          },
+          {
+            "title": "Comparison dan problem-solution",
+            "detail": "Konteks sains, sosial, dan personal memengaruhi istilah tetapi tidak mengubah tuntutan bukti teks."
+          },
+          {
+            "title": "Narrative serta struktur informasi",
+            "detail": "Pahami fungsi paragraf dan hubungan informasinya; tidak perlu menerjemahkan setiap kata secara kaku."
+          }
         ],
         "masteryCriteria": [
           "Dapat menjelaskan konsep tanpa menyalin definisi.",
@@ -1140,10 +1704,22 @@ export const SNBT_MATERIALS={
         "body": "Ubah situasi verbal menjadi bentuk matematika: tentukan variabel, besaran, satuan, batasan, dan informasi relevan. Pilih representasi berupa persamaan, pertidaksamaan, tabel, diagram, grafik, atau sketsa. Jangan memasukkan data yang tidak diperlukan.",
         "masteryLabel": "Saya bisa menjelaskan konsep ini dengan kata-kata sendiri dan membedakan kapan konsep ini berlaku.",
         "subtopics": [
-          "Tujuan dan besaran yang dicari",
-          "Variabel dan satuan",
-          "Data relevan dan asumsi",
-          "Representasi: tabel, diagram, persamaan, grafik"
+          {
+            "title": "Tujuan dan besaran yang dicari",
+            "detail": "Tentukan apa yang harus dicari dan informasi apa yang tersedia sebelum memilih perhitungan."
+          },
+          {
+            "title": "Variabel dan satuan",
+            "detail": "Tetapkan besaran yang berubah sebagai variabel dan tulis satuannya agar hubungan tidak tertukar."
+          },
+          {
+            "title": "Data relevan dan asumsi",
+            "detail": "Pisahkan informasi penting dari angka tambahan. Asumsi model harus sesuai konteks dan tidak bertentangan dengan syarat."
+          },
+          {
+            "title": "Representasi: tabel, diagram, persamaan, grafik",
+            "detail": "Pilih tabel, diagram, persamaan, grafik, atau sketsa yang paling jelas menunjukkan hubungan antarbesaran."
+          }
         ],
         "masteryCriteria": [
           "Dapat menjelaskan konsep tanpa menyalin definisi.",
@@ -1162,10 +1738,22 @@ export const SNBT_MATERIALS={
         "body": "Terapkan operasi bilangan, persen, rasio, aljabar, persamaan, fungsi, geometri, pengukuran, statistika, dan peluang. Pilih prosedur yang efisien dan jaga konsistensi satuan.",
         "masteryLabel": "Saya bisa menjelaskan konsep ini dengan kata-kata sendiri dan membedakan kapan konsep ini berlaku.",
         "subtopics": [
-          "Pemilihan konsep dan prosedur",
-          "Operasi bilangan dan aljabar",
-          "Geometri, statistik, peluang",
-          "Estimasi dan pemeriksaan hitung"
+          {
+            "title": "Pemilihan konsep dan prosedur",
+            "detail": "Pilih konsep berdasarkan struktur masalah, bukan karena angka tertentu mengingatkan pada rumus."
+          },
+          {
+            "title": "Operasi bilangan dan aljabar",
+            "detail": "Operasi hitung, rasio, persen, atau aljabar menyelesaikan hubungan numerik; tulis satuan pada tiap besaran."
+          },
+          {
+            "title": "Geometri, statistik, peluang",
+            "detail": "Gunakan geometri, statistika, atau peluang bila konteksnya berhubungan dengan bentuk, data, atau ketidakpastian."
+          },
+          {
+            "title": "Estimasi dan pemeriksaan hitung",
+            "detail": "Periksa hitungan melalui estimasi atau cara kedua. Kesalahan model tidak dapat diperbaiki dengan aritmetika yang teliti."
+          }
         ],
         "masteryCriteria": [
           "Dapat menjelaskan konsep tanpa menyalin definisi.",
@@ -1184,10 +1772,22 @@ export const SNBT_MATERIALS={
         "body": "Kembalikan hasil hitung ke konteks. Periksa apakah nilainya mungkin, apakah satuan tepat, apakah memenuhi batasan, dan apakah model sesuai asumsi. Jelaskan arti hasil, bukan hanya menulis angka.",
         "masteryLabel": "Saya bisa menjelaskan konsep ini dengan kata-kata sendiri dan membedakan kapan konsep ini berlaku.",
         "subtopics": [
-          "Makna hasil dalam konteks",
-          "Kesesuaian satuan dan batasan",
-          "Kewajaran model dan asumsi",
-          "Pembulatan dan keputusan praktis"
+          {
+            "title": "Makna hasil dalam konteks",
+            "detail": "Nyatakan arti hasil dengan satuan dan kaitkan kembali ke pertanyaan awal."
+          },
+          {
+            "title": "Kesesuaian satuan dan batasan",
+            "detail": "Periksa apakah hasil memenuhi batas, jumlah objek, atau kondisi yang diberikan."
+          },
+          {
+            "title": "Kewajaran model dan asumsi",
+            "detail": "Model bergantung pada asumsi; bila faktor penting diabaikan, hasilnya hanya perkiraan dalam lingkup asumsi itu."
+          },
+          {
+            "title": "Pembulatan dan keputusan praktis",
+            "detail": "Tentukan pembulatan berdasarkan konteks, misalnya jumlah kendaraan tidak dapat berupa pecahan dan mungkin harus dibulatkan ke atas."
+          }
         ],
         "masteryCriteria": [
           "Dapat menjelaskan konsep tanpa menyalin definisi.",
@@ -1199,17 +1799,29 @@ export const SNBT_MATERIALS={
         "letter": "D",
         "title": "Persentase, rasio, laju, dan perubahan",
         "paragraphs": [
-          "Gunakan persentase untuk diskon, pajak, pertumbuhan, dan perubahan. Laju menghubungkan dua besaran berbeda satuan, misalnya km/jam atau unit/jam. Bedakan kenaikan 20% lalu penurunan 20% dari kembali ke nilai awal.",
+          "Gunakan persentase untuk diskon, pajak, pertumbuhan, dan perubahan. Laju menghubungkan dua besaran berbeda satuan, misalnya kilometer untuk setiap jam atau jumlah barang untuk setiap jam. Kenaikan dua puluh persen lalu penurunan dua puluh persen tidak mengembalikan nilai awal, karena penurunan dihitung dari nilai yang sudah naik.",
           "Persentase membandingkan bagian atau perubahan terhadap nilai acuan; rasio membandingkan dua besaran; laju membandingkan besaran dengan satuan berbeda. Tentukan penyebut dan nilai awal sebelum menghitung. Perubahan berulang harus memakai basis terbaru pada setiap tahap.",
           "Dalam konteks, periksa apakah laju tetap, apakah besaran berubah sebanding, serta interval waktu yang digunakan. Kenaikan dan penurunan berpersentase sama tidak kembali ke nilai awal bila basisnya berubah. Gunakan satuan per satuan dan tafsirkan angka akhir sebagai jumlah, bagian, laju, atau perubahan sesuai pertanyaan."
         ],
-        "body": "Gunakan persentase untuk diskon, pajak, pertumbuhan, dan perubahan. Laju menghubungkan dua besaran berbeda satuan, misalnya km/jam atau unit/jam. Bedakan kenaikan 20% lalu penurunan 20% dari kembali ke nilai awal.",
+        "body": "Gunakan persentase untuk diskon, pajak, pertumbuhan, dan perubahan. Laju menghubungkan dua besaran berbeda satuan, misalnya kilometer untuk setiap jam atau jumlah barang untuk setiap jam. Kenaikan dua puluh persen lalu penurunan dua puluh persen tidak mengembalikan nilai awal, karena penurunan dihitung dari nilai yang sudah naik.",
         "masteryLabel": "Saya bisa menjelaskan konsep ini dengan kata-kata sendiri dan membedakan kapan konsep ini berlaku.",
         "subtopics": [
-          "Nilai acuan persentase",
-          "Rasio, proporsi, dan perbandingan",
-          "Laju dan satuan gabungan",
-          "Perubahan berurutan dan basis perhitungan"
+          {
+            "title": "Nilai acuan persentase",
+            "detail": "Persentase perubahan membandingkan perubahan terhadap nilai awal; sebutkan nilai dasar yang digunakan."
+          },
+          {
+            "title": "Rasio, proporsi, dan perbandingan",
+            "detail": "Rasio membandingkan besaran dengan satuan atau kategori yang jelas; proporsi menyatakan rasio yang setara."
+          },
+          {
+            "title": "Laju dan satuan gabungan",
+            "detail": "Laju menyatakan banyaknya satu besaran untuk setiap unit besaran lain, seperti kilometer per jam."
+          },
+          {
+            "title": "Perubahan berurutan dan basis perhitungan",
+            "detail": "Perubahan berulang memakai dasar yang baru pada setiap tahap; naik lalu turun dengan persentase sama tidak mengembalikan nilai awal."
+          }
         ],
         "masteryCriteria": [
           "Dapat menjelaskan konsep tanpa menyalin definisi.",
@@ -1228,10 +1840,22 @@ export const SNBT_MATERIALS={
         "body": "Modelkan hubungan antarbesaran menggunakan variabel dan fungsi. Bandingkan dua skema biaya dengan menyamakan fungsi untuk mencari titik impas. Tafsirkan daerah ketika satu pilihan lebih murah/lebih besar.",
         "masteryLabel": "Saya bisa menjelaskan konsep ini dengan kata-kata sendiri dan membedakan kapan konsep ini berlaku.",
         "subtopics": [
-          "Variabel dan fungsi hubungan",
-          "Biaya tetap dan biaya per unit",
-          "Kesetaraan fungsi dan titik impas",
-          "Domain serta interpretasi grafik"
+          {
+            "title": "Variabel dan fungsi hubungan",
+            "detail": "Fungsi menyatakan keluaran berdasarkan masukan. Kenali biaya tetap dan biaya per unit sebelum membentuk hubungan."
+          },
+          {
+            "title": "Biaya tetap dan biaya per unit",
+            "detail": "Pada model biaya, jumlah total dapat terdiri dari biaya awal dan biaya tambahan untuk setiap unit penggunaan."
+          },
+          {
+            "title": "Kesetaraan fungsi dan titik impas",
+            "detail": "Titik impas terjadi ketika dua pilihan memberi total yang sama; selesaikan kesetaraannya lalu bandingkan di sisi lain."
+          },
+          {
+            "title": "Domain serta interpretasi grafik",
+            "detail": "Periksa domain dan batas pemakaian. Hasil matematis di luar kondisi nyata tidak menjadi pilihan yang layak."
+          }
         ],
         "masteryCriteria": [
           "Dapat menjelaskan konsep tanpa menyalin definisi.",
@@ -1250,10 +1874,22 @@ export const SNBT_MATERIALS={
         "body": "Gunakan luas, keliling, volume, skala, Pythagoras, dan konversi satuan untuk konteks desain, kapasitas, jarak, atau kebutuhan bahan. Perhatikan apakah yang ditanya panjang, luas, atau volume.",
         "masteryLabel": "Saya bisa menjelaskan konsep ini dengan kata-kata sendiri dan membedakan kapan konsep ini berlaku.",
         "subtopics": [
-          "Panjang, luas, keliling, volume",
-          "Skala, sudut, dan Pythagoras",
-          "Kebutuhan bahan dan kapasitas",
-          "Konversi satuan dan pembulatan praktis"
+          {
+            "title": "Panjang, luas, keliling, volume",
+            "detail": "Pilih antara panjang, keliling, luas, atau volume sesuai kebutuhan ruang dan bahan yang ditanya."
+          },
+          {
+            "title": "Skala, sudut, dan Pythagoras",
+            "detail": "Skala mengubah ukuran gambar menjadi ukuran sebenarnya; Pythagoras hanya digunakan pada segitiga siku-siku."
+          },
+          {
+            "title": "Kebutuhan bahan dan kapasitas",
+            "detail": "Bahan untuk menutup permukaan dihitung dari luas; bahan untuk membuat batas dihitung dari keliling. Tambahkan cadangan hanya jika konteks meminta."
+          },
+          {
+            "title": "Konversi satuan dan pembulatan praktis",
+            "detail": "Samakan satuan dan periksa bentuk bangun sebelum menghitung. Terangkan hasil sebagai jumlah bahan, jarak, atau kapasitas yang bermakna."
+          }
         ],
         "masteryCriteria": [
           "Dapat menjelaskan konsep tanpa menyalin definisi.",
@@ -1272,10 +1908,22 @@ export const SNBT_MATERIALS={
         "body": "Baca tabel/grafik, bandingkan rata-rata/median, persentase, tren, serta variasi. Periksa ukuran sampel, periode, sumber, dan skala grafik. Jangan menyimpulkan sebab dari tren bersamaan tanpa bukti.",
         "masteryLabel": "Saya bisa menjelaskan konsep ini dengan kata-kata sendiri dan membedakan kapan konsep ini berlaku.",
         "subtopics": [
-          "Sumber, sampel, dan periode",
-          "Pemusatan dan pencilan",
-          "Skala serta tren grafik",
-          "Korelasi dan batas simpulan kausal"
+          {
+            "title": "Sumber, sampel, dan periode",
+            "detail": "Periksa asal data, ukuran sampel, periode, kategori, dan satuan sebelum membandingkan nilai."
+          },
+          {
+            "title": "Pemusatan dan pencilan",
+            "detail": "Mean dan median merangkum pusat dengan cara berbeda; gunakan median bila pencilan membuat mean menyesatkan."
+          },
+          {
+            "title": "Skala serta tren grafik",
+            "detail": "Tren grafik dipengaruhi skala dan rentang sumbu; pertumbuhan kecil dapat tampak besar bila sumbu dipotong."
+          },
+          {
+            "title": "Korelasi dan batas simpulan kausal",
+            "detail": "Dua variabel yang bergerak bersama belum membuktikan sebab-akibat. Periksa faktor lain dan batas data."
+          }
         ],
         "masteryCriteria": [
           "Dapat menjelaskan konsep tanpa menyalin definisi.",
@@ -1294,10 +1942,22 @@ export const SNBT_MATERIALS={
         "body": "Gunakan ruang sampel dan peluang untuk menilai kemungkinan, risiko sederhana, dan frekuensi harapan. Bedakan peluang teoretis dari frekuensi hasil pengamatan.",
         "masteryLabel": "Saya bisa menjelaskan konsep ini dengan kata-kata sendiri dan membedakan kapan konsep ini berlaku.",
         "subtopics": [
-          "Ruang sampel dan peluang teoretis",
-          "Komplemen dan kejadian majemuk",
-          "Bebas dan bersyarat",
-          "Frekuensi relatif serta nilai harapan"
+          {
+            "title": "Ruang sampel dan peluang teoretis",
+            "detail": "Peluang teoretis berasal dari model hasil yang mungkin; frekuensi relatif berasal dari hasil pengamatan berulang."
+          },
+          {
+            "title": "Komplemen dan kejadian majemuk",
+            "detail": "Komplemen adalah kejadian kebalikan. Menghitung peluang “tidak terjadi” dapat lebih mudah daripada menghitung kejadian itu langsung."
+          },
+          {
+            "title": "Bebas dan bersyarat",
+            "detail": "Kejadian bebas tidak mengubah peluang kejadian lain; peluang bersyarat menghitung setelah informasi tambahan diketahui."
+          },
+          {
+            "title": "Frekuensi relatif serta nilai harapan",
+            "detail": "Nilai harapan adalah rata-rata jangka panjang yang diperkirakan, bukan hasil yang dijamin pada satu percobaan."
+          }
         ],
         "masteryCriteria": [
           "Dapat menjelaskan konsep tanpa menyalin definisi.",
@@ -1316,10 +1976,22 @@ export const SNBT_MATERIALS={
         "body": "Bandingkan alternatif berdasarkan fungsi biaya, kapasitas, waktu, atau batasan. Cari nilai maksimum/minimum sederhana melalui tabel, grafik, atau persamaan. Pastikan pilihan memenuhi semua syarat.",
         "masteryLabel": "Saya bisa menjelaskan konsep ini dengan kata-kata sendiri dan membedakan kapan konsep ini berlaku.",
         "subtopics": [
-          "Tujuan optimasi dan fungsi sasaran",
-          "Batasan dan alternatif layak",
-          "Perbandingan biaya, waktu, kapasitas",
-          "Keputusan terbaik dan keterbatasan model"
+          {
+            "title": "Tujuan optimasi dan fungsi sasaran",
+            "detail": "Tentukan ukuran yang ingin dimaksimalkan atau diminimalkan, seperti biaya, waktu, jarak, atau kapasitas."
+          },
+          {
+            "title": "Batasan dan alternatif layak",
+            "detail": "Batasan menjelaskan pilihan yang layak. Alternatif yang melanggar satu syarat harus dikeluarkan."
+          },
+          {
+            "title": "Perbandingan biaya, waktu, kapasitas",
+            "detail": "Bandingkan pilihan dengan satuan dan horizon waktu yang sama; biaya awal kecil belum tentu totalnya paling murah."
+          },
+          {
+            "title": "Keputusan terbaik dan keterbatasan model",
+            "detail": "Keputusan terbaik menurut model hanya berlaku untuk tujuan dan batasan yang dimasukkan. Jelaskan faktor yang belum dihitung."
+          }
         ],
         "masteryCriteria": [
           "Dapat menjelaskan konsep tanpa menyalin definisi.",
