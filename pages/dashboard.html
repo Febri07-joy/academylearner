@@ -2813,6 +2813,38 @@
 <style>
 .fjis-conversations{display:grid;gap:3px;max-height:38vh;overflow:auto}.fjis-list-label{margin:14px 4px 4px;font-size:12px;color:#74675c}.fjis-conversation{width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 8px;padding:10px;border:0;border-radius:10px;background:transparent;text-align:left;cursor:pointer}.fjis-conversation:hover,.fjis-conversation.active{background:#eee7dd}.fjis-conversation strong{font-size:12px;color:#493d33;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.fjis-conversation small{grid-column:1;color:#88796c;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.fjis-conversation time{font-size:9px;color:#918478}.fjis-conv-badge{grid-column:2;grid-row:1/3;align-self:center;min-width:20px;padding:4px;border-radius:99px;background:#b94940;color:white;text-align:center;font-size:10px;font-weight:800}.fjis-chat-tools{grid-column:1/-1;display:flex;gap:6px;align-items:center;flex-wrap:wrap}.fjis-tool-btn{padding:7px 9px;border:1px solid #e3d9cd;border-radius:9px;background:#fff;color:#594a3e;font-size:11px;cursor:pointer}.fjis-tool-btn:disabled{opacity:.45;cursor:not-allowed}.fjis-emoji-tray{flex-basis:100%;padding:7px;border-radius:9px;background:#f3ede5;cursor:pointer;word-spacing:5px}.fjis-message-media{max-width:min(260px,65vw);max-height:250px;display:block;border-radius:10px;margin-top:5px}.fjis-audio-player{max-width:min(280px,65vw);display:block;margin-top:6px}.fjis-attachment-link{display:inline-block;margin-top:5px;color:inherit;font-weight:700}.fjis-message-time{display:block;margin-top:4px;text-align:right;font-size:9px;opacity:.68}
 </style>
+<style id="fjis-dashboard-white-led">
+:root{--ivory:#fff;--cream:#fff;--cream-soft:#fff;--coffee:#34383d;--coffee-dark:#24272b;--coffee-soft:#62676d;--brown-light:#858b91;--line:rgba(36,39,43,.12);--shadow:0 12px 30px rgba(20,24,28,.055);--shadow-soft:0 6px 18px rgba(20,24,28,.04)}
+body.fjis-dashboard-page{color:#24272b!important;background:#fff!important}
+.experience-header,.site-header.fjis-dashboard-header{background:rgba(255,255,255,.96)!important;border-color:#e8eaec!important}
+.fjis-dashboard-hero,.fjis-dashboard-hero-inner,.fjis-quote-card,.fjis-signature,.fjis-today-card,.fjis-letter-card,.fjis-ai-card,.fjis-school-card,.fjis-school-result-heading,.fjis-school-not-found,.fjis-side-nav,.fjis-side-profile,.fjis-message-box,.fjis-message-list{background:#fff!important;background-image:none!important;border-color:#e7e9eb!important;color:#34383d!important;box-shadow:0 8px 22px rgba(20,24,28,.035)!important}
+.fjis-dashboard-action,.fjis-dashboard-action.action-sage,.fjis-dashboard-action.action-blue,.fjis-dashboard-action.action-rose,.fjis-dashboard-action.action-gold,.fjis-dashboard-action.fjis-school-launcher{background:#fff!important;background-image:none!important;border:1px solid #e4e6e8!important;color:#34383d!important;box-shadow:none!important}
+.fjis-dashboard-action:hover,.fjis-side-link:hover,.fjis-user-result:hover,.fjis-conversation:hover,.fjis-conversation.active,.fjis-side-group[open]>.fjis-side-link{background:#f6f7f8!important;color:#24272b!important}
+.fjis-side-link,.fjis-side-user strong,.fjis-side-clock strong,.fjis-side-online-box h3,.fjis-dashboard-hero h1,.fjis-quote-card,.fjis-ai-heading,.fjis-ai-heading p,.fjis-ai-message-label,.fjis-ai-file-tag,.fjis-ai-file-name,.fjis-ai-privacy,.fjis-ai-status,.fjis-conversation strong,.fjis-chat-head-copy strong,.fjis-chat-head-copy span,.fjis-chat-status{color:#34383d!important}
+.fjis-ai-card{background:#fff!important;background-image:none!important;border-color:#e5e7e9!important}
+.fjis-ai-icon{background:#fff!important;color:#34383d!important;border:1px solid #e4e6e8!important}
+.fjis-ai-button,.fjis-ai-button.primary,.fjis-ai-new-chat,.fjis-call-action,.fjis-tool-btn,.fjis-send{background:#fff!important;color:#34383d!important;border:1px solid #e1e4e7!important;box-shadow:none!important}
+.fjis-ai-message.user .fjis-ai-bubble,.fjis-bubble.mine,.fjis-bubble,.fjis-call-note{background:#fff!important;color:#34383d!important;border:1px solid #e1e4e7!important;box-shadow:none!important}
+.fjis-side-clock,.fjis-online-box,.fjis-message-list,.fjis-chat-head,.fjis-compose,.fjis-fjis-subnav,.fjis-side-subnav{border-color:#e7e9eb!important}
+.fjis-side-label,.fjis-side-user span,.fjis-side-clock span,.fjis-online-list,.fjis-user-result small,.fjis-chat-head-copy span,.fjis-conversation small,.fjis-conversation time,.fjis-chat-status{color:#737980!important}
+.fjis-side-nav{background:#fff!important}
+.fjis-side-profile,.fjis-side-clock,.fjis-message-list,.fjis-call-action,.fjis-emoji-tray,.fjis-tool-btn,.fjis-call-note,.fjis-conv-badge{border-color:#e5e7e9!important}
+.fjis-message-box,.fjis-chat-pane,.fjis-chat-log,.fjis-compose,.fjis-message-list{background:#fff!important}
+.fjis-side-subnav{border-color:#e5e7e9!important}
+.fjis-side-subnav,.fjis-side-subnav .fjis-side-link{background:#fff!important}
+.fjis-ticker{height:40px;display:flex;align-items:center;gap:0;margin:0 auto 14px;padding:0;overflow:hidden;border:1px solid #e7e9eb;border-radius:12px;background:#fff;color:#535960}
+.fjis-ticker-label{height:100%;display:flex;align-items:center;gap:7px;flex:none;padding:0 12px;border-right:1px solid #e7e9eb;background:#fff;color:#6a7076;font-size:9px;font-weight:800;letter-spacing:.1em}
+.fjis-ticker-dot{width:6px;height:6px;border-radius:50%;background:#7b8289}
+.fjis-ticker-viewport{min-width:0;flex:1;overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 2%,#000 98%,transparent)}
+.fjis-ticker-track{width:max-content;display:flex;animation:fjisTickerMove 52s linear infinite;will-change:transform}
+.fjis-ticker:hover .fjis-ticker-track{animation-play-state:paused}
+.fjis-ticker-group{height:38px;display:flex;align-items:center;flex:none;padding-right:22px;white-space:nowrap}
+.fjis-ticker-item{display:inline-flex;align-items:center;gap:10px;padding:0 17px;color:#555b61;font:700 10px ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.055em}
+.fjis-ticker-item:after{content:"·";color:#9aa0a6;font-size:16px}
+@keyframes fjisTickerMove{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media(max-width:760px){.fjis-ticker{margin:5px 8px 10px;height:36px}.fjis-ticker-label{padding-inline:9px;font-size:8px}.fjis-ticker-item{padding-inline:12px;font-size:9px}.fjis-ticker-group{height:34px}}
+@media(prefers-reduced-motion:reduce){.fjis-ticker-track{animation:none!important}.fjis-ticker-viewport{overflow-x:auto;mask-image:none}}
+</style>
 </head>
 <body class="fjis-dashboard-page">
 <a id="dashboard-top"></a>
@@ -2867,6 +2899,7 @@
   </div>
 </header>
 
+<div class="fjis-ticker" role="region" aria-label="Navigasi fitur dashboard berjalan"><div class="fjis-ticker-label"><span class="fjis-ticker-dot" aria-hidden="true"></span>FJIS · MENU</div><div class="fjis-ticker-viewport"><div class="fjis-ticker-track"><div class="fjis-ticker-group"><span class="fjis-ticker-item">FJIS ACADEMY</span><span class="fjis-ticker-item">STUDENT LEARNER</span><span class="fjis-ticker-item">DASHBOARD</span><span class="fjis-ticker-item">SMA</span><span class="fjis-ticker-item">KELAS 10</span><span class="fjis-ticker-item">KELAS 11</span><span class="fjis-ticker-item">KELAS 12</span><span class="fjis-ticker-item">KULIAH</span><span class="fjis-ticker-item">KEDINASAN</span><span class="fjis-ticker-item">TEMUKAN SEKOLAH</span><span class="fjis-ticker-item">AI AKADEMIK</span><span class="fjis-ticker-item">PESAN</span><span class="fjis-ticker-item">PENGALAMAN</span><span class="fjis-ticker-item">PROGRESS</span></div><div class="fjis-ticker-group" aria-hidden="true"><span class="fjis-ticker-item">FJIS ACADEMY</span><span class="fjis-ticker-item">STUDENT LEARNER</span><span class="fjis-ticker-item">DASHBOARD</span><span class="fjis-ticker-item">SMA</span><span class="fjis-ticker-item">KELAS 10</span><span class="fjis-ticker-item">KELAS 11</span><span class="fjis-ticker-item">KELAS 12</span><span class="fjis-ticker-item">KULIAH</span><span class="fjis-ticker-item">KEDINASAN</span><span class="fjis-ticker-item">TEMUKAN SEKOLAH</span><span class="fjis-ticker-item">AI AKADEMIK</span><span class="fjis-ticker-item">PESAN</span><span class="fjis-ticker-item">PENGALAMAN</span><span class="fjis-ticker-item">PROGRESS</span></div></div></div></div>
 <main>
   <section class="fjis-dashboard-hero">
     <div class="fjis-dashboard-hero-inner container">
@@ -6612,12 +6645,3 @@ $("chatVoiceInput").onclick=()=>{
   display: block;
 }
 </style>
-
-
-
-
-
-
-
-
-
