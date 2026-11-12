@@ -10,76 +10,138 @@
 <link rel="stylesheet" href="../../css/landing.css">
 <link rel="stylesheet" href="../../css/responsive.css">
 <style>
+:root{--ink:#202124;--muted:#707276;--line:#e8e9eb;--surface:#fff;--canvas:#f6f7f8;--accent:#315c4b;--accent-soft:#edf4f0;--sidebar-width:258px}
 *{box-sizing:border-box}
-body{margin:0;background:#f7f7f5;color:#202020;font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--canvas);color:var(--ink);font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
 a{color:inherit;text-decoration:none}
-.page{width:min(1180px,calc(100% - 32px));margin:auto;padding:28px 0 60px}
-.topbar{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-bottom:34px}
-.brand{display:flex;align-items:center;gap:12px}.brand-mark{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:#202020;color:#fff;font-size:14px;font-weight:800}
-.brand-title{font-size:17px;font-weight:800}.brand-subtitle{margin-top:3px;color:#777;font-size:12px}
-.back-button{padding:10px 14px;border:1px solid #dededb;border-radius:11px;background:#fff;font-size:13px;font-weight:650}
-.hero{padding:38px;margin-bottom:30px;border:1px solid #e8e8e4;border-radius:24px;background:#fff}
-.eyebrow,.tag{display:inline-flex;padding:7px 11px;border-radius:999px;background:#f0f0ed;color:#666;font-size:11px;font-weight:750;letter-spacing:.03em;text-transform:uppercase}
-.hero h1{margin:15px 0 0;font-size:clamp(32px,5vw,50px);line-height:1.05;letter-spacing:-.04em}
-.hero p{max-width:760px;margin:15px 0 0;color:#696969;font-size:15px;line-height:1.7}
-.section-header{margin:35px 0 18px}.section-header h2{margin:0;font-size:23px}.section-header p{margin:6px 0 0;color:#777;font-size:13px}
-.menu{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
-.card{min-height:210px;padding:25px;border:1px solid #e4e4e0;border-radius:20px;background:#fff;display:flex;flex-direction:column;transition:.2s ease}
-.card:hover{transform:translateY(-4px);border-color:#cecec9;box-shadow:0 14px 35px rgba(0,0,0,.07)}
-.card.featured{grid-column:span 2}.icon{width:48px;height:48px;display:grid;place-items:center;border-radius:14px;background:#f0f0ed;font-size:22px}
-.label{margin-top:20px;color:#777;font-size:11px;font-weight:750;letter-spacing:.05em;text-transform:uppercase}
-.card h3{margin:6px 0 8px;font-size:21px}.card p{max-width:720px;margin:0;color:#727272;font-size:13px;line-height:1.65}
-.action{margin-top:auto;padding-top:22px;display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:750}
-.arrow{font-size:20px;transition:.2s}.card:hover .arrow{transform:translateX(5px)}
-.info{margin-top:30px;padding:24px;border:1px solid #e4e4e0;border-radius:20px;background:#fff}
-.info h3{margin:0 0 10px;font-size:18px}.info p{color:#707070;font-size:13px;line-height:1.7}
-.official{display:inline-flex;margin-top:10px;padding:10px 14px;border-radius:11px;background:#202020;color:#fff;font-size:12px;font-weight:750}
-footer{margin-top:55px;padding-top:22px;border-top:1px solid #e3e3df;color:#888;font-size:12px;text-align:center}
-@media(max-width:700px){.page{width:min(100% - 22px,1180px);padding-top:18px}.topbar{align-items:flex-start}.hero{padding:25px}.menu{grid-template-columns:1fr}.card.featured{grid-column:span 1}.card{min-height:190px}}
+button{font:inherit}
+.app-shell{min-height:100vh}
+.sidebar{position:fixed;inset:0 auto 0 0;z-index:20;width:var(--sidebar-width);display:flex;flex-direction:column;padding:22px 16px 18px;background:#fff;border-right:1px solid var(--line);overflow-y:auto}
+.brand{display:flex;align-items:center;gap:12px;padding:4px 8px 22px;border-bottom:1px solid var(--line)}
+.brand-mark{width:40px;height:40px;display:grid;place-items:center;flex:none;border-radius:12px;background:#202124;color:#fff;font-size:13px;font-weight:850}
+.brand-title{font-size:15px;font-weight:800;letter-spacing:-.02em}.brand-subtitle{margin-top:3px;color:var(--muted);font-size:11px}
+.nav-label{margin:22px 9px 9px;color:#8a8d91;font-size:10px;font-weight:800;letter-spacing:.09em;text-transform:uppercase}
+.side-nav{display:grid;gap:5px}
+.nav-link{min-height:44px;display:flex;align-items:center;gap:11px;padding:10px 11px;border:1px solid transparent;border-radius:11px;color:#55595e;font-size:13px;font-weight:650;transition:background .16s ease,color .16s ease,border-color .16s ease}
+.nav-link:hover{background:#f6f7f6;color:var(--ink)}.nav-link[aria-current="page"]{border-color:#dce9e1;background:var(--accent-soft);color:var(--accent)}
+.nav-icon{width:22px;text-align:center;font-size:17px}.sidebar-spacer{flex:1;min-height:20px}
+.side-back{margin-top:14px;padding-top:15px;border-top:1px solid var(--line)}
+.sidebar-note{margin:14px 8px 0;color:#929499;font-size:11px;line-height:1.55}
+.main{min-height:100vh;margin-left:var(--sidebar-width);padding:24px clamp(18px,4vw,54px) 44px}
+.topbar{max-width:1180px;margin:0 auto 24px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.mobile-menu{display:none;width:42px;height:42px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);font-size:20px;cursor:pointer}
+.crumb{color:var(--muted);font-size:12px}.crumb b{color:var(--ink)}
+.datetime{display:flex;align-items:center;gap:11px;padding:9px 13px;border:1px solid var(--line);border-radius:13px;background:#fff}
+.clock-dot{width:8px;height:8px;border-radius:50%;background:#4d8b69;box-shadow:0 0 0 4px #eaf3ed}
+.date-text{color:#777a7e;font-size:11px}.time-text{min-width:66px;color:var(--ink);font-size:14px;font-weight:800;font-variant-numeric:tabular-nums}
+.content{max-width:1180px;margin:0 auto}
+.hero{position:relative;overflow:hidden;padding:clamp(25px,4vw,42px);border:1px solid var(--line);border-radius:23px;background:var(--surface)}
+.hero:after{position:absolute;right:-80px;top:-110px;width:330px;height:330px;border-radius:50%;background:radial-gradient(circle,#edf4f0 0%,rgba(237,244,240,0) 68%);content:"";pointer-events:none}
+.eyebrow,.tag{position:relative;z-index:1;display:inline-flex;padding:7px 11px;border-radius:999px;background:#f0f1ef;color:#666b68;font-size:10px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.hero h1{position:relative;z-index:1;margin:16px 0 0;font-size:clamp(34px,5vw,54px);line-height:1;letter-spacing:-.055em}
+.hero p{position:relative;z-index:1;max-width:700px;margin:15px 0 0;color:#6d7073;font-size:14px;line-height:1.75}
+.section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:15px;margin:30px 0 15px}.section-head h2{margin:0;font-size:20px;letter-spacing:-.025em}.section-head p{margin:6px 0 0;color:var(--muted);font-size:12px;line-height:1.55}
+.menu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.card{min-height:180px;display:flex;flex-direction:column;padding:21px;border:1px solid var(--line);border-radius:18px;background:#fff;transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
+.card:hover{transform:translateY(-3px);border-color:#d2d8d4;box-shadow:0 12px 28px rgba(24,35,29,.07)}.card.featured{grid-column:span 2;min-height:205px;background:linear-gradient(120deg,#fff 60%,#f1f6f3)}
+.card-top{display:flex;align-items:center;justify-content:space-between;gap:12px}.icon{width:43px;height:43px;display:grid;place-items:center;border-radius:13px;background:#f0f1ef;font-size:20px}.label{color:#7e8280;font-size:10px;font-weight:800;letter-spacing:.07em;text-transform:uppercase}
+.card h3{margin:15px 0 7px;font-size:18px;letter-spacing:-.02em}.card p{max-width:720px;margin:0;color:#717579;font-size:12px;line-height:1.65}
+.action{margin-top:auto;padding-top:18px;display:flex;justify-content:space-between;align-items:center;color:#344d40;font-size:12px;font-weight:800}.arrow{font-size:19px;transition:transform .18s}.card:hover .arrow{transform:translateX(4px)}
+.info{margin-top:20px;padding:21px;border:1px solid var(--line);border-radius:18px;background:#fff}.info h3{margin:0 0 8px;font-size:16px}.info p{margin:0;color:#707478;font-size:12px;line-height:1.7}.official{display:inline-flex;margin-top:13px;padding:10px 13px;border-radius:10px;background:#202124;color:#fff;font-size:11px;font-weight:750}.official:hover{background:#3b3d40}
+footer{margin:32px 0 0;padding-top:18px;border-top:1px solid var(--line);color:#8b8e92;font-size:11px;text-align:center}
+.mobile-backdrop{display:none}
+@media(max-width:820px){:root{--sidebar-width:238px}.main{padding-inline:22px}}
+@media(max-width:680px){
+ .sidebar{width:min(290px,84vw);transform:translateX(-102%);transition:transform .22s ease;box-shadow:12px 0 34px rgba(0,0,0,.08)}
+ body.sidebar-open .sidebar{transform:translateX(0)}.mobile-backdrop{position:fixed;inset:0;z-index:15;background:rgba(20,24,22,.35)}body.sidebar-open .mobile-backdrop{display:block}
+ .main{margin-left:0;padding:14px 14px 32px}.topbar{margin-bottom:16px}.mobile-menu{display:block;flex:none}.crumb{display:none}.datetime{margin-left:auto;padding:8px 10px}.date-text{font-size:10px}.time-text{min-width:58px;font-size:13px}
+ .hero{padding:25px 21px;border-radius:19px}.hero:after{right:-190px}.section-head{margin-top:24px}.section-head h2{font-size:18px}.section-head p{font-size:11px}.menu{grid-template-columns:1fr;gap:10px}.card,.card.featured{grid-column:span 1;min-height:156px;padding:18px;border-radius:16px}.card.featured{min-height:178px}.card h3{margin-top:12px;font-size:17px}.card p{font-size:12px}.info{padding:18px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
 </style>
 </head>
 <body>
-<div class="page">
-<header class="topbar">
-<a href="../../index.html" class="brand"><div class="brand-mark">FJ</div><div><div class="brand-title">FJIS Academy</div><div class="brand-subtitle">Student Learner</div></div></a>
-<a href="kelas-12.html" class="back-button">← Kembali ke Kelas 12</a>
-</header>
+<div class="app-shell">
+<aside class="sidebar" id="snbpSidebar" aria-label="Navigasi SNBP">
+ <a href="../../index.html" class="brand">
+  <span class="brand-mark" aria-hidden="true">FJ</span>
+  <span><span class="brand-title">FJIS Academy</span><span class="brand-subtitle" style="display:block">Student Learner · Kelas 12</span></span>
+ </a>
+ <div class="nav-label">Ruang belajar</div>
+ <nav class="side-nav">
+  <a class="nav-link" href="snbp-rasionalisasi.html"><span class="nav-icon" aria-hidden="true">📊</span><span>Rasionalisasi SNBP</span></a>
+  <a class="nav-link" href="snbp-informasi.html"><span class="nav-icon" aria-hidden="true">📚</span><span>Informasi SNBP</span></a>
+  <a class="nav-link" href="snbp-persiapan.html"><span class="nav-icon" aria-hidden="true">📝</span><span>Persiapan SNBP</span></a>
+  <a class="nav-link" href="snbp-ptn-prodi.html"><span class="nav-icon" aria-hidden="true">🏫</span><span>PTN &amp; Prodi</span></a>
+  <a class="nav-link" href="snbp-jadwal.html"><span class="nav-icon" aria-hidden="true">📅</span><span>Jadwal SNBP</span></a>
+ </nav>
+ <div class="sidebar-spacer"></div>
+ <div class="side-back"><a class="nav-link" href="kelas-12.html"><span class="nav-icon" aria-hidden="true">←</span><span>Kembali ke Kelas 12</span></a></div>
+ <p class="sidebar-note">Pilih fitur di menu ini untuk langsung membuka halamannya.</p>
+</aside>
+<div class="mobile-backdrop" data-close-sidebar aria-hidden="true"></div>
 
-<section class="hero">
-<div class="eyebrow">SMA · KELAS 12 · SNBP</div>
-<h1>SNBP</h1>
-<p>Ruang persiapan Seleksi Nasional Berdasarkan Prestasi. Pahami mekanismenya, siapkan data, dan gunakan rasionalisasi sebagai alat bantu membaca posisi akademikmu.</p>
-</section>
+<main class="main">
+ <header class="topbar">
+  <button class="mobile-menu" type="button" aria-label="Buka menu" aria-controls="snbpSidebar" aria-expanded="false" data-toggle-sidebar>☰</button>
+  <div class="crumb"><b>SMA</b> / Kelas 12 / <b>SNBP</b></div>
+  <div class="datetime" aria-label="Tanggal dan waktu WIB">
+   <span class="clock-dot" aria-hidden="true"></span>
+   <span class="date-text" data-current-date>Memuat tanggal…</span>
+   <time class="time-text" data-current-time>--:--:-- WIB</time>
+  </div>
+ </header>
 
-<section>
-<div class="section-header"><h2>Pilih yang ingin kamu pelajari</h2><p>Mulai dari rasionalisasi sebelum masuk ke informasi lainnya.</p></div>
-<div class="menu">
+ <div class="content">
+  <section class="hero" aria-labelledby="pageTitle">
+   <span class="eyebrow">SMA · KELAS 12 · JALUR PRESTASI</span>
+   <h1 id="pageTitle">SNBP</h1>
+   <p>Ruang persiapan Seleksi Nasional Berdasarkan Prestasi. Pahami mekanismenya, siapkan data, dan gunakan rasionalisasi sebagai alat bantu membaca posisi akademikmu.</p>
+  </section>
 
-<a href="snbp-rasionalisasi.html" class="card featured">
-<div class="icon">📊</div><div class="label">Alat Bantu</div><h3>Rasionalisasi SNBP</h3>
-<p>Masukkan data nilai rapor dan informasi pilihanmu untuk mendapatkan gambaran terstruktur. Hasilnya adalah estimasi berbasis data yang kamu masukkan, bukan jaminan kelulusan SNBP.</p>
-<div class="action"><span>Mulai rasionalisasi</span><span class="arrow">→</span></div>
-</a>
+  <section aria-labelledby="featureHeading">
+   <div class="section-head"><div><h2 id="featureHeading">Fitur SNBP</h2><p>Pilih fitur untuk langsung membuka halaman yang kamu butuhkan.</p></div></div>
+   <div class="menu">
+    <a href="snbp-rasionalisasi.html" class="card featured">
+     <div class="card-top"><span class="icon" aria-hidden="true">📊</span><span class="label">Alat bantu</span></div>
+     <h3>Rasionalisasi SNBP</h3>
+     <p>Masukkan nilai rapor dan pilihanmu untuk mendapatkan gambaran terstruktur. Hasilnya adalah estimasi dari data yang dimasukkan, bukan jaminan kelulusan.</p>
+     <div class="action"><span>Mulai rasionalisasi</span><span class="arrow" aria-hidden="true">→</span></div>
+    </a>
+    <a href="snbp-informasi.html" class="card"><div class="card-top"><span class="icon" aria-hidden="true">📚</span><span class="label">Panduan</span></div><h3>Informasi SNBP</h3><p>Pelajari ketentuan, komponen penilaian, pemeringkatan, dan pilihan program studi.</p><div class="action"><span>Lihat informasi</span><span class="arrow" aria-hidden="true">→</span></div></a>
+    <a href="snbp-persiapan.html" class="card"><div class="card-top"><span class="icon" aria-hidden="true">📝</span><span class="label">Persiapan</span></div><h3>Persiapan SNBP</h3><p>Checklist data dan langkah yang perlu disiapkan sebelum pendaftaran.</p><div class="action"><span>Mulai persiapan</span><span class="arrow" aria-hidden="true">→</span></div></a>
+    <a href="snbp-ptn-prodi.html" class="card"><div class="card-top"><span class="icon" aria-hidden="true">🏫</span><span class="label">Pilihan</span></div><h3>PTN &amp; Prodi</h3><p>Lihat dan susun pilihan PTN serta program studi yang ingin dituju.</p><div class="action"><span>Lihat pilihan</span><span class="arrow" aria-hidden="true">→</span></div></a>
+    <a href="snbp-jadwal.html" class="card"><div class="card-top"><span class="icon" aria-hidden="true">📅</span><span class="label">Timeline</span></div><h3>Jadwal SNBP</h3><p>Lihat tahapan dan tanggal penting SNBP.</p><div class="action"><span>Lihat jadwal</span><span class="arrow" aria-hidden="true">→</span></div></a>
+   </div>
+  </section>
 
-<a href="snbp-informasi.html" class="card"><div class="icon">📚</div><div class="label">Panduan</div><h3>Informasi SNBP</h3><p>Pelajari ketentuan, komponen penilaian, pemeringkatan, dan pilihan program studi.</p><div class="action"><span>Lihat informasi</span><span class="arrow">→</span></div></a>
-
-<a href="snbp-persiapan.html" class="card"><div class="icon">📝</div><div class="label">Persiapan</div><h3>Persiapan SNBP</h3><p>Checklist data dan langkah yang perlu disiapkan sebelum pendaftaran.</p><div class="action"><span>Mulai persiapan</span><span class="arrow">→</span></div></a>
-
-<a href="snbp-ptn-prodi.html" class="card"><div class="icon">🏫</div><div class="label">Pilihan</div><h3>PTN & Prodi</h3><p>Ruang untuk menyusun pilihan PTN dan program studi yang ingin dituju.</p><div class="action"><span>Lihat pilihan</span><span class="arrow">→</span></div></a>
-
-<a href="snbp-jadwal.html" class="card"><div class="icon">📅</div><div class="label">Timeline</div><h3>Jadwal SNBP</h3><p>Lihat tahapan dan tanggal penting SNBP.</p><div class="action"><span>Lihat jadwal</span><span class="arrow">→</span></div></a>
-
+  <section class="info" aria-labelledby="noteHeading">
+   <h3 id="noteHeading">Catatan penting</h3>
+   <p>Pada SNBP 2026, seleksi menggunakan nilai rapor serta prestasi akademik dan nonakademik yang ditetapkan PTN. Nilai rapor seluruh mata pelajaran menjadi komponen pertama dengan bobot minimal 50%; komponen kedua dapat mencakup paling banyak dua mata pelajaran pendukung prodi, portofolio, dan/atau prestasi, dengan bobot maksimal 50%. Komposisi akhirnya ditetapkan masing-masing PTN.</p>
+   <a class="official" href="https://www.snpmb.id/snbp/informasi-umum" target="_blank" rel="noopener noreferrer">Buka informasi resmi SNPMB →</a>
+  </section>
+  <footer>FJIS Academy · Student Learner</footer>
+ </div>
+</main>
 </div>
-</section>
-
-<section class="info">
-<h3>Catatan penting</h3>
-<p>Pada SNBP 2026, seleksi menggunakan nilai rapor serta prestasi akademik dan nonakademik yang ditetapkan PTN. Nilai rapor seluruh mata pelajaran menjadi komponen pertama dengan bobot minimal 50%; komponen kedua dapat mencakup paling banyak dua mata pelajaran pendukung prodi, portofolio, dan/atau prestasi, dengan bobot maksimal 50%. Komposisi akhirnya ditetapkan masing-masing PTN.</p>
-<a class="official" href="https://www.snpmb.id/snbp/informasi-umum" target="_blank" rel="noopener noreferrer">Buka informasi resmi SNPMB →</a>
-</section>
-
-<footer>FJIS Academy · Student Learner</footer>
-</div>
+<script>
+(function(){
+ const dateNode=document.querySelector('[data-current-date]');
+ const timeNode=document.querySelector('[data-current-time]');
+ const dateFormatter=new Intl.DateTimeFormat('id-ID',{timeZone:'Asia/Jakarta',weekday:'long',day:'numeric',month:'long',year:'numeric'});
+ const timeFormatter=new Intl.DateTimeFormat('id-ID',{timeZone:'Asia/Jakarta',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'});
+ function updateClock(){const now=new Date();dateNode.textContent=dateFormatter.format(now);timeNode.dateTime=now.toISOString();timeNode.textContent=timeFormatter.format(now)+' WIB'}
+ updateClock();window.setInterval(updateClock,1000);
+ const toggle=document.querySelector('[data-toggle-sidebar]');
+ const backdrop=document.querySelector('[data-close-sidebar]');
+ function setSidebar(open){document.body.classList.toggle('sidebar-open',open);toggle.setAttribute('aria-expanded',String(open));toggle.setAttribute('aria-label',open?'Tutup menu':'Buka menu')}
+ toggle.addEventListener('click',function(){setSidebar(!document.body.classList.contains('sidebar-open'))});
+ backdrop.addEventListener('click',function(){setSidebar(false)});
+ document.addEventListener('keydown',function(event){if(event.key==='Escape')setSidebar(false)});
+ document.querySelectorAll('.sidebar a').forEach(function(link){link.addEventListener('click',function(){if(window.matchMedia('(max-width: 680px)').matches)setSidebar(false)})});
+})();
+</script>
 <script src="../../js/app.js"></script>
 <script src="../../js/navigation.js"></script>
 </body>
