@@ -2844,6 +2844,21 @@ body.fjis-dashboard-page{color:#24272b!important;background:#fff!important}
 @keyframes fjisTickerMove{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @media(max-width:760px){.fjis-ticker{margin:5px 8px 10px;height:36px}.fjis-ticker-label{padding-inline:9px;font-size:8px}.fjis-ticker-item{padding-inline:12px;font-size:9px}.fjis-ticker-group{height:34px}}
 @media(prefers-reduced-motion:reduce){.fjis-ticker-track{animation:none!important}.fjis-ticker-viewport{overflow-x:auto;mask-image:none}}
+
+/* Visibility and spacing refinements requested for the dashboard */
+.fjis-side-nav{top:16px!important}
+.fjis-side-profile{margin-top:0!important;padding:8px 9px!important;flex:none}
+.fjis-side-user{align-content:center}
+.fjis-ticker{display:flex!important;visibility:visible!important;opacity:1!important;position:relative;z-index:5;width:calc(100% - 32px);max-width:1200px;height:44px;margin:10px auto 16px!important;border:1px solid #cfd3d7!important;border-radius:10px;background:#fff!important;box-shadow:0 4px 12px rgba(20,24,28,.06)!important}
+.fjis-ticker-label{color:#17191c!important;font-size:10px!important;background:#fff!important}
+.fjis-ticker-dot{background:#202428!important;box-shadow:0 0 0 3px #eceef0}
+.fjis-ticker-track{width:max-content!important;animation:fjisTickerMove 28s linear infinite!important;animation-play-state:running!important;will-change:transform}
+.fjis-ticker-group{display:flex!important;flex:none!important;width:max-content!important}
+.fjis-ticker-item{color:#17191c!important;font-size:12px!important;font-weight:800!important;letter-spacing:.07em!important}
+.fjis-ticker-item:after{color:#737980!important}
+.fjis-quote-card .fjis-motivation,.fjis-quote-card .fjis-quote-mark{color:#17191c!important;opacity:1!important}
+.fjis-quote-card .fjis-motivation{font-weight:700;text-shadow:none!important}
+@media(max-width:760px){.fjis-side-nav{top:0!important}.fjis-ticker{width:calc(100% - 16px);margin:8px auto 12px!important}.fjis-ticker-item{font-size:11px!important}}
 </style>
 </head>
 <body class="fjis-dashboard-page">
