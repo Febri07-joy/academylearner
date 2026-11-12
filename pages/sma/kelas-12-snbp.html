@@ -28,23 +28,26 @@ button{font:inherit}
 .nav-icon{width:22px;text-align:center;font-size:17px}.sidebar-spacer{flex:1;min-height:20px}
 .side-back{margin-top:14px;padding-top:15px;border-top:1px solid var(--line)}
 .sidebar-note{margin:14px 8px 0;color:#929499;font-size:11px;line-height:1.55}
-.main{min-height:100vh;margin-left:var(--sidebar-width);padding:24px clamp(18px,4vw,54px) 44px}
-.topbar{max-width:1180px;margin:0 auto 24px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.main{min-height:100vh;margin-left:var(--sidebar-width);padding:14px clamp(18px,4vw,54px) 44px}
+.topbar{max-width:1180px;margin:0 auto 12px;display:flex;align-items:center;justify-content:space-between;gap:16px}
 .mobile-menu{display:none;width:42px;height:42px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);font-size:20px;cursor:pointer}
 .crumb{color:var(--muted);font-size:12px}.crumb b{color:var(--ink)}
 .datetime{display:flex;align-items:center;gap:11px;padding:9px 13px;border:1px solid var(--line);border-radius:13px;background:#fff}
 .clock-dot{width:8px;height:8px;border-radius:50%;background:#4d8b69;box-shadow:0 0 0 4px #eaf3ed}
 .date-text{color:#777a7e;font-size:11px}.time-text{min-width:66px;color:var(--ink);font-size:14px;font-weight:800;font-variant-numeric:tabular-nums}
 .content{max-width:1180px;margin:0 auto}
-.hero{position:relative;overflow:hidden;padding:clamp(25px,4vw,42px);border:1px solid var(--line);border-radius:23px;background:var(--surface)}
-.hero:after{position:absolute;right:-80px;top:-110px;width:330px;height:330px;border-radius:50%;background:radial-gradient(circle,#edf4f0 0%,rgba(237,244,240,0) 68%);content:"";pointer-events:none}
-.eyebrow,.tag{position:relative;z-index:1;display:inline-flex;padding:7px 11px;border-radius:999px;background:#f0f1ef;color:#666b68;font-size:10px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
-.hero h1{position:relative;z-index:1;margin:16px 0 0;font-size:clamp(34px,5vw,54px);line-height:1;letter-spacing:-.055em}
-.hero p{position:relative;z-index:1;max-width:700px;margin:15px 0 0;color:#6d7073;font-size:14px;line-height:1.75}
-.section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:15px;margin:30px 0 15px}.section-head h2{margin:0;font-size:20px;letter-spacing:-.025em}.section-head p{margin:6px 0 0;color:var(--muted);font-size:12px;line-height:1.55}
+.ticker{height:42px;max-width:1180px;margin:0 auto 15px;display:flex;align-items:center;overflow:hidden;border:1px solid #21372c;border-radius:12px;background:#13231b;color:#c9ffb7;box-shadow:inset 0 0 18px rgba(81,190,103,.08)}
+.ticker-label{position:relative;z-index:2;height:100%;display:flex;align-items:center;gap:7px;flex:none;padding:0 13px;border-right:1px solid rgba(201,255,183,.18);background:#13231b;color:#8be49c;font-size:9px;font-weight:850;letter-spacing:.1em}
+.ticker-light{width:6px;height:6px;border-radius:50%;background:#71f58a;box-shadow:0 0 9px #71f58a;animation:ledPulse 1.2s ease-in-out infinite alternate}
+.ticker-window{min-width:0;flex:1;overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 2%,#000 98%,transparent)}
+.ticker-track{width:max-content;display:flex;will-change:transform;animation:ledScroll 58s linear infinite}
+.ticker:hover .ticker-track{animation-play-state:paused}.ticker-group{height:40px;display:flex;flex:none;align-items:center;padding-right:28px;white-space:nowrap}
+.ticker-message{display:inline-flex;align-items:center;gap:10px;padding:0 19px;color:#d9ffd0;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:11px;font-weight:700;letter-spacing:.035em;text-shadow:0 0 8px rgba(152,255,150,.32)}.ticker-message:after{color:#66d67b;content:"✦";font-size:9px}
+@keyframes ledScroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}@keyframes ledPulse{from{opacity:.48}to{opacity:1}}
+.section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:15px;margin:0 0 12px}.section-head h2{margin:0;font-size:20px;letter-spacing:-.025em}.section-head p{margin:6px 0 0;color:var(--muted);font-size:12px;line-height:1.55}
 .menu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
 .card{min-height:180px;display:flex;flex-direction:column;padding:21px;border:1px solid var(--line);border-radius:18px;background:#fff;transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
-.card:hover{transform:translateY(-3px);border-color:#d2d8d4;box-shadow:0 12px 28px rgba(24,35,29,.07)}.card.featured{grid-column:span 2;min-height:205px;background:linear-gradient(120deg,#fff 60%,#f1f6f3)}
+.card:hover{transform:translateY(-3px);border-color:#d2d8d4;box-shadow:0 12px 28px rgba(24,35,29,.07)}.card.primary{border-color:#dce9e1;background:linear-gradient(145deg,#fff,#f3f7f4)}
 .card-top{display:flex;align-items:center;justify-content:space-between;gap:12px}.icon{width:43px;height:43px;display:grid;place-items:center;border-radius:13px;background:#f0f1ef;font-size:20px}.label{color:#7e8280;font-size:10px;font-weight:800;letter-spacing:.07em;text-transform:uppercase}
 .card h3{margin:15px 0 7px;font-size:18px;letter-spacing:-.02em}.card p{max-width:720px;margin:0;color:#717579;font-size:12px;line-height:1.65}
 .action{margin-top:auto;padding-top:18px;display:flex;justify-content:space-between;align-items:center;color:#344d40;font-size:12px;font-weight:800}.arrow{font-size:19px;transition:transform .18s}.card:hover .arrow{transform:translateX(4px)}
@@ -55,10 +58,10 @@ footer{margin:32px 0 0;padding-top:18px;border-top:1px solid var(--line);color:#
 @media(max-width:680px){
  .sidebar{width:min(290px,84vw);transform:translateX(-102%);transition:transform .22s ease;box-shadow:12px 0 34px rgba(0,0,0,.08)}
  body.sidebar-open .sidebar{transform:translateX(0)}.mobile-backdrop{position:fixed;inset:0;z-index:15;background:rgba(20,24,22,.35)}body.sidebar-open .mobile-backdrop{display:block}
- .main{margin-left:0;padding:14px 14px 32px}.topbar{margin-bottom:16px}.mobile-menu{display:block;flex:none}.crumb{display:none}.datetime{margin-left:auto;padding:8px 10px}.date-text{font-size:10px}.time-text{min-width:58px;font-size:13px}
- .hero{padding:25px 21px;border-radius:19px}.hero:after{right:-190px}.section-head{margin-top:24px}.section-head h2{font-size:18px}.section-head p{font-size:11px}.menu{grid-template-columns:1fr;gap:10px}.card,.card.featured{grid-column:span 1;min-height:156px;padding:18px;border-radius:16px}.card.featured{min-height:178px}.card h3{margin-top:12px;font-size:17px}.card p{font-size:12px}.info{padding:18px}
+ .main{margin-left:0;padding:10px 14px 32px}.topbar{margin-bottom:10px}.mobile-menu{display:block;flex:none}.crumb{display:none}.datetime{margin-left:auto;padding:8px 10px}.date-text{font-size:10px}.time-text{min-width:58px;font-size:13px}
+ .ticker{height:39px;margin-bottom:12px}.ticker-label{padding-inline:10px;font-size:8px}.ticker-group{height:37px}.ticker-message{gap:8px;padding-inline:14px;font-size:10px}.section-head h2{font-size:18px}.section-head p{font-size:11px}.menu{grid-template-columns:1fr;gap:10px}.card{min-height:156px;padding:18px;border-radius:16px}.card h3{margin-top:12px;font-size:17px}.card p{font-size:12px}.info{padding:18px}
 }
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}.ticker-track,.ticker-light{animation:none!important}.ticker-window{overflow-x:auto;mask-image:none}}
 </style>
 </head>
 <body>
@@ -93,17 +96,13 @@ footer{margin:32px 0 0;padding-top:18px;border-top:1px solid var(--line);color:#
   </div>
  </header>
 
- <div class="content">
-  <section class="hero" aria-labelledby="pageTitle">
-   <span class="eyebrow">SMA · KELAS 12 · JALUR PRESTASI</span>
-   <h1 id="pageTitle">SNBP</h1>
-   <p>Ruang persiapan Seleksi Nasional Berdasarkan Prestasi. Pahami mekanismenya, siapkan data, dan gunakan rasionalisasi sebagai alat bantu membaca posisi akademikmu.</p>
-  </section>
+ <section class="ticker" aria-label="Pesan motivasi berjalan"><div class="ticker-label"><span class="ticker-light" aria-hidden="true"></span>LED · SEMANGAT</div><div class="ticker-window"><div class="ticker-track"><div class="ticker-group"><span class="ticker-message">Langkah kecil hari ini tetap membawa kamu lebih dekat ke tujuan.</span><span class="ticker-message">Konsisten lebih kuat daripada menunggu sempurna.</span><span class="ticker-message">Nilai adalah bahan evaluasi, bukan batas kemampuanmu.</span><span class="ticker-message">Pilih prodi dengan strategi dan kenali peluangmu.</span><span class="ticker-message">Proses yang rapi membuat keputusan terasa lebih jelas.</span><span class="ticker-message">Istirahat cukup, belajar terarah, ulangi lagi besok.</span><span class="ticker-message">Kamu tidak harus cepat; kamu perlu terus bergerak.</span><span class="ticker-message">Perbaiki satu hal hari ini, lalu lanjutkan langkah berikutnya.</span><span class="ticker-message">Persiapan matang dibangun dari kebiasaan sederhana.</span><span class="ticker-message">Tetap jujur pada data dan tetap percaya pada usahamu.</span></div><div class="ticker-group" aria-hidden="true"><span class="ticker-message">Langkah kecil hari ini tetap membawa kamu lebih dekat ke tujuan.</span><span class="ticker-message">Konsisten lebih kuat daripada menunggu sempurna.</span><span class="ticker-message">Nilai adalah bahan evaluasi, bukan batas kemampuanmu.</span><span class="ticker-message">Pilih prodi dengan strategi dan kenali peluangmu.</span><span class="ticker-message">Proses yang rapi membuat keputusan terasa lebih jelas.</span><span class="ticker-message">Istirahat cukup, belajar terarah, ulangi lagi besok.</span><span class="ticker-message">Kamu tidak harus cepat; kamu perlu terus bergerak.</span><span class="ticker-message">Perbaiki satu hal hari ini, lalu lanjutkan langkah berikutnya.</span><span class="ticker-message">Persiapan matang dibangun dari kebiasaan sederhana.</span><span class="ticker-message">Tetap jujur pada data dan tetap percaya pada usahamu.</span></div></div></div></section>
 
-  <section aria-labelledby="featureHeading">
-   <div class="section-head"><div><h2 id="featureHeading">Fitur SNBP</h2><p>Pilih fitur untuk langsung membuka halaman yang kamu butuhkan.</p></div></div>
+ <div class="content">
+<section aria-labelledby="featureHeading">
+   <div class="section-head"><div><h2 id="featureHeading">SNBP · Fitur belajar</h2><p>Pilih fitur untuk langsung membuka halaman yang kamu butuhkan.</p></div></div>
    <div class="menu">
-    <a href="snbp-rasionalisasi.html" class="card featured">
+    <a href="snbp-rasionalisasi.html" class="card primary">
      <div class="card-top"><span class="icon" aria-hidden="true">📊</span><span class="label">Alat bantu</span></div>
      <h3>Rasionalisasi SNBP</h3>
      <p>Masukkan nilai rapor dan pilihanmu untuk mendapatkan gambaran terstruktur. Hasilnya adalah estimasi dari data yang dimasukkan, bukan jaminan kelulusan.</p>
