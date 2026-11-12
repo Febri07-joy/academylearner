@@ -948,7 +948,7 @@ function loadVideos(key){
  currentVideoStop?.();
  const host=view.querySelector('[data-video-list="'+CSS.escape(key)+'"]');
  if(!host)return;
- if(!authStatus.user){host.innerHTML='<p class="snbt-status">Login untuk melihat video dan foto pembahasan.</p>';return;}
+ if(!authStatus.user){host.innerHTML='<p class="snbt-status">Login ke akun FJIS untuk melihat video dan foto pembahasan di semua perangkat.</p>';return;}
  host.innerHTML='<p class="snbt-status">Memuat video/foto…</p>';
  currentVideoStop=onSnapshot(query(collection(db,'snbtVideoLessons'),where('subtestId','==',key)),function(snapshot){
   const items=snapshot.docs.map(function(item){return {id:item.id,...item.data()};}).sort(function(a,b){return (a.createdAt?.toMillis?.()||0)-(b.createdAt?.toMillis?.()||0);});
