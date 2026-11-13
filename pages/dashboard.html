@@ -2864,7 +2864,7 @@ body.fjis-dashboard-page{color:#24272b!important;background:#fff!important}
 .fjis-side-nav{top:16px!important}
 .fjis-side-profile{margin-top:0!important;padding:8px 9px!important;flex:none}
 .fjis-side-user{align-content:center}
-.site-header.fjis-dashboard-header{position:relative!important;z-index:60!important;display:block!important;padding-bottom:8px!important}
+.site-header.fjis-dashboard-header{z-index:60!important;padding-bottom:8px!important}
 .site-header.fjis-dashboard-header .header-inner{margin-bottom:0!important}
 .fjis-ticker{display:flex!important;visibility:visible!important;opacity:1!important;position:relative!important;z-index:61!important;isolation:isolate;width:min(1200px,calc(100% - 32px));height:42px;margin:6px auto 0!important;overflow:hidden!important;border:1px solid #d1d5d9!important;border-radius:8px!important;background:#fff!important;color:#17191c!important;box-shadow:0 3px 12px rgba(20,24,28,.07)!important}
 .fjis-ticker:before{content:"";position:absolute;z-index:2;top:0;left:-28%;width:28%;height:2px;background:linear-gradient(90deg,transparent,#22272b,transparent);animation:fjisLedSweep 3.5s linear infinite;pointer-events:none}
@@ -2875,7 +2875,7 @@ body.fjis-dashboard-page{color:#24272b!important;background:#fff!important}
 .fjis-ticker:hover .fjis-ticker-track{animation-play-state:paused!important}
 .fjis-ticker-group{height:100%;display:flex!important;align-items:center;flex:none!important;width:max-content!important;padding-right:20px;white-space:nowrap}
 .fjis-ticker-item{display:inline-flex;align-items:center;padding:0 18px!important;color:#17191c!important;font:700 12px/1.35 Arial,sans-serif!important;letter-spacing:.01em!important;white-space:nowrap}
-.fjis-ticker-item:after{content:"✦"!important;margin-left:18px;color:#777d83!important;font-size:10px!important}
+
 @keyframes fjisTickerMove{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
 @keyframes fjisLedSweep{from{left:-28%}to{left:100%}}
 @keyframes fjisLedPulse{0%,100%{opacity:1;box-shadow:0 0 0 3px #eef0f2}50%{opacity:.45;box-shadow:0 0 0 5px #eef0f2}}
@@ -2887,6 +2887,20 @@ body.fjis-dashboard-page{color:#24272b!important;background:#fff!important}
 .fjis-quote-card .fjis-motivation,.fjis-quote-card .fjis-motivation *,.fjis-quote-card .fjis-quote-mark{color:#17191c!important;opacity:1!important;text-shadow:none!important}
 .fjis-quote-card .fjis-motivation{font-weight:700!important}
 @media(max-width:760px){.site-header.fjis-dashboard-header{padding:0 0 7px!important}.fjis-ticker{width:calc(100% - 16px);height:38px;margin-top:4px!important}.fjis-ticker-item{font-size:11px!important;padding-inline:12px!important}.fjis-dashboard-hero{margin:10px 8px 16px!important}.fjis-dashboard-hero-inner{padding:20px!important;gap:16px!important;flex-direction:column!important}.fjis-quote-card{align-self:stretch!important;width:auto!important}}
+
+/* Final layout polish: no ticker badge or star separators */
+.fjis-ticker{height:40px!important;border:1px solid transparent!important;background:linear-gradient(#fff,#fff) padding-box,repeating-linear-gradient(135deg,#ddd6cc 0 1px,#fff 1px 5px) border-box!important;border-radius:9px!important;box-shadow:0 3px 12px rgba(20,24,28,.055)!important}
+.fjis-ticker-label,.fjis-ticker-dot{display:none!important}
+.fjis-ticker-viewport{width:100%;flex:1 1 100%!important}
+.fjis-ticker-item{font-family:Georgia,'Times New Roman',serif!important;font-size:13px!important;font-style:italic!important;font-weight:700!important;letter-spacing:.015em!important;color:#25282b!important}
+.fjis-ticker-item:after{content:none!important;display:none!important}
+.fjis-dashboard-hero{margin:10px auto 18px!important;border:1px solid transparent!important;background:linear-gradient(#fff,#fff) padding-box,repeating-linear-gradient(135deg,#e5dfd6 0 1px,#fff 1px 7px) border-box!important;box-shadow:0 10px 28px rgba(28,30,32,.045)!important}
+.fjis-dashboard-hero-inner{padding:20px clamp(16px,2vw,28px)!important;align-items:flex-start!important;gap:20px!important}
+.fjis-hero-copy{margin:0!important;padding:0!important;transform:translateY(-3px)}
+.fjis-hero-copy h1{margin:0 0 10px!important;font-size:clamp(42px,5vw,68px)!important;line-height:1.02!important}
+.fjis-hero-copy p{margin-top:0!important}
+.fjis-quote-card{margin-top:0!important}
+@media(max-width:760px){.fjis-ticker{height:38px!important}.fjis-ticker-item{font-size:12px!important}.fjis-dashboard-hero{margin:8px 8px 14px!important}.fjis-dashboard-hero-inner{padding:16px!important}.fjis-hero-copy h1{font-size:clamp(38px,10vw,54px)!important}}
 </style>
 </head>
 <body class="fjis-dashboard-page">
@@ -2940,7 +2954,7 @@ body.fjis-dashboard-page{color:#24272b!important;background:#fff!important}
       </button>
     </div>
   </div>
-  <div class="fjis-ticker" role="region" aria-label="Navigasi fitur dashboard berjalan"><div class="fjis-ticker-label"><span class="fjis-ticker-dot" aria-hidden="true"></span>LED · MOTIVASI</div><div class="fjis-ticker-viewport"><div class="fjis-ticker-track"><div class="fjis-ticker-group"><span class="fjis-ticker-item">Langkah kecil yang konsisten tetap membawamu maju.</span><span class="fjis-ticker-item">Kamu tidak harus sempurna untuk terus berkembang.</span><span class="fjis-ticker-item">Satu hal yang dipahami hari ini adalah kemajuan.</span><span class="fjis-ticker-item">Istirahat sebentar boleh; menyerah bukan satu-satunya pilihan.</span><span class="fjis-ticker-item">Belajar pelan-pelan tetap berarti kamu sedang bergerak.</span><span class="fjis-ticker-item">Kesalahan hari ini bisa menjadi petunjuk untuk esok.</span><span class="fjis-ticker-item">Fokus pada prosesmu; setiap usaha punya arti.</span></div><div class="fjis-ticker-group" aria-hidden="true"><span class="fjis-ticker-item">Langkah kecil yang konsisten tetap membawamu maju.</span><span class="fjis-ticker-item">Kamu tidak harus sempurna untuk terus berkembang.</span><span class="fjis-ticker-item">Satu hal yang dipahami hari ini adalah kemajuan.</span><span class="fjis-ticker-item">Istirahat sebentar boleh; menyerah bukan satu-satunya pilihan.</span><span class="fjis-ticker-item">Belajar pelan-pelan tetap berarti kamu sedang bergerak.</span><span class="fjis-ticker-item">Kesalahan hari ini bisa menjadi petunjuk untuk esok.</span><span class="fjis-ticker-item">Fokus pada prosesmu; setiap usaha punya arti.</span></div></div></div></div>
+  <div class="fjis-ticker" role="region" aria-label="Kata motivasi berjalan"><div class="fjis-ticker-viewport"><div class="fjis-ticker-track"><div class="fjis-ticker-group"><span class="fjis-ticker-item">Langkah kecil yang konsisten tetap membawamu maju.</span><span class="fjis-ticker-item">Kamu tidak harus sempurna untuk terus berkembang.</span><span class="fjis-ticker-item">Satu hal yang dipahami hari ini adalah kemajuan.</span><span class="fjis-ticker-item">Istirahat sebentar boleh; menyerah bukan satu-satunya pilihan.</span><span class="fjis-ticker-item">Belajar pelan-pelan tetap berarti kamu sedang bergerak.</span><span class="fjis-ticker-item">Kesalahan hari ini bisa menjadi petunjuk untuk esok.</span><span class="fjis-ticker-item">Fokus pada prosesmu; setiap usaha punya arti.</span></div><div class="fjis-ticker-group" aria-hidden="true"><span class="fjis-ticker-item">Langkah kecil yang konsisten tetap membawamu maju.</span><span class="fjis-ticker-item">Kamu tidak harus sempurna untuk terus berkembang.</span><span class="fjis-ticker-item">Satu hal yang dipahami hari ini adalah kemajuan.</span><span class="fjis-ticker-item">Istirahat sebentar boleh; menyerah bukan satu-satunya pilihan.</span><span class="fjis-ticker-item">Belajar pelan-pelan tetap berarti kamu sedang bergerak.</span><span class="fjis-ticker-item">Kesalahan hari ini bisa menjadi petunjuk untuk esok.</span><span class="fjis-ticker-item">Fokus pada prosesmu; setiap usaha punya arti.</span></div></div></div></div>
 </header>
 
 
