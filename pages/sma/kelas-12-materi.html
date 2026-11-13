@@ -387,6 +387,11 @@ body{padding-left:258px!important}.page{width:min(1180px,calc(100% - 34px));marg
 @media(max-width:780px){body{padding-left:0!important}.page{width:min(100% - 22px,1180px)}.k12-sidebar{width:min(280px,86vw);transform:translateX(-105%);transition:transform .2s ease}.k12-sidebar.open{transform:translateX(0)}.k12-side-toggle{display:block;position:fixed;z-index:1150;left:12px;top:12px;border:1px solid #dfe5df;border-radius:9px;padding:9px 12px;background:#fff;color:#26372c;font-weight:700}.k12-backdrop.open{display:block;position:fixed;z-index:1090;inset:0;background:#0006}.k12-subject-ticker{margin-top:52px}.topbar{padding-left:0}}
 @media(prefers-reduced-motion:reduce){.k12-ticker-track{animation:none}}
 </style>
+<style id="kelas12-hero-compact">
+.page > .hero{display:grid!important;grid-template-columns:minmax(245px,1.05fr) minmax(220px,.9fr) auto;grid-template-areas:"eyebrow description stats" "title description stats";align-items:center;column-gap:26px;row-gap:5px;min-height:0!important;height:auto!important;padding:25px 28px!important;margin:0 0 22px!important;overflow:hidden;background:#fff!important;position:relative}.page > .hero::before,.page > .hero::after{content:none!important;display:none!important}.page > .hero .eyebrow{grid-area:eyebrow;width:max-content;margin:0!important;align-self:end}.page > .hero h1{grid-area:title;align-self:start;margin:0!important;font-size:clamp(29px,3.4vw,42px)!important;line-height:1.02!important}.page > .hero p{grid-area:description;max-width:440px;margin:0!important;font-size:14px!important;line-height:1.55!important}.page > .hero .stats{grid-area:stats;display:grid;grid-template-columns:repeat(3,minmax(76px,96px));gap:9px;margin:0!important;align-self:center}.page > .hero .stat{min-height:92px;padding:13px 10px!important;border-radius:14px;text-align:center}.page > .hero .stat-number{font-size:21px!important}.page > .hero .stat-label{font-size:11px!important;line-height:1.4}
+@media(max-width:980px){.page > .hero{grid-template-columns:minmax(220px,1fr) minmax(180px,.8fr);grid-template-areas:"eyebrow stats" "title stats" "description description";gap:8px 16px;padding:22px!important}.page > .hero .stats{grid-template-columns:repeat(3,minmax(66px,1fr))}.page > .hero p{max-width:none}}
+@media(max-width:620px){.page > .hero{grid-template-columns:1fr;grid-template-areas:"eyebrow" "title" "description" "stats";gap:10px;padding:19px!important;border-radius:18px}.page > .hero h1{font-size:32px!important}.page > .hero .stats{width:100%;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:5px!important}.page > .hero .stat{min-height:78px;padding:10px 6px!important}}
+</style>
 </head>
 
 <body>
@@ -1029,3 +1034,4 @@ loadSubjects();
 
 </body>
 </html>
+
