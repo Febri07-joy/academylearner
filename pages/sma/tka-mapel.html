@@ -1990,10 +1990,39 @@
 }
 </style>
 
+<style id="fjis-tka-sidebar-ribbon">
+:root{--tka-side-width:248px;--tka-side-ink:#26372e;--tka-side-muted:#738078;--tka-side-line:#e4e9e4;--tka-side-accent:#405f4c}
+.tka-left-sidebar{position:fixed;inset:0 auto 0 0;z-index:1300;width:var(--tka-side-width);padding:16px 13px;background:#fff;border-right:1px solid var(--tka-side-line);box-shadow:7px 0 24px #10291b0c;overflow-y:auto;color:var(--tka-side-ink);font-family:Inter,"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif}.tka-left-sidebar *{box-sizing:border-box}.tka-left-brand{display:flex;align-items:center;gap:10px;padding:4px 6px 15px;color:inherit;text-decoration:none;font-size:14px;font-weight:800}.tka-left-brand-icon{display:grid;place-items:center;width:36px;height:36px;border-radius:11px;background:#eef3ef;color:var(--tka-side-accent);font-size:16px}.tka-left-clock{margin:0 3px 16px;padding:10px 11px;border:1px solid var(--tka-side-line);border-radius:11px;background:#fafbf9;color:var(--tka-side-muted);font-size:11px;line-height:1.5}.tka-left-clock b{display:block;color:var(--tka-side-ink);font-size:15px;font-variant-numeric:tabular-nums}.tka-left-label{padding:5px 8px 8px;color:#89928b;font-size:10px;font-weight:800;letter-spacing:.09em;text-transform:uppercase}.tka-left-nav{display:grid;gap:4px}.tka-left-nav a{display:flex;align-items:center;gap:9px;padding:9px;border-radius:9px;color:#47574d;text-decoration:none;font-size:12px;font-weight:650;transition:background .18s ease}.tka-left-nav a:hover,.tka-left-nav a[aria-current=page]{background:#eef3ef;color:#294a37}.tka-left-icon{display:grid;place-items:center;flex:0 0 26px;height:26px;border-radius:8px;background:#f4f6f3;color:var(--tka-side-accent);font-size:13px}.tka-left-divider{height:1px;margin:9px 5px;background:var(--tka-side-line)}.tka-left-current{padding:6px 9px;color:#68766e;font-size:11px;line-height:1.5;overflow-wrap:anywhere}.tka-menu-toggle{display:none}.tka-side-backdrop{display:none}
+body.tka-sidebar-layout .tka-subject-page{width:calc(100% - var(--tka-side-width))!important;min-height:100vh;margin:0 0 0 var(--tka-side-width)!important}
+.tka-learning-ribbon{position:relative;isolation:isolate;height:45px;margin:12px 24px 0;overflow:hidden;border:1px solid #e4e9e4;border-radius:11px;background:#fff;box-shadow:0 4px 14px #20382a08}.tka-learning-ribbon:before,.tka-learning-ribbon:after{position:absolute;left:-28%;z-index:2;width:26%;height:2px;content:"";pointer-events:none;background:linear-gradient(90deg,transparent,#8aad91 30%,#c7a45f 72%,transparent);animation:tkaRibbonLine 6s linear infinite}.tka-learning-ribbon:before{top:0}.tka-learning-ribbon:after{bottom:0;animation-delay:-3s}.tka-learning-track{display:flex;align-items:center;width:max-content;height:100%;animation:tkaRibbonMove 36s linear infinite;will-change:transform}.tka-learning-ribbon:hover .tka-learning-track{animation-play-state:paused}.tka-learning-group{display:flex;align-items:center;flex:none;height:100%;white-space:nowrap}.tka-learning-item{display:inline-flex;align-items:center;gap:8px;padding:0 17px;color:#39483f;font-size:12px;font-weight:700}.tka-learning-icon{display:grid;place-items:center;width:23px;height:23px;border:1px solid #e7ebe6;border-radius:8px;background:#f5f7f4;color:var(--tka-side-accent);font-size:12px}.tka-learning-sep{margin-left:12px;color:#c7a45f;font-size:16px}
+body.tka-sidebar-layout .tka-subject-main{padding-bottom:55px}.tka-menu-toggle{z-index:1350}
+@keyframes tkaRibbonMove{to{transform:translate3d(-50%,0,0)}}@keyframes tkaRibbonLine{to{transform:translateX(500%)}}
+@media(max-width:780px){.tka-left-sidebar{width:min(280px,86vw);transform:translateX(-105%);transition:transform .22s ease}.tka-left-sidebar.open{transform:translateX(0)}.tka-menu-toggle{display:block;position:fixed;top:12px;left:12px;z-index:1350;padding:9px 12px;border:1px solid #dfe5df;border-radius:9px;background:#fff;color:#26372e;font-weight:700;box-shadow:0 4px 12px #18251d12}.tka-side-backdrop.open{display:block;position:fixed;inset:0;z-index:1290;background:#0006}body.tka-sidebar-layout .tka-subject-page{width:100%!important;margin:0!important}.tka-learning-ribbon{margin:58px 14px 0}.tka-learning-item{padding:0 12px;font-size:11px}.tka-subject-topbar{top:0}}
+@media(prefers-reduced-motion:reduce){.tka-learning-track,.tka-learning-ribbon:before,.tka-learning-ribbon:after{animation:none!important}}
+</style>
 </head>
 
 
-<body>
+<body class="tka-sidebar-layout">
+<button class="tka-menu-toggle" type="button" aria-controls="tkaLeftSidebar" aria-expanded="false">☰ Menu</button>
+<aside class="tka-left-sidebar" id="tkaLeftSidebar" aria-label="Navigasi TKA">
+  <a class="tka-left-brand" href="../../index.html"><span class="tka-left-brand-icon" aria-hidden="true">FJ</span><span>FJIS Academy</span></a>
+  <div class="tka-left-clock"><b data-tka-clock>--:--:--</b><span data-tka-date>Memuat tanggal…</span></div>
+  <div class="tka-left-label">Menu TKA</div>
+  <nav class="tka-left-nav">
+    <a href="../dashboard.html"><span class="tka-left-icon" aria-hidden="true">⌂</span><span>Dashboard</span></a>
+    <a href="kelas-12.html"><span class="tka-left-icon" aria-hidden="true">▦</span><span>Kelas 12</span></a>
+    <a href="kelas-12-tka.html" aria-current="page"><span class="tka-left-icon" aria-hidden="true">✦</span><span>Beranda TKA</span></a>
+  </nav>
+  <div class="tka-left-divider"></div>
+  <div class="tka-left-label">Halaman ini</div>
+  <nav class="tka-left-nav">
+    <a href="#overviewSection"><span class="tka-left-icon" aria-hidden="true">◉</span><span>Ringkasan</span></a>
+    <a href="#materialSection"><span class="tka-left-icon" aria-hidden="true">▤</span><span>Materi dan Bab</span></a>
+  </nav>
+  <div class="tka-left-divider"></div><div class="tka-left-current">Mata pelajaran: <strong data-tka-current-subject>Memuat…</strong></div>
+</aside>
+<div class="tka-side-backdrop" data-tka-backdrop></div>
 
 
 <div class="tka-subject-page">
@@ -2054,6 +2083,7 @@
          HERO
          ========================================= -->
 
+    <div class="tka-learning-ribbon" aria-label="Materi TKA yang sedang dipelajari"><div class="tka-learning-track" data-tka-ribbon-track></div></div>
     <section class="tka-subject-hero">
 
 
@@ -5113,6 +5143,18 @@ function showTKAState(
 </script>
 
 
+<script id="fjis-tka-sidebar-ribbon-script">
+(()=>{
+ const sidebar=document.getElementById('tkaLeftSidebar'),toggle=document.querySelector('.tka-menu-toggle'),backdrop=document.querySelector('[data-tka-backdrop]'),clock=document.querySelector('[data-tka-clock]'),date=document.querySelector('[data-tka-date]'),title=document.getElementById('subjectTitle'),current=document.querySelector('[data-tka-current-subject]'),track=document.querySelector('[data-tka-ribbon-track]');
+ const updateClock=()=>{const now=new Date();clock.textContent=new Intl.DateTimeFormat('id-ID',{timeZone:'Asia/Jakarta',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}).format(now);date.textContent=new Intl.DateTimeFormat('id-ID',{timeZone:'Asia/Jakarta',weekday:'long',day:'2-digit',month:'long',year:'numeric'}).format(now)};
+ const closeMenu=()=>{sidebar.classList.remove('open');backdrop.classList.remove('open');toggle.setAttribute('aria-expanded','false')};
+ updateClock();setInterval(updateClock,1000);toggle.addEventListener('click',()=>{const open=!sidebar.classList.contains('open');sidebar.classList.toggle('open',open);backdrop.classList.toggle('open',open);toggle.setAttribute('aria-expanded',String(open))});backdrop.addEventListener('click',closeMenu);
+ const escape=value=>String(value).replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+ const draw=()=>{const subject=(title?.textContent||'TKA').trim();if(current)current.textContent=subject;const rows=[['TKA','✦'],[subject,'▤'],['Materi dan Bab','▤'],['Pahami konsep secara bertahap','✓'],['FJIS Academy','FJ']];const html=rows.map(([label,icon])=>`<span class="tka-learning-item"><span class="tka-learning-icon" aria-hidden="true">${escape(icon)}</span>${escape(label)}<span class="tka-learning-sep" aria-hidden="true">•</span></span>`).join('');track.innerHTML=`<div class="tka-learning-group">${html}</div><div class="tka-learning-group" aria-hidden="true">${html}</div>`};
+ draw();if(title)new MutationObserver(draw).observe(title,{childList:true,subtree:true,characterData:true});
+})();
+</script>
 </body>
 
 </html>
+
