@@ -1842,7 +1842,20 @@
     }
 }
 </style>
-    </head>
+    <style id="fjis-index-marquee-style">
+.fjis-index-marquee{position:relative;isolation:isolate;display:flex;align-items:center;width:min(1180px,calc(100% - 32px));height:38px;margin:0 auto 8px;overflow:hidden;border:1px solid transparent;border-radius:9px;background:linear-gradient(#fff,#fff) padding-box,repeating-linear-gradient(135deg,#ded8cf 0 1px,#fff 1px 6px) border-box;box-shadow:0 3px 12px rgba(22,27,30,.045);color:#202326}
+.fjis-index-marquee:before{content:"";position:absolute;z-index:2;top:0;left:-24%;width:24%;height:2px;background:linear-gradient(90deg,transparent,#8a775e,transparent);animation:fjis-indexSweep 4s linear infinite;pointer-events:none}
+.fjis-index-marquee-viewport{width:100%;min-width:0;overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 2%,#000 98%,transparent)}
+.fjis-index-marquee-track{display:flex;width:max-content;animation:fjis-indexMove 44s linear infinite;will-change:transform}
+.fjis-index-marquee:hover .fjis-index-marquee-track{animation-play-state:paused}
+.fjis-index-marquee-group{display:flex;flex:none;align-items:center;width:max-content;height:36px;white-space:nowrap}
+.fjis-index-marquee-item{display:inline-flex;align-items:center;padding:0 16px;border-right:1px solid #e5e1db;color:#25282b;font:700 12px/1.3 Arial,sans-serif;letter-spacing:.025em;white-space:nowrap}
+@keyframes fjis-indexMove{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
+@keyframes fjis-indexSweep{from{left:-24%}to{left:100%}}
+@media(max-width:700px){.fjis-index-marquee{width:calc(100% - 16px);height:35px;margin-bottom:6px}.fjis-index-marquee-item{padding-inline:12px;font-size:11px}.fjis-index-marquee-group{height:33px}}
+@media(prefers-reduced-motion:reduce){.fjis-index-marquee-track, .fjis-index-marquee:before{animation:none!important}.fjis-index-marquee-viewport{overflow-x:auto;mask-image:none}}
+</style>
+</head>
 
 <body>
 
@@ -1959,7 +1972,8 @@
 
         </div>
 
-    </header>
+    <div class="fjis-index-marquee" role="region" aria-label="Navigasi dan program FJIS Academy"><div class="fjis-index-marquee-viewport"><div class="fjis-index-marquee-track"><div class="fjis-index-marquee-group"><span class="fjis-index-marquee-item">BERANDA</span><span class="fjis-index-marquee-item">TENTANG FJIS</span><span class="fjis-index-marquee-item">PROGRAM BELAJAR</span><span class="fjis-index-marquee-item">FITUR</span><span class="fjis-index-marquee-item">KONTAK</span><span class="fjis-index-marquee-item">SMA</span><span class="fjis-index-marquee-item">TKA</span><span class="fjis-index-marquee-item">SNBT</span><span class="fjis-index-marquee-item">SNBP</span><span class="fjis-index-marquee-item">KEDINASAN</span><span class="fjis-index-marquee-item">KULIAH</span><span class="fjis-index-marquee-item">MASUK</span><span class="fjis-index-marquee-item">REGISTER</span></div><div class="fjis-index-marquee-group" aria-hidden="true"><span class="fjis-index-marquee-item">BERANDA</span><span class="fjis-index-marquee-item">TENTANG FJIS</span><span class="fjis-index-marquee-item">PROGRAM BELAJAR</span><span class="fjis-index-marquee-item">FITUR</span><span class="fjis-index-marquee-item">KONTAK</span><span class="fjis-index-marquee-item">SMA</span><span class="fjis-index-marquee-item">TKA</span><span class="fjis-index-marquee-item">SNBT</span><span class="fjis-index-marquee-item">SNBP</span><span class="fjis-index-marquee-item">KEDINASAN</span><span class="fjis-index-marquee-item">KULIAH</span><span class="fjis-index-marquee-item">MASUK</span><span class="fjis-index-marquee-item">REGISTER</span></div></div></div></div>
+</header>
 
 
     <!-- =====================================================
@@ -3708,8 +3722,3 @@
     .hero::before, .hero::after { transition: none; }
 }
 </style>
-
-
-
-
-
