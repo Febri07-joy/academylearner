@@ -381,16 +381,24 @@
             }
         }
     </style>
+<style id="kelas12-sidebar-ticker-style">
+body{padding-left:258px!important}.page{width:min(1180px,calc(100% - 34px));margin:0 auto}.k12-side-toggle{display:none}.k12-backdrop{display:none}.k12-sidebar{position:fixed;z-index:1100;inset:0 auto 0 0;width:242px;padding:17px 13px;background:#fff;border-right:1px solid #e5e9e5;box-shadow:7px 0 24px #10291b10;overflow:auto;color:#26372c}.k12-side-brand{display:flex;align-items:center;gap:9px;padding:3px 5px 14px;font-weight:800;font-size:14px}.k12-brand-mark{display:grid;place-items:center;width:35px;height:35px;border-radius:10px;background:#eacb8d;color:#183a2d}.k12-side-date{padding:10px;margin:0 2px 16px;border:1px solid #e3e8e3;border-radius:11px;background:#f8faf8;color:#68766d;font-size:11px;line-height:1.5}.k12-side-date b{display:block;color:#26372c;font-size:15px}.k12-side-label{padding:5px 8px 8px;color:#7a887e;font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}.k12-side-links{display:grid;gap:4px}.k12-side-links a{display:flex;align-items:center;gap:9px;padding:8px;border-radius:9px;color:#34473a;text-decoration:none;font-size:12px;line-height:1.35}.k12-side-links a:hover,.k12-side-links a[aria-current=page]{background:#edf3ee;color:#203b2c}.k12-side-icon{display:grid;place-items:center;flex:0 0 25px;height:25px;border-radius:8px;background:#f1f4ef;color:#45634e;font-size:11px;font-weight:800}.k12-subject-ticker{margin:0 0 22px;padding:11px 0;border:1px solid #e5e9e5;border-radius:13px;background:#fff;overflow:hidden;box-shadow:0 5px 18px #20382a0a;color:#26372c}.k12-ticker-track{display:flex;width:max-content;animation:k12Ticker 36s linear infinite}.k12-ticker-group{display:flex;align-items:center;gap:22px;padding-right:22px;white-space:nowrap}.k12-ticker-item{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:700}.k12-ticker-symbol{display:grid;place-items:center;min-width:25px;height:25px;padding:0 5px;border:1px solid #e7e9e4;border-radius:8px;background:#f4f6f2;color:#405c49;font-size:12px;font-weight:800}.k12-ticker-dot{color:#c7a45f}.subject-code{font-size:17px!important}.subject-card[aria-disabled=true]{cursor:not-allowed}
+@keyframes k12Ticker{to{transform:translateX(-50%)}}
+@media(max-width:780px){body{padding-left:0!important}.page{width:min(100% - 22px,1180px)}.k12-sidebar{width:min(280px,86vw);transform:translateX(-105%);transition:transform .2s ease}.k12-sidebar.open{transform:translateX(0)}.k12-side-toggle{display:block;position:fixed;z-index:1150;left:12px;top:12px;border:1px solid #dfe5df;border-radius:9px;padding:9px 12px;background:#fff;color:#26372c;font-weight:700}.k12-backdrop.open{display:block;position:fixed;z-index:1090;inset:0;background:#0006}.k12-subject-ticker{margin-top:52px}.topbar{padding-left:0}}
+@media(prefers-reduced-motion:reduce){.k12-ticker-track{animation:none}}
+</style>
 </head>
 
 <body>
 
+<button class="k12-side-toggle" type="button" aria-controls="k12Sidebar" aria-expanded="false">☰ Mapel</button><aside class="k12-sidebar" id="k12Sidebar" aria-label="Navigasi mata pelajaran Kelas 12"><a class="k12-side-brand" href="../../index.html"><span class="k12-brand-mark">FJ</span><span>FJIS Academy</span></a><div class="k12-side-date"><b data-k12-clock>--:--:--</b><span data-k12-date>Memuat tanggal…</span></div><div class="k12-side-label">Kelas 12 · Mata pelajaran</div><nav class="k12-side-links" data-k12-links><span style="padding:8px;color:#68766d;font-size:12px">Memuat daftar mapel…</span></nav></aside><div class="k12-backdrop" data-k12-backdrop></div>
 <div class="page">
 
     <!-- =========================
          TOP BAR
     ========================== -->
 
+    <div class="k12-subject-ticker" data-k12-ticker hidden aria-label="Mata pelajaran Kelas 12"><div class="k12-ticker-track" data-k12-track></div></div>
     <header class="topbar">
 
         <a href="../../index.html" class="brand">
@@ -555,6 +563,28 @@
 <script>
 "use strict";
 
+const k12Sidebar = document.getElementById("k12Sidebar");
+const k12Toggle = document.querySelector(".k12-side-toggle");
+const k12Backdrop = document.querySelector("[data-k12-backdrop]");
+function updateK12Clock() {
+    const now = new Date();
+    const time = document.querySelector("[data-k12-clock]");
+    const date = document.querySelector("[data-k12-date]");
+    if (time) time.textContent = new Intl.DateTimeFormat("id-ID", {timeZone:"Asia/Jakarta",hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:false}).format(now);
+    if (date) date.textContent = new Intl.DateTimeFormat("id-ID", {timeZone:"Asia/Jakarta",weekday:"long",day:"2-digit",month:"long",year:"numeric"}).format(now);
+}
+updateK12Clock();
+setInterval(updateK12Clock, 1000);
+function setK12Menu(open) {
+    if (!k12Sidebar || !k12Toggle || !k12Backdrop) return;
+    k12Sidebar.classList.toggle("open", open);
+    k12Backdrop.classList.toggle("open", open);
+    k12Toggle.setAttribute("aria-expanded", String(open));
+}
+if (k12Toggle) k12Toggle.addEventListener("click", () => setK12Menu(!k12Sidebar.classList.contains("open")));
+if (k12Backdrop) k12Backdrop.addEventListener("click", () => setK12Menu(false));
+
+
 /* =========================================================
    KONFIGURASI
 ========================================================= */
@@ -619,6 +649,47 @@ function normalize(value) {
 }
 
 
+function subjectSymbol(name) {
+    const n = String(name || "").toLowerCase();
+    if (/matematika|mathematics|kuantitatif/.test(n)) return "∑";
+    if (/bahasa indonesia|indonesian/.test(n)) return "Aa";
+    if (/bahasa inggris|english/.test(n)) return "A↗";
+    if (/fisika|physics/.test(n)) return "⚛";
+    if (/kimia|chemistry/.test(n)) return "⚗";
+    if (/biologi|biology/.test(n)) return "⌬";
+    if (/sejarah|history/.test(n)) return "◷";
+    if (/geografi|geography/.test(n)) return "⌖";
+    if (/ekonomi|economics/.test(n)) return "↗";
+    if (/sosiologi|sociology/.test(n)) return "◉";
+    if (/informatika|komputer/.test(n)) return "{ }";
+    if (/pancasila|ppkn|kewarganegaraan/.test(n)) return "⚖";
+    if (/agama|kepercayaan/.test(n)) return "✧";
+    if (/seni|budaya|prakarya/.test(n)) return "✦";
+    if (/olahraga|jasmani|pjok/.test(n)) return "◉";
+    if (/bahasa/.test(n)) return "Aa";
+    return "◇";
+}
+
+function renderClass12Navigation(list) {
+    const available = list.filter(item => item && item.available !== false);
+    const links = document.querySelector("[data-k12-links]");
+    const ticker = document.querySelector("[data-k12-ticker]");
+    const track = document.querySelector("[data-k12-track]");
+    if (links) {
+        links.innerHTML = available.map(item => {
+            const name = item.name || item.title || "Mata Pelajaran";
+            return `<a href="${escapeHTML(getSubjectURL(item))}" title="Buka ${escapeHTML(name)}"><span class="k12-side-icon" aria-hidden="true">${escapeHTML(subjectSymbol(name))}</span><span>${escapeHTML(name)}</span></a>`;
+        }).join("") || `<span style="padding:8px;color:#68766d;font-size:12px">Belum ada materi Kelas 12 yang tersedia.</span>`;
+    }
+    if (track && available.length) {
+        const group = available.map(item => {
+            const name = item.name || item.title || "Mata Pelajaran";
+            return `<span class="k12-ticker-item"><span class="k12-ticker-symbol">${escapeHTML(subjectSymbol(name))}</span>${escapeHTML(name)}</span><span class="k12-ticker-dot">•</span>`;
+        }).join("");
+        track.innerHTML = `<div class="k12-ticker-group">${group}</div><div class="k12-ticker-group" aria-hidden="true">${group}</div>`;
+        ticker.hidden = false;
+    }
+}
 /* =========================================================
    SUBJECT URL
 ========================================================= */
@@ -716,7 +787,7 @@ function renderSubjects(list) {
                         <div class="subject-top">
 
                             <div class="subject-code">
-                                ${escapeHTML(code)}
+                                ${escapeHTML(subjectSymbol(name))}
                             </div>
 
                             <div class="status">
@@ -848,6 +919,8 @@ async function loadSubjects() {
         }
 
 
+        renderClass12Navigation(subjects);
+
         renderSubjects(subjects);
 
 
@@ -910,7 +983,9 @@ subjectSearch.addEventListener(
 
         if (!keyword) {
 
-            renderSubjects(subjects);
+            renderClass12Navigation(subjects);
+
+        renderSubjects(subjects);
 
             return;
         }
