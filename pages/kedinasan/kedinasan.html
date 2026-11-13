@@ -3,84 +3,126 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f7f8f5">
     <title>Kedinasan | FJIS Academy</title>
     <link rel="stylesheet" href="./kedinasan.css">
+    <style id="kedinasan-sidebar-ticker-style">
+        :root{--kd-side-width:252px;--kd-ink:#26372e;--kd-muted:#718077;--kd-line:#e5e9e4;--kd-green:#365b47;--kd-gold:#c7a45f}
+        *{box-sizing:border-box}
+        body.kedinasan-layout{margin:0!important;min-height:100vh;background:#f7f8f5;color:var(--kd-ink);font-family:Inter,"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+        .kd-sidebar{position:fixed;inset:0 auto 0 0;z-index:1200;width:var(--kd-side-width);padding:17px 13px;background:#fff;border-right:1px solid var(--kd-line);box-shadow:7px 0 24px #10291b0c;overflow-y:auto}
+        .kd-brand{display:flex;align-items:center;gap:10px;padding:4px 6px 15px;color:var(--kd-ink);text-decoration:none;font-size:14px;font-weight:800}
+        .kd-brand-icon{display:grid;place-items:center;width:36px;height:36px;border-radius:11px;background:#eef3ee;color:var(--kd-green);font-size:17px}
+        .kd-clock{margin:0 3px 17px;padding:10px 11px;border:1px solid var(--kd-line);border-radius:11px;background:#fafbf9;color:var(--kd-muted);font-size:11px;line-height:1.5}
+        .kd-clock b{display:block;color:var(--kd-ink);font-size:15px;font-variant-numeric:tabular-nums}
+        .kd-nav-label{padding:5px 8px 8px;color:#879188;font-size:10px;font-weight:800;letter-spacing:.09em;text-transform:uppercase}
+        .kd-nav{display:grid;gap:4px}
+        .kd-nav a{display:flex;align-items:center;gap:10px;padding:9px 9px;border-radius:9px;color:#46564c;text-decoration:none;font-size:13px;font-weight:650;transition:background .18s ease,color .18s ease}
+        .kd-nav a:hover,.kd-nav a[aria-current="page"]{background:#eef3ee;color:#274b36}
+        .kd-nav-icon{display:grid;place-items:center;flex:0 0 27px;height:27px;border-radius:8px;background:#f4f6f2;color:var(--kd-green);font-size:14px}
+        .kd-side-toggle{display:none}
+        .kd-backdrop{display:none}
+        body.kedinasan-layout .kedinasan-page{width:calc(100% - var(--kd-side-width))!important;max-width:none!important;margin:0 0 0 var(--kd-side-width)!important;padding:20px clamp(18px,4vw,54px) 35px!important}
+        body.kedinasan-layout .kedinasan-header{min-height:0!important;margin:0 0 23px!important;padding:0!important}
+        .kd-ticker{position:relative;isolation:isolate;width:100%;height:45px;margin:0 0 24px;overflow:hidden;border:1px solid #e4e8e2;border-radius:11px;background:#fff;box-shadow:0 4px 14px #20382a0a}
+        .kd-ticker:before,.kd-ticker:after{content:"";position:absolute;left:-30%;z-index:2;width:27%;height:2px;pointer-events:none;background:linear-gradient(90deg,transparent,#86ae91 28%,#c7a45f 72%,transparent);animation:kd-line 6s linear infinite}
+        .kd-ticker:before{top:0}.kd-ticker:after{bottom:0;animation-delay:-3s}
+        .kd-track{display:flex;align-items:center;width:max-content;height:100%;animation:kd-scroll 34s linear infinite;will-change:transform}
+        .kd-ticker:hover .kd-track{animation-play-state:paused}
+        .kd-ticker-group{display:flex;align-items:center;flex:none;height:100%;white-space:nowrap}
+        .kd-ticker-item{display:inline-flex;align-items:center;gap:9px;padding:0 19px;color:#38473e;font-size:12px;font-weight:700;letter-spacing:.015em}
+        .kd-ticker-icon{display:grid;place-items:center;width:24px;height:24px;border:1px solid #e8ece6;border-radius:8px;background:#f5f7f3;color:var(--kd-green);font-size:13px}
+        .kd-ticker-separator{margin-left:16px;color:var(--kd-gold);font-size:17px}
+        body.kedinasan-layout .back-button{display:inline-flex;align-items:center;gap:7px;margin:0 0 17px!important}
+        body.kedinasan-layout .header-content{margin-top:0!important}
+        body.kedinasan-layout .academy-label{margin:0 0 7px!important;color:var(--kd-muted);font-size:11px;font-weight:800;letter-spacing:.12em}
+        body.kedinasan-layout .kedinasan-header h1{margin:0 0 8px!important;font-size:clamp(27px,4vw,40px)!important;line-height:1.14!important;letter-spacing:-.03em}
+        body.kedinasan-layout .motto{margin:0!important;max-width:680px;font-size:15px;line-height:1.65;color:#68766d}
+        body.kedinasan-layout .kedinasan-menu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:22px!important}
+        body.kedinasan-layout .kedinasan-card{position:relative;display:flex;align-items:flex-start;gap:15px;min-height:145px;padding:21px!important;border:1px solid var(--kd-line)!important;border-radius:17px!important;background:#fff!important;box-shadow:0 8px 22px #20382a08!important;color:var(--kd-ink)!important;text-decoration:none!important;transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
+        body.kedinasan-layout .kedinasan-card:hover{transform:translateY(-2px);border-color:#cfd9d0!important;box-shadow:0 12px 28px #20382a12!important}
+        body.kedinasan-layout .card-icon{display:grid;place-items:center;flex:0 0 43px;height:43px;border-radius:13px;background:#f0f4ef;color:var(--kd-green);font-size:20px}
+        body.kedinasan-layout .card-content{min-width:0;padding-right:16px}
+        body.kedinasan-layout .card-content h2{margin:1px 0 7px!important;font-size:18px!important;line-height:1.3!important}
+        body.kedinasan-layout .card-content p{margin:0!important;color:#718077;font-size:13px;line-height:1.6}
+        body.kedinasan-layout .card-arrow{position:absolute;right:18px;top:20px;color:#7b8b7e;font-size:18px}
+        body.kedinasan-layout .kedinasan-footer{margin-top:30px!important;color:#879188;font-size:12px}
+        @keyframes kd-scroll{to{transform:translate3d(-50%,0,0)}}
+        @keyframes kd-line{to{transform:translateX(480%)}}
+        @media(max-width:850px){body.kedinasan-layout .kedinasan-menu{grid-template-columns:1fr}.kd-sidebar{width:min(280px,86vw);transform:translateX(-105%);transition:transform .22s ease}.kd-sidebar.open{transform:translateX(0)}.kd-side-toggle{display:block;position:fixed;z-index:1250;top:12px;left:12px;border:1px solid #dfe5df;border-radius:9px;padding:9px 12px;background:#fff;color:var(--kd-ink);font-weight:700;box-shadow:0 4px 12px #18251d12}.kd-backdrop.open{display:block;position:fixed;inset:0;z-index:1190;background:#0006}body.kedinasan-layout .kedinasan-page{width:100%!important;margin:0!important;padding:60px 16px 28px!important}.kd-ticker{margin-bottom:20px}.kd-ticker-item{padding:0 13px;font-size:11px}}
+        @media(max-width:520px){body.kedinasan-layout .kedinasan-card{min-height:unset;padding:17px!important}body.kedinasan-layout .motto{font-size:14px}body.kedinasan-layout .kedinasan-header{margin-bottom:18px!important}}
+        @media(prefers-reduced-motion:reduce){.kd-track,.kd-ticker:before,.kd-ticker:after{animation:none!important}}
+    </style>
 </head>
+<body class="kedinasan-layout">
+    <button class="kd-side-toggle" type="button" aria-controls="kedinasanSidebar" aria-expanded="false">☰ Menu</button>
+    <aside class="kd-sidebar" id="kedinasanSidebar" aria-label="Navigasi Kedinasan">
+        <a class="kd-brand" href="../dashboard.html"><span class="kd-brand-icon" aria-hidden="true">FJ</span><span>FJIS Academy</span></a>
+        <div class="kd-clock"><b data-kd-time>--:--:--</b><span data-kd-date>Memuat tanggal…</span></div>
+        <div class="kd-nav-label">Menu utama</div>
+        <nav class="kd-nav">
+            <a href="../dashboard.html"><span class="kd-nav-icon" aria-hidden="true">⌂</span><span>Dashboard</span></a>
+            <a href="#kedinasan" aria-current="page"><span class="kd-nav-icon" aria-hidden="true">▦</span><span>Kedinasan</span></a>
+            <a href="./informasi/kedinasan-detail.html"><span class="kd-nav-icon" aria-hidden="true">ℹ</span><span>Informasi</span></a>
+            <a href="./tryout/tryout.html"><span class="kd-nav-icon" aria-hidden="true">✎</span><span>Tryout</span></a>
+        </nav>
+    </aside>
+    <div class="kd-backdrop" data-kd-backdrop></div>
 
-<body>
-
-    <main class="kedinasan-page">
-
+    <main class="kedinasan-page" id="kedinasan">
         <header class="kedinasan-header">
-            <a href="../dashboard.html" class="back-button">
-                ← Kembali
-            </a>
-
+            <a href="../dashboard.html" class="back-button">← Kembali</a>
+            <div class="kd-ticker" aria-label="Informasi Kedinasan FJIS Academy">
+                <div class="kd-track" data-kd-track></div>
+            </div>
             <div class="header-content">
                 <p class="academy-label">FJIS ACADEMY</p>
-
                 <h1>Kedinasan</h1>
-
-                <p class="motto">
-                    Persiapkan langkahmu, pahami prosesnya, dan belajar dengan terarah.
-                </p>
+                <p class="motto">Persiapkan langkahmu, pahami prosesnya, dan belajar dengan terarah.</p>
             </div>
         </header>
 
-        <section class="kedinasan-menu">
-
-            <a href="./informasi/kedinasan-detail.html"
-               class="kedinasan-card">
-
-                <div class="card-icon">
-                    ℹ️
-                </div>
-
+        <section class="kedinasan-menu" aria-label="Fitur Kedinasan">
+            <a href="./informasi/kedinasan-detail.html" class="kedinasan-card">
+                <div class="card-icon" aria-hidden="true">ℹ️</div>
                 <div class="card-content">
                     <h2>Informasi</h2>
-
-                    <p>
-                        Cari informasi sekolah kedinasan, persyaratan,
-                        tahapan seleksi, pendaftaran, dan informasi penting lainnya.
-                    </p>
+                    <p>Cari informasi sekolah kedinasan, persyaratan, tahapan seleksi, pendaftaran, dan informasi penting lainnya.</p>
                 </div>
-
-                <span class="card-arrow">→</span>
-
+                <span class="card-arrow" aria-hidden="true">→</span>
             </a>
-
-            <a href="./tryout/tryout.html"
-               class="kedinasan-card"
-               aria-label="Buka Tryout Kedinasan">
-
-                <div class="card-icon">
-                    📝
-                </div>
-
+            <a href="./tryout/tryout.html" class="kedinasan-card" aria-label="Buka Tryout Kedinasan">
+                <div class="card-icon" aria-hidden="true">📝</div>
                 <div class="card-content">
                     <h2>Tryout</h2>
-
-                    <p>
-                        Latihan TWK, TIU, dan TKP melalui paket tryout
-                        yang disediakan FJIS Academy.
-                    </p>
+                    <p>Latihan TWK, TIU, dan TKP melalui paket tryout yang disediakan FJIS Academy.</p>
                 </div>
-
-                <span class="card-arrow">→</span>
-
+                <span class="card-arrow" aria-hidden="true">→</span>
             </a>
-
         </section>
 
-        <footer class="kedinasan-footer">
-            <p>
-                FJIS Academy · Student Learner
-            </p>
-        </footer>
-
+        <footer class="kedinasan-footer"><p>FJIS Academy · Student Learner</p></footer>
     </main>
 
     <script src="./kedinasan.js"></script>
-
+    <script id="kedinasan-sidebar-ticker-script">
+        (()=>{
+            const sidebar=document.getElementById('kedinasanSidebar');
+            const toggle=document.querySelector('.kd-side-toggle');
+            const backdrop=document.querySelector('[data-kd-backdrop]');
+            const time=document.querySelector('[data-kd-time]');
+            const date=document.querySelector('[data-kd-date]');
+            const track=document.querySelector('[data-kd-track]');
+            const updateClock=()=>{const now=new Date();time.textContent=new Intl.DateTimeFormat('id-ID',{timeZone:'Asia/Jakarta',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}).format(now);date.textContent=new Intl.DateTimeFormat('id-ID',{timeZone:'Asia/Jakarta',weekday:'long',day:'2-digit',month:'long',year:'numeric'}).format(now)};
+            const closeMenu=()=>{sidebar.classList.remove('open');backdrop.classList.remove('open');toggle.setAttribute('aria-expanded','false')};
+            updateClock();setInterval(updateClock,1000);
+            toggle.addEventListener('click',()=>{const open=!sidebar.classList.contains('open');sidebar.classList.toggle('open',open);backdrop.classList.toggle('open',open);toggle.setAttribute('aria-expanded',String(open))});
+            backdrop.addEventListener('click',closeMenu);
+            const messages=[['FJIS Academy','✦'],['Informasi Sekolah Kedinasan','ℹ'],['Persyaratan dan Tahapan Seleksi','✓'],['Tryout TWK · TIU · TKP','✎'],['Belajar Terarah, Selangkah demi Selangkah','→']];
+            const escape=value=>String(value).replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+            const content=messages.map(([label,icon])=>`<span class="kd-ticker-item"><span class="kd-ticker-icon" aria-hidden="true">${escape(icon)}</span>${escape(label)}<span class="kd-ticker-separator" aria-hidden="true">•</span></span>`).join('');
+            track.innerHTML=`<div class="kd-ticker-group">${content}</div><div class="kd-ticker-group" aria-hidden="true">${content}</div>`;
+        })();
+    </script>
 </body>
 </html>
