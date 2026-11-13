@@ -1,6 +1,9 @@
 import {SNBT_TRYOUT_DATA} from "./snbt-tryout-data.js";
 const ORDER = Object.entries(SNBT_TRYOUT_DATA).map(([key,section])=>({key,...section}));
 const SESSION_KEY = 'fjs-snbt-tryout-v1';
+const HISTORY_KEY = 'fjs-snbt-tryout-history-v1';
+const loadHistory=()=>{try{return JSON.parse(localStorage.getItem(HISTORY_KEY)||'[]')}catch{return []}};
+const saveHistory=rows=>{try{localStorage.setItem(HISTORY_KEY,JSON.stringify(rows))}catch{}};
 const STORAGE_LABEL = 'Tryout Simulasi FJIS';
 let timerId = null;
 const esc = value => String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
@@ -60,13 +63,20 @@ export function mountSnbtTryout(deps) {
     stopTimer(); switchToTryout();
     const session = getSession();
     if (session?.status === 'running') return renderSection();
-    if (session?.status === 'completed') return renderResults();
+    if (session?.status === 'completed') return renderHistory();
     view.innerHTML = `
       <header class="snbt-learning-head snbt-tryout-heading"><span class="eyebrow">SIMULASI UTBK-SNBT</span><h1>Tryout SNBT</h1><p>Simulasi berlangsung berurutan tanpa jeda. Saat waktu subtes habis, jawaban disimpan dan sesi otomatis berpindah ke subtes berikutnya.</p></header>
       <section class="snbt-topic-card snbt-tryout-intro"><div><h2>Siapkan sesi ${totalMinutes} menit</h2><p>Paket Tryout 1 berisi soal baru yang dibuat khusus untuk tryout. Waktu tiap bagian disesuaikan secara proporsional dengan alokasi resmi UTBK-SNBT 2026.</p><p class="snbt-tryout-note"><b>Catatan nilai:</b> hasil 0–1000 adalah skor simulasi FJIS dari proporsi jawaban benar per subtes. Setiap soal berbobot sama; soal pilih-jamak mendapat nilai jika semua kunci dipilih dan tidak ada opsi tambahan. SNPMB tidak memublikasikan rumus konversi skor resmi, jadi angka ini bukan prediksi atau skor resmi UTBK.</p><button class="btn primary" type="button" data-tryout-start>Mulai tryout</button></div></section>
-      <section class="snbt-topic-card"><h2>Urutan dan waktu pengerjaan</h2><div class="snbt-tryout-table-wrap"><table class="snbt-tryout-table"><thead><tr><th>Subtes</th><th>Soal</th><th>Waktu</th><th>Komponen</th></tr></thead><tbody>${summaryRows()}</tbody><tfoot><tr><th>Total</th><th>${totalQuestionCount}</th><th>${totalMinutes} menit</th><th>Paket berdurasi proporsional</th></tr></tfoot></table></div><p class="snbt-source">Acuan format dan durasi: <a href="https://snpmb.id/fr/" target="_blank" rel="noopener noreferrer">Framework UTBK-SNBT 2026 · SNPMB</a>. Soal tryout adalah latihan orisinal FJIS dari bank soal lokal, bukan soal resmi atau bocoran.</p></section>`;
+      <section class="snbt-topic-card"><h2>Riwayat nilai tryout</h2><div data-tryout-history></div></section><section class="snbt-topic-card"><h2>Urutan dan waktu pengerjaan</h2><div class="snbt-tryout-table-wrap"><table class="snbt-tryout-table"><thead><tr><th>Subtes</th><th>Soal</th><th>Waktu</th><th>Komponen</th></tr></thead><tbody>${summaryRows()}</tbody><tfoot><tr><th>Total</th><th>${totalQuestionCount}</th><th>${totalMinutes} menit</th><th>Paket berdurasi proporsional</th></tr></tfoot></table></div><p class="snbt-source">Acuan format dan durasi: <a href="https://snpmb.id/fr/" target="_blank" rel="noopener noreferrer">Framework UTBK-SNBT 2026 · SNPMB</a>. Soal tryout adalah latihan orisinal FJIS dari bank soal lokal, bukan soal resmi atau bocoran.</p></section>`;
     markActive('tryout');
+    renderHistoryList();
   }
+
+  function renderHistoryList(){const host=view.querySelector('[data-tryout-history]');if(!host)return;const history=loadHistory().slice().reverse();host.innerHTML=history.length?'<div class="snbt-tryout-table-wrap"><table class="snbt-tryout-table"><thead><tr><th>Sesi</th><th>Tanggal</th><th>Skor rata-rata simulasi</th><th>Jumlah benar</th></tr></thead><tbody>'+history.map((row,i)=>'<tr><td>Tryout '+(history.length-i)+'</td><td>'+esc(new Date(row.completedAt).toLocaleString('id-ID'))+'</td><td>'+Number(row.meanScore).toFixed(2)+' / 1000</td><td>'+row.correct+' / '+row.total+'</td></tr>').join('')+'</tbody></table></div>':'<p>Nilai tiap sesi yang selesai akan tersimpan di perangkat ini dan tampil di sini.</p>'}
+
+  function saveCompletedHistory(session){if(session.historySaved)return;const total=sections.reduce((n,x)=>n+x.count,0),correct=sections.reduce((n,x)=>n+(session.results[x.key]?.correct||0),0),meanScore=sections.reduce((n,x)=>n+(session.results[x.key]?.scaledScore||0),0)/sections.length;const row={id:session.id,title:STORAGE_LABEL,startedAt:session.startedAt,completedAt:session.completedAt,total,correct,meanScore:Number(meanScore.toFixed(2)),results:session.results};const history=loadHistory();if(!history.some(item=>item.id===row.id))history.push(row);saveHistory(history.slice(-100));session.historySaved=true;saveSession(session)}
+
+  function renderHistory(){stopTimer();switchToTryout();const history=loadHistory().slice().reverse();const rows=history.map((row,i)=>'<tr><td>Tryout '+(history.length-i)+'</td><td>'+esc(new Date(row.completedAt).toLocaleString('id-ID'))+'</td><td>'+Number(row.meanScore).toFixed(2)+' / 1000</td><td>'+row.correct+' / '+row.total+'</td></tr>').join('');view.innerHTML='<header class="snbt-learning-head snbt-tryout-heading"><span class="eyebrow">RIWAYAT SIMULASI</span><h1>Catatan Tryout</h1><p>Setiap sesi selesai tercatat beserta skor rata-rata dan jumlah jawaban benar. Skor adalah rubrik simulasi FJIS, bukan nilai resmi UTBK.</p><button class="btn primary" data-tryout-new>Mulai tryout baru</button></header><section class="snbt-topic-card"><h2>Nilai tryout tersimpan</h2><div class="snbt-tryout-table-wrap"><table class="snbt-tryout-table"><thead><tr><th>Sesi</th><th>Tanggal</th><th>Skor rata-rata</th><th>Benar</th></tr></thead><tbody>'+(rows||'<tr><td colspan="4">Belum ada sesi tryout selesai.</td></tr>')+'</tbody></table></div></section><p class="snbt-source">Jumlah skor per subtes tetap tersimpan pada Progress SNBT.</p>';markActive('tryout')}
 
   function startNewSession() {
     stopTimer();
@@ -157,7 +167,7 @@ export function mountSnbtTryout(deps) {
     session.questionIndex = 0;
     if (session.sectionIndex >= sections.length) {
       session.status = 'completed'; session.completedAt = new Date().toISOString(); session.sectionDeadline = null;
-      saveSession(session); renderResults(); return;
+      saveCompletedHistory(session); saveSession(session); renderResults(); return;
     }
     session.sectionDeadline = Date.now() + sections[session.sectionIndex].minutes * 60000;
     saveSession(session);
@@ -192,7 +202,7 @@ export function mountSnbtTryout(deps) {
     }).join('');
     const totalCorrect = sections.reduce((sum,section)=>sum+(session.results[section.key]?.correct||0),0);
     const meanScore = sections.reduce((sum,section)=>sum+(session.results[section.key]?.scaledScore||0),0)/sections.length;
-    view.innerHTML = `<header class="snbt-learning-head snbt-tryout-heading"><span class="eyebrow">HASIL SIMULASI FJIS</span><h1>Tryout selesai</h1><p>${totalCorrect} jawaban benar dari ${totalQuestionCount} soal · rata-rata simulasi ${meanScore.toFixed(2)} / 1000. Nilai ini merupakan rubrik latihan FJIS, bukan skor resmi UTBK.</p><p>Jawaban per subtes tersimpan di Progress SNBT. Jawaban yang keliru masuk ke Evaluasiku dan dapat dihapus setelah kamu menandai materi terkait sudah dipahami.</p><button class="btn primary" type="button" data-tryout-new>Mulai tryout baru</button></header><section class="snbt-topic-card"><h2>Nilai per subtes dan pembahasan</h2><div class="snbt-tryout-results">${rows}</div></section><p class="snbt-source">Paket latihan orisinal FJIS · <a href="https://snpmb.id/fr/" target="_blank" rel="noopener noreferrer">Acuan format dan durasi SNPMB 2026</a>.</p>`;
+    view.innerHTML = `<header class="snbt-learning-head snbt-tryout-heading"><span class="eyebrow">HASIL SIMULASI FJIS</span><h1>Tryout selesai</h1><p>${totalCorrect} jawaban benar dari ${totalQuestionCount} soal · rata-rata simulasi ${meanScore.toFixed(2)} / 1000. Nilai ini merupakan rubrik latihan FJIS, bukan skor resmi UTBK.</p><p>Jawaban per subtes tersimpan di Progress SNBT. Jawaban yang keliru masuk ke Evaluasiku dan dapat dihapus setelah kamu menandai materi terkait sudah dipahami.</p><button class="btn primary" type="button" data-tryout-new>Mulai tryout baru</button></header><section class="snbt-topic-card"><h2>Nilai per subtes dan pembahasan</h2><div class="snbt-tryout-results">${rows}</div></section><p><button class="btn secondary" type="button" data-tryout-history-open>Lihat riwayat nilai tryout</button></p><p class="snbt-source">Paket latihan orisinal FJIS · <a href="https://snpmb.id/fr/" target="_blank" rel="noopener noreferrer">Acuan format dan durasi SNPMB 2026</a>.</p>`;
     markActive('tryout');
   }
 
@@ -201,6 +211,7 @@ export function mountSnbtTryout(deps) {
     view.addEventListener('click', event => {
       const start = event.target.closest('[data-tryout-start]');
       if (start) return startNewSession();
+      const historyOpen=event.target.closest('[data-tryout-history-open]');if(historyOpen)return renderHistory();
       const restart = event.target.closest('[data-tryout-new]');
       if (restart) { const session = getSession(); if (session?.status==='running' && !window.confirm('Tryout sedang berjalan. Buat sesi baru dan hapus sesi yang belum selesai?')) return; return startNewSession(); }
       const go = event.target.closest('[data-tryout-go]');
