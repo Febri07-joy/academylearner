@@ -1891,6 +1891,281 @@ html body .hero-motivation-panel h2{margin:8px 0 0!important;color:#242a26!impor
 @media(max-width:900px){html body .hero{min-height:0!important;padding:118px 20px 64px!important}html body .hero-inner{grid-template-columns:1fr!important;gap:34px!important}html body .hero-visual{justify-content:flex-start!important}html body .hero-book-motivation{width:min(100%,620px)!important}html body .hero-motivation-panel{padding:5px 0 5px 20px!important}}
 @media(max-width:600px){html body .hero{padding:105px 16px 48px!important}html body .hero h1{font-size:clamp(37px,11vw,48px)!important}html body .hero-description{font-size:14px!important}html body .hero-actions .btn{min-height:43px!important}html body .hero-motivation-panel h2{font-size:22px!important}}
 </style>
+<style>
+/* =========================================================
+   HERO POLISH — hanya merapikan ukuran/posisi visual
+   Tidak mengubah struktur atau sistem halaman.
+   ========================================================= */
+@media (min-width: 901px){
+    .hero-inner{
+        width:min(1280px, calc(100% - 40px));
+        grid-template-columns:minmax(0, 1fr) minmax(600px, 1.05fr);
+        gap:48px;
+    }
+
+    .hero-copy{
+        max-width:680px;
+    }
+
+    .hero-visual{
+        width:100%;
+        min-width:0;
+        min-height:500px;
+    }
+
+    .book-scene{
+        width:100%;
+        max-width:720px;
+        padding:42px;
+    }
+
+    .hero-book-motivation{
+        grid-template-columns:minmax(250px, .95fr) minmax(285px, 1.05fr);
+        gap:28px;
+        align-items:center;
+    }
+
+    .hero-motivation-panel{
+        min-width:0;
+        min-height:320px;
+        transform:translateY(-22px);
+    }
+}
+
+@media (min-width: 901px) and (max-width: 1250px){
+    .hero-inner{
+        width:min(1160px, calc(100% - 32px));
+        grid-template-columns:minmax(0, 1fr) minmax(540px, .95fr);
+        gap:34px;
+    }
+
+    .book-scene{
+        max-width:650px;
+        padding:34px;
+    }
+
+    .hero-book-motivation{
+        grid-template-columns:minmax(220px,.9fr) minmax(270px,1.1fr);
+        gap:20px;
+    }
+}
+
+@media (max-width: 900px){
+    .hero-visual{
+        width:100%;
+        overflow:visible;
+    }
+
+    .book-scene{
+        width:100%;
+        max-width:720px;
+        margin:0 auto;
+    }
+
+    .hero-motivation-panel{
+        transform:translateY(-8px);
+    }
+}
+</style>
+
+<style>
+/* HERO LAYOUT FIX — buku dan motivasi benar-benar sejajar horizontal.
+   Hanya mengatur layout visual hero; sistem lain tidak disentuh. */
+@media (min-width:901px){
+    .hero-inner{
+        width:min(1280px, calc(100% - 48px));
+        grid-template-columns:minmax(0, 1fr) minmax(620px, 1.08fr);
+        gap:42px;
+        align-items:center;
+    }
+
+    .hero-visual{
+        width:100%;
+        min-width:0;
+        min-height:0;
+        overflow:visible;
+    }
+
+    .hero-book-motivation{
+        width:100%;
+        display:grid;
+        grid-template-columns:minmax(0, 1.08fr) minmax(280px, .92fr);
+        gap:22px;
+        align-items:center;
+    }
+
+    .hero-book-motivation .book-scene{
+        width:100%;
+        max-width:none;
+        min-width:0;
+        padding:40px 30px;
+        box-sizing:border-box;
+    }
+
+    .hero-motivation-panel{
+        width:100%;
+        min-width:0;
+        min-height:330px;
+        box-sizing:border-box;
+        padding:30px 26px;
+        transform:translateY(-18px);
+        overflow:hidden;
+    }
+
+    .hero-motivation-panel h2{
+        max-width:100%;
+        overflow-wrap:anywhere;
+    }
+}
+
+@media (min-width:901px) and (max-width:1250px){
+    .hero-inner{
+        width:min(1160px, calc(100% - 32px));
+        grid-template-columns:minmax(0, 1fr) minmax(560px, 1fr);
+        gap:28px;
+    }
+
+    .hero-book-motivation{
+        grid-template-columns:minmax(0, 1fr) minmax(250px, .9fr);
+        gap:16px;
+    }
+
+    .hero-book-motivation .book-scene{
+        padding:32px 24px;
+    }
+
+    .hero-motivation-panel{
+        min-height:310px;
+        padding:26px 21px;
+    }
+}
+
+@media (max-width:900px){
+    .hero-book-motivation{
+        grid-template-columns:1fr;
+        gap:18px;
+    }
+
+    .hero-book-motivation .book-scene{
+        width:100%;
+        max-width:720px;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        
+        margin:0 auto;
+    }
+
+    .hero-motivation-panel{
+        width:100%;
+        min-height:280px;
+        transform:none;
+        box-sizing:border-box;
+    }
+}
+
+/* Slideshow latar hero: foto memenuhi seluruh bidang tanpa sudut membulat */
+.hero {
+    position: relative;
+    isolation: isolate;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    border-radius: 0 !important;
+    overflow: hidden;
+    background: #f6f4ee !important;
+}
+
+.hero::before,
+.hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    width: auto;
+    height: auto;
+    border-radius: 0 !important;
+    pointer-events: none;
+    background-size: cover;
+    background-repeat: no-repeat;
+    transition: opacity 1.4s ease-in-out;
+}
+
+.hero::before {
+    opacity: 1;
+    background-image:
+        linear-gradient(90deg, rgba(249,248,244,.72) 0%, rgba(249,248,244,.56) 48%, rgba(249,248,244,.43) 100%),
+        var(--fjis-hero-image-a);
+    background-position: var(--fjis-hero-position-a, center 48%);
+}
+
+.hero::after {
+    opacity: 0;
+    background-image:
+        linear-gradient(90deg, rgba(249,248,244,.72) 0%, rgba(249,248,244,.56) 48%, rgba(249,248,244,.43) 100%),
+        var(--fjis-hero-image-b);
+    background-position: var(--fjis-hero-position-b, center 48%);
+}
+
+.hero.hero-show-b::before { opacity: 0; }
+.hero.hero-show-b::after { opacity: 1; }
+.hero-inner { position: relative; z-index: 1; }
+.hero-book-motivation { grid-template-columns: minmax(0, 1fr) !important; gap: 0; }
+.hero-book-motivation .book-scene { display: none !important; }
+.hero-motivation-panel {
+    background: rgba(255,255,255,.88);
+    border-color: rgba(255,255,255,.82);
+    box-shadow: 0 20px 54px rgba(45,55,49,.13);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+@media (prefers-reduced-motion: reduce) {
+    .hero::before, .hero::after { transition: none; }
+}
+</style>
+<style id="fjis-homepage-professional-layout">
+/* Page shell and navigation rhythm */
+html{scroll-behavior:smooth;scroll-padding-top:108px}body{background:#fff!important;color:#252b27}.site-header{z-index:1000!important;background:rgba(255,255,255,.97)!important;border-bottom:1px solid #e9ece9!important;box-shadow:0 4px 18px rgba(28,39,31,.035)!important}.header-inner{width:min(1180px,calc(100% - 40px))!important;min-height:72px!important;gap:22px!important}.main-nav{display:flex;align-items:center;justify-content:center;gap:clamp(12px,2vw,27px)!important}.main-nav a{font-size:12px!important;font-weight:650!important;color:#59645d!important;transition:color .18s ease}.main-nav a:hover{color:#263a2d!important}.header-actions{display:flex;align-items:center;gap:8px!important}.header-actions .btn{min-height:39px!important;padding:0 13px!important;font-size:11px!important}.fjis-index-marquee{margin-bottom:0!important}
+/* Consistent page sections */
+html body main .section{padding:76px 24px!important;background:#fff!important}html body main .section:nth-of-type(even){background:#f8faf8!important}.section-inner{width:min(1120px,100%)!important}.section-heading{max-width:700px!important;margin:0 0 27px!important}.section-kicker{margin:0 0 9px!important;color:#617467!important;font-size:10px!important;font-weight:800!important;letter-spacing:.12em!important;text-transform:uppercase}.section-heading h2{max-width:680px!important;margin:0!important;color:#242b26!important;font-size:clamp(27px,3.4vw,38px)!important;line-height:1.2!important;letter-spacing:-.035em!important}.section-heading p{max-width:640px!important;margin:11px 0 0!important;color:#6e7971!important;font-size:14px!important;line-height:1.7!important}
+/* About and principles */
+.intro-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;align-items:stretch!important;gap:16px!important}.intro-card{min-height:0!important;padding:23px!important;border:1px solid #e5eae5!important;border-radius:17px!important;background:#fff!important;box-shadow:0 5px 20px rgba(35,48,39,.035)!important}.intro-card h3{margin:0 0 11px!important;color:#2c3730!important;font-size:16px!important;line-height:1.4!important}.intro-card p{margin:0!important;color:#6b766e!important;font-size:13px!important;line-height:1.75!important}.intro-card p+p{margin-top:11px!important}.principles{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:14px!important}.principle{padding:21px!important;border:1px solid #e5eae5!important;border-radius:16px!important;background:#fff!important;box-shadow:none!important}.principle-number{color:#718477!important;font-size:10px!important;font-weight:800!important}.principle h3{margin:10px 0 0!important;font-size:16px!important}.principle p{margin:7px 0 0!important;color:#6b766e!important;font-size:13px!important;line-height:1.65!important}
+/* Program cards */
+.programs{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:16px!important;align-items:stretch!important}.program{min-height:315px!important;padding:23px!important;border:1px solid #e4e9e4!important;border-radius:18px!important;background:#fff!important;box-shadow:0 6px 22px rgba(35,48,39,.04)!important;transition:transform .2s ease,box-shadow .2s ease!important}.program:hover{transform:translateY(-3px)!important;box-shadow:0 14px 32px rgba(35,48,39,.08)!important}.program::after{width:130px!important;height:130px!important;background:#f5f7f5!important}.program-icon{width:46px!important;height:46px!important;border-radius:13px!important;background:#f1f5f1!important;color:#415d49!important;font-size:21px!important}.program h3{margin:18px 0 7px!important;color:#28332c!important;font-size:20px!important}.program p{max-width:none!important;margin:0!important;color:#6b766e!important;font-size:13px!important;line-height:1.65!important}.program-list{display:grid!important;gap:7px!important;margin:14px 0 0!important;padding-left:18px!important;color:#59675e!important}.program-list li{font-size:12px!important;line-height:1.45!important}.program-link{margin-top:auto!important;padding-top:17px!important;color:#405b48!important;font-size:12px!important;font-weight:750!important}
+/* Feature and activity grids */
+.feature-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:14px!important}.feature{min-height:170px!important;padding:20px!important;border:1px solid #e5eae5!important;border-radius:16px!important;background:#fff!important;box-shadow:0 5px 20px rgba(35,48,39,.035)!important}.feature-icon{display:grid!important;place-items:center;width:40px;height:40px;border-radius:12px;background:#f1f5f1!important;color:#405b48!important;font-size:18px!important}.feature h3{margin:13px 0 0!important;color:#2a352e!important;font-size:15px!important;line-height:1.4!important}.feature p{margin:7px 0 0!important;color:#6b766e!important;font-size:12px!important;line-height:1.6!important}.stats{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:14px!important}.stat{padding:22px!important;border:1px solid #e5eae5!important;border-radius:16px!important;background:#fff!important;box-shadow:0 5px 20px rgba(35,48,39,.035)!important}.stat-value{color:#2d3a31!important;font-size:30px!important;font-weight:750!important}.stat-label{margin-top:5px!important;color:#6e7971!important;font-size:12px!important}
+/* Call to action, contacts, footer */
+.cta{padding:56px 24px!important;background:#fff!important}.cta-box{width:min(920px,100%)!important;padding:36px 28px!important;border:1px solid #e4e9e4!important;border-radius:19px!important;background:#f8faf8!important;box-shadow:none!important}.cta-box h2{font-size:clamp(25px,3vw,34px)!important;line-height:1.25!important;color:#252d27!important}.cta-box p{font-size:14px!important;line-height:1.7!important}.cta-actions{margin-top:19px!important}.contact-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important;max-width:900px!important}.contact-card{min-height:78px!important;grid-template-columns:42px minmax(0,1fr) 20px!important;gap:12px!important;padding:14px 16px!important;border:1px solid #e5eae5!important;border-radius:14px!important;background:#fff!important;box-shadow:0 4px 16px rgba(35,48,39,.03)!important}.contact-card:hover{background:#f8faf8!important;box-shadow:0 9px 23px rgba(35,48,39,.07)!important}.contact-icon{width:40px!important;height:40px!important;border-radius:12px!important;background:#f1f5f1!important;font-size:18px!important}.contact-card strong{font-size:13px!important;color:#303a33!important}.contact-card small{font-size:11px!important;color:#707b73!important}.site-footer{padding:37px 24px 22px!important;background:#fff!important;color:#2b352e!important;border-top:1px solid #e7ebe7!important}.footer-inner{width:min(1120px,100%)!important;grid-template-columns:1.4fr repeat(3,minmax(0,1fr))!important;gap:26px!important}.footer-column h4{margin-bottom:10px!important;color:#303a33!important;font-size:12px!important}.footer-column a,.footer-brand p{color:#6e7971!important;font-size:11px!important;line-height:1.7!important}.footer-bottom{width:min(1120px,100%)!important;margin-top:26px!important;padding-top:14px!important;color:#828b84!important;border-color:#e7ebe7!important}
+@media(max-width:980px){.header-inner{gap:12px!important}.main-nav{gap:12px!important}.main-nav a{font-size:11px!important}.intro-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}.feature-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}.program{min-height:300px!important}}
+@media(max-width:700px){html body main .section{padding:54px 17px!important}.header-inner{width:calc(100% - 28px)!important;min-height:64px!important}.main-nav{gap:10px!important}.intro-grid,.principles,.programs,.feature-grid,.stats,.contact-grid{grid-template-columns:1fr!important}.intro-card{padding:19px!important}.program{min-height:0!important;padding:20px!important}.feature{min-height:0!important}.contact-card{min-height:72px!important}.section-heading{margin-bottom:21px!important}.section-heading h2{font-size:28px!important}.section-heading p{font-size:13px!important}.cta{padding:42px 17px!important}.cta-box{padding:27px 18px!important}.site-footer{padding:32px 18px 18px!important}.footer-inner{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:21px!important}.footer-brand{grid-column:1/-1}}
+@media(max-width:420px){.header-actions .btn-outline{display:none!important}.header-actions .btn{min-height:36px!important;padding:0 10px!important}.brand-copy strong{font-size:13px}.brand-copy span{font-size:10px}.footer-inner{grid-template-columns:1fr!important}.footer-brand{grid-column:auto}}
+</style>
 </head>
 
 <body>
@@ -3477,261 +3752,4 @@ html body .hero-motivation-panel h2{margin:8px 0 0!important;color:#242a26!impor
 </style>
 </body>
 </html>
-<style>
-/* =========================================================
-   HERO POLISH — hanya merapikan ukuran/posisi visual
-   Tidak mengubah struktur atau sistem halaman.
-   ========================================================= */
-@media (min-width: 901px){
-    .hero-inner{
-        width:min(1280px, calc(100% - 40px));
-        grid-template-columns:minmax(0, 1fr) minmax(600px, 1.05fr);
-        gap:48px;
-    }
 
-    .hero-copy{
-        max-width:680px;
-    }
-
-    .hero-visual{
-        width:100%;
-        min-width:0;
-        min-height:500px;
-    }
-
-    .book-scene{
-        width:100%;
-        max-width:720px;
-        padding:42px;
-    }
-
-    .hero-book-motivation{
-        grid-template-columns:minmax(250px, .95fr) minmax(285px, 1.05fr);
-        gap:28px;
-        align-items:center;
-    }
-
-    .hero-motivation-panel{
-        min-width:0;
-        min-height:320px;
-        transform:translateY(-22px);
-    }
-}
-
-@media (min-width: 901px) and (max-width: 1250px){
-    .hero-inner{
-        width:min(1160px, calc(100% - 32px));
-        grid-template-columns:minmax(0, 1fr) minmax(540px, .95fr);
-        gap:34px;
-    }
-
-    .book-scene{
-        max-width:650px;
-        padding:34px;
-    }
-
-    .hero-book-motivation{
-        grid-template-columns:minmax(220px,.9fr) minmax(270px,1.1fr);
-        gap:20px;
-    }
-}
-
-@media (max-width: 900px){
-    .hero-visual{
-        width:100%;
-        overflow:visible;
-    }
-
-    .book-scene{
-        width:100%;
-        max-width:720px;
-        margin:0 auto;
-    }
-
-    .hero-motivation-panel{
-        transform:translateY(-8px);
-    }
-}
-</style>
-
-<style>
-/* HERO LAYOUT FIX — buku dan motivasi benar-benar sejajar horizontal.
-   Hanya mengatur layout visual hero; sistem lain tidak disentuh. */
-@media (min-width:901px){
-    .hero-inner{
-        width:min(1280px, calc(100% - 48px));
-        grid-template-columns:minmax(0, 1fr) minmax(620px, 1.08fr);
-        gap:42px;
-        align-items:center;
-    }
-
-    .hero-visual{
-        width:100%;
-        min-width:0;
-        min-height:0;
-        overflow:visible;
-    }
-
-    .hero-book-motivation{
-        width:100%;
-        display:grid;
-        grid-template-columns:minmax(0, 1.08fr) minmax(280px, .92fr);
-        gap:22px;
-        align-items:center;
-    }
-
-    .hero-book-motivation .book-scene{
-        width:100%;
-        max-width:none;
-        min-width:0;
-        padding:40px 30px;
-        box-sizing:border-box;
-    }
-
-    .hero-motivation-panel{
-        width:100%;
-        min-width:0;
-        min-height:330px;
-        box-sizing:border-box;
-        padding:30px 26px;
-        transform:translateY(-18px);
-        overflow:hidden;
-    }
-
-    .hero-motivation-panel h2{
-        max-width:100%;
-        overflow-wrap:anywhere;
-    }
-}
-
-@media (min-width:901px) and (max-width:1250px){
-    .hero-inner{
-        width:min(1160px, calc(100% - 32px));
-        grid-template-columns:minmax(0, 1fr) minmax(560px, 1fr);
-        gap:28px;
-    }
-
-    .hero-book-motivation{
-        grid-template-columns:minmax(0, 1fr) minmax(250px, .9fr);
-        gap:16px;
-    }
-
-    .hero-book-motivation .book-scene{
-        padding:32px 24px;
-    }
-
-    .hero-motivation-panel{
-        min-height:310px;
-        padding:26px 21px;
-    }
-}
-
-@media (max-width:900px){
-    .hero-book-motivation{
-        grid-template-columns:1fr;
-        gap:18px;
-    }
-
-    .hero-book-motivation .book-scene{
-        width:100%;
-        max-width:720px;
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-        
-        margin:0 auto;
-    }
-
-    .hero-motivation-panel{
-        width:100%;
-        min-height:280px;
-        transform:none;
-        box-sizing:border-box;
-    }
-}
-
-/* Slideshow latar hero: foto memenuhi seluruh bidang tanpa sudut membulat */
-.hero {
-    position: relative;
-    isolation: isolate;
-    width: 100%;
-    max-width: none;
-    margin: 0;
-    border-radius: 0 !important;
-    overflow: hidden;
-    background: #f6f4ee !important;
-}
-
-.hero::before,
-.hero::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: 0;
-    width: auto;
-    height: auto;
-    border-radius: 0 !important;
-    pointer-events: none;
-    background-size: cover;
-    background-repeat: no-repeat;
-    transition: opacity 1.4s ease-in-out;
-}
-
-.hero::before {
-    opacity: 1;
-    background-image:
-        linear-gradient(90deg, rgba(249,248,244,.72) 0%, rgba(249,248,244,.56) 48%, rgba(249,248,244,.43) 100%),
-        var(--fjis-hero-image-a);
-    background-position: var(--fjis-hero-position-a, center 48%);
-}
-
-.hero::after {
-    opacity: 0;
-    background-image:
-        linear-gradient(90deg, rgba(249,248,244,.72) 0%, rgba(249,248,244,.56) 48%, rgba(249,248,244,.43) 100%),
-        var(--fjis-hero-image-b);
-    background-position: var(--fjis-hero-position-b, center 48%);
-}
-
-.hero.hero-show-b::before { opacity: 0; }
-.hero.hero-show-b::after { opacity: 1; }
-.hero-inner { position: relative; z-index: 1; }
-.hero-book-motivation { grid-template-columns: minmax(0, 1fr) !important; gap: 0; }
-.hero-book-motivation .book-scene { display: none !important; }
-.hero-motivation-panel {
-    background: rgba(255,255,255,.88);
-    border-color: rgba(255,255,255,.82);
-    box-shadow: 0 20px 54px rgba(45,55,49,.13);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-}
-@media (prefers-reduced-motion: reduce) {
-    .hero::before, .hero::after { transition: none; }
-}
-</style>
