@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="112" fill="#ffffff"/>
+  <rect x="26" y="26" width="460" height="460" rx="96" fill="#f5f7f4" stroke="#dfe7df" stroke-width="8"/>
+  <circle cx="256" cy="220" r="124" fill="#486653"/>
+  <text x="256" y="255" text-anchor="middle" font-family="Georgia, serif" font-size="96" font-weight="700" fill="#ffffff">FJ</text>
+  <text x="256" y="405" text-anchor="middle" font-family="Arial, sans-serif" font-size="42" font-weight="700" letter-spacing="5" fill="#304638">ACADEMY</text>
+</svg>
