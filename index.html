@@ -2174,6 +2174,8 @@ html body main .section{padding:76px 24px!important;background:#fff!important}ht
 html body .home-intro-video-player[hidden],html body .home-intro-video-empty[hidden],html body .home-intro-video-meta[hidden]{display:none!important}
 </style>
 <style id="fjis-home-intro-video-access-style">.home-intro-access{display:none;margin:14px 0 0;padding:16px;border:1px solid #e4e9e4;border-radius:14px;background:#f8faf8}.home-intro-access.is-visible{display:grid;gap:10px}.home-intro-access label{display:grid;gap:6px;color:#46564c;font-size:12px;font-weight:700}.home-intro-access input{width:100%;padding:10px 11px;border:1px solid #dce3dc;border-radius:9px;background:#fff;color:#26372e;font:inherit;font-size:13px}.home-intro-access button{justify-self:start;border:0;border-radius:9px;padding:11px 15px;background:#4f6658;color:#fff;font:inherit;font-size:12px;font-weight:750;cursor:pointer}.home-intro-access button:disabled{opacity:.55;cursor:wait}</style>
+    <link rel="manifest" href="/manifest.webmanifest">
+<style id="fjis-push-optin-style">.fjis-push-optin{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin:0 0 16px}.fjis-push-optin button{border:1px solid #dce4dd;border-radius:10px;padding:10px 14px;background:#f5f8f5;color:#304638;font:inherit;font-size:12px;font-weight:750;cursor:pointer}.fjis-push-optin button:disabled{opacity:.55;cursor:not-allowed}.fjis-push-optin p{margin:0;color:#68766d;font-size:12px;line-height:1.5}</style>
 </head>
 
 <body>
@@ -2462,6 +2464,10 @@ html body .home-intro-video-player[hidden],html body .home-intro-video-empty[hid
                     <p class="home-intro-video-kicker">Video pengenalan</p>
                     <h2>Kenali fitur FJIS Academy</h2>
                     <p>Video singkat untuk membantu pengguna mengenal ruang belajar dan fitur yang tersedia.</p>
+                </div>
+                <div class="fjis-push-optin">
+                    <button type="button" id="fjisEnablePush">Aktifkan notifikasi update</button>
+                    <p id="fjisPushStatus" role="status">Aktifkan agar tahu saat ada video atau pembaruan baru.</p>
                 </div>
                 <div class="home-intro-video-card">
                     <div class="home-intro-video-empty" id="homeIntroVideoEmpty">Video pengenalan akan tampil di sini.</div>
@@ -3800,8 +3806,10 @@ verifyButton.addEventListener('click',async()=>{if(videoAlreadyPublished&&!manag
 form.addEventListener('submit',async event=>{event.preventDefault();if(!uploadVerified||!uploadGrantId){status.textContent='Masukkan kode upload terlebih dahulu.';return}const videoTitle=titleInput.value.trim(),videoDescription=descriptionInput.value.trim(),file=fileInput.files?.[0];if(!videoTitle||!videoDescription||!file){status.textContent='Isi judul, deskripsi, dan pilih video.';return}if(!file.type.startsWith('video/')){status.textContent='Pilih file video.';return}if(file.size>MAX_SIZE){status.textContent='Ukuran video maksimal 50 MB.';return}uploadButton.disabled=true;status.textContent='Mengunggah video…';try{const payload=new FormData();payload.append('file',file);payload.append('upload_preset',UPLOAD_PRESET);const response=await fetch(`https://api.cloudinary.com/v1_1/${CLOUD_NAME}/video/upload`,{method:'POST',body:payload}),uploaded=await response.json();if(!response.ok)throw new Error(uploaded?.error?.message||'Cloudinary menolak upload');if(!uploaded.secure_url)throw new Error('Cloudinary tidak mengembalikan URL video');const batch=writeBatch(db),grantRef=doc(db,'homepageIntroUploadGrants',uploadGrantId);batch.set(videoRef,{title:videoTitle,description:videoDescription,mediaUrl:uploaded.secure_url,uploadGrantId,createdAt:serverTimestamp()});batch.update(grantRef,{used:true});await batch.commit();uploadVerified=false;managementMode=false;uploadGrantId=null;verifiedCode="";form.reset();refreshUploadUi();status.textContent='Video berhasil diterbitkan. Kode dan kontrol upload disembunyikan.'}catch(error){console.error('Homepage intro video upload',error);status.textContent='Upload gagal: '+(error?.message||'periksa preset Cloudinary, kuota, dan Firestore Rules.')}finally{uploadButton.disabled=false}});
 deleteButton.addEventListener('click',async()=>{if(!uploadVerified||!uploadGrantId||!videoAlreadyPublished){status.textContent='Verifikasi kode terlebih dahulu.';return}if(!window.confirm('Hapus video pengenalan? Setelah terhapus, formulir upload akan terbuka kembali.'))return;deleteButton.disabled=true;status.textContent='Menghapus video…';try{const batch=writeBatch(db),grantRef=doc(db,'homepageIntroUploadGrants',uploadGrantId),commandRef=doc(db,'homepageIntroUploadCommands','deleteCurrent');batch.update(grantRef,{used:true});batch.set(commandRef,{code:verifiedCode,action:'delete',createdAt:serverTimestamp()});batch.delete(videoRef);await batch.commit();uploadVerified=false;managementMode=false;uploadGrantId=null;verifiedCode="";refreshUploadUi();status.textContent='Video dihapus. Masukkan kode lagi untuk mengunggah video baru.'}catch(error){console.error('Homepage intro video delete',error);status.textContent='Gagal menghapus video: '+(error?.message||'periksa Firestore Rules. Verifikasi ulang kode bila perlu.')}finally{deleteButton.disabled=false}});
 </script>
+    <script type="module" src="/pwa-notifications.js"></script>
 </body>
 </html>
+
 
 
 
