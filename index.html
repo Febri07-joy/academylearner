@@ -2166,6 +2166,13 @@ html body main .section{padding:76px 24px!important;background:#fff!important}ht
 @media(max-width:700px){html body main .section{padding:54px 17px!important}.header-inner{width:calc(100% - 28px)!important;min-height:64px!important}.main-nav{gap:10px!important}.intro-grid,.principles,.programs,.feature-grid,.stats,.contact-grid{grid-template-columns:1fr!important}.intro-card{padding:19px!important}.program{min-height:0!important;padding:20px!important}.feature{min-height:0!important}.contact-card{min-height:72px!important}.section-heading{margin-bottom:21px!important}.section-heading h2{font-size:28px!important}.section-heading p{font-size:13px!important}.cta{padding:42px 17px!important}.cta-box{padding:27px 18px!important}.site-footer{padding:32px 18px 18px!important}.footer-inner{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:21px!important}.footer-brand{grid-column:1/-1}}
 @media(max-width:420px){.header-actions .btn-outline{display:none!important}.header-actions .btn{min-height:36px!important;padding:0 10px!important}.brand-copy strong{font-size:13px}.brand-copy span{font-size:10px}.footer-inner{grid-template-columns:1fr!important}.footer-brand{grid-column:auto}}
 </style>
+<style id="fjis-home-intro-video-style">
+.home-intro-video-section{padding:50px 24px!important;background:#fff!important}.home-intro-video-inner{width:min(1120px,100%);margin:0 auto}.home-intro-video-heading{max-width:720px;margin:0 0 20px}.home-intro-video-kicker{margin:0 0 7px;color:#617467;font-size:10px;font-weight:850;letter-spacing:.12em;text-transform:uppercase}.home-intro-video-heading h2{margin:0;color:#252d27;font-size:clamp(23px,3vw,31px);line-height:1.25;letter-spacing:-.025em}.home-intro-video-heading p{margin:8px 0 0;color:#6e7971;font-size:14px;line-height:1.65}.home-intro-video-card{overflow:hidden;border:1px solid #e4e9e4;border-radius:18px;background:#fff;box-shadow:0 8px 25px rgba(35,48,39,.045)}.home-intro-video-player{display:block;width:100%;max-height:560px;aspect-ratio:16/9;background:#f2f4f2;object-fit:contain}.home-intro-video-empty{display:grid;place-items:center;min-height:230px;padding:28px;background:#f8faf8;color:#748078;text-align:center;font-size:13px;line-height:1.6}.home-intro-video-meta{padding:17px 19px}.home-intro-video-meta h3{margin:0 0 6px;color:#2b352e;font-size:16px;line-height:1.4}.home-intro-video-meta p{margin:0;color:#6e7971;font-size:13px;line-height:1.65;white-space:pre-wrap}.home-intro-admin{display:none;margin:14px 0 0;padding:16px;border:1px solid #e4e9e4;border-radius:14px;background:#f8faf8}.home-intro-admin.is-visible{display:grid;gap:10px}.home-intro-admin label{display:grid;gap:6px;color:#46564c;font-size:12px;font-weight:700}.home-intro-admin input{width:100%;padding:10px 11px;border:1px solid #dce3dc;border-radius:9px;background:#fff;color:#26372e;font:inherit;font-size:13px}.home-intro-admin button{justify-self:start;border:0;border-radius:9px;padding:11px 15px;background:#4f6658;color:#fff;font:inherit;font-size:12px;font-weight:750;cursor:pointer}.home-intro-admin button:disabled{opacity:.55;cursor:wait}.home-intro-video-status{min-height:18px;margin:0;color:#68766d;font-size:12px;line-height:1.5}
+@media(max-width:700px){.home-intro-video-section{padding:38px 17px!important}.home-intro-video-empty{min-height:180px}.home-intro-video-meta{padding:14px}.home-intro-admin{padding:13px}}
+</style>
+<style id="fjis-home-intro-video-hidden-fix">
+html body .home-intro-video-player[hidden],html body .home-intro-video-empty[hidden],html body .home-intro-video-meta[hidden]{display:none!important}
+</style>
 </head>
 
 <body>
@@ -2448,6 +2455,30 @@ html body main .section{padding:76px 24px!important;background:#fff!important}ht
         </section>
 
 
+        <section class="home-intro-video-section" id="website-intro-video" aria-label="Video pengenalan FJIS Academy">
+            <div class="home-intro-video-inner">
+                <div class="home-intro-video-heading">
+                    <p class="home-intro-video-kicker">Video pengenalan</p>
+                    <h2>Kenali fitur FJIS Academy</h2>
+                    <p>Video singkat untuk membantu pengguna mengenal ruang belajar dan fitur yang tersedia.</p>
+                </div>
+                <div class="home-intro-video-card">
+                    <div class="home-intro-video-empty" id="homeIntroVideoEmpty">Video pengenalan akan tampil di sini.</div>
+                    <video class="home-intro-video-player" id="homeIntroVideoPlayer" controls playsinline preload="metadata" hidden></video>
+                    <div class="home-intro-video-meta" id="homeIntroVideoMeta" hidden>
+                        <h3 id="homeIntroVideoTitle"></h3>
+                        <p id="homeIntroVideoDescription"></p>
+                    </div>
+                </div>
+                <form class="home-intro-admin" id="homeIntroUploadForm" hidden>
+                    <label>Judul video<input id="homeIntroTitleInput" type="text" maxlength="100" required placeholder="Contoh: Pengenalan FJIS Academy"></label>
+                    <label>Deskripsi video<input id="homeIntroDescriptionInput" type="text" maxlength="500" required placeholder="Jelaskan fitur yang dibahas"></label>
+                    <label>Pilih video<input id="homeIntroFileInput" type="file" accept="video/mp4,video/webm,video/quicktime" required></label>
+                    <button id="homeIntroUploadButton" type="submit">Unggah video pengenalan</button>
+                </form>
+                <p class="home-intro-video-status" id="homeIntroVideoStatus" role="status">Memuat video…</p>
+            </div>
+        </section>
         <!-- =================================================
              ABOUT
         ================================================== -->
@@ -3750,6 +3781,22 @@ html body main .section{padding:76px 24px!important;background:#fff!important}ht
 .hero-motivation-panel>p{color:#303832!important;text-shadow:0 1px 8px rgba(255,255,255,.78)}
 @media(max-width:900px){.hero-motivation-panel{padding:0!important}.hero-motivation-panel .fjis-live-clock{margin-bottom:10px!important}}
 </style>
+<script type="module" id="fjis-home-intro-video-script">
+import {initializeApp,getApps} from 'https://www.gstatic.com/firebasejs/12.4.0/firebase-app.js';
+import {getAuth,onAuthStateChanged} from 'https://www.gstatic.com/firebasejs/12.4.0/firebase-auth.js';
+import {getFirestore,doc,setDoc,onSnapshot,serverTimestamp} from 'https://www.gstatic.com/firebasejs/12.4.0/firebase-firestore.js';
+const firebaseConfig={apiKey:'AIzaSyDH4Gdhb1ICZ-vne842Gn5Xp-m0ZHOMkgw',authDomain:'academy-fjis.firebaseapp.com',projectId:'academy-fjis',storageBucket:'academy-fjis.firebasestorage.app',messagingSenderId:'176549388983',appId:'1:176549388983:web:e4145fe81c0d1d01b7a332',measurementId:'G-Y10GNJ9LNM'};
+const ADMIN_UID='BJ4ubDwlHsQGKFGfapmsl9zNaL53',CLOUD_NAME='vt3fv11o',UPLOAD_PRESET='fjis_snbt_media',MAX_SIZE=50*1024*1024;
+const app=getApps().length?getApps()[0]:initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);
+const videoRef=doc(db,'homepageIntroVideos','current'),form=document.getElementById('homeIntroUploadForm'),titleInput=document.getElementById('homeIntroTitleInput'),descriptionInput=document.getElementById('homeIntroDescriptionInput'),fileInput=document.getElementById('homeIntroFileInput'),uploadButton=document.getElementById('homeIntroUploadButton'),status=document.getElementById('homeIntroVideoStatus'),player=document.getElementById('homeIntroVideoPlayer'),empty=document.getElementById('homeIntroVideoEmpty'),meta=document.getElementById('homeIntroVideoMeta'),title=document.getElementById('homeIntroVideoTitle'),description=document.getElementById('homeIntroVideoDescription');let activeUser=null;
+function showVideo(data){if(!data?.mediaUrl){player.hidden=true;meta.hidden=true;empty.hidden=false;empty.textContent='Video pengenalan akan tampil di sini.';return}player.src=data.mediaUrl;player.hidden=false;empty.hidden=true;meta.hidden=false;title.textContent=data.title||'Video pengenalan FJIS Academy';description.textContent=data.description||''}
+onSnapshot(videoRef,snapshot=>{showVideo(snapshot.exists()?snapshot.data():null);if(!snapshot.exists())status.textContent='Belum ada video pengenalan.'},error=>{console.error('Homepage intro video listener',error);status.textContent='Video belum dapat dimuat. Periksa izin baca homepageIntroVideos di Firestore Rules.'});
+onAuthStateChanged(auth,user=>{activeUser=user;const allowed=!!user&&user.uid===ADMIN_UID;form.hidden=!allowed;form.classList.toggle('is-visible',allowed);if(allowed)status.textContent='Akun admin siap. Unggah video pengenalan; video yang sama akan tampil untuk semua pengunjung.'});
+form.addEventListener('submit',async event=>{event.preventDefault();if(!activeUser||activeUser.uid!==ADMIN_UID){status.textContent='Login menggunakan akun admin FJIS untuk mengunggah.';return}const videoTitle=titleInput.value.trim(),videoDescription=descriptionInput.value.trim(),file=fileInput.files?.[0];if(!videoTitle||!videoDescription||!file){status.textContent='Isi judul, deskripsi, dan pilih video.';return}if(!file.type.startsWith('video/')){status.textContent='Pilih file video.';return}if(file.size>MAX_SIZE){status.textContent='Ukuran video maksimal 50 MB.';return}uploadButton.disabled=true;status.textContent='Mengunggah video ke galeri…';try{const payload=new FormData();payload.append('file',file);payload.append('upload_preset',UPLOAD_PRESET);const response=await fetch(`https://api.cloudinary.com/v1_1/${CLOUD_NAME}/video/upload`,{method:'POST',body:payload}),uploaded=await response.json();if(!response.ok)throw new Error(uploaded?.error?.message||'Cloudinary menolak upload');if(!uploaded.secure_url)throw new Error('Cloudinary tidak mengembalikan URL video');await setDoc(videoRef,{title:videoTitle,description:videoDescription,mediaUrl:uploaded.secure_url,uploaderUid:activeUser.uid,createdAt:serverTimestamp()});form.reset();status.textContent='Video pengenalan berhasil dipublikasikan untuk semua pengunjung.'}catch(error){console.error('Homepage intro video upload',error);status.textContent='Upload gagal: '+(error?.message||'periksa preset Cloudinary, kuota, dan Firestore Rules.')}finally{uploadButton.disabled=false}});
+</script>
 </body>
 </html>
+
+
+
 
