@@ -16,3 +16,5 @@
 @media(max-width:560px){.snbt-tryout-package-grid{grid-template-columns:1fr}.snbt-tryout-package{min-height:0}.snbt-tryout-history-head{align-items:flex-start;flex-direction:column}}
 
 .snbt-tryout-stimulus table,.snbt-tryout-review .snbt-practice-stimulus table{width:100%;border-collapse:collapse;margin:12px 0;background:#fff}.snbt-tryout-stimulus th,.snbt-tryout-stimulus td,.snbt-tryout-review .snbt-practice-stimulus th,.snbt-tryout-review .snbt-practice-stimulus td{padding:9px 11px;border:1px solid #e5e2db;text-align:left;vertical-align:top}.snbt-tryout-stimulus th,.snbt-tryout-review .snbt-practice-stimulus th{background:#f4f2ed;font-weight:800}
+
+.snbt-tryout-difficulty{display:inline-flex;align-items:center;border-radius:999px;padding:4px 9px;font-size:11px;font-weight:800;background:#fff4d6;color:#795b12}.snbt-tryout-difficulty.difficulty-sulit{background:#fde8e7;color:#a12e27}.snbt-tryout-difficulty.difficulty-sedang{background:#fff4d6;color:#795b12}.snbt-tryout-difficulty.difficulty-mudah{background:#e7f5eb;color:#23643a}
