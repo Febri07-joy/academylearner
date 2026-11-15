@@ -1,900 +1,330 @@
-// Paket 1 diganti dari practiceBank HTML terbaru yang diberikan pengguna: 10 soal per subtes, 70 soal total.
-// Waktu tiap subtes diskalakan dari alokasi sumber ke paket 10 soal.
-export const SNBT_TRYOUT_DATA = {
-  "pu": {
-    "name": "Penalaran Umum",
-    "count": 10,
-    "minutes": 10,
-    "note": "Penalaran induktif, deduktif, dan kuantitatif",
-    "questions": [
-      {
-        "topic": "Induktif",
-        "q": "Jumlah anggota klub pada empat tahun berturut-turut: 18, 27, 39, 54. Jika perubahan jumlah mengikuti pola selisih, perkiraan tahun berikutnya adalah ...",
-        "choices": [
-          "69",
-          "72",
-          "75",
-          "78"
-        ],
-        "answer": 1,
-        "explain": "Selisihnya 9, 12, 15; kenaikan selisih tetap 3. Selisih berikutnya 18, sehingga 54+18=72. Jadi jawaban yang tepat adalah 72."
-      },
-      {
-        "topic": "Induktif",
-        "q": "Dari 60 responden pengguna bus, 42 mengatakan waktu tempuh membaik setelah jalur khusus dibuka. Simpulan paling aman ...",
-        "choices": [
-          "Jalur khusus pasti memperbaiki waktu setiap pengguna",
-          "Mayoritas responden sampel melaporkan waktu tempuh membaik",
-          "Semua warga kini memilih bus",
-          "Perbaikan hanya terjadi karena jalur khusus"
-        ],
-        "answer": 1,
-        "explain": "42 dari 60 adalah mayoritas dalam sampel. Survei persepsi tidak membuktikan efek pada semua pengguna atau memastikan sebab tunggal."
-      },
-      {
-        "topic": "Induktif",
-        "q": "Pola ubin per baris: 2, 6, 12, 20, 30. Dua angka berikutnya adalah ...",
-        "choices": [
-          "40 dan 50",
-          "42 dan 56",
-          "42 dan 54",
-          "36 dan 48"
-        ],
-        "answer": 1,
-        "explain": "Selisih berturut-turut 4, 6, 8, 10; selisih berikutnya 12 dan 14. Maka 30+12=42, lalu 42+14=56."
-      },
-      {
-        "topic": "Deduktif",
-        "q": "Semua berkas yang disetujui memiliki tanda digital. Berkas A tidak memiliki tanda digital. Simpulan yang pasti ...",
-        "choices": [
-          "Berkas A tidak disetujui",
-          "Berkas A pasti palsu",
-          "Semua berkas tanpa tanda adalah salinan",
-          "Tanda digital tidak berguna"
-        ],
-        "answer": 0,
-        "explain": "Premis menyatakan disetujui → bertanda digital. Kontraposisinya: tidak bertanda digital → tidak disetujui. Tidak ada premis yang menyatakan berkas itu palsu."
-      },
-      {
-        "topic": "Deduktif",
-        "q": "Jika lampu indikator merah, mesin harus dihentikan. Mesin tetap beroperasi. Dengan premis tersebut, apa yang dapat disimpulkan?",
-        "choices": [
-          "Indikator tidak merah",
-          "Mesin pasti rusak",
-          "Lampu indikator mati",
-          "Mesin aman dalam semua kondisi"
-        ],
-        "answer": 0,
-        "explain": "Merah mengharuskan mesin berhenti. Karena mesin beroperasi, kondisi merah tidak terjadi. Ini tidak membuktikan mesin aman atau tidak rusak."
-      },
-      {
-        "topic": "Deduktif",
-        "q": "Sebagian relawan adalah mahasiswa. Semua mahasiswa memiliki kartu kampus. Simpulan yang mesti benar ...",
-        "choices": [
-          "Semua relawan punya kartu kampus",
-          "Sebagian relawan punya kartu kampus",
-          "Semua pemilik kartu adalah relawan",
-          "Tidak ada relawan yang mahasiswa"
-        ],
-        "answer": 1,
-        "explain": "Kelompok relawan yang juga mahasiswa pasti memiliki kartu kampus. Jadi setidaknya sebagian relawan memiliki kartu; premis tidak mencakup seluruh relawan."
-      },
-      {
-        "topic": "Kuantitatif",
-        "q": "Empat tiket dan biaya layanan tetap Rp14.000 berjumlah Rp154.000. Harga satu tiket adalah ...",
-        "choices": [
-          "Rp24.000",
-          "Rp31.000",
-          "Rp35.000",
-          "Rp38.500"
-        ],
-        "answer": 2,
-        "explain": "Biaya layanan total 2×7.000=14.000. Harga empat tiket 154.000−14.000=140.000, sehingga satu tiket Rp35.000. Jawaban tepat Rp35.000."
-      },
-      {
-        "topic": "Kuantitatif",
-        "q": "Sebuah nilai naik dari 480 menjadi 600. Persentase kenaikannya terhadap nilai awal adalah ...",
-        "choices": [
-          "20%",
-          "25%",
-          "30%",
-          "120%"
-        ],
-        "answer": 1,
-        "explain": "Kenaikan 120. Bagi dengan nilai awal 480: 120/480=0,25 atau 25%. Pembagi yang benar adalah nilai awal."
-      },
-      {
-        "topic": "Kuantitatif",
-        "q": "Perbandingan tepung dan gula 7:3. Jika gula yang dipakai 450 gram, berapa tepung?",
-        "choices": [
-          "750 g",
-          "900 g",
-          "1.050 g",
-          "1.500 g"
-        ],
-        "answer": 2,
-        "explain": "Tiga bagian gula =450 g, jadi satu bagian 150 g. Tepung tujuh bagian =7×150=1.050 g."
-      },
-      {
-        "topic": "Kuantitatif",
-        "q": "Mesin A menghasilkan 180 benda dalam 6 jam. Mesin B bekerja 20% lebih cepat. Berapa benda dihasilkan B dalam 5 jam?",
-        "choices": [
-          "150",
-          "165",
-          "180",
-          "200"
-        ],
-        "answer": 2,
-        "explain": "Laju A 180/6=30 per jam. B 20% lebih cepat, yaitu 36 per jam. Dalam 5 jam: 36×5=180."
-      }
-    ]
-  },
-  "ppu": {
-    "name": "Pengetahuan dan Pemahaman Umum",
-    "count": 10,
-    "minutes": 7.5,
-    "note": "Makna kata, kohesi, argumen, dan simpulan",
-    "questions": [
-      {
-        "topic": "Makna kata",
-        "q": "‘Tim melakukan kajian mendalam sebelum merekomendasikan perubahan.’ Makna ‘mendalam’ dalam konteks ini ...",
-        "choices": [
-          "Dilakukan dengan cermat dan menyeluruh",
-          "Dilakukan di tempat rendah",
-          "Dikerjakan dalam waktu singkat",
-          "Dibatasi pada satu pendapat"
-        ],
-        "answer": 0,
-        "explain": "Kata kajian dan rekomendasi menandakan pemeriksaan yang teliti dan menyeluruh; makna fisik tentang kedalaman tempat tidak cocok."
-      },
-      {
-        "topic": "Makna kata",
-        "q": "Dalam kalimat ‘rencana itu masih mengambang karena sumber dananya belum ditentukan’, kata ‘mengambang’ berarti ...",
-        "choices": [
-          "Berada di permukaan air",
-          "Belum jelas atau belum pasti",
-          "Telah disepakati",
-          "Sulit ditemukan"
-        ],
-        "answer": 1,
-        "explain": "Klausa sebab menjelaskan bahwa dana belum ditentukan. Jadi rencana belum pasti, bukan mengambang secara harfiah."
-      },
-      {
-        "topic": "Kohesi",
-        "q": "‘Pusat layanan menambah jam buka. ___, warga yang pulang sore memiliki waktu untuk mengurus dokumen.’ Kata penghubung terbaik ...",
-        "choices": [
-          "Akibatnya",
-          "Sebaliknya",
-          "Meskipun",
-          "Padahal"
-        ],
-        "answer": 0,
-        "explain": "Kalimat kedua menunjukkan dampak dari penambahan jam buka. ‘Akibatnya’ menyatakan hubungan sebab-akibat."
-      },
-      {
-        "topic": "Kohesi",
-        "q": "‘Harga bahan baku meningkat, sedangkan permintaan tetap. Kondisi ini menekan margin usaha.’ Frasa ‘kondisi ini’ merujuk pada ...",
-        "choices": [
-          "Hanya permintaan tetap",
-          "Gabungan kenaikan biaya dan permintaan yang tetap",
-          "Margin usaha yang naik",
-          "Penurunan harga bahan baku"
-        ],
-        "answer": 1,
-        "explain": "Rujukan merangkum dua keadaan dalam kalimat sebelumnya: biaya naik sementara permintaan tidak berubah."
-      },
-      {
-        "topic": "Argumen",
-        "q": "Klaim: ruang baca tambahan akan meningkatkan kunjungan. Bukti paling relevan untuk menguji klaim ...",
-        "choices": [
-          "Catatan kunjungan sebelum dan sesudah serta pembanding ruang sejenis",
-          "Warna kursi di ruang baca",
-          "Pendapat seorang petugas",
-          "Daftar buku terbitan terbaru"
-        ],
-        "answer": 0,
-        "explain": "Data kunjungan langsung mengukur hasil yang diklaim; pembanding membantu menilai apakah perubahan bukan sekadar tren waktu."
-      },
-      {
-        "topic": "Simpulan",
-        "q": "Teks: 3 dari 5 cabang memperpanjang jam layanan dan menerima lebih banyak pengunjung malam. Dua cabang lain belum mengubah jadwal. Simpulan tepat ...",
-        "choices": [
-          "Semua cabang mengalami kenaikan",
-          "Kenaikan tercatat pada cabang yang memperpanjang jam, tetapi bukti belum menunjukkan efek di semua cabang",
-          "Jadwal tidak berpengaruh",
-          "Pengunjung malam hanya datang ke cabang baru"
-        ],
-        "answer": 1,
-        "explain": "Simpulan harus mengikuti cakupan data: tiga cabang melaporkan kenaikan, sementara dua belum menguji perubahan. Tidak cukup untuk menyamaratakan."
-      },
-      {
-        "topic": "Makna kata",
-        "q": "‘Pernyataan saksi itu sejalan dengan rekaman waktu masuk.’ ‘Sejalan’ bermakna ...",
-        "choices": [
-          "Bertentangan",
-          "Sesuai atau konsisten",
-          "Berurutan secara geografis",
-          "Tidak lengkap"
-        ],
-        "answer": 1,
-        "explain": "Rekaman waktu mendukung keterangan saksi, sehingga kedua informasi konsisten."
-      },
-      {
-        "topic": "Simpulan",
-        "q": "Teks: peserta yang mengunduh modul lebih sering menyelesaikan latihan. Namun, peserta memilih sendiri apakah akan mengunduh modul. Simpulan paling hati-hati ...",
-        "choices": [
-          "Modul pasti menyebabkan semua peserta rajin",
-          "Ada hubungan pada data, tetapi pengaruh modul belum dapat dipastikan karena pilihan peserta tidak acak",
-          "Modul tidak berguna",
-          "Latihan menyebabkan modul diunduh"
-        ],
-        "answer": 1,
-        "explain": "Perbedaan bisa dipengaruhi motivasi awal karena peserta memilih sendiri. Hubungan teramati belum membuktikan kausalitas."
-      },
-      {
-        "topic": "Relasi gagasan",
-        "q": "Kalimat ‘Bukan jumlah rapat yang menentukan kemajuan, melainkan kejelasan tindak lanjutnya’ menekankan ...",
-        "choices": [
-          "Rapat perlu dihapus",
-          "Tindak lanjut lebih menentukan daripada banyaknya rapat",
-          "Jumlah rapat selalu cukup",
-          "Kemajuan tidak dapat diukur"
-        ],
-        "answer": 1,
-        "explain": "Pola bukan X melainkan Y mengontraskan jumlah rapat dengan tindak lanjut dan menempatkan Y sebagai faktor utama."
-      },
-      {
-        "topic": "Simpulan",
-        "q": "Teks: arsip digital mudah dicari, tetapi dokumen hasil pindai buram sulit dibaca. Gagasan yang merangkum ...",
-        "choices": [
-          "Arsip digital bermanfaat jika kualitas pindai dijaga",
-          "Dokumen kertas harus dimusnahkan",
-          "Pemindaian selalu gagal",
-          "Pencarian tidak penting"
-        ],
-        "answer": 0,
-        "explain": "Simpulan menyatukan manfaat pencarian dengan syarat kualitas dokumen; opsi lain melampaui atau menyangkal bacaan."
-      }
-    ]
-  },
-  "pbm": {
-    "name": "Pemahaman Bacaan dan Menulis",
-    "count": 10,
-    "minutes": 12.5,
-    "note": "Gagasan, urutan, diksi, dan penyuntingan",
-    "questions": [
-      {
-        "topic": "Gagasan utama",
-        "q": "Paragraf membahas sumur resapan yang menahan sebagian air hujan, mengurangi limpasan, dan membantu mengisi air tanah. Gagasan utama ...",
-        "choices": [
-          "Sumur resapan membantu pengelolaan air hujan",
-          "Air hujan selalu menyebabkan banjir",
-          "Semua rumah wajib menggali sumur",
-          "Air tanah tidak dapat berkurang"
-        ],
-        "answer": 0,
-        "explain": "Tiga rincian mendukung fungsi sumur resapan dalam mengelola air hujan. Pilihan lain membuat klaim mutlak yang tak ada di paragraf."
-      },
-      {
-        "topic": "Urutan",
-        "q": "Urutkan: (1) Hasilnya kemudian dibandingkan dengan catatan tahun lalu. (2) Tim mengumpulkan sampel air dari tiga titik. (3) Setelah itu, kadar mineral diukur di laboratorium.",
-        "choices": [
-          "2-3-1",
-          "3-2-1",
-          "1-2-3",
-          "2-1-3"
-        ],
-        "answer": 0,
-        "explain": "Sampel harus dikumpulkan sebelum diukur; hasil pengukuran baru dapat dibandingkan dengan data lama. Urutan 2-3-1 menjaga alur kerja."
-      },
-      {
-        "topic": "Kalimat efektif",
-        "q": "Kalimat paling efektif ...",
-        "choices": [
-          "Peneliti menemukan adanya peningkatan yang lebih tinggi.",
-          "Peneliti menemukan peningkatan.",
-          "Peneliti menemukan bahwa terdapat adanya peningkatan.",
-          "Peningkatan ditemukan oleh peneliti adalah meningkat."
-        ],
-        "answer": 1,
-        "explain": "Kalimat kedua menyatakan subjek, predikat, dan objek secara langsung tanpa kata mubazir seperti ‘adanya’ dan ‘terdapat’."
-      },
-      {
-        "topic": "Kepaduan",
-        "q": "Kalimat: ‘Banyak warga mulai memilah sampah organik.’ Kalimat lanjutan paling padu ...",
-        "choices": [
-          "Kebiasaan itu memungkinkan sisa makanan diolah menjadi kompos.",
-          "Komposisi musik berubah setiap tahun.",
-          "Sampah plastik dibuat dari polimer.",
-          "Warga menyukai berbagai warna."
-        ],
-        "answer": 0,
-        "explain": "‘Kebiasaan itu’ merujuk pada pemilahan sampah organik, lalu menjelaskan manfaat yang berkaitan."
-      },
-      {
-        "topic": "Diksi",
-        "q": "Pilih kata: ‘Panitia perlu ___ kembali jumlah peserta sebelum memesan ruang.’",
-        "choices": [
-          "memverifikasi",
-          "mengilustrasikan",
-          "mengarsipkan",
-          "mengestimasi ulang tanpa memeriksa"
-        ],
-        "answer": 0,
-        "explain": "Konteks memastikan jumlah aktual sebelum pemesanan memerlukan verifikasi. Estimasi saja belum memastikan angka."
-      },
-      {
-        "topic": "Rujukan",
-        "q": "‘Komite mengubah jadwal seleksi. Keputusan itu diumumkan melalui laman resmi.’ ‘Keputusan itu’ merujuk pada ...",
-        "choices": [
-          "Laman resmi",
-          "Perubahan jadwal seleksi",
-          "Komite",
-          "Peserta seleksi"
-        ],
-        "answer": 1,
-        "explain": "Frasa ‘keputusan itu’ merujuk pada tindakan yang baru disebut, yaitu mengubah jadwal seleksi."
-      },
-      {
-        "topic": "Penyuntingan",
-        "q": "Penulisan kalimat langsung yang benar ...",
-        "choices": [
-          "Ketua berkata “Rapat dimulai pukul sembilan”.",
-          "Ketua berkata, “Rapat dimulai pukul sembilan.”",
-          "Ketua berkata: “rapat dimulai pukul sembilan”.",
-          "Ketua berkata “rapat dimulai pukul sembilan.”"
-        ],
-        "answer": 1,
-        "explain": "Pengiring kalimat langsung dipisahkan koma; kutipan diawali huruf kapital dan tanda titik diletakkan sebelum tanda petik penutup."
-      },
-      {
-        "topic": "Kehematan",
-        "q": "Perbaikan paling hemat untuk ‘Para siswa-siswa diminta untuk mengisi formulir’ ...",
-        "choices": [
-          "Siswa diminta mengisi formulir.",
-          "Para siswa diminta untuk agar mengisi formulir.",
-          "Siswa-siswa diminta untuk mengisi formulir semuanya.",
-          "Kepada siswa diminta agar supaya mengisi formulir."
-        ],
-        "answer": 0,
-        "explain": "Bentuk jamak dan instruksi sudah jelas tanpa pengulangan para/siswa-siswa maupun untuk/agar."
-      },
-      {
-        "topic": "Judul",
-        "q": "Teks memaparkan tiga cara mengurangi pemakaian listrik rumah: lampu LED, pengaturan suhu pendingin, dan mematikan alat saat tidak dipakai. Judul paling sesuai ...",
-        "choices": [
-          "Langkah Hemat Energi di Rumah",
-          "Sejarah Penemuan Lampu",
-          "Cara Membeli Pendingin Udara",
-          "Semua Alat Listrik Berbahaya"
-        ],
-        "answer": 0,
-        "explain": "Judul merangkum tujuan umum dan cakupan semua langkah, tidak menyempit pada satu alat."
-      },
-      {
-        "topic": "Revisi",
-        "q": "Kalimat ‘Karena hujan deras sehingga pertandingan ditunda’ perlu diperbaiki menjadi ...",
-        "choices": [
-          "Karena hujan deras, pertandingan ditunda.",
-          "Hujan deras karena pertandingan ditunda sehingga.",
-          "Karena hujan deras maka sehingga pertandingan ditunda.",
-          "Pertandingan karena hujan deras sehingga ditunda."
-        ],
-        "answer": 0,
-        "explain": "Kata ‘karena’ sudah menandai sebab; gunakan koma sebelum akibat dan hapus ‘sehingga’ yang membuat konjungsi berpasangan tidak efektif."
-      }
-    ]
-  },
-  "pk": {
-    "name": "Pengetahuan Kuantitatif",
-    "count": 10,
-    "minutes": 10,
-    "note": "Persentase, rasio, aljabar, geometri, dan data",
-    "questions": [
-      {
-        "topic": "Persentase",
-        "q": "Tas Rp500.000 didiskon 20%, lalu diberi diskon tambahan 10% dari harga setelah diskon pertama. Harga akhir ...",
-        "choices": [
-          "Rp350.000",
-          "Rp360.000",
-          "Rp370.000",
-          "Rp400.000"
-        ],
-        "answer": 1,
-        "explain": "Setelah 20%: 500.000×0,8=400.000. Diskon berikut 10%×400.000=40.000. Harga akhir Rp360.000; diskon bertingkat bukan 30% dari harga awal."
-      },
-      {
-        "topic": "Rasio",
-        "q": "Rasio laki-laki:perempuan 4:5. Total 81 siswa. Jumlah perempuan ...",
-        "choices": [
-          "36",
-          "40",
-          "45",
-          "50"
-        ],
-        "answer": 2,
-        "explain": "Jumlah bagian 9; satu bagian 81/9=9. Perempuan 5×9=45."
-      },
-      {
-        "topic": "Aljabar",
-        "q": "Jika 5(x−2)=3x+14, x adalah ...",
-        "choices": [
-          "7",
-          "9",
-          "12",
-          "17"
-        ],
-        "answer": 2,
-        "explain": "5x−10=3x+14, maka 2x=24 dan x=12. Pemeriksaan: ruas kiri 5(12−2)=50 dan ruas kanan 3×12+14=50, jadi nilai memenuhi persamaan."
-      },
-      {
-        "topic": "Bilangan",
-        "q": "Sebuah bilangan dibagi 6 bersisa 4. Sisa pembagian bilangan itu setelah ditambah 5 lalu dibagi 6 adalah ...",
-        "choices": [
-          "3",
-          "2",
-          "1",
-          "5"
-        ],
-        "answer": 0,
-        "explain": "Bilangan berbentuk 6k+4. Setelah ditambah 5 menjadi 6k+9=6(k+1)+3, sehingga sisanya 3. Opsi benar seharusnya 3."
-      },
-      {
-        "topic": "Geometri",
-        "q": "Persegi panjang berkeliling 50 cm. Panjang 5 cm lebih dari lebarnya. Luasnya ...",
-        "choices": [
-          "100 cm²",
-          "125 cm²",
-          "150 cm²",
-          "175 cm²"
-        ],
-        "answer": 2,
-        "explain": "p+l=25 dan p=l+5. Maka 2l+5=25, l=10, p=15. Luas 150 cm²."
-      },
-      {
-        "topic": "Geometri",
-        "q": "Segitiga memiliki alas 14 cm dan luas 91 cm². Tingginya ...",
-        "choices": [
-          "6,5 cm",
-          "12 cm",
-          "13 cm",
-          "14 cm"
-        ],
-        "answer": 2,
-        "explain": "Luas=½×alas×tinggi. 91=7×tinggi, sehingga tinggi=13 cm."
-      },
-      {
-        "topic": "Data",
-        "q": "Rata-rata 6 bilangan adalah 14. Lima bilangan berjumlah 62. Bilangan keenam ...",
-        "choices": [
-          "18",
-          "20",
-          "22",
-          "24"
-        ],
-        "answer": 2,
-        "explain": "Jumlah keenam bilangan 6×14=84. Nilai yang belum diketahui 84−62=22."
-      },
-      {
-        "topic": "Data",
-        "q": "Median dari 3, 5, 8, 11, 14, 17 adalah ...",
-        "choices": [
-          "8",
-          "9,5",
-          "11",
-          "10"
-        ],
-        "answer": 1,
-        "explain": "Enam data berarti median adalah rata-rata data ke-3 dan ke-4: (8+11)/2=9,5."
-      },
-      {
-        "topic": "Peluang",
-        "q": "Kotak berisi 5 putih dan 3 hitam. Dua bola diambil tanpa pengembalian. Peluang keduanya putih ...",
-        "choices": [
-          "5/14",
-          "5/16",
-          "25/64",
-          "1/2"
-        ],
-        "answer": 0,
-        "explain": "Peluang pertama putih 5/8, berikutnya 4/7. Hasil kali 20/56=5/14."
-      },
-      {
-        "topic": "Perbandingan",
-        "q": "Peta berskala 1:50.000. Jarak dua titik pada peta 6 cm. Jarak sebenarnya ...",
-        "choices": [
-          "300 m",
-          "1,2 km",
-          "3 km",
-          "30 km"
-        ],
-        "answer": 2,
-        "explain": "Jarak sebenarnya 6×50.000=300.000 cm=3.000 m=3 km."
-      }
-    ]
-  },
-  "lbi": {
-    "name": "Literasi dalam Bahasa Indonesia",
-    "count": 10,
-    "minutes": 14.17,
-    "note": "Pemahaman informasi dan evaluasi bukti",
-    "questions": [
-      {
-        "topic": "Informasi",
-        "q": "Pengumuman: pendaftaran dibuka Senin–Rabu. Berkas digital diterima hingga pukul 16.00 pada hari terakhir; berkas kertas harus diserahkan saat verifikasi. Siswa mengirim digital Rabu pukul 16.20. Apa yang dapat disimpulkan?",
-        "choices": [
-          "Pengiriman melewati batas waktu digital",
-          "Berkas pasti ditolak seluruhnya",
-          "Batas waktu berkas kertas juga 16.00",
-          "Pendaftaran masih dibuka Kamis"
-        ],
-        "answer": 0,
-        "explain": "Batas digital Rabu pukul 16.00; pengiriman 16.20 terlambat. Teks tidak menjelaskan keputusan akhir atau ketentuan jam penyerahan berkas kertas."
-      },
-      {
-        "topic": "Inferensi",
-        "q": "Teks menyebut sebuah taman ramai pada pagi dan sore, tetapi sepi pada tengah hari karena sedikit pepohonan peneduh. Inferensi paling masuk akal ...",
-        "choices": [
-          "Pohon peneduh mungkin memengaruhi kenyamanan siang",
-          "Semua warga bekerja di taman",
-          "Taman tutup tengah hari",
-          "Pagi hari selalu lebih dingin"
-        ],
-        "answer": 0,
-        "explain": "Teks mengaitkan sepinya siang dengan sedikit peneduh. Kata ‘mungkin’ menjaga inferensi tidak berubah menjadi kepastian sebab-akibat."
-      },
-      {
-        "topic": "Bukti",
-        "q": "Untuk menilai klaim bahwa jadwal belajar baru meningkatkan ketuntasan tugas, data terkuat adalah ...",
-        "choices": [
-          "Catatan pengumpulan sebelum-sesudah dan pembanding kelas serupa",
-          "Warna buku catatan siswa",
-          "Pendapat satu guru saja",
-          "Jumlah meja di ruang kelas"
-        ],
-        "answer": 0,
-        "explain": "Ketuntasan tugas diukur langsung lewat catatan pengumpulan; pembanding mengurangi kemungkinan perubahan dipicu faktor lain."
-      },
-      {
-        "topic": "Sikap",
-        "q": "‘Program ini menjanjikan, tetapi evaluasi tiga bulan belum cukup untuk menyimpulkan dampak jangka panjang.’ Sikap penulis ...",
-        "choices": [
-          "Mendukung dengan kehati-hatian",
-          "Menolak sepenuhnya",
-          "Tidak memahami program",
-          "Menganggap dampak sudah pasti"
-        ],
-        "answer": 0,
-        "explain": "Kata menjanjikan bernada positif, sedangkan batas waktu evaluasi menunjukkan kesimpulan harus ditahan."
-      },
-      {
-        "topic": "Makna",
-        "q": "Dalam konteks ‘kebijakan itu menuai respons beragam’, kata ‘menuai’ berarti ...",
-        "choices": [
-          "Menghasilkan atau memperoleh",
-          "Memanen padi",
-          "Menghapus tanggapan",
-          "Menyembunyikan informasi"
-        ],
-        "answer": 0,
-        "explain": "Subjek abstrak ‘kebijakan’ dan objek ‘respons’ menunjukkan makna kiasan: memperoleh atau menghasilkan tanggapan."
-      },
-      {
-        "topic": "Simpulan",
-        "q": "Dua desa yang menerima peringatan dini mengevakuasi warga lebih cepat daripada tahun lalu. Data belum mencakup desa tanpa sirene. Simpulan ...",
-        "choices": [
-          "Peringatan mungkin membantu di dua desa yang diamati; efek luas belum diketahui",
-          "Semua bencana dapat dicegah",
-          "Sirene tidak diperlukan",
-          "Semua desa pasti mengevakuasi lebih cepat"
-        ],
-        "answer": 0,
-        "explain": "Kesimpulan dibatasi pada dua desa dan perbandingan yang disebut. Data tidak menunjukkan semua bencana atau desa lain."
-      },
-      {
-        "topic": "Tujuan",
-        "q": "Artikel menjelaskan tanda-tanda dehidrasi dan menyarankan pembaca mencari bantuan medis jika gejala berat. Tujuan utama ...",
-        "choices": [
-          "Memberi informasi dan panduan kesehatan",
-          "Menjual minuman tertentu",
-          "Menghibur pembaca",
-          "Membandingkan rumah sakit"
-        ],
-        "answer": 0,
-        "explain": "Penjelasan gejala dan saran tindakan menunjukkan tujuan informatif dan edukatif."
-      },
-      {
-        "topic": "Argumen",
-        "q": "Penulis menyimpulkan taman baca berhasil karena jumlah peminjam naik pada bulan pertama. Kelemahan utama ...",
-        "choices": [
-          "Belum ada data pembanding atau tren beberapa bulan",
-          "Jumlah peminjam tidak pernah bisa dihitung",
-          "Bulan pertama selalu paling buruk",
-          "Taman baca tidak memiliki buku"
-        ],
-        "answer": 0,
-        "explain": "Kenaikan awal saja belum menunjukkan program sebagai penyebab atau efek berkelanjutan. Pembanding dan tren waktu dibutuhkan."
-      },
-      {
-        "topic": "Simpulan",
-        "q": "Teks: sebagian pedagang memakai kemasan guna ulang; sebagian lain menunggu biaya pemasok turun. Gagasan utamanya ...",
-        "choices": [
-          "Pedagang menghadapi pilihan berbeda dalam beralih ke kemasan guna ulang",
-          "Semua pedagang menolak perubahan",
-          "Biaya tidak penting",
-          "Kemasan guna ulang sudah dipakai semua toko"
-        ],
-        "answer": 0,
-        "explain": "Dua kelompok memiliki respons berbeda. Simpulan yang luas tetapi tetap setia pada teks adalah adanya variasi keputusan."
-      },
-      {
-        "topic": "Evaluasi",
-        "q": "Grafik menunjukkan penjualan minuman dingin naik bersamaan dengan suhu udara. Kesimpulan kausal yang tepat ...",
-        "choices": [
-          "Keduanya berkorelasi; grafik saja belum membuktikan suhu satu-satunya penyebab",
-          "Suhu pasti satu-satunya penyebab",
-          "Penjualan menyebabkan suhu naik",
-          "Tidak ada hubungan sama sekali"
-        ],
-        "answer": 0,
-        "explain": "Perubahan bersama menunjukkan korelasi, tetapi faktor lain seperti musim liburan atau promosi bisa berpengaruh. Grafik tidak membuktikan kausalitas tunggal."
-      }
-    ]
-  },
-  "lbe": {
-    "name": "Literasi dalam Bahasa Inggris",
-    "count": 10,
-    "minutes": 10,
-    "note": "Reading comprehension, inference, and argument",
-    "questions": [
-      {
-        "topic": "Main idea",
-        "q": "Read: “The repair café invites residents to bring broken appliances. Volunteers teach basic repairs, while visitors decide whether an item is safe to use again.” What is the main idea?",
-        "choices": [
-          "The café combines repair help with learning and safety checks",
-          "All appliances can be repaired",
-          "Volunteers sell new devices",
-          "Residents must replace broken items"
-        ],
-        "answer": 0,
-        "explain": "The passage presents repair support, teaching, and safety decisions as the café’s functions. It does not promise every item can be fixed."
-      },
-      {
-        "topic": "Inference",
-        "q": "“Nadia checked the bus app twice. The first bus was delayed, so she chose a route with one transfer and arrived before the meeting.” What is implied?",
-        "choices": [
-          "She adjusted her plan using travel information",
-          "The meeting was cancelled",
-          "The second bus never arrived",
-          "She dislikes public transport"
-        ],
-        "answer": 0,
-        "explain": "Checking the app and changing routes show she used updated information to adapt. The text gives no evidence for the other claims."
-      },
-      {
-        "topic": "Vocabulary",
-        "q": "In “The evidence was sparse, so the researchers avoided a firm conclusion,” sparse means ...",
-        "choices": [
-          "limited in amount",
-          "highly reliable",
-          "unrelated",
-          "carefully hidden"
-        ],
-        "answer": 0,
-        "explain": "Because the evidence is sparse, researchers avoid certainty. The context signals that there is too little evidence."
-      },
-      {
-        "topic": "Purpose",
-        "q": "A passage describes how to report a phishing email, preserve screenshots, and change a compromised password. Its purpose is to ...",
-        "choices": [
-          "Provide steps for responding to a security incident",
-          "Promote a new email service",
-          "Tell a mystery story",
-          "Compare phone brands"
-        ],
-        "answer": 0,
-        "explain": "The imperative steps are practical instructions for handling a phishing incident."
-      },
-      {
-        "topic": "Reference",
-        "q": "“The city tested two pavement materials. The cheaper one absorbed less heat, but it wore out sooner.” What does “it” refer to?",
-        "choices": [
-          "The city",
-          "The cheaper material",
-          "The heat",
-          "The test"
-        ],
-        "answer": 1,
-        "explain": "The pronoun follows “the cheaper one” and its durability is the subject of the clause."
-      },
-      {
-        "topic": "Inference",
-        "q": "“Although the prototype met its energy target, engineers postponed release until the charging port survived repeated tests.” The engineers are ...",
-        "choices": [
-          "Cautious about reliability",
-          "Unconcerned with testing",
-          "Certain the device has failed",
-          "Focused only on appearance"
-        ],
-        "answer": 0,
-        "explain": "Meeting one target is not enough; release is delayed for durability testing. This indicates caution."
-      },
-      {
-        "topic": "Argument",
-        "q": "Claim: a later library closing time would help working adults. Most relevant evidence ...",
-        "choices": [
-          "Visit counts by time and survey data about work schedules",
-          "The number of windows in the building",
-          "A list of staff birthdays",
-          "The color of library cards"
-        ],
-        "answer": 0,
-        "explain": "The claim concerns access after work. Time-specific visits and schedule surveys directly address likely demand."
-      },
-      {
-        "topic": "Tone",
-        "q": "“The proposal could reduce waste, but its transport costs remain unmeasured.” Tone ...",
-        "choices": [
-          "Measured and cautiously positive",
-          "Hostile",
-          "Celebratory and certain",
-          "Sarcastic"
-        ],
-        "answer": 0,
-        "explain": "Potential benefit is acknowledged while an important uncertainty is flagged, creating a balanced cautious tone."
-      },
-      {
-        "topic": "Conclusion",
-        "q": "A trial of reusable cups reduced disposable-cup use at two cafés. One café had no change because few customers returned cups. The safest conclusion ...",
-        "choices": [
-          "The trial can help where return rates are adequate, but results vary by setting",
-          "Reusable cups always eliminate waste",
-          "Customers never return cups",
-          "The trial failed everywhere"
-        ],
-        "answer": 0,
-        "explain": "The evidence is positive in two locations and mixed in one. The return system appears relevant, but results are not universal."
-      },
-      {
-        "topic": "Text relation",
-        "q": "Text A says online maps shorten route planning. Text B warns that users may follow outdated road restrictions. Text B mainly ...",
-        "choices": [
-          "Adds a limitation to the benefit described in A",
-          "Repeats A exactly",
-          "Proves maps cannot show routes",
-          "Changes to an unrelated topic"
-        ],
-        "answer": 0,
-        "explain": "B does not deny the convenience; it adds a risk that qualifies how reliably maps should be used."
-      }
-    ]
-  },
-  "pm": {
-    "name": "Penalaran Matematika",
-    "count": 10,
-    "minutes": 21.25,
-    "note": "Pemodelan, strategi, laju, data, dan peluang",
-    "questions": [
-      {
-        "topic": "Model",
-        "q": "A workshop charges Rp25.000 registration plus Rp15.000 per session. Which expression is the total cost for s sessions?",
-        "choices": [
-          "25.000s+15.000",
-          "15.000s+25.000",
-          "40.000s",
-          "25.000+15.000"
-        ],
-        "answer": 1,
-        "explain": "The registration is a one-time fixed charge; session costs vary with s. Total=25.000+15.000s."
-      },
-      {
-        "topic": "Model",
-        "q": "A tank is 2/5 full at 120 L. Its full capacity is ...",
-        "choices": [
-          "240 L",
-          "300 L",
-          "360 L",
-          "480 L"
-        ],
-        "answer": 1,
-        "explain": "120 L represents 2/5. One fifth is 60 L; five fifths equal 300 L."
-      },
-      {
-        "topic": "Strategy",
-        "q": "A 180 km trip covers 120 km at 60 km/h and the remaining 60 km at 40 km/h. Total travel time ...",
-        "choices": [
-          "3 h",
-          "3,5 h",
-          "4 h",
-          "4,5 h"
-        ],
-        "answer": 1,
-        "explain": "The first segment takes 120/60=2 hours; the second takes 60/40=1.5 hours. Total=3.5 hours. Check both segment distances add to the stated 180 km."
-      },
-      {
-        "topic": "Strategy",
-        "q": "A printer produces 84 pages in 7 minutes at a constant rate. How many pages in 12 minutes?",
-        "choices": [
-          "120",
-          "132",
-          "144",
-          "168"
-        ],
-        "answer": 2,
-        "explain": "Rate=84/7=12 pages per minute. In 12 minutes it produces 12×12=144 pages."
-      },
-      {
-        "topic": "Interpret",
-        "q": "A bus seats at most 36 students. There are 149 students. Minimum buses needed ...",
-        "choices": [
-          "4",
-          "4,1",
-          "5",
-          "6"
-        ],
-        "answer": 2,
-        "explain": "149/36=4 remainder 5. Four buses seat 144, so one more is required: 5 buses."
-      },
-      {
-        "topic": "Interpret",
-        "q": "A family has Rp350.000. Tickets cost Rp42.000 each and service fee is Rp14.000 once. Maximum whole tickets ...",
-        "choices": [
-          "7",
-          "8",
-          "9",
-          "10"
-        ],
-        "answer": 1,
-        "explain": "Budget after one fee=336.000. 336.000/42.000=8 exactly. Nine tickets would cost Rp392.000 plus fee, over budget."
-      },
-      {
-        "topic": "Rate",
-        "q": "A 24 L container is filled by a tap at 3 L/min while a leak drains 0,5 L/min. Time to fill from empty, at steady rates ...",
-        "choices": [
-          "8 min",
-          "9 min",
-          "9,6 min",
-          "12 min"
-        ],
-        "answer": 2,
-        "explain": "Net rate=3−0,5=2,5 L/min. Time=24/2,5=9,6 minutes."
-      },
-      {
-        "topic": "Data",
-        "q": "A map scale is 1:25.000. A walking route measures 12 cm on the map. Actual route length ...",
-        "choices": [
-          "300 m",
-          "1,2 km",
-          "3 km",
-          "30 km"
-        ],
-        "answer": 2,
-        "explain": "12×25.000=300.000 cm=3.000 m=3 km."
-      },
-      {
-        "topic": "Optimization",
-        "q": "A rectangular enclosure uses 32 m of fencing. Which dimensions yield the largest area?",
-        "choices": [
-          "4 m×12 m",
-          "6 m×10 m",
-          "8 m×8 m",
-          "3 m×13 m"
-        ],
-        "answer": 2,
-        "explain": "All have perimeter 32 m. Areas are 48, 60, 64, and 39 m². The square gives the largest area, 64 m²."
-      },
-      {
-        "topic": "Probability",
-        "q": "A box has 4 green and 6 yellow cards. Two are drawn without replacement. Probability of one green and one yellow in either order ...",
-        "choices": [
-          "2/5",
-          "4/9",
-          "8/15",
-          "3/5"
-        ],
-        "answer": 2,
-        "explain": "Green then yellow: (4/10)(6/9)=4/15. Yellow then green is also 4/15. Total=8/15."
-      }
-    ]
-  }
+// Paket 1 FJIS — soal orisinal berbasis kompetensi pada Framework UTBK-SNBT 2026.
+// Jumlah/waktu di bawah mempertahankan format paket ringkas yang sudah dipakai engine.
+// Skor engine adalah akurasi simulasi 0–1000, bukan skor resmi UTBK.
+const q=(topic,difficulty,stimulus,q,choices,answer,explain)=>({topic,difficulty,stimulus,q,choices,answer,explain});
+export const SNBT_TRYOUT_DATA={
+pu:{name:'Penalaran Umum',count:10,minutes:10,note:'Induktif, deduktif, dan penalaran kuantitatif',questions:[
+q('Induktif · evaluasi bukti','Sulit','Sebuah kota menguji bus listrik pada dua koridor selama enam bulan. Emisi lokal di koridor uji turun, tetapi jumlah perjalanan bus juga berkurang karena renovasi jalan. Pada koridor pembanding, layanan tetap normal. Tim belum mengukur emisi pembangkit listrik dan belum menyamakan volume penumpang.','Simpulan paling dapat dipertahankan adalah …',['Bus listrik pasti menurunkan emisi total kota.','Penurunan emisi lokal terjadi bersamaan dengan uji coba, tetapi pengaruh teknologi belum dapat dipisahkan dari perubahan layanan.','Pengurangan perjalanan bus merupakan penyebab tunggal penurunan emisi.','Koridor pembanding membuktikan bus listrik tidak bermanfaat.','Emisi pembangkit listrik selalu lebih rendah daripada emisi kendaraan.'],1,'Data mendukung perubahan emisi lokal pada periode uji, tetapi kondisi operasi dan sumber listrik belum dikendalikan. Karena itu, klaim sebab tunggal atau dampak total terlalu kuat.'),
+q('Induktif · pola kuantitatif','Sedang','Sebuah laboratorium mencatat koloni mikroba pada awal tiap jam: 6, 10, 18, 34. Peneliti menduga pertambahan mengikuti pola yang sama, tetapi menegaskan bahwa hasil ini hanya berlaku dalam fase awal sebelum nutrisi menjadi terbatas.','Jika pola selisih berlanjut satu jam lagi, perkiraan jumlah koloni adalah …',['50','58','64','66','68'],3,'Selisihnya 4, 8, 16; selisih berikutnya diperkirakan 32. Jadi 34 + 32 = 66. Ini ekstrapolasi pola, bukan kepastian biologis.'),
+q('Deduktif · implikasi','Sulit','Aturan pusat riset menyatakan: setiap sampel yang digunakan untuk publikasi harus memiliki persetujuan etik. Sebagian sampel yang disimpan di lemari pendingin belum digunakan. Audit menemukan satu sampel tanpa persetujuan etik.','Kesimpulan yang pasti benar adalah …',['Sampel itu tidak boleh digunakan untuk publikasi menurut aturan.','Sampel itu pasti rusak.','Semua sampel di lemari pendingin tidak etis.','Tidak ada sampel lain yang memiliki persetujuan.','Publikasi telah melanggar aturan.'],0,'Aturan memberi syarat perlu: dipakai untuk publikasi → memiliki persetujuan etik. Sampel tanpa persetujuan tidak memenuhi syarat penggunaan publikasi. Audit belum menyatakan sampel telah dipublikasikan.'),
+q('Deduktif · menguji klaim','Sulit','Program beasiswa memberi pendampingan kepada penerima. Seorang pengelola menyimpulkan pendampingan meningkatkan kelulusan karena 88% peserta program lulus, sedangkan angka kelulusan nasional 76%. Peserta program diseleksi berdasarkan nilai awal dan motivasi; kelompok nasional tidak diseleksi dengan cara serupa.','Informasi yang paling penting untuk menilai klaim sebab-akibat tersebut ialah …',['Warna logo program beasiswa.','Perbandingan peserta dan kelompok pembanding yang setara pada kemampuan awal serta motivasi.','Jumlah unggahan media sosial pengelola.','Nama sekolah para penerima saja.','Persentase kelulusan nasional tahun sepuluh tahun lalu.'],1,'Perbedaan seleksi awal dapat menjadi faktor perancu. Kelompok yang sebanding atau rancangan yang mengendalikan kemampuan awal lebih membantu mengisolasi dampak pendampingan.'),
+q('Kuantitatif · rasio','Sedang','Koperasi membeli tiga jenis paket pangan dengan komposisi beras, kacang, dan minyak berturut-turut 4:2:1. Untuk satu kegiatan diperlukan total 84 kilogram bahan. Pengurus ingin menjaga komposisi yang sama agar setiap paket tetap seimbang.','Berapa kilogram beras yang diperlukan?',['12','24','36','48','56'],3,'Jumlah bagian 4+2+1=7. Satu bagian 84/7=12 kg. Beras mengambil empat bagian: 4×12=48 kg.'),
+q('Kuantitatif · persentase bertahap','Sedang','Harga alat ukur naik 20% saat pasokan terganggu. Sebulan kemudian, toko memberi potongan 20% dari harga yang sudah naik. Pembeli menganggap kenaikan dan potongan dengan persentase sama akan mengembalikan harga awal.','Dibandingkan harga awal, harga akhir …',['Sama persis.','Lebih rendah 4%.','Lebih tinggi 4%.','Lebih tinggi 2%.','Lebih rendah 20%.'],1,'Misalkan harga awal 100. Setelah naik menjadi 120; diskon 20% dari 120 adalah 24, sehingga harga akhir 96. Jadi 4% lebih rendah.'),
+q('Induktif · interpretasi data','Sedang','Empat desa melaporkan jumlah warga yang datang ke pos kesehatan sebelum dan sesudah layanan sore dibuka. Desa A: 40 menjadi 52; B: 80 menjadi 92; C: 30 menjadi 42; D: 100 menjadi 112. Tidak ada data jumlah seluruh warga tiap desa.','Desa mana yang kenaikan absolutnya sama dengan persentase kenaikan terbesar?',['A','B','C','D','Semua sama besar'],2,'Kenaikan absolut setiap desa 12. Persentase terbesar terjadi pada basis terkecil, yaitu desa C (12/30=40%).'),
+q('Deduktif · kondisi berantai','Sulit','Aturan seleksi relawan menyatakan hanya peserta yang lolos tes tertulis dan wawancara yang dapat diterima. Wawancara sendiri tidak menjamin penerimaan. Sari diterima, dan panitia memastikan tidak ada pengecualian terhadap aturan tersebut.','Pernyataan yang dapat dipastikan tentang Sari adalah …',['Sari lolos tes tertulis dan mengikuti wawancara.','Sari hanya mengikuti wawancara.','Sari tidak mengikuti tes tertulis.','Sari diterima tanpa seleksi.','Semua peserta wawancara diterima.'],0,'Aturan menyatakan penerimaan hanya mungkin jika peserta lolos tes tertulis dan wawancara. Karena Sari diterima dan tidak ada pengecualian, kedua syarat itu terpenuhi.'),
+q('Kuantitatif · kecepatan kerja','Sedang','Dua pompa identik mengisi kolam. Pompa pertama sendirian mengisi kolam kosong dalam 6 jam; pompa kedua dalam 9 jam. Keduanya dinyalakan bersamaan, dan laju dianggap tetap.','Waktu yang diperlukan hingga kolam penuh adalah …',['3 jam','3 jam 18 menit','3 jam 36 menit','4 jam','4 jam 30 menit'],2,'Laju gabungan = 1/6 + 1/9 = 5/18 kolam per jam. Waktu = 18/5 jam = 3,6 jam, yaitu 3 jam 36 menit.'),
+q('Induktif · sebab-akibat','Sulit','Sebuah sekolah menemukan kelas yang rutin membuka jendela memiliki kadar karbon dioksida lebih rendah. Namun, kelas-kelas itu juga memiliki jumlah siswa lebih sedikit dan luas ruang lebih besar. Pengukuran dilakukan pada satu hari dengan cuaca berbeda antar kelas.','Langkah lanjutan paling kuat untuk menguji pengaruh ventilasi adalah …',['Menyimpulkan jendela selalu menjadi satu-satunya penyebab.','Mengukur berulang pada ruang sebanding sambil mencatat kepadatan, luas, cuaca, dan kondisi ventilasi.','Mengganti semua jendela tanpa pengukuran.','Menanyakan kelas mana yang paling disukai siswa.','Menghapus data kelas yang hasilnya berbeda.'],1,'Pengukuran berulang dan pengendalian faktor ruang serta kepadatan membantu membedakan pengaruh ventilasi dari variabel lain.'),
+]},
+ppu:{name:'Pengetahuan dan Pemahaman Umum',count:10,minutes:7.5,note:'Makna kata, relasi gagasan, konteks, dan simpulan',questions:[
+q('Makna kata kontekstual','Sedang','Dalam laporan tata kota, penulis menyebut trotoar yang lebar belum otomatis “aksesibel”. Jalur itu masih terputus oleh parkir liar, tidak memiliki bidang pemandu, dan sulit dilalui kursi roda. Penilaian aksesibilitas, menurut penulis, harus melihat pengalaman pengguna dari awal hingga tujuan.','Makna “aksesibel” dalam konteks tersebut adalah …',['Terlihat menarik dari jalan.','Dapat digunakan dan dijangkau oleh beragam pengguna.','Memiliki ukuran yang selalu besar.','Dibangun dengan biaya rendah.','Berada dekat pusat kota.'],1,'Rincian tentang parkir, bidang pemandu, kursi roda, dan perjalanan menunjukkan aksesibel berarti dapat diakses/digunakan oleh pengguna dengan kebutuhan berbeda.'),
+q('Simpulan bacaan','Sulit','Perpustakaan digital memperluas pilihan bacaan, tetapi peminjaman tinggi tidak selalu berarti pemahaman meningkat. Sebuah sekolah mendapati siswa sering membuka artikel singkat namun jarang menyelesaikan bacaan panjang. Guru lalu menggabungkan akses digital dengan diskusi dan catatan refleksi. Setelah satu semester, penyelesaian bacaan panjang bertambah, sedangkan kemampuan memahami argumen masih bervariasi.','Simpulan yang paling sesuai adalah …',['Perpustakaan digital tidak berguna.','Akses bacaan dapat membantu, tetapi pembiasaan dan pendampingan tetap berperan dalam pemahaman.','Semua siswa kini menguasai argumen.','Artikel singkat harus dilarang.','Diskusi menyebabkan seluruh perubahan secara pasti.'],1,'Teks mengakui perbaikan penyelesaian bacaan tetapi menyebut pemahaman masih bervariasi. Simpulan harus mempertahankan kedua informasi tersebut.'),
+q('Relasi antargagasan','Sedang','Penulis menjelaskan bahwa data terbuka memudahkan warga memeriksa keputusan pemerintah. Namun, data mentah yang tidak diberi definisi, konteks waktu, atau batas pengukuran dapat menimbulkan tafsir keliru. Karena itu, keterbukaan perlu disertai dokumentasi dan penjelasan metodologi.','Hubungan kalimat kedua dengan kalimat pertama adalah …',['Memberi contoh manfaat yang sama.','Menyajikan batasan/risiko yang mengantar pada syarat keterbukaan yang bertanggung jawab.','Menolak seluruh penggunaan data.','Mengubah topik ke statistik pribadi.','Menyatakan data selalu salah.'],1,'Kata “namun” menghadirkan batasan: data mentah dapat disalahartikan. Kalimat berikutnya merumuskan syarat agar manfaat data terbuka tercapai.'),
+q('Diksi tepat','Sulit','Sebuah tim menulis: “Hasil survei ini membuktikan seluruh remaja lebih memilih transportasi umum.” Survei hanya melibatkan 120 siswa dari satu sekolah yang berada dekat halte. Editor diminta mengganti kata yang terlalu kuat tanpa menghapus temuan survei.','Perbaikan paling bertanggung jawab adalah …',['Hasil survei ini membuktikan semua warga memilih transportasi umum.','Hasil survei ini menunjukkan bahwa mayoritas responden dari sekolah tersebut memilih transportasi umum.','Hasil survei ini menolak penggunaan kendaraan pribadi.','Hasil survei ini memastikan pilihan remaja Indonesia.','Hasil survei ini menghapus kemungkinan pilihan lain.'],1,'Sampel satu sekolah tidak mewakili seluruh remaja. “Menunjukkan” dan pembatasan pada mayoritas responden sesuai dengan cakupan data.'),
+q('Makna ungkapan','Sedang','Dalam diskusi kebijakan, seorang peneliti berkata bahwa angka rata-rata dapat “menutupi ekor distribusi”. Ia memberi contoh: rata-rata waktu tunggu layanan turun, tetapi warga di wilayah terpencil tetap menunggu jauh lebih lama daripada warga pusat kota.','Ungkapan tersebut berarti …',['Rata-rata selalu salah hitung.','Ringkasan agregat dapat menyembunyikan kelompok dengan kondisi ekstrem.','Semua data harus dibuang.','Waktu tunggu tidak bisa diukur.','Wilayah pusat kota tidak memiliki layanan.'],1,'Contoh menunjukkan rata-rata membaik sambil kelompok tertentu tetap mengalami waktu tunggu panjang. “Ekor distribusi” menunjuk nilai ekstrem yang tersamarkan oleh ringkasan.'),
+q('Informasi tersirat','Sulit','Museum memperpanjang jam buka setiap Jumat. Jumlah pengunjung pada Jumat malam meningkat, tetapi jumlah kunjungan mingguan tidak berubah. Pengelola menyimpulkan perubahan jam membantu sebagian orang datang pada waktu berbeda, bukan menambah total pengunjung. Survei juga menunjukkan banyak pengunjung malam adalah pekerja yang sebelumnya datang pada akhir pekan.','Data yang paling menguatkan simpulan pengelola adalah …',['Jumlah kunjungan mingguan tetap, sementara pengunjung malam banyak berasal dari kelompok yang sebelumnya datang akhir pekan.','Jumlah poster promosi bertambah.','Museum memiliki ruang pamer baru.','Harga tiket tidak berubah.','Pengunjung malam menyukai pencahayaan.'],0,'Kestabilan total dan perpindahan waktu kunjungan secara langsung mendukung kemungkinan substitusi waktu, bukan penambahan total pengunjung.'),
+q('Koherensi istilah','Sedang','Dalam artikel tentang konservasi, penulis membedakan “pelestarian” dan “pemanfaatan”. Pelestarian menjaga fungsi 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+jangka pendek mengurangi daya pulih tersebut.','Makna “daya pulih” paling dekat dengan …',['Kemampuan kembali berfungsi setelah mengalami gangguan.','Besarnya keuntungan yang diterima.','Luas kawasan yang dipasarkan.','Jumlah wisatawan harian.','Kemampuan menghindari semua perubahan.'],0,'Konteks mengaitkan daya pulih dengan keberlanjutan fungsi ekosistem setelah tekanan, sehingga maknanya kemampuan pulih.'),
+q('Evaluasi argumen','Sulit','Sebuah artikel menyatakan pembelajaran berbasis proyek meningkatkan kolaborasi. Bukti yang diberikan adalah wawancara dengan 12 siswa yang dipilih guru karena aktif. Tidak ada kelompok pembanding, dan proyek berlangsung bersamaan dengan pelatihan komunikasi.','Pilih dua aspek yang paling melemahkan klaim bahwa proyek menjadi penyebab peningkatan kolaborasi.',['Wawancara selalu tidak dapat menghasilkan informasi.','Peserta dipilih karena aktif sehingga mungkin tidak mewakili semua siswa.','Kolaborasi tidak dapat diamati dalam kegiatan kelompok.','Tidak ada kelompok pembanding yang sebanding.','Pelatihan komunikasi pasti tidak berpengaruh.'],[1,3],'Pemilihan siswa aktif menimbulkan bias seleksi, sementara ketiadaan kelompok pembanding menyulitkan pemisahan dampak proyek. Pelatihan komunikasi yang berlangsung bersamaan juga menjadi faktor perancu; karena itu klaim kausal perlu diuji lebih terkontrol.'),
+q('Hubungan sebab akibat','Sulit','Di sebuah daerah, penjualan payung dan jumlah kecelakaan lalu lintas sama-sama meningkat pada musim hujan. Seorang kolumnis menyatakan pembelian payung menyebabkan kecelakaan. Data tidak memuat kondisi jalan, curah hujan, atau volume perjalanan.','Penjelasan alternatif yang paling masuk akal adalah …',['Hujan dapat meningkatkan kebutuhan payung sekaligus membuat jalan lebih berisiko.','Payung membuat semua pengemudi kehilangan kendali.','Kecelakaan menyebabkan hujan.','Kedua data pasti tidak berkaitan.','Penjualan payung selalu menurunkan kecelakaan.'],0,'Curah hujan merupakan faktor ketiga yang secara masuk akal dapat memengaruhi kedua variabel. Korelasi musiman tidak membuktikan sebab-akibat langsung.'),
+q('Tujuan penulis','Sedang','Artikel menyebut pemilahan sampah rumah tangga sering gagal bukan semata-mata karena warga kurang peduli. Tempat sampah terpilah jarang tersedia, jadwal pengangkutan tidak konsisten, dan sampah yang sudah dipisah kadang dicampur kembali. Penulis meminta pemerintah memperbaiki rantai layanan sekaligus edukasi.','Tujuan utama penulis adalah …',['Menyalahkan warga atas seluruh masalah sampah.','Menunjukkan bahwa perilaku warga perlu didukung layanan dan tata kelola yang konsisten.','Menganjurkan penghentian edukasi.','Membuktikan semua sampah dapat didaur ulang.','Membandingkan harga tempat sampah.'],1,'Teks menyebut hambatan sistem dan menyerukan perbaikan layanan serta edukasi. Penulis mengajukan tanggung jawab bersama.')
+]},
+pbm:{name:'Pemahaman Bacaan dan Menulis',count:10,minutes:12.5,note:'Pemilihan, penataan, dan perbaikan gagasan',questions:[
+q('Keefektifan kalimat','Sedang','Draf laporan: “Para peserta-peserta kegiatan melakukan diskusi bersama-sama untuk saling bertukar pendapat mengenai rencana ke depan.” Editor diminta mempertahankan maksud kalimat dengan susunan yang hemat dan baku.','Perbaikan paling efektif adalah …',['Para peserta melakukan diskusi untuk bertukar pendapat mengenai rencana.','Peserta-peserta berdiskusi bersama-sama saling bertukar pendapat tentang rencana ke depan.','Para peserta berdiskusi untuk bertukar pendapat tentang rencana ke depan.','Semua peserta-peserta melakukan diskusi bersama untuk rencana ke depan.','Para peserta saling berdiskusi bersama-sama mengenai rencana ke depan.'],2,'“Para” sudah menyatakan jamak, sehingga “peserta-peserta” berlebihan. “Berdiskusi” sudah mengandung makna bertukar pendapat; frasa “bersama-sama” dan “saling” tidak diperlukan.'),
+q('Kepaduan paragraf','Sulit','(1) Ruang baca keliling menjangkau desa yang jauh dari perpustakaan tetap. (2) Pengelola membawa koleksi yang disesuaikan dengan usia dan kebutuhan pembaca. (3) Jadwal kunjungan diumumkan agar warga dapat merencanakan kedatangan. (4) Kendaraan listrik mengurangi suara mesin di pusat perbelanjaan. (5) Catatan peminjaman membantu pengelola mengevaluasi judul yang diminati.','Kalimat yang tidak mendukung gagasan paragraf adalah …',['(1)','(2)','(3)','(4)','(5)'],3,'Kalimat (1), (2), (3), dan (5) menjelaskan layanan ruang baca keliling. Kalimat (4) membahas kendaraan listrik di pusat perbelanjaan.'),
+q('Urutan gagasan','Sedang','Kalimat-kalimat berikut akan disusun menjadi paragraf: (1) Hasil pengukuran kemudian dibandingkan dengan kondisi sebelum program. (2) Tim lebih dahulu menentukan indikator kualitas air. (3) Setelah itu, sampel diambil pada titik dan waktu yang telah ditetapkan. (4) Perbandingan tersebut membantu menilai perubahan, meski tidak sendirinya membuktikan penyebab.','Urutan yang paling logis adalah …',['1–2–3–4','2–3–1–4','3–2–4–1','2–1–4–3','4–1–3–2'],1,'Penelitian dimulai dengan menetapkan indikator (2), mengambil sampel (3), membandingkan hasil (1), lalu menjelaskan batas interpretasi (4).'),
+q('Konjungsi','Sedang','“Jumlah pengunjung taman meningkat setelah jalur sepeda dibuka. …, survei belum memastikan bahwa seluruh pengunjung datang karena jalur tersebut; pada waktu yang sama, taman juga mengadakan festival.” Kalimat kedua memberi batas terhadap penafsiran sebab-akibat.','Konjungsi yang paling tepat mengisi bagian rumpang adalah …',['Oleh karena itu','Namun','Bahkan','Dengan demikian','Selain itu'],1,'“Namun” menandai pertentangan antara peningkatan yang diamati dan keterbatasan bukti kausal.'),
+q('Diksi dan ketepatan makna','Sulit','Sebuah laporan menyebut: “Pemerintah mengakomodasi aspirasi warga dengan mengabaikan hasil konsultasi.” Dalam konteks kalimat, dua tindakan itu bertentangan karena mengakomodasi berarti memberi ruang atau menampung masukan.','Perbaikan paling tepat ialah …',['Pemerintah menampung aspirasi warga dengan mempertimbangkan hasil konsultasi.','Pemerintah mengakomodasi aspirasi dengan menolak seluruh masukan.','Pemerintah mengabaikan aspirasi demi konsultasi.','Pemerintah memberi ruang aspirasi tanpa mendengarkan warga.','Pemerintah menolak aspirasi dan mengakomodasi penolakan.'],0,'Perbaikan menghilangkan kontradiksi: aspirasi ditampung dengan mempertimbangkan hasil konsultasi.'),
+q('Kalimat inti','Sedang','“Meskipun sejumlah warga mengkhawatirkan gangguan lalu lintas selama perbaikan jembatan, kontraktor menjadwalkan pekerjaan berat pada malam hari agar arus utama tetap dapat digunakan pada siang hari.”','Inti informasi kalimat tersebut adalah …',['Warga mengkhawatirkan semua pekerjaan malam.','Kontraktor menjadwalkan pekerjaan berat pada malam hari.','Jembatan hanya dapat digunakan malam hari.','Arus utama selalu sepi pada siang hari.','Perbaikan jembatan telah selesai.'],1,'Anak kalimat konsesif memberi latar kekhawatiran. Klausa utama menyatakan keputusan kontraktor menjadwalkan pekerjaan berat malam hari.'),
+q('Tanda baca','Sedang','Dalam laporan, seorang peneliti mendaftar tiga faktor yang memengaruhi hasil: suhu, kelembapan, dan lama penyimpanan. Penyunting ingin menulis daftar itu dalam satu kalimat yang jelas dan tidak memisahkan subjek dari predikat dengan koma.','Kalimat yang tepat adalah …',['Tiga faktor memengaruhi hasil yaitu, suhu, kelembapan, dan lama penyimpanan.','Tiga faktor yang memengaruhi hasil, yaitu suhu, kelembapan, dan lama penyimpanan.','Tiga faktor yang memengaruhi hasil yaitu suhu kelembapan dan lama penyimpanan.','Tiga faktor, yang memengaruhi hasil yaitu suhu, kelembapan dan lama penyimpanan.','Tiga faktor memengaruhi hasil; yaitu, suhu kelembapan dan lama penyimpanan.'],1,'Koma sebelum “yaitu” memisahkan perincian penjelas dari bagian sebelumnya; unsur perincian dipisahkan dengan koma.'),
+q('Penyuntingan kata mubazir','Sedang','“Para peneliti menemukan fakta bahwa permukaan daun ternyata mampu menyerap sebagian partikel debu dari udara.” Kalimat laporan perlu dipadatkan tanpa mengubah informasi pokok.','Perbaikan paling hemat adalah …',['Peneliti menemukan bahwa permukaan daun mampu menyerap sebagian partikel debu dari udara.','Para peneliti menemukan fakta ternyata daun mampu menyerap debu udara.','Fakta para peneliti menemukan daun menyerap sebagian debu dari udara.','Permukaan daun ternyata mampu menyerap sebagian partikel debu dari udara ditemukan peneliti.','Peneliti menemukan fakta bahwa daun ternyata dapat mampu menyerap debu.'],0,'“Para”, “fakta”, dan “ternyata” dapat dihilangkan tanpa kehilangan inti. Opsi A tetap jelas dan gramatikal.'),
+q('Kalimat penutup','Sulit','Paragraf membahas bahwa aplikasi pelaporan banjir mempercepat penyampaian informasi, tetapi laporan warga perlu diverifikasi karena lokasi dapat salah dan satu kejadian dapat dilaporkan berulang. Paragraf hendak ditutup dengan rekomendasi yang seimbang.','Kalimat penutup yang paling padu adalah …',['Karena itu, aplikasi sebaiknya ditutup agar tidak ada laporan.','Dengan demikian, laporan digital perlu dipadukan dengan verifikasi lapangan dan mekanisme deduplikasi.','Oleh sebab itu, semua laporan warga pasti benar.','Akibatnya, banjir tidak lagi terjadi.','Selain itu, telepon pintar memiliki banyak merek.'],1,'Rekomendasi ini menanggapi manfaat sekaligus keterbatasan data laporan warga yang telah dibahas.'),
+q('Penempatan kalimat','Sulit','Paragraf menjelaskan pengeringan pangan: (1) Air yang berkurang menghambat sebagian mikroorganisme. (2) Karena itu, pengeringan dapat memperpanjang masa simpan. (3) Namun, suhu terlalu tinggi dapat merusak senyawa sensitif. (4) Produk perlu dikemas agar tidak menyerap kelembapan kembali. Sebuah kalimat baru menyebut “Efektivitas metode juga bergantung pada ketebalan irisan dan sirkulasi udara.”','Kalimat baru paling tepat ditempatkan …',['Sebelum (1), sebagai rincian faktor proses sebelum menjelaskan akibat.','Setelah (4), karena kalimat itu membahas kemasan.','Di antara (2) dan (3), memisahkan sebab dan batasan.','Hanya sebagai judul.','Tidak dapat ditempatkan di paragraf.'],0,'Ketebalan irisan dan sirkulasi udara memengaruhi proses pengeringan, sehingga tepat diletakkan sebelum mekanisme dan dampaknya dijelaskan.')
+]},
+pk:{name:'Pengetahuan Kuantitatif',count:10,minutes:10,note:'Bilangan, aljabar, geometri, data, dan peluang',questions:[
+q('Persentase dan aljabar','Sulit','Sebuah koperasi membeli alat seharga Rp800.000. Harga dinaikkan 25% dari biaya beli, lalu pelanggan memperoleh diskon 10% dari harga label. Biaya pengiriman tetap Rp20.000 dan dibayar terpisah oleh pembeli.','Keuntungan koperasi dari harga alat setelah diskon, sebelum biaya operasional lain, adalah …',['Rp40.000','Rp60.000','Rp80.000','Rp100.000','Rp120.000'],3,'Harga label Rp800.000×1,25=Rp1.000.000. Setelah diskon 10%, harga alat Rp900.000. Keuntungan kotor Rp900.000−Rp800.000=Rp100.000; ongkos kirim dibayar terpisah.'),
+q('Geometri · skala','Sedang','Peta jalur evakuasi memakai skala 1:25.000. Panjang ruas pada peta 7,2 cm. Tim memperkirakan waktu tempuh dengan berjalan 4 km per jam, tanpa memperhitungkan jeda atau kondisi medan.','Perkiraan waktu tempuh ruas tersebut adalah …',['18 menit','24 menit','27 menit','36 menit','45 menit'],2,'Jarak sebenarnya 7,2×25.000 cm = 180.000 cm = 1,8 km. Waktu = 1,8/4 jam = 0,45 jam = 27 menit.'),
+q('Statistika · median','Sedang','Waktu antre (menit) di tujuh loket tercatat 8, 9, 10, 10, 12, 14, dan 37. Nilai 37 terjadi ketika satu sistem sempat berhenti. Pengelola ingin angka yang lebih mewakili antrean biasa.','Ukuran pusat dan nilainya yang paling sesuai ialah …',['Rata-rata, 14,3 menit','Median, 10 menit','Modus, 14 menit','Jangkauan, 29 menit','Maksimum, 37 menit'],1,'Median data urut tujuh nilai adalah nilai keempat, yaitu 10. Nilai ekstrem 37 tidak menggeser median seperti rata-rata.'),
+q('Peluang bersyarat','Sulit','Kotak berisi 5 kartu merah, 4 biru, dan 3 hijau. Dua kartu diambil berurutan tanpa pengembalian. Petugas ingin peluang kedua kartu berwarna sama.','Peluang tersebut adalah …',['1/6','19/66','2/11','5/22','1/3'],1,'Pasangan sama warna: C(5,2)+C(4,2)+C(3,2)=10+6+3=19. Semua pasangan C(12,2)=66. Peluang 19/66.'),
+q('Persamaan linear','Sedang','Tiket dewasa dan pelajar terjual 140 lembar. Harga tiket dewasa Rp35.000 dan pelajar Rp20.000. Total pendapatan Rp3.700.000. Panitia hendak menghitung komposisi penjualan untuk laporan.','Jumlah tiket dewasa yang terjual adalah …',['40','50','60','70','80'],2,'Misal dewasa x, pelajar 140−x. 35x+20(140−x)=3.700 (ribu), sehingga 15x=900 dan x=60.'),
+q('Laju dan waktu','Sedang','Sebuah tangki berisi 120 liter. Keran masuk mengalirkan 18 liter per menit, sementara kebocoran membuang 3 liter per menit. Pengukuran dimulai saat pompa dan kebocoran bekerja bersamaan.','Waktu untuk mencapai 300 liter adalah …',['10 menit','12 menit','15 menit','18 menit','20 menit'],1,'Pertambahan bersih 18−3=15 liter per menit. Dibutuhkan 180 liter, sehingga waktu 180/15=12 menit.'),
+q('Fungsi kuadrat','Sulit','Sebuah taman berbentuk persegi panjang menempel pada dinding sehingga pagar hanya dipasang pada tiga sisinya. Panjang pagar tersedia 40 m. Jika lebar tegak lurus dinding adalah x, panjang sisi sejajar dinding adalah 40−2x.','Luas maksimum taman adalah …',['180 m²','190 m²','200 m²','210 m²','220 m²'],2,'L(x)=x(40−2x)=−2x²+40x. Puncak terjadi di x=−40/(2×−2)=10, sehingga panjang 20 dan luas 200 m².'),
+q('Perbandingan bertingkat','Sedang','Larutan konsentrat dan air dicampur dengan rasio 2:7. Dari campuran 36 liter, sebagian larutan diambil dan diganti air sebanyak 9 liter. Volume akhir tetap 36 liter.','Perbandingan konsentrat terhadap air setelah penggantian adalah …',['1:4','1:5','1:6','2:7','3:11'],1,'Campuran awal memiliki 8 liter konsentrat dan 28 liter air. Campuran yang diambil 9 liter mengandung konsentrat 2/9×9=2 liter, tersisa 6 liter. Tambah 9 liter air: air 28−7+9=30 liter, rasio 6:30=1:5.'),
+q('Interpretasi tabel','Sedang','Empat kelompok mencatat sampah terpilah per minggu. A: 24 kg dari 80 kg total; B: 30 dari 120; C: 21 dari 70; D: 36 dari 150. Persentase dipakai agar ukuran kelompok berbeda bisa dibandingkan.','Kelompok dengan proporsi terpilah tertinggi adalah …',['A','B','C','D','A dan C sama'],4,'A=30%, B=25%, C=30%, D=24%. A dan C sama-sama memiliki proporsi tertinggi 30%.'),
+q('Eksponen','Sulit','Kultur bakteri berlipat dua setiap 30 menit. Pada pengamatan awal terdapat 500 bakteri. Setelah 2 jam, sebagian kultur dipindahkan sehingga hanya 40% yang tersisa untuk pengamatan lanjutan. Tidak ada pertumbuhan selama proses pemindahan.','Jumlah bakteri yang diamati setelah pemindahan adalah …',['2.000','3.200','4.000','6.400','8.000'],1,'Dalam 2 jam ada empat periode, jumlah sebelum pemindahan 500×2⁴=8.000. Sebanyak 40% tersisa: 0,4×8.000=3.200.')
+]},
+lbi:{name:'Literasi dalam Bahasa Indonesia',count:10,minutes:14.17,note:'Memahami, menilai, dan merefleksi teks Indonesia',questions:[
+q('Sains · inferensi','Sulit','Kota pesisir menanam mangrove pada sabuk pantai yang terfragmentasi. Setelah dua tahun, pengukuran menunjukkan gelombang di beberapa titik bervegetasi lebih rendah daripada di pantai terbuka. Namun, titik bervegetasi juga lebih dangkal dan terlindung oleh tanjung. Tim menyatakan mangrove berpotensi meredam energi gelombang, tetapi pengaruh bentuk pantai dan kedalaman belum dipisahkan. Mereka menyarankan pengukuran sebelum-sesudah dan lokasi pembanding dengan karakteristik serupa.','Simpulan yang paling sesuai dengan kehati-hatian peneliti adalah …',['Mangrove telah terbukti menghilangkan risiko tsunami.','Perbedaan gelombang mendukung potensi fungsi mangrove, tetapi faktor lokasi masih perlu dikendalikan.','Pantai terbuka selalu lebih aman.','Kedalaman tidak memengaruhi gelombang.','Semua wilayah pesisir harus ditanami spesies yang sama.'],1,'Peneliti menyebut hasil sebagai potensi dan mengakui faktor kedalaman serta bentuk pantai. Simpulan tidak boleh melompat menjadi klaim perlindungan mutlak.'),
+q('Sosial · evaluasi klaim','Sulit','Sebuah kota memberi subsidi ongkos bus untuk pelajar. Jumlah kartu langganan naik tajam, tetapi data tiket menunjukkan perjalanan total hanya bertambah sedikit. Wawancara awal menyatakan sebagian pengguna baru sebelumnya berjalan kaki, sedangkan sebagian lain hanya mengganti pembayaran tunai dengan kartu. Pemerintah mengklaim program mengurangi kemacetan, tetapi belum mengukur perubahan perjalanan kendaraan pribadi.','Data tambahan paling relevan untuk menilai klaim pengurangan kemacetan adalah …',['Jumlah kartu yang dicetak.','Perubahan perjalanan kendaraan pribadi pada koridor dan waktu yang sebanding sebelum-sesudah program.','Warna kartu langganan.','Jumlah halte yang dicat ulang.','Pendapat satu sopir bus.'],1,'Penggunaan kartu bukan ukuran langsung perpindahan dari kendaraan pribadi. Pengukuran lalu lintas sebelum-sesudah dan pembanding relevan untuk menguji klaim kemacetan.'),
+q('Sains · hubungan mekanisme','Sedang','Di hutan kota, permukaan tanah yang tertutup serasah menyerap air hujan lebih lambat daripada permukaan beraspal dan memiliki lebih banyak rongga. Setelah hujan deras, genangan di area beraspal lebih cepat terbentuk. Peneliti mengingatkan bahwa kemiringan, saluran, dan intensitas hujan juga berpengaruh.','Mekanisme yang paling mungkin menjelaskan temuan tersebut adalah …',['Serasah membuat air tidak pernah menguap.','Permukaan berpori memberi kesempatan air meresap, sedangkan permukaan kedap memperbesar limpasan.','Aspal meningkatkan jumlah hujan.','Kemiringan tidak mungkin memengaruhi genangan.','Semua air di tanah langsung menjadi air minum.'],1,'Tanah berpori memungkinkan infiltrasi; aspal relatif kedap sehingga air lebih banyak mengalir di permukaan. Faktor lain tetap menjadi batas interpretasi.'),
+q('Sosial · simpulan perbandingan','Sedang','Dua pasar menerapkan pengurangan kantong plastik. Pasar A membagikan tas pakai ulang dan menempatkan titik isi ulang; Pasar B hanya memasang poster. Penggunaan kantong sekali pakai turun di kedua pasar, tetapi lebih besar di A. Jumlah pedagang dan karakter pembeli berbeda, dan pencatatan hanya berlangsung dua minggu.','Pernyataan paling berimbang adalah …',['Tas pakai ulang pasti satu-satunya penyebab selisih.','Kedua pasar menunjukkan penurunan, dan paket intervensi A berasosiasi dengan penurunan lebih besar; perbedaan konteks perlu diteliti.','Poster tidak pernah efektif.','Perubahan dua minggu memastikan kebiasaan permanen.','Pasar B tidak mengalami perubahan.'],1,'Data menunjukkan arah perubahan dan perbedaan besarnya, tetapi faktor pasar dan durasi pendek membatasi klaim penyebab dan keberlanjutan.'),
+q('Personal · interpretasi narasi','Sulit','Dalam catatan perjalanan, seorang anak menulis: “Ibu selalu membawa payung biru, bahkan ketika langit cerah. Aku dulu menganggapnya kebiasaan aneh. Baru setelah hujan pertama tanpa Ibu, aku mengerti bahwa payung itu bukan hanya benda; ia adalah cara Ibu memastikan aku pulang tanpa takut.” Penulis tidak menjelaskan apakah ibu telah meninggal atau sedang pergi.','Tafsiran yang paling didukung tanpa melampaui teks adalah …',['Ibu pasti meninggal karena kecelakaan.','Payung biru menjadi lambang perhatian dan rasa aman yang baru dipahami anak.','Anak membenci hujan.','Ibu bekerja sebagai penjual payung.','Anak selalu kehilangan barang.'],1,'Narasi menghubungkan payung dengan tindakan memastikan anak pulang tanpa takut. Status ibu tidak disebut, sehingga tidak boleh dipastikan.'),
+q('Sains · membaca batas penelitian','Sulit','Studi kecil mengamati 18 siswa yang tidur rata-rata lebih lama selama pekan ujian. Nilai kuis mereka lebih tinggi daripada kelompok dengan tidur lebih singkat. Peneliti tidak mengukur waktu belajar, kondisi kesehatan, atau tingkat kesulitan kuis. Dalam laporan, peneliti menyebut temuan sebagai hubungan awal dan meminta penelitian lanjutan.','Mengapa peneliti tidak menyimpulkan tidur lebih lama pasti menaikkan nilai?',['Karena nilai tidak pernah dapat dibandingkan.','Karena variabel seperti waktu belajar, kesehatan, dan tingkat kesulitan kuis mungkin turut menjelaskan perbedaan.','Karena sampel yang kecil membuktikan tidur tidak berpengaruh.','Karena semua siswa tidur dengan durasi sama.','Karena kuis tidak mengukur apa pun.'],1,'Hubungan yang diamati belum mengisolasi pengaruh tidur dari faktor lain. Peneliti tepat menyebutnya hubungan awal, bukan sebab yang sudah terbukti.'),
+q('Sosial · implikasi kebijakan','Sedang','Sebuah program pelatihan kerja gratis memiliki tingkat penyelesaian rendah. Peserta menyebut jadwal bertabrakan dengan jam kerja, sementara penyelenggara menilai materi terlalu sulit. Data kehadiran menunjukkan peserta yang tinggal jauh lebih sering absen, tetapi biaya perjalanan tidak ditanggung.','Perubahan yang paling langsung menanggapi beberapa hambatan yang teridentifikasi ialah …',['Menambah ujian masuk yang lebih sulit.','Menyediakan jadwal fleksibel dan dukungan akses perjalanan, sambil meninjau tingkat kesulitan materi.','Menghapus pencatatan kehadiran.','Mewajibkan seluruh peserta tinggal dekat lokasi.','Mengurangi durasi pengumuman program.'],1,'Pilihan tersebut menanggapi benturan waktu, jarak, serta kesulitan materi sesuai bukti yang diberikan, tanpa mengasumsikan satu penyebab tunggal.'),
+q('Sains · interpretasi data','Sulit','Pengamatan kualitas udara mencatat konsentrasi partikulat menurun setelah hujan. Penurunan lebih besar terjadi pada hari dengan hujan lebat. Akan tetapi, pada hari yang sama aktivitas kendaraan juga turun karena banyak warga bekerja dari rumah. Instrumen dipasang hanya di pusat kota.','Kesimpulan paling tepat adalah …',['Hujan pasti satu-satunya penyebab penurunan partikulat.','Data menunjukkan penurunan bertepatan dengan hujan, tetapi perubahan aktivitas kendaraan dan lokasi pengukuran membatasi generalisasi.','Kualitas udara seluruh wilayah membaik.','Kendaraan tidak memengaruhi partikulat.','Instrumen pusat kota mewakili semua lokasi.'],1,'Korelasi temporal belum memisahkan hujan dari aktivitas kendaraan. Satu titik ukur juga tidak otomatis mewakili seluruh kota.'),
+q('Personal · sikap tokoh','Sedang','Tokoh cerita menolak hadiah lomba yang mahal, tetapi menyimpan kartu ucapan kecil dari teman satu tim. Ia mengatakan hadiah itu mengingatkannya pada malam ketika mereka memperbaiki prototipe yang hampir gagal. Cerita menekankan proses kerja sama, bukan kemenangan lomba.','Sikap tokoh yang paling mungkin ditonjolkan adalah …',['Mengukur nilai kenangan melalui harga benda.','Menghargai pengalaman dan dukungan bersama lebih daripada nilai materi hadiah.','Menolak semua bentuk persahabatan.','Menganggap kegagalan sebagai sesuatu yang harus disembunyikan.','Menginginkan lomba dibatalkan.'],1,'Kontras hadiah mahal dan kartu sederhana, disertai kenangan kerja sama, menunjukkan nilai emosional pengalaman kolektif.'),
+q('Sosial · gagasan utama','Sulit','Koperasi nelayan memasang aplikasi untuk mencatat harga ikan harian. Catatan memperlihatkan harga di tempat pelelangan berubah menurut ukuran ikan dan waktu kedatangan. Beberapa nelayan kemudian memilih menunda penjualan, tetapi kapasitas pendingin terbatas sehingga penundaan menambah biaya dan risiko mutu. Pengurus menyarankan aplikasi dipakai bersama informasi kapasitas simpan dan permintaan pasar.','Gagasan utama bacaan adalah …',['Aplikasi selalu membuat harga ikan naik.','Informasi harga berguna untuk keputusan jual, tetapi harus dipertimbangkan bersama biaya penyimpanan dan kondisi pasar.','Nelayan sebaiknya selalu menunda penjualan.','Mutu ikan tidak dipengaruhi waktu.','Pencatatan harga tidak memiliki manfaat.'],1,'Bacaan menunjukkan manfaat informasi sekaligus batas keputusan akibat biaya dan kapasitas simpan. Gagasan utama merangkum hubungan tersebut.')
+]},
+lbe:{name:'Literasi dalam Bahasa Inggris',count:10,minutes:10,note:'Reading, inference, evidence, and reflection',questions:[
+q('Science · inference','Hard','A coastal town restored a strip of salt-marsh vegetation. Sensors recorded smaller waves behind the restored area during ordinary tides. The researchers also note that the site is naturally sheltered by a headland, and the study did not include measurements during severe storms. They describe the marsh as a possible part of coastal protection, not a replacement for evacuation planning.','Which conclusion is best supported?',['The marsh prevents all storm damage.','The observations are consistent with a protective role, but the study cannot establish performance in severe storms.','The headland has no influence on waves.','Evacuation plans are unnecessary.','Every coast should use the same plants.'],1,'The passage limits the evidence to ordinary tides and identifies natural shelter as another factor. A cautious conclusion preserves those limits.'),
+q('Social science · evidence','Hard','A city introduced a discounted transit pass for students. Pass ownership rose substantially, yet total bus trips increased only slightly. Interviews suggest that some pass holders had previously walked, while others already used buses and merely changed how they paid. The city claims the policy reduced car traffic, but it has not collected comparable traffic data.','What evidence would most directly test the claim?',['A count of passes printed.','Comparable car-traffic measurements before and after the policy, ideally with a similar control corridor.','The color preferred by students.','The number of bus drivers employed.','A list of popular destinations.'],1,'Pass ownership does not show whether students shifted from cars. Comparable traffic data, with a control, directly addresses the stated outcome.'),
+q('Science · mechanism','Medium','A school replaced part of its paved courtyard with permeable planting beds. After rain, puddles disappeared sooner in the modified area. The facilities team also cleared a blocked drain during the same week, so the observation cannot be attributed to the planting beds alone.','Why is the result not sufficient to prove the beds caused the change?',['The observation followed two changes, so the drain repair is a competing explanation.','Puddles cannot be measured.','Plants always increase runoff.','The courtyard received no rain.','A school cannot conduct observations.'],0,'The drain was cleared at the same time. Without separating those interventions or comparing sites, the cause remains uncertain.'),
+q('Author purpose','Medium','The article argues that public data can help residents evaluate local decisions. It also warns that a spreadsheet without definitions, dates, or collection methods may invite misleading comparisons. The author calls for agencies to publish both the data and clear documentation.','The author mainly aims to …',['argue that public data should be hidden.','support access to data while emphasizing the need for context and documentation.','claim that spreadsheets are always misleading.','promote one software product.','show that residents cannot understand evidence.'],1,'The passage supports transparency but pairs it with documentation so readers can interpret the information responsibly.'),
+q('Vocabulary in context','Medium','The report says the pilot program was “promising but preliminary.” It found fewer missed appointments in two clinics, yet the trial lasted only eight weeks and the clinics volunteered to participate.','“Preliminary” most nearly means …',['final and conclusive','early and not yet sufficient for a definitive judgment','unrelated to the topic','repeated many times','financially expensive'],1,'The short duration and volunteer clinics show that the evidence is early and limited, not conclusive.'),
+q('Inference · research design','Hard','Researchers compared two groups using a new reading app. Students who chose to download it completed more practice passages and earned higher quiz scores. The study did not randomly assign students, and the app users reported spending more time studying even before the trial.','Which limitation most weakens a causal claim about the app?',['The app had a readable font.','Students who chose the app may already have been more motivated or studied more.','The quiz contained questions.','Some passages were nonfiction.','The app could be downloaded.'],1,'Self-selection and prior study habits can explain some score differences; the study has not isolated the app’s causal effect.'),
+q('Social science · argument','Hard','A neighborhood market installed refill stations for household products. Sales of single-use bottles fell in the first month, but the market also raised bottle prices and ran a discount for refills. The manager attributes the entire decline to environmental awareness. No customer survey was conducted.','Which statement is most defensible?',['The decline proves awareness caused the change.','Several simultaneous changes could have contributed, so the effect of awareness alone is undetermined.','Price never affects consumer choices.','Refill stations had no role.','All customers changed their behavior.'],1,'Price and discount changes are alternative explanations. The observed decline cannot identify awareness as the sole cause.'),
+q('Reading structure','Medium','The first paragraph describes a rise in urban heat. The second explains how shade and evapotranspiration may reduce local temperatures. The final paragraph cautions that water availability, tree survival, and unequal access determine whether those benefits reach residents.','The final paragraph primarily …',['introduces an unrelated problem.','qualifies the earlier discussion by identifying conditions and limits.','repeats the first paragraph word for word.','rejects all urban planting.','provides a historical timeline.'],1,'It adds practical conditions and equity considerations, limiting a simplistic interpretation of the benefits.'),
+q('Personal narrative · tone','Medium','Mara kept the cracked compass from her first field trip. It no longer pointed reliably north, but she used it to remember how her team learned to check landmarks and question an instrument when observations disagreed.','The tone toward the compass is best described as …',['dismissive, because it is useless','reflective, because it represents a lesson learned','angry, because it caused an accident','indifferent, because it is old','triumphant, because it won a prize'],1,'The narrator values the object as a reminder of a learning experience, even though it no longer functions reliably.'),
+q('Evidence and generalization','Hard','A survey of 90 volunteers at a city science festival found that 72 preferred interactive exhibits. The organizers propose that interactive exhibits are preferred by most residents. Festival visitors had already chosen to attend a science event, and no sampling frame for all residents was used.','The proposal is weak mainly because …',['the survey includes a number.','the volunteer sample may not represent the wider resident population.','interactive exhibits cannot be described.','72 is less than 90.','science festivals do not have exhibits.'],1,'The sample is self-selected and drawn from festival attendees, so the result cannot safely be generalized to all residents.')
+]},
+pm:{name:'Penalaran Matematika',count:10,minutes:21.25,note:'Formulate, employ, interpret, and evaluate mathematics',questions:[
+q('Model linear · konteks tarif','Sulit','Layanan antar memakai tarif dasar Rp8.000 ditambah Rp2.500 per kilometer untuk 4 km pertama. Setelah itu tarif per kilometer turun menjadi Rp1.800. Biaya layanan tetap Rp3.000. Jarak rute 7 km dan tidak ada biaya lain.','Total biaya perjalanan adalah …',['Rp24.200','Rp25.700','Rp26.400','Rp28.100','Rp30.500'],2,'Empat kilometer pertama berbiaya Rp10.000. Tiga kilometer berikutnya Rp5.400. Tambahkan tarif dasar Rp8.000 dan layanan Rp3.000: total Rp26.400.'),
+q('Geometri · optimasi','Sulit','Panitia membuat lintasan berbentuk persegi panjang di sisi sungai; tepi sungai menjadi satu sisi tanpa pagar. Pagar sepanjang 96 m dipakai untuk tiga sisi. Lebar tegak lurus sungai dinyatakan x, sehingga sisi sejajar sungai yang dipagari adalah 96−2x.','Luas maksimum lintasan adalah …',['1.024 m²','1.152 m²','1.200 m²','1.296 m²','1.440 m²'],1,'Luas L=x(96−2x), parabola terbuka ke bawah dan maksimum saat x=96/4=24 m. Sisi sejajar=48 m; luas maksimum=24×48=1.152 m².'),
+q('Data · keputusan proporsi','Sedang','Sebuah klinik menerima 240 pasien dalam sehari. Sebanyak 35% datang pagi. Dari pasien pagi, 40% membutuhkan pemeriksaan lanjutan. Pengelola ingin memperkirakan jumlah pasien pagi yang memerlukan pemeriksaan lanjutan untuk menyiapkan petugas.','Perkiraan jumlahnya adalah …',['24','28','32','34','36'],3,'Pasien pagi 35%×240=84. Sebanyak 40%×84=33,6; perkiraannya sekitar 34 orang.'),
+q('Peluang · keputusan','Sulit','Sebuah kotak berisi 6 lampu baik dan 2 lampu cacat. Dua lampu diambil tanpa pengembalian untuk dipasang pada satu alat. Alat hanya lolos pemeriksaan jika kedua lampu baik.','Peluang alat lolos pemeriksaan adalah …',['3/14','5/14','15/28','3/4','6/7'],2,'Peluang dua baik = (6/8)×(5/7)=30/56=15/28.'),
+q('Rasio · kapasitas produksi','Sedang','Tiga mesin identik menghasilkan 450 komponen dalam 5 jam pada kecepatan tetap. Setelah satu mesin berhenti, pesanan tersisa 540 komponen. Tidak ada jeda pergantian bahan dan mutu dianggap sama.','Waktu yang diperlukan dua mesin untuk menyelesaikan sisa pesanan adalah …',['6 jam','7 jam','8 jam','9 jam','10 jam'],3,'Satu mesin menghasilkan 450÷(3×5)=30 komponen/jam. Dua mesin menghasilkan 60/jam; 540÷60=9 jam.'),
+q('Aljabar · campuran','Sulit','Larutan 30% dicampur dengan larutan 50% untuk menghasilkan 20 liter larutan 42%. Persentase menyatakan bagian zat aktif terhadap volume total dan volume dianggap aditif.','Volume larutan 50% yang diperlukan adalah …',['8 liter','10 liter','12 liter','14 liter','16 liter'],2,'Misal x liter larutan 50%, maka 0,5x+0,3(20−x)=0,42×20. Jadi 0,2x=2,4 dan x=12 liter.'),
+q('Interpretasi grafik · laju','Sedang','Jumlah pengunjung pameran tercatat 120 pada hari pertama, 150 hari kedua, dan 180 hari ketiga. Pada hari keempat tercatat 195. Panitia menyebut pertumbuhan “melambat” karena kenaikan harian turun dari 30 menjadi 15.','Jika pola kenaikan 15 pengunjung per hari berlanjut, jumlah pada hari kelima adalah …',['200','205','210','215','225'],2,'Kenaikan terakhir 195−180=15. Dengan asumsi kenaikan absolut itu berlanjut, hari kelima 210. Ini proyeksi bersyarat, bukan kepastian.'),
+q('Geometri · skala dan luas','Sulit','Denah ruang pamer memakai skala 1:200. Ruang pada denah berbentuk persegi panjang berukuran 6 cm × 4,5 cm. Untuk menghitung kebutuhan pelapis lantai, kontraktor memerlukan luas sebenarnya tanpa memperhitungkan ceruk.','Luas ruang sebenarnya adalah …',['54 m²','90 m²','108 m²','180 m²','216 m²'],2,'Ukuran sebenarnya 12 m × 9 m, karena 1 cm pada denah = 2 m. Luas = 108 m².'),
+q('Persamaan · titik impas','Sulit','Biaya sewa alat produksi Rp450.000 per hari. Setiap produk membutuhkan bahan Rp12.000 dan dijual Rp30.000. Tidak ada biaya lain. Pemilik ingin mengetahui jumlah minimum produk agar pendapatan menutup biaya harian.','Jumlah minimum produk untuk mencapai titik impas adalah …',['20','25','30','35','40'],1,'Kontribusi per produk Rp30.000−Rp12.000=Rp18.000. Titik impas Rp450.000÷Rp18.000=25 produk.'),
+q('Penalaran data · rata-rata tertimbang','Sedang','Dua kelas mengikuti kuis yang sama. Kelas A berisi 20 siswa dengan rata-rata 78; kelas B berisi 30 siswa dengan rata-rata 82. Kepala sekolah hendak menghitung rata-rata seluruh 50 siswa, bukan rata-rata sederhana dari dua angka kelas.','Rata-rata gabungan adalah …',['79,6','80,0','80,4','81,0','81,2'],2,'Jumlah nilai = 20×78 + 30×82 = 1.560+2.460=4.020. Dibagi 50 menghasilkan 80,4.')
+]}
 };
+
+// Tambahan untuk menyamakan panjang Paket 1 dengan komposisi UTBK-SNBT 2026.
+const tambahan={
+pu:[
+q('Induktif · pola bertingkat','Sedang','Pusat pemantauan mencatat jumlah laporan gangguan jaringan tiap pekan: 5, 9, 17, 33. Petugas menduga ada pola pertumbuhan, tetapi data hanya mencakup empat pekan awal dan perubahan operasional belum stabil.','Jika pola selisih berlipat dua berlanjut, banyak laporan pada pekan berikutnya diperkirakan …',['49','57','61','65','67'],3,'Selisihnya 4, 8, 16; berikutnya 32. Maka 33+32=65. Ini hanya proyeksi pola pada rentang pengamatan, bukan ramalan pasti.'),
+q('Induktif · generalisasi','Sulit','Sebuah survei menghubungi 400 pelanggan yang pernah mengajukan keluhan. Sebanyak 310 menilai layanan baru lebih cepat. Tim menyebut hasil itu bukti bahwa seluruh pelanggan puas. Responden yang tidak pernah mengeluh tidak masuk sampel, dan kepuasan diukur hanya dengan satu pertanyaan tentang kecepatan.','Kelemahan utama simpulan tim adalah …',['Sampelnya terlalu beragam.','Sampel terpilih dan ukuran kecepatan tidak cukup untuk mewakili seluruh kepuasan pelanggan.','Angka 310 tidak dapat dibagi 400.','Keluhan pelanggan tidak pernah relevan.','Layanan cepat selalu berarti layanan baik.'],1,'Sampel hanya pelanggan yang pernah mengeluh dan pertanyaan hanya mengukur kecepatan. Klaim tentang seluruh pelanggan serta kepuasan umum melampaui data.'),
+q('Induktif · prediksi','Sedang','Jumlah bibit hidup di tiga petak percobaan setelah satu bulan adalah 72, 81, dan 90. Jarak antarnilai sama. Peneliti mengingatkan bahwa petak keempat memakai jenis tanah berbeda sehingga pola belum tentu bertahan.','Prediksi aritmetis sederhana untuk petak keempat adalah …',['93','96','99','102','108'],2,'Selisih dua hasil berturut-turut adalah 9. Ekstrapolasi sederhana memberi 90+9=99, tetapi perbedaan tanah membuatnya bukan kepastian.'),
+q('Deduktif · silogisme','Sedang','Semua laporan yang telah diverifikasi memiliki nomor registrasi. Sebagian laporan warga belum diverifikasi. Tidak ada aturan yang menyatakan bahwa setiap laporan bernomor registrasi pasti benar.','Simpulan yang harus benar adalah …',['Semua laporan warga salah.','Laporan tanpa nomor registrasi belum memenuhi syarat sebagai laporan terverifikasi.','Semua laporan bernomor registrasi benar.','Sebagian laporan terverifikasi tidak memiliki nomor.','Tidak ada laporan warga yang diverifikasi.'],1,'Dari aturan terverifikasi → bernomor registrasi, kontraposisinya: tanpa nomor → belum terverifikasi. Premis tidak menetapkan kebenaran isi laporan.'),
+q('Deduktif · kondisi perlu','Sulit','Untuk memperoleh sertifikat laboratorium, peserta harus menyelesaikan praktik dan menyerahkan laporan. Menyelesaikan praktik saja tidak cukup. Raka memperoleh sertifikat. Prosedur tersebut berlaku tanpa pengecualian.','Pernyataan yang pasti benar adalah …',['Raka menyelesaikan praktik dan menyerahkan laporan.','Raka memperoleh nilai tertinggi.','Semua yang menyerahkan laporan memperoleh sertifikat.','Raka tidak mengikuti praktik.','Laporan Raka pasti sempurna.'],0,'Sertifikat mensyaratkan kedua hal: praktik selesai dan laporan diserahkan. Karena Raka mendapat sertifikat dan tidak ada pengecualian, keduanya terpenuhi.'),
+q('Deduktif · konsistensi aturan','Sedang','Aturan peminjaman menyebut buku berstatus langka tidak boleh dibawa keluar gedung. Buku X boleh dipinjam untuk dibawa pulang. Petugas menyatakan sistem selalu menerapkan aturan itu dengan benar.','Simpulan logis adalah …',['Buku X berstatus langka.','Buku X tidak berstatus langka.','Semua buku boleh dibawa pulang.','Petugas keliru mencatat status.','Buku X belum pernah dipinjam.'],1,'Jika langka maka tidak boleh dibawa keluar. Karena X boleh dibawa keluar, X tidak mungkin berstatus langka menurut aturan yang diterapkan konsisten.'),
+q('Deduktif · argumen sebab','Sulit','Sebuah kecamatan memasang lampu jalan di beberapa ruas. Kecelakaan malam berkurang pada ruas tersebut, lalu pejabat menyatakan lampu menjadi penyebab tunggal. Pada saat yang sama, batas kecepatan diturunkan dan patroli ditambah.','Pernyataan yang paling tepat untuk menilai klaim pejabat adalah …',['Klaim terbukti karena kecelakaan turun.','Klaim sebab tunggal belum terbukti karena dua perubahan lain juga terjadi.','Patroli pasti tidak berpengaruh.','Lampu jalan meningkatkan kecelakaan.','Data kecelakaan tidak dapat dianalisis.'],1,'Tiga intervensi berlangsung bersamaan. Tanpa pembanding atau pengendalian, kontribusi lampu tidak dapat dipisahkan dari batas kecepatan dan patroli.'),
+q('Penalaran kuantitatif · rasio','Sedang','Sebuah dapur membagi 96 kilogram bahan ke tiga lokasi dengan rasio 3:5:4. Setelah pembagian, lokasi kedua mengembalikan 8 kilogram yang belum terpakai. Bahan itu kemudian dibagikan sama banyak kepada lokasi pertama dan ketiga.','Berapa kilogram bahan yang akhirnya diterima lokasi ketiga?',['28','30','32','34','36'],4,'Total 12 bagian, satu bagian 8 kg. Lokasi ketiga mendapat 32 kg. Pengembalian 8 kg dibagi dua: lokasi ketiga menerima tambahan 4 kg, total 36 kg.'),
+q('Penalaran kuantitatif · laju','Sedang','Dua kendaraan berangkat bersamaan dari kota yang sama ke arah sama. Kendaraan A melaju 54 km/jam, kendaraan B 72 km/jam. Kendaraan B berhenti 20 menit setelah berjalan selama 1 jam, sedangkan A terus bergerak.','Jarak antara keduanya saat B mulai berhenti adalah …',['12 km','18 km','24 km','30 km','36 km'],1,'Dalam satu jam, selisih jarak = (72−54)×1=18 km.'),
+q('Penalaran kuantitatif · rata-rata','Sedang','Nilai rata-rata 8 peserta adalah 76. Setelah satu peserta yang nilainya 92 dikeluarkan dari kelompok karena salah input, panitia menghitung ulang rata-rata 7 peserta.','Rata-rata baru adalah …',['72','73','73 5/7','74','75'],2,'Jumlah awal 8×76=608. Setelah mengurangi 92, jumlah tujuh peserta 516. Rata-rata 516/7=73 5/7.'),
+q('Penalaran kuantitatif · kerja bersama','Sulit','Sebuah arsip digital dapat diperiksa oleh tim A dalam 8 jam dan tim B dalam 12 jam. Keduanya bekerja bersama selama 3 jam, kemudian tim B berhenti dan tim A melanjutkan sendiri.','Berapa lama total waktu hingga pemeriksaan selesai?',['5 jam','6 jam','6,5 jam','7 jam','7,5 jam'],1,'Laju gabungan 1/8+1/12=5/24 pekerjaan per jam. Tiga jam menyelesaikan 15/24=5/8, tersisa 3/8. Tim A memerlukan (3/8)×8=3 jam lagi; total 6 jam.'),
+q('Penalaran kuantitatif · perubahan persentase','Sedang','Kapasitas penyimpanan server sebesar 2.400 gigabita. Pengelola menambah kapasitas 15%, lalu menetapkan 10% kapasitas baru sebagai ruang yang tidak terpakai.','Kapasitas yang tidak terpakai setelah dua perubahan adalah …',['240 GB','276 GB','324 GB','360 GB','396 GB'],1,'Kapasitas baru 2.400×1,15=2.760 GB. Sepuluh persen kapasitas baru adalah 276 GB.'),
+q('Penalaran kuantitatif · perbandingan','Sedang','Dua paket internet memiliki biaya bulanan berbeda. Paket A mengenakan Rp90.000 untuk 30 GB. Paket B mengenakan Rp128.000 untuk 48 GB. Penggunaan pelanggan diperkirakan 40 GB per bulan dan kelebihan kuota tidak dapat dibeli.','Pilihan paling hemat yang memenuhi kebutuhan adalah …',['Paket A, biaya Rp90.000.','Paket B, biaya Rp128.000.','Paket A karena biaya per GB lebih rendah.','Keduanya sama hemat.','Tidak ada paket yang memenuhi kebutuhan.'],1,'Paket A tidak mencukupi 40 GB. Paket B mencukupi kebutuhan dengan biaya Rp128.000, sehingga itulah pilihan yang memenuhi syarat.'),
+q('Penalaran kuantitatif · pola bilangan','Sedang','Sensor merekam nilai indeks pada interval tetap: 3, 8, 15, 24, 35. Teknisi menguji dugaan bahwa selisih berturut-turut membentuk pola sederhana.','Nilai berikutnya menurut pola tersebut adalah …',['44','46','48','50','52'],2,'Selisihnya 5, 7, 9, 11; selisih berikutnya 13. Maka 35+13=48.'),
+q('Deduktif · negasi klaim','Sulit','Komite menyatakan semua proposal yang lolos penilaian kelayakan menerima dana. Proposal K tidak menerima dana. Daftar penerima telah final dan tidak ada penundaan pencairan.','Simpulan yang mengikuti premis adalah …',['Proposal K lolos kelayakan.','Proposal K tidak lolos penilaian kelayakan.','Semua proposal tanpa dana tidak layak secara moral.','Komite belum menilai Proposal K.','Dana telah habis sebelum penilaian.'],1,'Jika lolos kelayakan maka menerima dana. Karena K tidak menerima dana dan daftar final, K tidak lolos kelayakan menurut aturan tersebut.'),
+q('Induktif · sampel dan tren','Sedang','Dalam empat pekan, tiga cabang mencatat transaksi daring meningkat. Pada pekan kelima, dua cabang mengalami gangguan jaringan dan transaksi turun. Manajer ingin menyimpulkan apakah tren permintaan berubah atau data pekan kelima terdistorsi gangguan.','Data lanjutan yang paling membantu adalah …',['Jumlah pegawai tiap cabang.','Transaksi pada periode sebanding setelah jaringan pulih, disertai catatan gangguan tiap cabang.','Warna antarmuka aplikasi.','Jumlah meja di kantor pusat.','Rata-rata transaksi nasional tanpa rentang waktu.'],1,'Pengamatan setelah jaringan pulih dan pencatatan gangguan membedakan perubahan permintaan dari keterbatasan pencatatan/akses.'),
+q('Penalaran kuantitatif · peluang','Sulit','Dari 10 kartu bernomor, 4 berwarna merah dan 6 biru. Dua kartu diambil tanpa pengembalian. Panitia menang jika minimal satu kartu merah terambil.','Peluang menang adalah …',['2/5','8/15','3/5','2/3','4/5'],3,'Peluang tidak mendapat merah berarti dua kartu biru: (6/10)×(5/9)=1/3. Komplemennya 1−1/3=2/3.'),
+q('Penalaran kuantitatif · pemodelan','Sulit','Sebuah studio mengenakan biaya pendaftaran Rp50.000 dan Rp18.000 untuk setiap sesi. Paket bulanan memberi 8 sesi dengan potongan 15% dari total biaya sesi; biaya pendaftaran tetap.','Biaya paket bulanan adalah …',['Rp152.400','Rp172.400','Rp172.800','Rp180.000','Rp194.400'],1,'Biaya sesi 8×18.000=144.000. Setelah diskon 15% menjadi 122.400. Tambahkan pendaftaran 50.000: Rp172.400.'),
+q('Induktif · membandingkan rasio','Sedang','Dua kelompok mengumpulkan sampah terpilah. Kelompok P mengumpulkan 42 kg dari total 140 kg; kelompok Q mengumpulkan 48 kg dari total 180 kg. Pengurus membandingkan proporsi, bukan berat mentah.','Pernyataan yang tepat adalah …',['Proporsi P sekitar 3,33 poin persentase lebih tinggi daripada Q.','Proporsi Q lebih tinggi 5 poin persentase.','Proporsi keduanya sama.','P mengumpulkan lebih sedikit sampah terpilah.','Data tidak cukup menghitung proporsi.'],0,'P: 42/140=30%. Q: 48/180≈26,67%. Selisihnya sekitar 3,33 poin persentase.'),
+q('Penalaran kuantitatif · estimasi','Sedang','Sebuah kota memperkirakan 19.700 warga memakai layanan pemeriksaan. Setiap petugas dapat melayani sekitar 46 orang per hari. Agar antrean tidak melampaui satu hari, koordinator perlu membulatkan jumlah petugas ke bilangan bulat yang mencukupi.','Jumlah petugas minimum adalah …',['420','425','428','429','430'],3,'19.700/46≈428,26. Karena jumlah petugas harus mencukupi seluruh warga, pembulatan dilakukan ke atas menjadi 429.')
+],
+ppu:[
+q('Makna kata · konteks kebijakan','Sedang','Dalam laporan angkutan kota, subsidi disebut “tepat sasaran” apabila membantu kelompok yang paling bergantung pada bus. Namun, penurunan harga tiket belum tentu tepat sasaran jika rute tidak menjangkau kawasan tempat kelompok tersebut tinggal.','Makna “tepat sasaran” adalah …',['Diberikan merata tanpa melihat kebutuhan.','Diterima oleh kelompok yang memang menjadi tujuan kebijakan.','Diumumkan melalui banyak saluran.','Diberikan hanya pada jam sibuk.','Dihitung dengan angka bulat.'],1,'Konteks mendefinisikan sasaran sebagai kelompok yang paling bergantung dan perlu dijangkau kebijakan.'),
+q('Relasi gagasan','Sedang','Penulis menyatakan arsip digital mengurangi risiko kerusakan dokumen karena salinan dapat disimpan di beberapa lokasi. Ia kemudian menambahkan bahwa format file usang dan lemahnya pengaturan akses dapat membuat arsip tidak terbaca atau disalahgunakan.','Fungsi kalimat kedua adalah …',['Menguatkan klaim bahwa digitalisasi tidak pernah berguna.','Memberi batasan risiko baru sehingga manfaat perlu disertai pengelolaan.','Mengulang kalimat pertama dengan sinonim.','Mengalihkan pembahasan ke sejarah kertas.','Menyimpulkan semua dokumen harus dihapus.'],1,'Kalimat kedua memberi sisi risiko yang harus dikelola; hubungan ini bersifat pembatasan, bukan penolakan total.'),
+q('Makna ungkapan','Sulit','Seorang analis berkata bahwa kebijakan “berjalan di atas kertas” ketika target dan prosedur tertulis lengkap, tetapi warga tidak merasakan perubahan layanan. Ia meminta evaluasi berangkat dari pengalaman pengguna dan hasil lapangan.','Ungkapan itu berarti kebijakan …',['sudah diterapkan sempurna.','baru tampak dalam dokumen dan belum terwujud nyata.','tidak memiliki aturan tertulis.','berhasil diukur oleh warga.','hanya memakai kertas daur ulang.'],1,'Kontras dokumen dan pengalaman nyata menunjukkan pelaksanaan masih berhenti pada rencana tertulis.'),
+q('Kohesi · rujukan','Mudah','“Beberapa desa membangun lumbung pangan bersama. Fasilitas itu menyimpan hasil panen saat harga rendah dan menyalurkannya ketika pasokan berkurang.”','Frasa “fasilitas itu” merujuk pada …',['hasil panen','harga rendah','lumbung pangan bersama','pasokan berkurang','beberapa desa'],2,'Rujukan paling dekat dan sesuai makna adalah lumbung pangan bersama, tempat hasil panen disimpan.'),
+q('Simpulan penulis','Sulit','Artikel menilai bahwa kamera pengawas dapat membantu merekonstruksi kejadian, tetapi tidak menggantikan pencahayaan jalan, desain aman, atau respons cepat petugas. Rekaman juga perlu disimpan dengan aturan akses agar tidak mengancam privasi.','Sikap penulis terhadap kamera pengawas adalah …',['Menolak seluruh teknologi pengawasan.','Mendukung penggunaannya sebagai salah satu unsur keselamatan dengan perlindungan privasi dan upaya lain.','Menganggap kamera menyelesaikan semua masalah.','Menyarankan rekaman dibuka kepada publik.','Mengabaikan desain ruang publik.'],1,'Penulis mengakui kegunaan tetapi menolak solusi tunggal dan menekankan perlindungan privasi.'),
+q('Diksi · nuansa makna','Sedang','Dalam laporan evaluasi, sebuah perubahan disebut “signifikan”. Data yang dimaksud hanya menunjukkan perubahan kecil dan penulis tidak melakukan uji statistik. Editor ingin menghindari kesan bahwa perubahan telah terbukti bermakna secara statistik.','Pilihan kata yang paling hati-hati adalah …',['dramatis','signifikan','teramati','pasti','menyeluruh'],2,'“Teramati” menyatakan perubahan terlihat dalam data tanpa mengklaim signifikansi statistik atau besarnya dampak.'),
+q('Evaluasi bukti','Sulit','Sebuah unggahan menyebut minuman tertentu meningkatkan konsentrasi karena 8 dari 10 siswa yang meminumnya memperoleh nilai tinggi. Tidak ada informasi nilai sebelum minum, jenis makanan, durasi tidur, atau siswa yang tidak meminumnya.','Masalah utama argumen tersebut adalah …',['Sampelnya sepuluh sehingga angka tidak bisa ditulis.','Tidak ada pembanding dan banyak faktor lain dapat menjelaskan nilai tinggi.','Konsentrasi tidak berkaitan dengan belajar.','Minuman tidak dapat diuji.','Nilai tinggi selalu hasil minuman.'],1,'Tanpa pembanding dan pengukuran faktor lain, hubungan sebab-akibat tidak bisa ditetapkan.'),
+q('Makna istilah','Sedang','Dalam kebijakan konservasi, “koridor ekologis” menghubungkan habitat yang terpisah sehingga satwa dapat berpindah. Koridor tidak harus berupa hutan lebat yang seragam, tetapi perlu memiliki kondisi yang memungkinkan pergerakan dan keselamatan satwa.','Makna “koridor” pada bacaan adalah …',['jalur penghubung ant habitat','batas administratif desa','tempat penyimpanan satwa','daerah tanpa tumbuhan','pusat penelitian kota'],0,'Teks langsung menjelaskan fungsi menghubungkan habitat dan memungkinkan perpindahan.'),
+q('Hubungan sebab dan akibat','Sulit','Setelah sebuah kampus memperpanjang jam perpustakaan, jumlah pengunjung malam meningkat. Pada periode sama, ujian akhir dimulai dan beberapa ruang belajar ditutup untuk renovasi.','Simpulan yang paling kuat adalah …',['Perpanjangan jam pasti menyebabkan kenaikan.','Kenaikan terjadi setelah perubahan jam, tetapi ujian dan penutupan ruang juga mungkin berpengaruh.','Renovasi menurunkan seluruh kunjungan.','Mahasiswa tidak membutuhkan perpustakaan.','Jam buka tidak berhubungan dengan akses.'],1,'Faktor lain berubah bersamaan. Urutan waktu saja tidak cukup membuktikan sebab tunggal.'),
+q('Gagasan utama','Sedang','Tulisan tentang pembayaran nontunai menjelaskan transaksi menjadi lebih cepat dan catatan lebih mudah ditelusuri. Namun, pedagang kecil dapat menghadapi biaya perangkat, jaringan yang tidak stabil, atau pelanggan yang belum memiliki akses.','Gagasan utama tulisan adalah …',['Pembayaran nontunai hanya merugikan pedagang.','Manfaat pembayaran digital perlu diseimbangkan dengan hambatan akses dan biaya penerapan.','Semua transaksi harus menggunakan uang tunai.','Jaringan internet selalu stabil.','Catatan transaksi tidak berguna.'],1,'Penulis menyandingkan manfaat dengan kendala, sehingga gagasan utamanya berupa penerapan yang mempertimbangkan kedua sisi.')
+],
+pbm:[
+q('Perbaikan diksi','Sedang','Draf artikel menyatakan, “Pemerintah melakukan peninjauan kembali ulang terhadap jadwal angkutan.” Editor ingin menghilangkan pengulangan makna dan mempertahankan maksud evaluasi jadwal.','Perbaikan paling efektif adalah …',['Pemerintah meninjau kembali jadwal angkutan.','Pemerintah melakukan peninjauan kembali ulang jadwal angkutan.','Jadwal angkutan dilakukan pemerintah untuk ditinjau kembali ulang.','Pemerintah kembali melakukan ulang peninjauan jadwal.','Peninjauan jadwal kembali ulang dilakukan pemerintah.'],0,'“Peninjauan kembali” sudah mengandung makna meninjau ulang; kata “ulang” mubazir.'),
+q('Kalimat efektif','Sulit','“Berdasarkan hasil pengamatan yang telah dilakukan oleh tim peneliti menunjukkan bahwa tanaman di lokasi A tumbuh lebih cepat.” Penyunting ingin menghindari subjek yang tidak jelas dan menjaga hubungan keterangan-predikat.','Perbaikan yang tepat adalah …',['Berdasarkan hasil pengamatan, tim peneliti menunjukkan tanaman tumbuh lebih cepat.','Hasil pengamatan tim peneliti menunjukkan bahwa tanaman di lokasi A tumbuh lebih cepat.','Berdasarkan pengamatan yang menunjukkan tanaman tumbuh oleh tim.','Tanaman lokasi A, berdasarkan hasil pengamatan yang dilakukan menunjukkan cepat.','Tim peneliti berdasarkan hasil menunjukkan pertumbuhan tanaman.'],1,'Frasa “berdasarkan…” pada bentuk awal menggantung. Menjadikan “hasil pengamatan” sebagai subjek memperbaiki struktur.'),
+q('Penataan gagasan','Sedang','Kalimat: (1) Data dikumpulkan selama tiga bulan. (2) Tim menetapkan indikator keberhasilan. (3) Setelah data terkumpul, hasil dianalisis menurut indikator. (4) Laporan akhir menyajikan temuan dan keterbatasan.','Urutan paling logis adalah …',['1–2–3–4','2–1–3–4','3–2–1–4','2–3–4–1','4–1–2–3'],1,'Indikator ditentukan sebelum pengumpulan; kemudian data dikumpulkan, dianalisis, dan dilaporkan.'),
+q('Kepaduan paragraf','Sedang','(1) Panel surya mengubah energi cahaya menjadi listrik. (2) Keluaran listrik dipengaruhi intensitas cahaya dan suhu panel. (3) Sistem penyimpanan membantu memasok energi ketika produksi turun. (4) Banyak orang memilih warna biru untuk sampul buku catatan.','Kalimat yang tidak padu adalah …',['(1)','(2)','(3)','(4)','Semua padu'],3,'Kalimat (4) tidak berkaitan dengan sistem panel surya dan penyimpanan energi.'),
+q('Tanda baca','Sedang','Sebuah kalimat memperkenalkan tiga tahapan: mengumpulkan data, memeriksa kualitas data, dan menyusun laporan. Penulis memerlukan tanda baca yang memisahkan perincian secara tepat.','Penulisan yang benar adalah …',['Tahapannya meliputi: mengumpulkan data, memeriksa kualitas data, dan menyusun laporan.','Tahapannya meliputi mengumpulkan data, memeriksa kualitas data, dan menyusun laporan.','Tahapannya, meliputi mengumpulkan data memeriksa kualitas data dan menyusun laporan.','Tahapannya meliputi; mengumpulkan data, memeriksa kualitas data dan menyusun laporan.','Tahapannya: meliputi mengumpulkan data; memeriksa kualitas data; dan menyusun laporan.'],1,'Kata kerja “meliputi” langsung diikuti objek perincian, sehingga tidak memerlukan titik dua.'),
+q('Kalimat inti','Sedang','“Walaupun jadwal pengiriman telah disesuaikan dengan kondisi pasang, petugas tetap memeriksa prakiraan cuaca sebelum kapal berangkat.”','Inti kalimat tersebut adalah …',['Jadwal pengiriman disesuaikan dengan pasang.','Petugas memeriksa prakiraan cuaca sebelum kapal berangkat.','Kapal selalu berangkat saat pasang.','Petugas menolak semua prakiraan.','Cuaca menentukan jadwal secara tunggal.'],1,'Klausa utama adalah petugas memeriksa prakiraan cuaca; klausa walaupun menyatakan latar konsesif.'),
+q('Konjungsi antarkalimat','Sedang','Laporan menyebut bahan kemasan baru lebih mudah didaur ulang. Pengujian menunjukkan bahan itu hanya dapat didaur ulang di fasilitas tertentu yang belum tersedia di semua daerah.','Konjungsi yang paling tepat untuk memulai kalimat kedua adalah …',['Selain itu','Namun','Oleh karena itu','Sebagai contoh','Dengan demikian'],1,'Kalimat kedua membatasi klaim umum pada kalimat pertama, sehingga konjungsi pertentangan “namun” tepat.'),
+q('Penempatan kalimat','Sulit','Paragraf menjelaskan pemanfaatan data cuaca: data historis membantu merencanakan musim tanam; prakiraan memperingatkan risiko jangka pendek; petani tetap perlu menyesuaikan keputusan dengan kondisi lahan masing-masing. Kalimat tambahan: “Akurasi prakiraan menurun ketika rentang waktunya makin panjang.”','Kalimat tambahan paling tepat diletakkan …',['Setelah kalimat tentang prakiraan, sebelum penjelasan keputusan petani.','Sebelum gagasan data historis.','Setelah paragraf selesai sebagai topik baru.','Di antara kata dalam kalimat pertama.','Sebagai judul.'],0,'Kalimat tambahan menjelaskan keterbatasan prakiraan, sehingga menyatu sesudah penyebutan prakiraan dan sebelum implikasi bagi keputusan.'),
+q('Kata baku','Mudah','Editor memeriksa laporan yang memuat bentuk tidak baku: “resiko”, “aktifitas”, dan “ijin”. Tugasnya mengganti bentuk tersebut tanpa mengubah struktur kalimat.','Rangkaian bentuk baku yang tepat adalah …',['risiko, aktivitas, izin','resiko, aktivitas, ijin','risiko, aktifitas, izin','resiko, aktifitas, izin','risiko, aktivitas, ijin'],0,'Bentuk baku menurut ejaan bahasa Indonesia ialah risiko, aktivitas, dan izin.'),
+q('Kepaduan dan simpulan','Sulit','Paragraf menjelaskan bahwa penanaman pohon peneduh menurunkan paparan panas di trotoar. Manfaat itu lebih terasa bila pohon dirawat dan ditempatkan dekat rute pejalan kaki. Kota juga perlu menjaga ruang bagi akar agar tidak merusak jaringan bawah tanah.','Kalimat penutup paling padu adalah …',['Karena itu, penanaman perlu direncanakan berdasarkan manfaat, perawatan, dan kondisi infrastruktur setempat.','Oleh sebab itu, semua trotoar harus dibongkar.','Dengan demikian, pohon hanya berfungsi sebagai dekorasi.','Selain itu, kendaraan memiliki banyak warna.','Maka, suhu tidak perlu diukur.'],0,'Kalimat penutup merangkum manfaat sekaligus kondisi yang disebutkan dalam paragraf.')
+],
+pk:[
+q('Aljabar · sistem persamaan','Sulit','Di koperasi, 3 buku tulis dan 2 pena berharga Rp32.000, sedangkan 2 buku tulis dan 5 pena berharga Rp36.000. Harga satuan tetap dan tidak ada potongan. Bendahara perlu menentukan harga satu buku tulis.','Harga satu buku tulis adalah …',['Rp7.000','Rp8.000','Rp9.000','Rp10.000','Rp11.000'],1,'Misalkan b dan p dalam ribuan. Gunakan total Rp32.000 dan Rp36.000: 3b+2p=32; 2b+5p=36. Eliminasi memberi 11b=88, jadi b=8 atau Rp8.000.'),
+q('Bilangan · sisa dan kelipatan','Mudah','Panitia memiliki 187 botol air. Botol dibagi ke dalam dus berisi 12 botol. Dus penuh dikirim, sisanya dibagikan kepada relawan.','Berapa botol yang tersisa?',['5','6','7','8','9'],2,'187 = 12×15 + 7. Jadi tersisa 7 botol.'),
+q('Geometri · keliling','Sedang','Taman berbentuk persegi panjang berukuran 18 m × 12 m. Pagar akan dipasang mengelilingi taman, kecuali pintu selebar 2,5 m. Pemilik juga memasang satu pintu kecil selebar 1 m yang tidak memerlukan pagar.','Panjang pagar yang dibutuhkan adalah …',['55,5 m','56,5 m','57,5 m','58,5 m','60 m'],1,'Keliling 2(18+12)=60 m. Dua bukaan total 3,5 m, sehingga pagar 56,5 m.'),
+q('Peluang · komplemen','Sedang','Di gudang terdapat 8 baterai baik dan 2 baterai rusak. Dua baterai diambil acak tanpa pengembalian untuk sebuah alat yang hanya berfungsi jika keduanya baik.','Peluang alat dapat berfungsi adalah …',['14/45','28/45','7/15','4/5','8/9'],1,'Peluang dua baik = (8/10)×(7/9)=56/90=28/45.'),
+q('Statistika · rata-rata tertimbang','Sulit','Dalam program remedial, 12 peserta memperoleh rata-rata 68 dan 18 peserta memperoleh rata-rata 78. Guru ingin melaporkan rata-rata seluruh peserta, sehingga tiap kelompok harus diberi bobot sesuai jumlah orang.','Rata-rata gabungan adalah …',['72','73','74','75','76'],2,'Jumlah nilai =12×68+18×78=816+1.404=2.220. Dibagi 30 peserta menghasilkan 74.'),
+q('Persentase · perubahan beruntun','Sedang','Harga alat laboratorium Rp500.000 naik 12% karena biaya impor. Pada bulan berikutnya, pemasok memberi potongan 12% dari harga setelah kenaikan.','Harga akhir alat adalah …',['Rp492.800','Rp500.000','Rp507.200','Rp520.000','Rp560.000'],0,'Setelah naik menjadi Rp560.000. Potongan 12% dari angka tersebut Rp67.200, sehingga harga akhir Rp492.800.'),
+q('Aljabar · fungsi','Sulit','Sebuah bengkel menghitung biaya servis sebagai biaya pemeriksaan Rp45.000 ditambah Rp28.000 untuk setiap jam kerja. Pelanggan mendapat potongan tetap Rp15.000 dari total tagihan jika servis memerlukan lebih dari 3 jam.','Tagihan untuk servis 4,5 jam adalah …',['Rp141.000','Rp156.000','Rp171.000','Rp186.000','Rp201.000'],1,'Biaya sebelum diskon Rp45.000+4,5×Rp28.000=Rp171.000. Setelah potongan Rp15.000, tagihan Rp156.000.'),
+q('Geometri · luas gabungan','Sedang','Papan informasi berbentuk persegi panjang 2,4 m × 1,5 m akan ditutup kain. Kain menutup seluruh papan kecuali lingkaran berdiameter 0,6 m untuk logo. Gunakan π=3,14.','Luas kain yang dibutuhkan kira-kira …',['3,00 m²','3,24 m²','3,32 m²','3,60 m²','3,84 m²'],2,'Luas papan 2,4×1,5=3,6 m². Luas logo π×0,3²=0,2826 m². Luas kain 3,3174 m², dibulatkan menjadi 3,32 m².'),
+q('Peluang · gabungan kejadian','Sulit','Kotak berisi 5 kupon merah, 3 biru, dan 2 putih. Satu kupon diambil acak. Hadiah diberikan jika kupon bukan putih.','Peluang memperoleh hadiah adalah …',['1/5','3/10','1/2','4/5','9/10'],3,'Kupon bukan putih berjumlah 8 dari total 10, sehingga peluangnya 8/10=4/5.'),
+q('Perbandingan · laju satuan','Sedang','Mesin A mengemas 420 paket dalam 7 jam. Mesin B mengemas 360 paket dalam 5 jam. Keduanya beroperasi dengan laju tetap, tetapi pengelola hanya dapat menyalakan satu mesin selama 6 jam.','Mesin yang menghasilkan paket lebih banyak dalam 6 jam adalah …',['A, sebanyak 360 paket.','A, sebanyak 420 paket.','B, sebanyak 432 paket.','B, sebanyak 480 paket.','Keduanya sama.'],2,'A menghasilkan 60 paket/jam, yaitu 360 dalam 6 jam. B menghasilkan 72 paket/jam, yaitu 432 dalam 6 jam; B lebih banyak.')
+],
+lbi:[
+q('Sains · gagasan utama','Sulit','Terumbu karang sering digambarkan sebagai benteng alami yang meredam gelombang. Struktur karang yang kasar dapat memecah energi gelombang sebelum mencapai pantai, tetapi fungsi tersebut bergantung pada kesehatan, kedalaman, dan bentuk terumbu. Kerusakan akibat pemanasan laut, pencemaran, atau penangkapan destruktif dapat mengubah struktur fisiknya. Bahkan terumbu sehat tidak menghapus seluruh risiko badai; perlindungan pantai juga dipengaruhi mangrove, bukit pasir, tata ruang, dan intensitas gelombang. Karena itu, konservasi terumbu perlu dilihat sebagai bagian dari pengurangan risiko yang lebih luas, bukan pengganti sistem peringatan dan evakuasi.','Gagasan utama bacaan adalah …',['Terumbu karang menghilangkan seluruh dampak badai.','Terumbu berkontribusi pada perlindungan pantai, tetapi manfaat dan batasnya bergantung pada kondisi ekologis serta strategi lain.','Mangrove tidak berguna jika ada terumbu.','Kerusakan karang hanya disebabkan penangkapan ikan.','Evakuasi dapat dihentikan di wilayah terumbu sehat.'],1,'Penulis menjelaskan mekanisme perlindungan, faktor yang memengaruhi, dan batasnya. Simpulan yang tepat menempatkan terumbu sebagai bagian dari strategi, bukan solusi tunggal.'),
+q('Sains · inferensi bukti','Sulit','Terumbu karang sering digambarkan sebagai benteng alami yang meredam gelombang. Struktur karang yang kasar dapat memecah energi gelombang sebelum mencapai pantai, tetapi fungsi tersebut bergantung pada kesehatan, kedalaman, dan bentuk terumbu. Kerusakan akibat pemanasan laut, pencemaran, atau penangkapan destruktif dapat mengubah struktur fisiknya. Bahkan terumbu sehat tidak menghapus seluruh risiko badai; perlindungan pantai juga dipengaruhi mangrove, bukit pasir, tata ruang, dan intensitas gelombang. Karena itu, konservasi terumbu perlu dilihat sebagai bagian dari pengurangan risiko yang lebih luas, bukan pengganti sistem peringatan dan evakuasi.','Data tambahan paling kuat untuk menguji fungsi peredaman terumbu adalah …',['Wawancara wisatawan tentang warna karang.','Pengukuran gelombang sebelum dan sesudah melewati terumbu pada lokasi sebanding, dengan kedalaman dan kondisi gelombang dicatat.','Jumlah restoran di pantai.','Foto karang pada satu hari cerah.','Daftar spesies ikan tanpa lokasi.'],1,'Data gelombang yang dipasangkan sebelum-sesudah serta karakter lokasi menguji mekanisme langsung dan mengendalikan faktor perancu.'),
+q('Sains · batas generalisasi','Sedang','Terumbu karang sering digambarkan sebagai benteng alami yang meredam gelombang. Struktur karang yang kasar dapat memecah energi gelombang sebelum mencapai pantai, tetapi fungsi tersebut bergantung pada kesehatan, kedalaman, dan bentuk terumbu. Kerusakan akibat pemanasan laut, pencemaran, atau penangkapan destruktif dapat mengubah struktur fisiknya. Bahkan terumbu sehat tidak menghapus seluruh risiko badai; perlindungan pantai juga dipengaruhi mangrove, bukit pasir, tata ruang, dan intensitas gelombang. Karena itu, konservasi terumbu perlu dilihat sebagai bagian dari pengurangan risiko yang lebih luas, bukan pengganti sistem peringatan dan evakuasi.','Pernyataan yang paling tidak didukung oleh bacaan adalah …',['Struktur terumbu dapat memecah sebagian energi gelombang.','Kesehatan terumbu memengaruhi fungsinya.','Terumbu sehat membuat sistem evakuasi tidak diperlukan.','Tata ruang ikut memengaruhi risiko pantai.','Konservasi dapat menjadi bagian strategi pengurangan risiko.'],2,'Teks secara jelas menyatakan terumbu bukan pengganti peringatan dan evakuasi; karena itu pilihan tersebut bertentangan dengan bacaan.'),
+q('Sains · makna istilah','Sedang','Terumbu karang sering digambarkan sebagai benteng alami yang meredam gelombang. Struktur karang yang kasar dapat memecah energi gelombang sebelum mencapai pantai, tetapi fungsi tersebut bergantung pada kesehatan, kedalaman, dan bentuk terumbu. Kerusakan akibat pemanasan laut, pencemaran, atau penangkapan destruktif dapat mengubah struktur fisiknya. Bahkan terumbu sehat tidak menghapus seluruh risiko badai; perlindungan pantai juga dipengaruhi mangrove, bukit pasir, tata ruang, dan intensitas gelombang. Karena itu, konservasi terumbu perlu dilihat sebagai bagian dari pengurangan risiko yang lebih luas, bukan pengganti sistem peringatan dan evakuasi.','Makna “mengurangi risiko yang lebih luas” paling sesuai dengan …',['Mengandalkan satu bentang alam untuk semua bahaya.','Menggabungkan konservasi dengan tata ruang, peringatan, evakuasi, dan perlindungan ekosistem lain.','Menghapus pemantauan gelombang.','Memindahkan semua penduduk ke pantai.','Meningkatkan kunjungan wisata.'],1,'Paragraf menyebut beberapa unsur pengurangan risiko sebagai pelengkap. Makna frasa adalah pendekatan terpadu.'),
+q('Sains · struktur argumen','Sedang','Terumbu karang sering digambarkan sebagai benteng alami yang meredam gelombang. Struktur karang yang kasar dapat memecah energi gelombang sebelum mencapai pantai, tetapi fungsi tersebut bergantung pada kesehatan, kedalaman, dan bentuk terumbu. Kerusakan akibat pemanasan laut, pencemaran, atau penangkapan destruktif dapat mengubah struktur fisiknya. Bahkan terumbu sehat tidak menghapus seluruh risiko badai; perlindungan pantai juga dipengaruhi mangrove, bukit pasir, tata ruang, dan intensitas gelombang. Karena itu, konservasi terumbu perlu dilihat sebagai bagian dari pengurangan risiko yang lebih luas, bukan pengganti sistem peringatan dan evakuasi.','Fungsi kalimat terakhir adalah …',['Mengulang definisi terumbu.','Menarik implikasi kebijakan dari manfaat dan keterbatasan yang dijelaskan.','Menyatakan penelitian telah selesai.','Memperkenalkan konflik wisata.','Menolak semua konservasi.'],1,'Kalimat terakhir merumuskan bagaimana temuan dan batas fungsi terumbu seharusnya diterapkan dalam strategi risiko.'),
+q('Sosial · simpulan','Sulit','Sebuah kota menyediakan layanan bus malam. Pada bulan pertama, penumpang perempuan meningkat di koridor utama, sementara survei menyebut pencahayaan halte dan kepastian jadwal sebagai alasan penting. Pengelola menyatakan layanan malam telah menyelesaikan masalah keamanan. Namun, survei hanya dilakukan kepada pengguna yang sudah naik bus; calon penumpang yang masih menghindari halte tidak tercakup. Catatan kejadian juga belum dipilah menurut waktu dan lokasi. Evaluasi lanjutan direncanakan dengan survei nonpengguna, audit pencahayaan, dan data kejadian.','Simpulan paling tepat adalah …',['Layanan malam pasti menghapus masalah keamanan.','Penggunaan naik dan pengguna menyebut beberapa faktor membantu, tetapi bukti belum mewakili orang yang masih menghindar atau mengukur perubahan kejadian.','Halte gelap tidak berpengaruh.','Semua perempuan sekarang memakai bus.','Survei nonpengguna tidak diperlukan.'],1,'Data pengguna menunjukkan pemanfaatan serta persepsi, tetapi tidak mengukur seluruh calon pengguna atau kejadian keamanan. Klaim penyelesaian total tidak didukung.'),
+q('Sosial · bukti tambahan','Sulit','Sebuah kota menyediakan layanan bus malam. Pada bulan pertama, penumpang perempuan meningkat di koridor utama, sementara survei menyebut pencahayaan halte dan kepastian jadwal sebagai alasan penting. Pengelola menyatakan layanan malam telah menyelesaikan masalah keamanan. Namun, survei hanya dilakukan kepada pengguna yang sudah naik bus; calon penumpang yang masih menghindari halte tidak tercakup. Catatan kejadian juga belum dipilah menurut waktu dan lokasi. Evaluasi lanjutan direncanakan dengan survei nonpengguna, audit pencahayaan, dan data kejadian.','Indikator yang paling tepat untuk menilai keamanan secara lebih utuh adalah …',['Jumlah unggahan foto bus.','Survei pengguna dan nonpengguna serta catatan kejadian terpilah lokasi-waktu sebelum dan sesudah layanan.','Jumlah tiket yang dicetak saja.','Pendapat satu pengemudi.','Panjang koridor tanpa informasi lain.'],1,'Gabungan persepsi pengguna dan nonpengguna serta data kejadian yang terpilah memberi gambaran akses dan hasil keamanan lebih lengkap.'),
+q('Sosial · perspektif sampel','Sedang','Sebuah kota menyediakan layanan bus malam. Pada bulan pertama, penumpang perempuan meningkat di koridor utama, sementara survei menyebut pencahayaan halte dan kepastian jadwal sebagai alasan penting. Pengelola menyatakan layanan malam telah menyelesaikan masalah keamanan. Namun, survei hanya dilakukan kepada pengguna yang sudah naik bus; calon penumpang yang masih menghindari halte tidak tercakup. Catatan kejadian juga belum dipilah menurut waktu dan lokasi. Evaluasi lanjutan direncanakan dengan survei nonpengguna, audit pencahayaan, dan data kejadian.','Mengapa survei pada pengguna saja berisiko menghasilkan gambaran yang timpang?',['Pengguna tidak dapat menjawab pertanyaan.','Orang yang masih merasa tidak aman mungkin tidak menggunakan bus sehingga tidak terwakili.','Semua pengguna memiliki pengalaman sama.','Survei harus selalu dilakukan malam hari.','Peningkatan penumpang tidak dapat dihitung.'],1,'Nonpengguna yang menghindari layanan justru berpotensi memiliki hambatan keamanan dan tidak masuk sampel.'),
+q('Sosial · tujuan penulis','Sedang','Sebuah kota menyediakan layanan bus malam. Pada bulan pertama, penumpang perempuan meningkat di koridor utama, sementara survei menyebut pencahayaan halte dan kepastian jadwal sebagai alasan penting. Pengelola menyatakan layanan malam telah menyelesaikan masalah keamanan. Namun, survei hanya dilakukan kepada pengguna yang sudah naik bus; calon penumpang yang masih menghindari halte tidak tercakup. Catatan kejadian juga belum dipilah menurut waktu dan lokasi. Evaluasi lanjutan direncanakan dengan survei nonpengguna, audit pencahayaan, dan data kejadian.','Tujuan utama bacaan adalah …',['Menyatakan bus malam harus dihentikan.','Menunjukkan manfaat awal layanan sekaligus menjelaskan data yang dibutuhkan sebelum menyimpulkan keamanan telah teratasi.','Membuktikan halte selalu aman.','Membandingkan harga bus dan kereta.','Mengajak warga membeli kendaraan pribadi.'],1,'Penulis menempatkan kenaikan penggunaan sebagai temuan awal dan menekankan keterbatasan evaluasi serta langkah lanjutan.'),
+q('Sosial · inferensi','Sulit','Sebuah kota menyediakan layanan bus malam. Pada bulan pertama, penumpang perempuan meningkat di koridor utama, sementara survei menyebut pencahayaan halte dan kepastian jadwal sebagai alasan penting. Pengelola menyatakan layanan malam telah menyelesaikan masalah keamanan. Namun, survei hanya dilakukan kepada pengguna yang sudah naik bus; calon penumpang yang masih menghindari halte tidak tercakup. Catatan kejadian juga belum dipilah menurut waktu dan lokasi. Evaluasi lanjutan direncanakan dengan survei nonpengguna, audit pencahayaan, dan data kejadian.','Jika survei lanjutan menemukan banyak nonpengguna masih menghindari halte yang gelap, tindakan yang paling sejalan dengan bacaan adalah …',['Menghentikan pengumpulan data.','Memprioritaskan audit dan perbaikan pencahayaan pada halte yang menjadi hambatan.','Menyimpulkan bus malam berhasil sepenuhnya.','Menghapus jadwal bus.','Mengabaikan jawaban nonpengguna.'],1,'Temuan itu mengidentifikasi hambatan akses spesifik yang disorot dalam bacaan; intervensi pencahayaan merupakan respons langsung.'),
+q('Personal · interpretasi','Sedang','Dalam esai pendek, seorang remaja menceritakan kebun kecil neneknya. Tanaman tidak tumbuh seragam; beberapa mati, tetapi nenek selalu menyisakan biji untuk musim berikutnya. Bertahun-tahun kemudian, penulis memahami bahwa kebun itu mengajarinya merawat sesuatu tanpa menuntut hasil segera.','Makna simbolis kebun dalam bacaan adalah …',['Keberhasilan yang selalu cepat.','Kesabaran, perawatan, dan penerimaan bahwa hasil tidak selalu seragam.','Keinginan meninggalkan keluarga.','Persaingan antar tanaman.','Penolakan terhadap perubahan musim.'],1,'Rincian tanaman yang mati dan biji yang disimpan mengarah pada nilai kesabaran dan keberlanjutan, bukan keberhasilan instan.'),
+q('Personal · sudut pandang','Sedang','Tokoh narasi mula-mula menganggap ayahnya diam saat rapat warga sebagai tanda tidak peduli. Setelah membaca catatan ayah, ia mengetahui ayah menulis semua usulan dan menindaklanjuti beberapa di antaranya. Narator mengakui bahwa ia terlalu cepat menilai berdasarkan cara bicara.','Perubahan pemahaman narator adalah …',['Dari menghargai tindakan menjadi menolak semua usulan.','Dari menafsirkan diam sebagai ketidakpedulian menjadi melihat tindakan sebagai bentuk keterlibatan.','Dari tidak mengenal ayah menjadi meninggalkan rapat.','Dari menyukai rapat menjadi membenci warga.','Dari percaya catatan menjadi menganggap tulisan tidak penting.'],1,'Informasi baru mengubah interpretasi: partisipasi tidak selalu terlihat dari banyak bicara; tindakan lanjutan menunjukkan keterlibatan.'),
+q('Sains · gagasan utama','Sulit','Kota pesisir membangun sumur resapan di halaman sekolah untuk menahan air hujan. Pada tiga lokasi, genangan berkurang setelah sumur dibuat. Akan tetapi, salah satu lokasi juga memperbaiki saluran, sedangkan dua lokasi lain menerima hujan lebih ringan pada periode sesudah pembangunan. Peneliti meminta pengamatan lebih panjang dan pengukuran kapasitas tanah menyerap air. Program dinilai menjanjikan, tetapi hasil awal belum cukup untuk menentukan rancangan terbaik bagi semua sekolah.','Gagasan utama bacaan adalah …',['Sumur resapan tidak pernah bermanfaat.','Hasil awal menjanjikan, tetapi faktor lain dan kondisi lokasi perlu diperhitungkan sebelum menggeneralisasi desain.','Semua genangan disebabkan sekolah.','Saluran drainase tidak penting.','Hujan ringan membuktikan program gagal.'],1,'Bacaan menyebut pengurangan genangan sekaligus faktor perancu dan kebutuhan data lanjutan. Kesimpulan harus bersifat sementara.'),
+q('Sains · evaluasi rancangan','Sulit','Kota pesisir membangun sumur resapan di halaman sekolah untuk menahan air hujan. Pada tiga lokasi, genangan berkurang setelah sumur dibuat. Akan tetapi, salah satu lokasi juga memperbaiki saluran, sedangkan dua lokasi lain menerima hujan lebih ringan pada periode sesudah pembangunan. Peneliti meminta pengamatan lebih panjang dan pengukuran kapasitas tanah menyerap air. Program dinilai menjanjikan, tetapi hasil awal belum cukup untuk menentukan rancangan terbaik bagi semua sekolah.','Rancangan evaluasi lanjutan paling kuat adalah …',['Membandingkan satu foto sebelum dan sesudah.','Mengamati lokasi sumur dan lokasi sebanding tanpa sumur selama beberapa musim, sambil mencatat hujan, drainase, dan sifat tanah.','Mengukur jumlah siswa saja.','Memasang sumur di semua sekolah lalu tidak mengukur hasil.','Memilih lokasi yang hasilnya paling baik.'],1,'Pembanding dan pengukuran faktor hidrologis selama periode panjang membantu mengisolasi dampak sumur serta memahami variasi lokasi.'),
+q('Sains · inferensi','Sedang','Kota pesisir membangun sumur resapan di halaman sekolah untuk menahan air hujan. Pada tiga lokasi, genangan berkurang setelah sumur dibuat. Akan tetapi, salah satu lokasi juga memperbaiki saluran, sedangkan dua lokasi lain menerima hujan lebih ringan pada periode sesudah pembangunan. Peneliti meminta pengamatan lebih panjang dan pengukuran kapasitas tanah menyerap air. Program dinilai menjanjikan, tetapi hasil awal belum cukup untuk menentukan rancangan terbaik bagi semua sekolah.','Mengapa hasil satu sekolah belum tentu berlaku untuk sekolah lain?',['Karena semua tanah memiliki kapasitas serap identik.','Kondisi tanah, hujan, dan drainase tiap lokasi dapat berbeda.','Karena genangan tidak berhubungan dengan hujan.','Karena sekolah tidak memiliki halaman.','Karena sumur resapan selalu sama ukurannya.'],1,'Peneliti menekankan kapasitas tanah dan kondisi lokasi; perbedaan itu membatasi generalisasi.'),
+q('Sains · sikap penulis','Sedang','Kota pesisir membangun sumur resapan di halaman sekolah untuk menahan air hujan. Pada tiga lokasi, genangan berkurang setelah sumur dibuat. Akan tetapi, salah satu lokasi juga memperbaiki saluran, sedangkan dua lokasi lain menerima hujan lebih ringan pada periode sesudah pembangunan. Peneliti meminta pengamatan lebih panjang dan pengukuran kapasitas tanah menyerap air. Program dinilai menjanjikan, tetapi hasil awal belum cukup untuk menentukan rancangan terbaik bagi semua sekolah.','Sikap penulis terhadap program adalah …',['Menolak karena datanya belum final.','Mendukung secara hati-hati dan meminta evaluasi yang lebih kuat.','Menyatakan keberhasilan pasti.','Tidak memiliki pendapat.','Menganjurkan menghentikan pengukuran.'],1,'Kata “menjanjikan” menunjukkan potensi, sedangkan penekanan pada data lanjutan menunjukkan kehati-hatian.'),
+q('Sains · makna kata','Sedang','Kota pesisir membangun sumur resapan di halaman sekolah untuk menahan air hujan. Pada tiga lokasi, genangan berkurang setelah sumur dibuat. Akan tetapi, salah satu lokasi juga memperbaiki saluran, sedangkan dua lokasi lain menerima hujan lebih ringan pada periode sesudah pembangunan. Peneliti meminta pengamatan lebih panjang dan pengukuran kapasitas tanah menyerap air. Program dinilai menjanjikan, tetapi hasil awal belum cukup untuk menentukan rancangan terbaik bagi semua sekolah.','Makna “menggeneralisasi” dalam bacaan adalah …',['Menerapkan simpulan terbatas seolah berlaku luas.','Mengukur kedalaman sumur.','Mengurangi ukuran sampel.','Memperbaiki saluran air.','Menyusun data menurut waktu.'],0,'Konteks menyebut hasil dari beberapa sekolah belum cukup untuk menentukan rancangan bagi semua sekolah. Menggeneralisasi berarti memperluas simpulan melebihi cakupan bukti.'),
+q('Sosial · informasi dan ketimpangan','Sulit','Aplikasi lowongan kerja menampilkan posisi berdasarkan kecocokan kata kunci. Peneliti menemukan bahwa kandidat dengan istilah pekerjaan yang berbeda dari bahasa iklan sering tidak muncul, meski memiliki keterampilan relevan. Perusahaan kemudian menambah sinonim dan mengaudit hasil pencarian. Langkah itu meningkatkan variasi kandidat, tetapi data masih menunjukkan pelamar dari wilayah berinternet lambat lebih jarang menyelesaikan formulir.','Simpulan paling menyeluruh adalah …',['Perbaikan pencarian menyelesaikan semua ketimpangan akses.','Kecocokan kata dan akses internet sama-sama dapat memengaruhi siapa yang terlihat serta dapat melamar.','Keterampilan tidak berpengaruh pada rekrutmen.','Semua kandidat memakai istilah identik.','Formulir daring selalu meningkatkan pemerataan.'],1,'Bacaan memaparkan dua hambatan berbeda: visibilitas akibat kata kunci dan kemampuan menyelesaikan aplikasi akibat akses internet.'),
+q('Sosial · solusi berbasis bukti','Sedang','Aplikasi lowongan kerja menampilkan posisi berdasarkan kecocokan kata kunci. Peneliti menemukan bahwa kandidat dengan istilah pekerjaan yang berbeda dari bahasa iklan sering tidak muncul, meski memiliki keterampilan relevan. Perusahaan kemudian menambah sinonim dan mengaudit hasil pencarian. Langkah itu meningkatkan variasi kandidat, tetapi data masih menunjukkan pelamar dari wilayah berinternet lambat lebih jarang menyelesaikan formulir.','Tindak lanjut yang paling tepat adalah …',['Menghapus semua kriteria keterampilan.','Memperluas variasi kata pencarian sekaligus menyediakan proses lamaran yang ringan dan dapat diakses pada jaringan lambat.','Membatasi pelamar pada kota besar.','Menutup audit pencarian.','Mewajibkan semua kandidat membeli perangkat baru.'],1,'Solusi menanggapi kedua hambatan yang teridentifikasi tanpa menghapus kebutuhan kualifikasi.'),
+q('Sosial · bukti perbaikan','Sulit','Aplikasi lowongan kerja menampilkan posisi berdasarkan kecocokan kata kunci. Peneliti menemukan bahwa kandidat dengan istilah pekerjaan yang berbeda dari bahasa iklan sering tidak muncul, meski memiliki keterampilan relevan. Perusahaan kemudian menambah sinonim dan mengaudit hasil pencarian. Langkah itu meningkatkan variasi kandidat, tetapi data masih menunjukkan pelamar dari wilayah berinternet lambat lebih jarang menyelesaikan formulir.','Data yang menunjukkan bahwa sinonim memperbaiki visibilitas kandidat adalah …',['Jumlah kunjungan ke situs meningkat tanpa perubahan lain.','Audit menunjukkan kandidat dengan ragam istilah yang sebelumnya tersisih kini muncul pada hasil pencarian yang relevan.','Pelamar dari kota besar diterima lebih banyak.','Warna tombol berubah.','Formulir menjadi lebih panjang.'],1,'Perubahan pada hasil pencarian kandidat yang sebelumnya tidak tampak merupakan indikator langsung dampak penambahan sinonim.'),
+],
+lbe:[
+q('Science · main idea','Hard','Urban tree cover can cool streets through shade and evapotranspiration. Yet a citywide percentage does not show who benefits: a large park far from dense neighborhoods may leave heat-exposed residents without nearby shade. Researchers recommend mapping heat exposure, walking access, water availability, and tree survival before selecting planting sites. They also warn that young trees require maintenance; a planting target without long-term care can overstate future cooling.','The passage mainly argues that …',['a single citywide tree target guarantees equal cooling.','urban planting can reduce heat, but location, access, water, and maintenance shape its actual benefit.','parks should only be built outside cities.','trees cool streets only through shade.','maintenance has no effect on tree survival.'],1,'The passage presents cooling mechanisms and then stresses distribution and maintenance as conditions for realizing benefits.'),
+q('Science · inference','Hard','Urban tree cover can cool streets through shade and evapotranspiration. Yet a citywide percentage does not show who benefits: a large park far from dense neighborhoods may leave heat-exposed residents without nearby shade. Researchers recommend mapping heat exposure, walking access, water availability, and tree survival before selecting planting sites. They also warn that young trees require maintenance; a planting target without long-term care can overstate future cooling.','Why might a citywide percentage fail to measure equitable access?',['It may count distant green space that residents cannot easily reach.','It measures the number of city departments.','It always excludes public parks.','It directly measures each resident temperature.','It proves all neighborhoods have equal shade.'],0,'A total-area percentage does not reveal where greenery is located or whether residents can reach it.'),
+q('Science · evidence','Medium','Urban tree cover can cool streets through shade and evapotranspiration. Yet a citywide percentage does not show who benefits: a large park far from dense neighborhoods may leave heat-exposed residents without nearby shade. Researchers recommend mapping heat exposure, walking access, water availability, and tree survival before selecting planting sites. They also warn that young trees require maintenance; a planting target without long-term care can overstate future cooling.','Which measure best complements the total green-area figure?',['Number of tree advertisements.','Neighborhood-level shade and walking access linked to heat exposure.','Total city population alone.','A list of tree species sold online.','The color of park benches.'],1,'Neighborhood shade/access paired with heat exposure indicates whether benefits reach vulnerable locations.'),
+q('Science · vocabulary','Medium','Urban tree cover can cool streets through shade and evapotranspiration. Yet a citywide percentage does not show who benefits: a large park far from dense neighborhoods may leave heat-exposed residents without nearby shade. Researchers recommend mapping heat exposure, walking access, water availability, and tree survival before selecting planting sites. They also warn that young trees require maintenance; a planting target without long-term care can overstate future cooling.','In this passage, “overstate” most nearly means …',['describe as greater than the evidence warrants','measure accurately','remove completely','compare equally','delay indefinitely'],0,'A target without care may make expected cooling seem larger than what surviving trees will actually deliver.'),
+q('Science · author recommendation','Hard','Urban tree cover can cool streets through shade and evapotranspiration. Yet a citywide percentage does not show who benefits: a large park far from dense neighborhoods may leave heat-exposed residents without nearby shade. Researchers recommend mapping heat exposure, walking access, water availability, and tree survival before selecting planting sites. They also warn that young trees require maintenance; a planting target without long-term care can overstate future cooling.','Which policy best follows the evidence?',['Plant the same number of trees in every district regardless of exposure.','Prioritize heat-exposed areas with poor access, choose suitable species, and fund maintenance.','Count seedlings once and end monitoring.','Replace all parks with paved plazas.','Use only the largest park as the measure of success.'],1,'The recommendation combines equity, local suitability, and maintenance, matching the constraints raised in the text.'),
+q('Social science · inference','Hard','A coastal town introduced a seasonal fishing closure. During the closure, recorded juvenile fish increased in two monitored bays. The monitoring team also notes that water temperature differed from the previous year and fishing effort shifted to nearby waters. The town wants to know whether the closure improves future catches without moving ecological pressure elsewhere.','The most careful conclusion is …',['The closure alone caused the increase and guarantees future catches.','Juvenile counts rose during the closure, but temperature and displaced fishing effort must be considered before attributing cause or net benefit.','Nearby waters cannot be affected.','Juvenile fish counts are irrelevant to fisheries.','The closure has already solved overfishing.'],1,'The passage reports a concurrent increase but identifies confounding conditions and possible displacement, so causal and systemwide claims remain open.'),
+q('Social science · research design','Hard','A coastal town introduced a seasonal fishing closure. During the closure, recorded juvenile fish increased in two monitored bays. The monitoring team also notes that water temperature differed from the previous year and fishing effort shifted to nearby waters. The town wants to know whether the closure improves future catches without moving ecological pressure elsewhere.','Which design best addresses the town question?',['Monitor only the closed bays once.','Track comparable closed and open areas over several seasons, including effort displacement, temperature, and later catch.','Ask fishers whether they like the policy.','Count boats in the harbor on one morning.','Compare different species without recording location.'],1,'A multi-season comparison and effort tracking can evaluate both ecological change and displacement while accounting for temperature.'),
+q('Social science · meaning','Medium','A coastal town introduced a seasonal fishing closure. During the closure, recorded juvenile fish increased in two monitored bays. The monitoring team also notes that water temperature differed from the previous year and fishing effort shifted to nearby waters. The town wants to know whether the closure improves future catches without moving ecological pressure elsewhere.','The phrase “moving ecological pressure elsewhere” refers to …',['reducing fishing effort everywhere','shifting activity to nearby waters and potentially transferring the impact','changing the temperature of the bays','moving fish into a laboratory','ending the monitoring program'],1,'Fishing effort shifted to nearby waters, so pressure may be transferred rather than reduced overall.'),
+q('Social science · evidence limit','Medium','A coastal town introduced a seasonal fishing closure. During the closure, recorded juvenile fish increased in two monitored bays. The monitoring team also notes that water temperature differed from the previous year and fishing effort shifted to nearby waters. The town wants to know whether the closure improves future catches without moving ecological pressure elsewhere.','Why are two bays insufficient to establish a townwide effect?',['They are monitored by researchers.','Other waters may respond differently, especially where effort was displaced.','Fish cannot move between bays.','A closure always affects every species equally.','Temperature is not measurable.'],1,'The monitoring locations may not represent other areas, and displaced activity could create different outcomes nearby.'),
+q('Social science · implication','Hard','A coastal town introduced a seasonal fishing closure. During the closure, recorded juvenile fish increased in two monitored bays. The monitoring team also notes that water temperature differed from the previous year and fishing effort shifted to nearby waters. The town wants to know whether the closure improves future catches without moving ecological pressure elsewhere.','A finding of lower juvenile counts in nearby open waters would most directly suggest that …',['the closure has no possible benefit.','the policy may redistribute fishing pressure, requiring a broader assessment of total effects.','temperature caused all changes.','all fishing should be unrecorded.','the closed bays were not monitored.'],1,'That result would raise the possibility of displacement and support evaluating the whole connected system rather than the closed bays alone.')
+],
+pm:[
+q('Model · tarif bertingkat','Sulit','Sebuah layanan kurir mengenakan biaya dasar Rp9.000, lalu Rp2.000 per kilometer untuk 5 km pertama dan Rp1.500 per kilometer setelahnya. Biaya penanganan Rp4.000 dikenakan sekali. Paket menempuh 8 km.','Total biaya adalah …',['Rp25.000','Rp26.000','Rp27.000','Rp27.500','Rp29.000'],3,'Biaya jarak 5×Rp2.000+3×Rp1.500=Rp14.500. Tambahkan biaya dasar Rp9.000 dan penanganan Rp4.000, sehingga total Rp27.500.'),
+q('Rasio · skala','Sedang','Pada peta dengan skala 1:50.000, jarak dua pos adalah 3,6 cm. Tim berjalan dengan kecepatan rata-rata 4,5 km/jam dan tidak memperhitungkan jeda.','Perkiraan waktu berjalan adalah …',['18 menit','24 menit','30 menit','36 menit','40 menit'],1,'Jarak sebenarnya 3,6×50.000 cm=180.000 cm=1,8 km. Waktu 1,8÷4,5=0,4 jam atau 24 menit.'),
+q('Statistika · keputusan rata-rata','Sedang','Waktu tunggu klinik pagi adalah 12, 14, 14, 16, dan 39 menit; nilai 39 terjadi saat alat pendaftaran sempat mati. Kepala klinik ingin menggambarkan antrean tipikal pada hari normal.','Ukuran yang paling tahan terhadap kejadian ekstrem adalah …',['Rata-rata 19 menit','Median 14 menit','Modus 16 menit','Jangkauan 27 menit','Nilai maksimum 39 menit'],1,'Median data terurut adalah nilai tengah 14. Nilai ekstrem 39 menaikkan rata-rata, sehingga median lebih mewakili hari tipikal.'),
+q('Aljabar · titik potong','Sulit','Dua tempat penyewaan sepeda menawarkan biaya berbeda. A mengenakan Rp20.000 biaya awal dan Rp8.000 per jam. B tidak mengenakan biaya awal, tetapi Rp13.000 per jam.','Pada durasi berapa biaya kedua tempat sama?',['3 jam','4 jam','5 jam','6 jam','8 jam'],1,'Samakan 20.000+8.000t=13.000t. Maka 20.000=5.000t dan t=4 jam.'),
+q('Peluang · pengambilan tanpa pengembalian','Sulit','Sebuah paket berisi 7 sensor baik dan 3 sensor rusak. Dua sensor dipilih acak tanpa pengembalian. Sistem dapat diuji jika setidaknya satu sensor baik terpilih.','Peluang sistem dapat diuji adalah …',['1/15','1/5','7/15','14/15','1'],3,'Komplemen kejadian adalah dua sensor rusak: (3/10)(2/9)=1/15. Jadi peluang minimal satu baik =14/15.'),
+q('Geometri · volume','Sedang','Tangki berbentuk balok berukuran bagian dalam 1,2 m × 0,8 m × 0,75 m. Tangki diisi hingga 80% kapasitas agar ada ruang udara. Satu meter kubik setara 1.000 liter.','Volume air di dalam tangki adalah …',['576 liter','640 liter','720 liter','768 liter','800 liter'],0,'Kapasitas 1,2×0,8×0,75=0,72 m³=720 liter. Delapan puluh persen adalah 576 liter.'),
+q('Model persamaan · biaya','Sulit','Sebuah kegiatan menyewa ruang dan kursi. Biaya tetap ruang Rp600.000, sedangkan setiap peserta menambah biaya konsumsi Rp35.000. Dana tersedia Rp1.825.000. Panitia ingin mengetahui jumlah peserta maksimum tanpa melampaui anggaran.','Jumlah maksimum peserta adalah …',['30','32','35','36','40'],2,'Sisa untuk konsumsi 1.825.000−600.000=1.225.000. Dibagi 35.000 menghasilkan 35 peserta.'),
+q('Laju · interpretasi','Sedang','Sebuah tim menyelesaikan 3/8 bagian arsip dalam 2 jam dengan laju tetap. Pada jam berikutnya, dua anggota tambahan bergabung sehingga laju total menjadi 1,5 kali laju awal.','Berapa bagian arsip yang selesai pada akhir jam ketiga?',['9/16','1/2','15/32','21/32','5/8'],3,'Laju awal (3/8)÷2=3/16 per jam. Pada jam ketiga lajunya 1,5×3/16=9/32. Total 3/8+9/32=12/32+9/32=21/32.'),
+q('Data · proporsi','Sedang','Dari 320 produk yang diperiksa, 12,5% memiliki cacat ringan. Separuh produk cacat ringan dapat diperbaiki dan lolos pemeriksaan ulang. Pengelola menghitung produk yang tetap belum lolos setelah perbaikan.','Berapa produk cacat ringan yang tetap belum lolos?',['10','15','20','25','30'],2,'Cacat ringan 12,5%×320=40 produk. Separuh tetap tidak lolos: 20 produk.'),
+q('Geometri · luas dan biaya','Sulit','Lantai aula berbentuk persegi panjang 14 m × 9 m. Karpet dijual per meter persegi seharga Rp85.000, tetapi pembelian harus mencakup tambahan 5% untuk pemotongan. Pemasok mengizinkan pembelian pecahan meter persegi.','Biaya karpet minimum adalah …',['Rp10.710.000','Rp11.000.000','Rp11.245.500','Rp11.500.000','Rp12.000.000'],2,'Luas aula 14×9=126 m². Dengan tambahan 5%, kebutuhan menjadi 132,3 m². Biaya 132,3×Rp85.000=Rp11.245.500.'),
+]
+};
+for(const [key,items] of Object.entries(tambahan)) SNBT_TRYOUT_DATA[key].questions.push(...items);
+const jadwalResmi={pu:{count:30,minutes:30},ppu:{count:20,minutes:15},pbm:{count:20,minutes:25},pk:{count:20,minutes:20},lbi:{count:30,minutes:42.5},lbe:{count:20,minutes:20},pm:{count:20,minutes:42.5}};
+for(const [key,meta] of Object.entries(jadwalResmi)){SNBT_TRYOUT_DATA[key].count=meta.count;SNBT_TRYOUT_DATA[key].minutes=meta.minutes;}
