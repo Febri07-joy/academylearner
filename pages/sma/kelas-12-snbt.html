@@ -675,9 +675,15 @@ renderChoices();
 import {initializeApp,getApps} from "https://www.gstatic.com/firebasejs/12.4.0/firebase-app.js";
 import {getAuth,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/12.4.0/firebase-auth.js";
 import {getFirestore,collection,doc,getDoc,setDoc,addDoc,deleteDoc,query,where,onSnapshot,serverTimestamp} from "https://www.gstatic.com/firebasejs/12.4.0/firebase-firestore.js";
-import {SNBT_MATERIALS} from "./snbt-materi-data.js";
-import {SNBT_PRACTICE} from "./snbt-latihan-data.js";
-// Engine tryout dimuat saat menu Tryout ditekan agar kegagalan file tryout tidak mematikan navigasi lain.
+import * as materiDataModule from "./snbt-materi-data.js";
+import * as latihanDataModule from "./snbt-latihan-data.js";
+const findModuleValue=(mod,names,predicate)=>{for(const name of names){const value=mod[name];if(value&&typeof value==="object"&&predicate(value))return value}return Object.values(mod).find(value=>value&&typeof value==="object"&&predicate(value))||null};
+const SNBT_MATERIALS=findModuleValue(materiDataModule,["SNBT_MATERIALS","SNBT_MATERI","SNBT_MATERI_DATA","SNBT_MATERIAL_DATA","MATERI_SNBT","default"],value=>value.pu&&Array.isArray(value.pu.topics))||{};
+const SNBT_PRACTICE=findModuleValue(latihanDataModule,["SNBT_PRACTICE","SNBT_LATIHAN","SNBT_LATIHAN_DATA","LATIHAN_SNBT","default"],value=>value.pu&&Array.isArray(value.pu.sets))||{};
+if(!Object.keys(SNBT_MATERIALS).length)console.error("Ekspor materi SNBT tidak dikenali. Pastikan objek ekspor memiliki pu.topics.");
+if(!Object.keys(SNBT_PRACTICE).length)console.error("Ekspor latihan SNBT tidak dikenali. Pastikan objek ekspor memiliki pu.sets.");
+
+// Engine tryout dimuat saat menu Tryout dipilih.
 
 
 const firebaseConfig={apiKey:"AIzaSyDH4Gdhb1ICZ-vne842Gn5Xp-m0ZHOMkgw",authDomain:"academy-fjis.firebaseapp.com",projectId:"academy-fjis",storageBucket:"academy-fjis.firebasestorage.app",messagingSenderId:"176549388983",appId:"1:176549388983:web:e4145fe81c0d1d01b7a332",measurementId:"G-Y10GNJ9LNM"};
@@ -825,7 +831,7 @@ document.querySelectorAll("[data-snbt-subtest]").forEach(function(button){button
 document.querySelectorAll("[data-snbt-topic]").forEach(function(button){button.addEventListener("click",function(){const pair=button.dataset.snbtTopic.split(":");renderTopic(pair[0],pair[1])})});
 document.querySelectorAll(".snbt-group").forEach(function(group){group.addEventListener("toggle",function(){if(group.open)document.querySelectorAll(".snbt-group[open]").forEach(function(other){if(other!==group)other.open=false})})});
 const snbtSidebarNav=document.querySelector(".snbt-side");snbtSidebarNav?.addEventListener("click",function(event){const action=event.target.closest("[data-subtest-action]");if(!action)return;const pair=action.dataset.subtestAction.split(":");if(pair[1]==="materials")renderMaterials(pair[0]);else if(pair[1]==="videos")renderVideos(pair[0]);else if(pair[1]==="progress")renderProgress(pair[0])});
-document.querySelectorAll("[data-snbt-view]").forEach(function(button){button.addEventListener("click",function(){const mode=button.dataset.snbtView;if(mode==="practice")renderPracticeHub();else if(mode==="evaluations")renderEvaluations();else if(mode==="tryout"){import("./snbt-tryout-engine.js").then(function(module){module.mountSnbtTryout({view:view,SNBT_PRACTICE:SNBT_PRACTICE,practiceHistory:practiceHistory,savePracticeHistory:savePracticeHistory,evaluationNotebook:evaluationNotebook,addAttemptToEvaluations:addAttemptToEvaluations,markActive:markActive,recordStudyVisit:recordStudyVisit})}).catch(function(error){console.error("SNBT tryout engine gagal dimuat:",error);view.classList.add("active");view.innerHTML='<section class="snbt-topic-card"><h2>Tryout belum bisa dibuka</h2><p>Periksa file snbt-tryout-engine.js dan snbt-tryout-data.js. Keduanya harus satu folder dengan halaman ini.</p></section>';});}else showExisting(mode)})});
+document.querySelectorAll("[data-snbt-view]").forEach(function(button){button.addEventListener("click",function(){const mode=button.dataset.snbtView;if(mode==="practice")renderPracticeHub();else if(mode==="evaluations")renderEvaluations();else if(mode==="tryout"){import("./snbt-tryout-engine.js").then(function(module){module.mountSnbtTryout({view:view,SNBT_PRACTICE:SNBT_PRACTICE,practiceHistory:practiceHistory,savePracticeHistory:savePracticeHistory,evaluationNotebook:evaluationNotebook,addAttemptToEvaluations:addAttemptToEvaluations,markActive:markActive,recordStudyVisit:recordStudyVisit})}).catch(function(error){console.error("SNBT tryout engine gagal dimuat:",error);view.classList.add("active");view.innerHTML='<section class="snbt-topic-card"><h2>Tryout belum bisa dibuka</h2><p>Periksa file snbt-tryout-engine.js dan snbt-tryout-data.js di folder yang sama dengan halaman ini.</p></section>';});}else showExisting(mode)})});
 document.addEventListener("fjis:snbt-rationalization-unlocked",function(){showExisting("rationalization")});
 document.querySelectorAll("[data-snbt-view=overview]").forEach(function(button){button.classList.add("active")});
 let currentVideoStop=null;
