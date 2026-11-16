@@ -17,7 +17,7 @@ const answerArray = value => Array.isArray(value) ? value.map(Number).sort((a,b)
 const sameAnswer = (selected, expected) => {const a=answerArray(selected),b=answerArray(expected);return a.length===b.length&&a.every((value,index)=>value===b[index])};
 const labels = answer => answerArray(answer).map(index=>String.fromCharCode(65+index)).join(', ')||'Belum dijawab';
 const prepareSections = data => Object.entries(data||{}).map(([key,section])=>{const questions=section.questions||[];if(questions.length!==section.count)throw new Error(section.name+': jumlah soal pada data tryout tidak sesuai dengan count.');return {...section,key,questions}});
-const renderStimulus = question => question.stimulusHtml || (question.stimulus ? '<p>'+esc(question.stimulus)+'</p>' : '');
+const renderStimulus = question => question.stimulusHtml || (question.stimulus ? String(question.stimulus).split(/\n\s*\n/).filter(Boolean).map(paragraph=>'<p>'+esc(paragraph.trim())+'</p>').join('') : '');
 const formatTime = milliseconds => {const total=Math.max(0,Math.ceil(milliseconds/1000)),hours=Math.floor(total/3600),minutes=Math.floor((total%3600)/60),seconds=total%60;return [hours,minutes,seconds].map(value=>String(value).padStart(2,'0')).join(':')};
 
 export function mountSnbtTryout(deps) {
