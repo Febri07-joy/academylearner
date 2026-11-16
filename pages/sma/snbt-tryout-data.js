@@ -1,7 +1,6 @@
-// Paket 1 FJIS — konten soal dari file sumber terbaru pengguna.
-// Jumlah dan waktu mengikuti struktur 7 subtes yang telah ditetapkan pada engine.
-// Kunci jawaban PU yang tidak konsisten di sumber telah dikoreksi.
-// Satu soal PM yang berlebih di sumber dihapus agar sesuai jumlah Paket 1 (20 soal).
+// Paket 1 FJIS — 160 soal untuk tujuh subtes.
+// PU, PPU, PK, dan PM memakai paket stimulus kontekstual yang diperbarui; PBM, LBI, dan LBE dipertahankan.
+// Kunci dan pembahasan disimpan pada setiap soal.
 export const SNBT_TRYOUT_DATA = {
   "pu": {
     "name": "Penalaran Umum",
@@ -10,454 +9,454 @@ export const SNBT_TRYOUT_DATA = {
     "note": "Pola, kesimpulan logis, evaluasi argumen, dan penalaran berbasis data.",
     "questions": [
       {
-        "topic": "Penalaran dan analisis",
-        "difficulty": "Sedang",
-        "stimulus": "",
-        "q": "Dalam lima pengamatan, jumlah pengunjung perpustakaan pada Senin berturut-turut 120, 132, 145, 159, dan 174. Jika kenaikan absolut berlanjut dengan pola yang sama, perkiraan pengamatan keenam adalah …",
+        "topic": "Evaluasi klaim kausal",
+        "difficulty": "Sulit",
+        "stimulus": "Perpustakaan Kota menjalankan program jam buka malam selama delapan pekan di dua kawasan. Di Kawasan A, jumlah kunjungan malam naik dari rata-rata 84 menjadi 126 per pekan setelah program dibuka. Di Kawasan B, yang belum menerima program, jumlah kunjungan pada jam yang sama berubah dari 80 menjadi 91. Pada periode itu, A juga menerima tambahan koleksi baru dan promosi sekolah, sedangkan B tidak. Pengelola menyatakan jam malam menyebabkan seluruh kenaikan. Tim evaluasi mengingatkan bahwa perbandingan sebelum-sesudah saja belum memisahkan pengaruh jam layanan, koleksi, promosi, dan perbedaan karakter pengunjung. Mereka mengusulkan pencatatan peminjaman, survei kebutuhan, dan perbandingan beberapa pekan tambahan.",
+        "q": "Perubahan di Kawasan B paling berguna untuk …",
         "choices": [
-          "188",
-          "189",
-          "190",
-          "191",
-          "192"
+          "membuktikan semua kenaikan A berasal dari koleksi baru",
+          "memberi gambaran perubahan yang mungkin terjadi tanpa program, meski kedua kawasan belum tentu setara",
+          "menghapus kebutuhan data sebelum program",
+          "menunjukkan promosi tidak memengaruhi kunjungan",
+          "membuktikan jam malam menurunkan peminjaman"
+        ],
+        "answer": 1,
+        "explain": "Kawasan B memberi pembanding atas perubahan umum selama periode yang sama. Namun perbedaan karakter kawasan dan faktor tambahan di A tetap membuatnya bukan pembanding sempurna."
+      },
+      {
+        "topic": "Perbandingan kuantitatif",
+        "difficulty": "Sulit",
+        "stimulus": "Perpustakaan Kota menjalankan program jam buka malam selama delapan pekan di dua kawasan. Di Kawasan A, jumlah kunjungan malam naik dari rata-rata 84 menjadi 126 per pekan setelah program dibuka. Di Kawasan B, yang belum menerima program, jumlah kunjungan pada jam yang sama berubah dari 80 menjadi 91. Pada periode itu, A juga menerima tambahan koleksi baru dan promosi sekolah, sedangkan B tidak. Pengelola menyatakan jam malam menyebabkan seluruh kenaikan. Tim evaluasi mengingatkan bahwa perbandingan sebelum-sesudah saja belum memisahkan pengaruh jam layanan, koleksi, promosi, dan perbedaan karakter pengunjung. Mereka mengusulkan pencatatan peminjaman, survei kebutuhan, dan perbandingan beberapa pekan tambahan.",
+        "q": "Kenaikan relatif kunjungan di A dibandingkan nilai awalnya adalah …",
+        "choices": [
+          "35%",
+          "42%",
+          "50%",
+          "55%",
+          "66%"
         ],
         "answer": 2,
-        "explain": "Selisihnya +12, +13, +14, +15; selisih berikutnya +16. Jadi 174 + 16 = 190."
+        "explain": "Kenaikannya 126−84=42 kunjungan. Dibanding nilai awal 84, persentasenya 42/84×100%=50%."
       },
       {
-        "topic": "Penalaran dan analisis",
-        "difficulty": "Sedang",
-        "stimulus": "",
-        "q": "Semua anggota tim riset membaca laporan. Sebagian pembaca laporan mengikuti lokakarya. Kesimpulan yang pasti benar adalah …",
+        "topic": "Menguji penjelasan alternatif",
+        "difficulty": "Sulit",
+        "stimulus": "Perpustakaan Kota menjalankan program jam buka malam selama delapan pekan di dua kawasan. Di Kawasan A, jumlah kunjungan malam naik dari rata-rata 84 menjadi 126 per pekan setelah program dibuka. Di Kawasan B, yang belum menerima program, jumlah kunjungan pada jam yang sama berubah dari 80 menjadi 91. Pada periode itu, A juga menerima tambahan koleksi baru dan promosi sekolah, sedangkan B tidak. Pengelola menyatakan jam malam menyebabkan seluruh kenaikan. Tim evaluasi mengingatkan bahwa perbandingan sebelum-sesudah saja belum memisahkan pengaruh jam layanan, koleksi, promosi, dan perbedaan karakter pengunjung. Mereka mengusulkan pencatatan peminjaman, survei kebutuhan, dan perbandingan beberapa pekan tambahan.",
+        "q": "Data tambahan yang paling membantu memisahkan pengaruh jam malam dari promosi dan koleksi adalah …",
         "choices": [
-          "Semua anggota tim mengikuti lokakarya",
-          "Sebagian anggota tim mengikuti lokakarya",
-          "Semua peserta lokakarya anggota tim",
-          "Tidak dapat dipastikan ada anggota tim yang mengikuti lokakarya",
-          "Tidak ada anggota tim mengikuti lokakarya"
-        ],
-        "answer": 3,
-        "explain": "Dua kelompok yang beririsan belum tentu anggota tim termasuk pembaca yang mengikuti lokakarya. Tidak ada irisan yang dipastikan."
-      },
-      {
-        "topic": "Penalaran dan analisis",
-        "difficulty": "Sedang",
-        "stimulus": "",
-        "q": "Jika sensor aktif, lampu indikator menyala. Lampu indikator tidak menyala. Dengan asumsi aturan berlaku tanpa pengecualian, …",
-        "choices": [
-          "Sensor aktif",
-          "Sensor tidak aktif",
-          "Sensor rusak pasti",
-          "Lampu selalu mati",
-          "Tidak ada kesimpulan"
+          "jumlah kursi perpustakaan pada hari pertama",
+          "perbandingan beberapa cabang dengan waktu pembukaan berbeda tetapi promosi dan koleksi sebanding",
+          "jumlah komentar media sosial setelah program",
+          "daftar buku terlaris di seluruh kota",
+          "jumlah petugas yang menyukai program"
         ],
         "answer": 1,
-        "explain": "Kontraposisi: jika P maka Q; bukan Q berarti bukan P."
+        "explain": "Desain pembanding yang menahan faktor lain tetap sebanding membantu mengisolasi dampak jam layanan. Komentar dan popularitas tidak mengendalikan faktor perancu."
       },
       {
-        "topic": "Penalaran dan analisis",
-        "difficulty": "Sedang",
-        "stimulus": "",
-        "q": "Pola huruf B, E, I, N, T, … mengikuti kenaikan posisi alfabet +3, +4, +5, +6. Huruf berikutnya adalah …",
+        "topic": "Kesimpulan hati-hati",
+        "difficulty": "Sulit",
+        "stimulus": "Perpustakaan Kota menjalankan program jam buka malam selama delapan pekan di dua kawasan. Di Kawasan A, jumlah kunjungan malam naik dari rata-rata 84 menjadi 126 per pekan setelah program dibuka. Di Kawasan B, yang belum menerima program, jumlah kunjungan pada jam yang sama berubah dari 80 menjadi 91. Pada periode itu, A juga menerima tambahan koleksi baru dan promosi sekolah, sedangkan B tidak. Pengelola menyatakan jam malam menyebabkan seluruh kenaikan. Tim evaluasi mengingatkan bahwa perbandingan sebelum-sesudah saja belum memisahkan pengaruh jam layanan, koleksi, promosi, dan perbedaan karakter pengunjung. Mereka mengusulkan pencatatan peminjaman, survei kebutuhan, dan perbandingan beberapa pekan tambahan.",
+        "q": "Simpulan yang paling kuat berdasarkan informasi yang tersedia adalah …",
         "choices": [
-          "Y",
-          "Z",
-          "A",
-          "B",
-          "C"
+          "program pasti menjadi satu-satunya penyebab kenaikan",
+          "kunjungan A meningkat setelah program, tetapi penyebab kenaikannya belum dapat dipastikan",
+          "Kawasan B membuktikan program tidak efektif",
+          "koleksi baru tidak memiliki hubungan dengan kunjungan",
+          "seluruh warga kota membutuhkan layanan malam"
+        ],
+        "answer": 1,
+        "explain": "Data menunjukkan urutan waktu dan perubahan yang terjadi, tetapi ada faktor lain yang berubah bersamaan. Karena itu, simpulan kausal tunggal terlalu jauh."
+      },
+      {
+        "topic": "Informasi lanjutan",
+        "difficulty": "Sulit",
+        "stimulus": "Perpustakaan Kota menjalankan program jam buka malam selama delapan pekan di dua kawasan. Di Kawasan A, jumlah kunjungan malam naik dari rata-rata 84 menjadi 126 per pekan setelah program dibuka. Di Kawasan B, yang belum menerima program, jumlah kunjungan pada jam yang sama berubah dari 80 menjadi 91. Pada periode itu, A juga menerima tambahan koleksi baru dan promosi sekolah, sedangkan B tidak. Pengelola menyatakan jam malam menyebabkan seluruh kenaikan. Tim evaluasi mengingatkan bahwa perbandingan sebelum-sesudah saja belum memisahkan pengaruh jam layanan, koleksi, promosi, dan perbedaan karakter pengunjung. Mereka mengusulkan pencatatan peminjaman, survei kebutuhan, dan perbandingan beberapa pekan tambahan.",
+        "q": "Jika tujuan evaluasi adalah mengetahui apakah lebih banyak pengunjung benar-benar meminjam buku, indikator paling relevan adalah …",
+        "choices": [
+          "jumlah unggahan promosi",
+          "jumlah peminjaman per pengunjung dan per periode",
+          "luas bangunan",
+          "jumlah judul koleksi tanpa data penggunaan",
+          "lama perjalanan petugas"
+        ],
+        "answer": 1,
+        "explain": "Kunjungan tidak otomatis berarti pemanfaatan koleksi. Rasio peminjaman per pengunjung mengukur perubahan perilaku yang dituju secara lebih langsung."
+      },
+      {
+        "topic": "Menguji generalisasi",
+        "difficulty": "Sulit",
+        "stimulus": "Dinas pertanian menguji sistem irigasi pada empat petak yang lahannya hampir sama. Petak P memakai jadwal tetap dan menghasilkan 5,2 ton per hektare dengan penggunaan air 4.000 meter kubik. Petak Q menggunakan sensor kelembapan; hasilnya 5,6 ton dengan air 3.500 meter kubik. Petak R juga memakai sensor, tetapi operator terlambat memperbaiki katup bocor; hasilnya 5,1 ton dan air 4.100 meter kubik. Petak S memakai jadwal tetap, tetapi menerima pupuk tambahan yang tidak diterima petak lain; hasilnya 5,8 ton. Kepala dinas menyebut sensor selalu meningkatkan hasil dan menghemat air. Catatan teknis menunjukkan jenis tanah sedikit berbeda dan satu musim tanam belum cukup untuk mewakili variasi cuaca.",
+        "q": "Petak yang paling langsung melemahkan klaim “sensor selalu menghemat air” adalah …",
+        "choices": [
+          "P",
+          "Q",
+          "R",
+          "S",
+          "tidak ada"
         ],
         "answer": 2,
-        "explain": "Kenaikan berikutnya +7: T(20)+7=27, kembali ke awal alfabet menjadi A."
+        "explain": "Petak R menggunakan sensor tetapi memakai 4.100 meter kubik, lebih banyak daripada P yang memakai jadwal tetap. Kebocoran menjadi faktor penting yang perlu ditelaah."
       },
       {
-        "topic": "Penalaran dan analisis",
-        "difficulty": "Sedang",
-        "stimulus": "",
-        "q": "Di sebuah survei, 40 dari 100 responden memilih bus. Pada survei kedua, 54 dari 120 memilih bus. Pernyataan yang tepat …",
+        "topic": "Mengenali faktor perancu",
+        "difficulty": "Sulit",
+        "stimulus": "Dinas pertanian menguji sistem irigasi pada empat petak yang lahannya hampir sama. Petak P memakai jadwal tetap dan menghasilkan 5,2 ton per hektare dengan penggunaan air 4.000 meter kubik. Petak Q menggunakan sensor kelembapan; hasilnya 5,6 ton dengan air 3.500 meter kubik. Petak R juga memakai sensor, tetapi operator terlambat memperbaiki katup bocor; hasilnya 5,1 ton dan air 4.100 meter kubik. Petak S memakai jadwal tetap, tetapi menerima pupuk tambahan yang tidak diterima petak lain; hasilnya 5,8 ton. Kepala dinas menyebut sensor selalu meningkatkan hasil dan menghemat air. Catatan teknis menunjukkan jenis tanah sedikit berbeda dan satu musim tanam belum cukup untuk mewakili variasi cuaca.",
+        "q": "Perbandingan hasil S dengan P tidak dapat mengisolasi dampak jadwal karena …",
         "choices": [
-          "Proporsi turun 5 poin persentase",
-          "Proporsi naik 5 poin persentase",
-          "Proporsi tetap 40%",
-          "Jumlah pemilih bus turun",
-          "Data tidak dapat dibandingkan"
+          "keduanya memakai jadwal tetap",
+          "S menerima pupuk tambahan yang tidak diterima P",
+          "hasil P ditulis dalam ton",
+          "penggunaan air selalu sama",
+          "sensor tidak digunakan di S"
         ],
         "answer": 1,
-        "explain": "Survei pertama 40%; kedua 54/120=45%. Proporsi naik 5 poin persentase."
+        "explain": "Pupuk tambahan berbeda bersamaan dengan petak yang dibandingkan. Perbedaan hasil dapat dipengaruhi pupuk, bukan hanya sistem irigasi."
       },
       {
-        "topic": "Penalaran dan analisis",
-        "difficulty": "Sedang",
-        "stimulus": "",
-        "q": "Aturan: peserta yang lulus tahap A dan B boleh mengikuti tahap C. Rani lulus A tetapi tidak lulus B. Maka …",
+        "topic": "Membaca rasio",
+        "difficulty": "Sulit",
+        "stimulus": "Dinas pertanian menguji sistem irigasi pada empat petak yang lahannya hampir sama. Petak P memakai jadwal tetap dan menghasilkan 5,2 ton per hektare dengan penggunaan air 4.000 meter kubik. Petak Q menggunakan sensor kelembapan; hasilnya 5,6 ton dengan air 3.500 meter kubik. Petak R juga memakai sensor, tetapi operator terlambat memperbaiki katup bocor; hasilnya 5,1 ton dan air 4.100 meter kubik. Petak S memakai jadwal tetap, tetapi menerima pupuk tambahan yang tidak diterima petak lain; hasilnya 5,8 ton. Kepala dinas menyebut sensor selalu meningkatkan hasil dan menghemat air. Catatan teknis menunjukkan jenis tanah sedikit berbeda dan satu musim tanam belum cukup untuk mewakili variasi cuaca.",
+        "q": "Efisiensi hasil per 1.000 meter kubik air pada Q adalah …",
         "choices": [
-          "Rani pasti ikut C",
-          "Rani tidak memenuhi syarat C",
-          "Rani lulus C",
-          "Rani tidak ikut A",
-          "Tidak ada aturan yang dapat digunakan"
-        ],
-        "answer": 1,
-        "explain": "Syaratnya konjungsi A dan B. Karena B tidak terpenuhi, syarat C tidak lengkap."
-      },
-      {
-        "topic": "Penalaran dan analisis",
-        "difficulty": "Sedang",
-        "stimulus": "",
-        "q": "Empat mesin menghasilkan 240 komponen dalam 3 jam dengan laju sama. Dalam 5 jam, enam mesin menghasilkan …",
-        "choices": [
-          "480",
-          "540",
-          "600",
-          "660",
-          "720"
+          "1,2 ton",
+          "1,4 ton",
+          "1,6 ton",
+          "1,8 ton",
+          "2,0 ton"
         ],
         "answer": 2,
-        "explain": "Laju per mesin per jam = 240/(4×3)=20. Enam mesin selama lima jam menghasilkan 600."
+        "explain": "Q menghasilkan 5,6 ton dengan 3,5 ribu meter kubik. Rasio 5,6÷3,5=1,6 ton per seribu meter kubik."
       },
       {
-        "topic": "Penalaran dan analisis",
-        "difficulty": "Sedang",
-        "stimulus": "",
-        "q": "Pernyataan 'Tidak semua peserta membawa kalkulator' setara dengan …",
+        "topic": "Rancangan bukti",
+        "difficulty": "Sulit",
+        "stimulus": "Dinas pertanian menguji sistem irigasi pada empat petak yang lahannya hampir sama. Petak P memakai jadwal tetap dan menghasilkan 5,2 ton per hektare dengan penggunaan air 4.000 meter kubik. Petak Q menggunakan sensor kelembapan; hasilnya 5,6 ton dengan air 3.500 meter kubik. Petak R juga memakai sensor, tetapi operator terlambat memperbaiki katup bocor; hasilnya 5,1 ton dan air 4.100 meter kubik. Petak S memakai jadwal tetap, tetapi menerima pupuk tambahan yang tidak diterima petak lain; hasilnya 5,8 ton. Kepala dinas menyebut sensor selalu meningkatkan hasil dan menghemat air. Catatan teknis menunjukkan jenis tanah sedikit berbeda dan satu musim tanam belum cukup untuk mewakili variasi cuaca.",
+        "q": "Langkah berikut yang paling kuat untuk menilai pengaruh sensor adalah …",
         "choices": [
-          "Semua peserta tidak membawa kalkulator",
-          "Ada peserta yang tidak membawa kalkulator",
-          "Tidak ada peserta membawa kalkulator",
-          "Sebagian peserta membawa kalkulator",
-          "Semua peserta membawa kalkulator"
-        ],
-        "answer": 1,
-        "explain": "Negasi dari semua membawa adalah ada setidaknya satu yang tidak membawa."
-      },
-      {
-        "topic": "Penalaran dan analisis",
-        "difficulty": "Sedang",
-        "stimulus": "",
-        "q": "Data: wilayah P 12 sekolah, Q 18 sekolah, R 15 sekolah. Jika total sekolah 45, bagian wilayah Q adalah …",
-        "choices": [
-          "2/5",
-          "1/3",
-          "3/5",
-          "2/3",
-          "5/9"
+          "mengulang uji pada lebih banyak petak dengan jenis tanah, pupuk, perawatan, dan musim yang dikendalikan atau dicatat",
+          "menghapus hasil R karena tidak sesuai harapan",
+          "menggunakan hasil S sebagai bukti sensor",
+          "menyimpulkan dari petak dengan hasil tertinggi",
+          "menghentikan pencatatan penggunaan air"
         ],
         "answer": 0,
-        "explain": "18/45 disederhanakan menjadi 2/5."
+        "explain": "Pengulangan dan pengendalian atau pencatatan faktor lain membuat perbandingan lebih adil. Menghapus data yang tidak mendukung klaim menimbulkan bias."
       },
       {
-        "topic": "Penalaran dan analisis",
-        "difficulty": "Sedang",
-        "stimulus": "",
-        "q": "Jika x lebih besar dari y dan y lebih besar dari z, hubungan yang pasti benar adalah …",
+        "topic": "Menilai batas data",
+        "difficulty": "Sulit",
+        "stimulus": "Dinas pertanian menguji sistem irigasi pada empat petak yang lahannya hampir sama. Petak P memakai jadwal tetap dan menghasilkan 5,2 ton per hektare dengan penggunaan air 4.000 meter kubik. Petak Q menggunakan sensor kelembapan; hasilnya 5,6 ton dengan air 3.500 meter kubik. Petak R juga memakai sensor, tetapi operator terlambat memperbaiki katup bocor; hasilnya 5,1 ton dan air 4.100 meter kubik. Petak S memakai jadwal tetap, tetapi menerima pupuk tambahan yang tidak diterima petak lain; hasilnya 5,8 ton. Kepala dinas menyebut sensor selalu meningkatkan hasil dan menghemat air. Catatan teknis menunjukkan jenis tanah sedikit berbeda dan satu musim tanam belum cukup untuk mewakili variasi cuaca.",
+        "q": "Mengapa data satu musim belum cukup untuk menyatakan sensor selalu meningkatkan hasil?",
         "choices": [
-          "x<z",
-          "x=z",
-          "x>z",
-          "y<x<z",
-          "Tidak dapat ditentukan"
-        ],
-        "answer": 2,
-        "explain": "Sifat transitif pertidaksamaan: x>y dan y>z mengakibatkan x>z."
-      },
-      {
-        "topic": "Penalaran dan analisis",
-        "difficulty": "Sedang",
-        "stimulus": "",
-        "q": "Dalam pola 2, 6, 12, 20, 30, …, bilangan berikutnya adalah …",
-        "choices": [
-          "36",
-          "40",
-          "42",
-          "44",
-          "48"
-        ],
-        "answer": 2,
-        "explain": "Selisih 4, 6, 8, 10; selisih berikutnya 12, sehingga 30+12=42."
-      },
-      {
-        "topic": "Penalaran dan analisis",
-        "difficulty": "Sedang",
-        "stimulus": "",
-        "q": "Semua naskah yang lolos telaah memiliki daftar pustaka. Naskah X tidak memiliki daftar pustaka. Kesimpulan logis …",
-        "choices": [
-          "X pasti lolos",
-          "X tidak lolos telaah",
-          "X pasti ditolak penerbit",
-          "Semua naskah tanpa daftar pustaka salah",
-          "Tidak dapat disimpulkan"
+          "karena hasil panen tidak dapat diukur",
+          "karena variasi cuaca dan kondisi lahan antarmusim dapat mengubah hasil",
+          "karena semua petak harus menghasilkan angka identik",
+          "karena penggunaan air tidak berkaitan dengan irigasi",
+          "karena sensor hanya bekerja pada malam hari"
         ],
         "answer": 1,
-        "explain": "Jika lolos maka memiliki daftar pustaka. Tidak memiliki daftar pustaka berarti tidak lolos (modus tollens)."
+        "explain": "Kata “selalu” menuntut bukti lintas kondisi. Satu musim dan sedikit petak belum mewakili perubahan cuaca, lahan, dan pengelolaan."
       },
       {
-        "topic": "Penalaran dan analisis",
-        "difficulty": "Sedang",
-        "stimulus": "",
-        "q": "Dalam kelompok, rasio siswa laki-laki dan perempuan 3:5. Jika jumlahnya 32, jumlah siswa perempuan …",
+        "topic": "Proporsi dan alokasi",
+        "difficulty": "Sulit",
+        "stimulus": "Sebuah program bantuan belajar memiliki 120 kursi. Pendaftar dibagi ke tiga wilayah: Utara 90 orang, Tengah 150 orang, dan Selatan 60 orang. Seleksi awal memberi nilai berdasarkan tes diagnostik dan kebutuhan akses internet. Panitia menetapkan sekurang-kurangnya 30 kursi bagi tiap wilayah, lalu mengalokasikan sisa kursi secara proporsional terhadap jumlah pendaftar yang memenuhi ambang nilai. Setelah verifikasi, jumlah yang memenuhi ambang adalah 60 di Utara, 90 di Tengah, dan 30 di Selatan. Seorang panitia berpendapat seluruh kursi sebaiknya diberikan ke wilayah Tengah karena pendaftarnya paling banyak. Panitia lain menilai kebutuhan wilayah dan peluang akses harus tetap diperhitungkan. Aturan juga menyatakan kursi wilayah yang tidak terisi dapat dialihkan setelah batas waktu konfirmasi.",
+        "q": "Setelah alokasi minimum 30 kursi per wilayah, kursi tersisa adalah …",
         "choices": [
-          "12",
-          "16",
-          "18",
           "20",
-          "24"
-        ],
-        "answer": 3,
-        "explain": "Total bagian 8; satu bagian 4. Perempuan 5×4=20."
-      },
-      {
-        "topic": "Penalaran dan analisis",
-        "difficulty": "Sedang",
-        "stimulus": "",
-        "q": "Grafik menunjukkan produksi naik dari 80 menjadi 100 unit, lalu turun menjadi 90. Pernyataan yang benar …",
-        "choices": [
-          "Kenaikan pertama 20%",
-          "Penurunan kedua 10% dari 100",
-          "Nilai akhir 10% di bawah awal",
-          "Total perubahan 30%",
-          "Produksi selalu meningkat"
-        ],
-        "answer": 1,
-        "explain": "Dari 100 ke 90 turun 10 unit atau 10% dari 100."
-      },
-      {
-        "topic": "Penalaran dan analisis",
-        "difficulty": "Sedang",
-        "stimulus": "",
-        "q": "Jika beberapa anggota klub adalah relawan dan semua relawan mengikuti pelatihan, kesimpulan yang benar …",
-        "choices": [
-          "Semua anggota klub ikut pelatihan",
-          "Sebagian anggota klub ikut pelatihan",
-          "Tidak ada anggota klub ikut pelatihan",
-          "Semua peserta pelatihan anggota klub",
-          "Semua relawan anggota klub"
-        ],
-        "answer": 1,
-        "explain": "Ada sebagian anggota klub yang relawan; seluruh relawan ikut pelatihan, sehingga sebagian anggota klub ikut pelatihan."
-      },
-      {
-        "topic": "Penalaran dan analisis",
-        "difficulty": "Sedang",
-        "stimulus": "",
-        "q": "Lima berkas disusun. Berkas M harus sebelum N, dan N sebelum O. Urutan yang pasti berlaku …",
-        "choices": [
-          "O sebelum M",
-          "N sebelum M",
-          "M sebelum O",
-          "O sebelum N",
-          "M sesudah O"
-        ],
-        "answer": 2,
-        "explain": "Dari M sebelum N dan N sebelum O, diperoleh M sebelum O."
-      },
-      {
-        "topic": "Penalaran dan analisis",
-        "difficulty": "Sedang",
-        "stimulus": "",
-        "q": "Nilai 25% dari suatu bilangan adalah 18. Bilangan tersebut …",
-        "choices": [
-          "54",
-          "64",
-          "72",
-          "80",
-          "90"
-        ],
-        "answer": 2,
-        "explain": "0,25x=18 sehingga x=72."
-      },
-      {
-        "topic": "Penalaran dan analisis",
-        "difficulty": "Sedang",
-        "stimulus": "",
-        "q": "Dari 60 siswa, 35 menyukai biologi, 28 menyukai kimia, dan 12 menyukai keduanya. Yang menyukai setidaknya salah satu …",
-        "choices": [
-          "39",
-          "45",
-          "51",
-          "63",
-          "75"
-        ],
-        "answer": 2,
-        "explain": "Inklusi-eksklusi: 35+28−12=51."
-      },
-      {
-        "topic": "Penalaran dan analisis",
-        "difficulty": "Sedang",
-        "stimulus": "",
-        "q": "Sebuah pola ubin bertambah 4 ubin setiap tahap. Tahap pertama 7 ubin. Tahap ke-9 memiliki …",
-        "choices": [
-          "35",
-          "39",
-          "41",
-          "43",
-          "47"
-        ],
-        "answer": 1,
-        "explain": "Barisan aritmetika: 7+(9−1)×4=39."
-      },
-      {
-        "topic": "Penalaran dan analisis",
-        "difficulty": "Sedang",
-        "stimulus": "",
-        "q": "Pernyataan: 'Jika hujan deras, pertandingan ditunda.' Hari ini pertandingan tidak ditunda. Kesimpulan …",
-        "choices": [
-          "Hujan deras",
-          "Tidak hujan deras",
-          "Pertandingan dibatalkan",
-          "Lapangan kering",
-          "Tidak dapat disimpulkan"
-        ],
-        "answer": 1,
-        "explain": "Kontraposisi dari P→Q adalah bukan Q→bukan P."
-      },
-      {
-        "topic": "Penalaran dan analisis",
-        "difficulty": "Sedang",
-        "stimulus": "",
-        "q": "Data A: 4, 7, 7, 8, 9. Data B: 2, 7, 7, 8, 11. Kesamaan kedua data …",
-        "choices": [
-          "Median saja",
-          "Modus saja",
-          "Jangkauan saja",
-          "Median, modus, dan rata-rata",
-          "Tidak ada"
-        ],
-        "answer": 3,
-        "explain": "Kedua data memiliki median 7, modus 7, dan rata-rata 7. Ketiganya sama."
-      },
-      {
-        "topic": "Penalaran dan analisis",
-        "difficulty": "Sedang",
-        "stimulus": "",
-        "q": "Sebuah peta berskala 1:50.000. Jarak dua titik pada peta 4 cm. Jarak sebenarnya …",
-        "choices": [
-          "0,2 km",
-          "1 km",
-          "2 km",
-          "20 km",
-          "200 km"
-        ],
-        "answer": 2,
-        "explain": "4×50.000 cm=200.000 cm=2 km."
-      },
-      {
-        "topic": "Penalaran dan analisis",
-        "difficulty": "Sedang",
-        "stimulus": "",
-        "q": "Diketahui p>0 dan q<0. Pernyataan yang pasti benar …",
-        "choices": [
-          "p+q selalu positif",
-          "pq positif",
-          "p−q positif",
-          "q² negatif",
-          "p/q positif"
-        ],
-        "answer": 2,
-        "explain": "Karena p positif dan −q positif, p−q=p+(−q)>0."
-      },
-      {
-        "topic": "Penalaran dan analisis",
-        "difficulty": "Sedang",
-        "stimulus": "",
-        "q": "Tiga kotak memiliki bola merah:biru berturut-turut 2:3, 3:4, dan 1:1. Kotak dengan proporsi merah terbesar adalah …",
-        "choices": [
-          "Kotak pertama",
-          "Kotak kedua",
-          "Kotak ketiga",
-          "Sama semua",
-          "Tidak dapat dibandingkan"
-        ],
-        "answer": 2,
-        "explain": "Proporsi merah: 2/5=0,4; 3/7≈0,429; 1/2=0,5. Terbesar kotak ketiga."
-      },
-      {
-        "topic": "Penalaran dan analisis",
-        "difficulty": "Sedang",
-        "stimulus": "",
-        "q": "Jika 2a+3=15, nilai a²−1 adalah …",
-        "choices": [
-          "24",
           "25",
           "30",
           "35",
-          "48"
+          "40"
         ],
-        "answer": 3,
-        "explain": "Dari 2a+3=15 diperoleh 2a=12, sehingga a=6. Maka a²−1=6²−1=36−1=35; jawaban yang benar adalah D."
+        "answer": 2,
+        "explain": "Alokasi minimum memakai 3×30=90 kursi. Dari 120 kursi, tersisa 30 untuk alokasi proporsional."
       },
       {
-        "topic": "Penalaran dan analisis",
-        "difficulty": "Sedang",
-        "stimulus": "",
-        "q": "Semua data terenkripsi harus memiliki kunci. Sebagian data arsip terenkripsi. Maka …",
+        "topic": "Penalaran proporsional",
+        "difficulty": "Sulit",
+        "stimulus": "Sebuah program bantuan belajar memiliki 120 kursi. Pendaftar dibagi ke tiga wilayah: Utara 90 orang, Tengah 150 orang, dan Selatan 60 orang. Seleksi awal memberi nilai berdasarkan tes diagnostik dan kebutuhan akses internet. Panitia menetapkan sekurang-kurangnya 30 kursi bagi tiap wilayah, lalu mengalokasikan sisa kursi secara proporsional terhadap jumlah pendaftar yang memenuhi ambang nilai. Setelah verifikasi, jumlah yang memenuhi ambang adalah 60 di Utara, 90 di Tengah, dan 30 di Selatan. Seorang panitia berpendapat seluruh kursi sebaiknya diberikan ke wilayah Tengah karena pendaftarnya paling banyak. Panitia lain menilai kebutuhan wilayah dan peluang akses harus tetap diperhitungkan. Aturan juga menyatakan kursi wilayah yang tidak terisi dapat dialihkan setelah batas waktu konfirmasi.",
+        "q": "Jika 30 kursi sisa dibagi menurut jumlah peserta yang memenuhi ambang, bagian Tengah adalah …",
         "choices": [
-          "Semua arsip berkunci",
-          "Sebagian data arsip berkunci",
-          "Semua data berkunci",
-          "Tidak ada arsip berkunci",
-          "Sebagian kunci adalah arsip"
+          "10",
+          "12",
+          "15",
+          "18",
+          "20"
+        ],
+        "answer": 2,
+        "explain": "Jumlah yang memenuhi ambang 60+90+30=180. Bagian Tengah 90/180 dari 30, yaitu 15 kursi."
+      },
+      {
+        "topic": "Menilai aturan",
+        "difficulty": "Sulit",
+        "stimulus": "Sebuah program bantuan belajar memiliki 120 kursi. Pendaftar dibagi ke tiga wilayah: Utara 90 orang, Tengah 150 orang, dan Selatan 60 orang. Seleksi awal memberi nilai berdasarkan tes diagnostik dan kebutuhan akses internet. Panitia menetapkan sekurang-kurangnya 30 kursi bagi tiap wilayah, lalu mengalokasikan sisa kursi secara proporsional terhadap jumlah pendaftar yang memenuhi ambang nilai. Setelah verifikasi, jumlah yang memenuhi ambang adalah 60 di Utara, 90 di Tengah, dan 30 di Selatan. Seorang panitia berpendapat seluruh kursi sebaiknya diberikan ke wilayah Tengah karena pendaftarnya paling banyak. Panitia lain menilai kebutuhan wilayah dan peluang akses harus tetap diperhitungkan. Aturan juga menyatakan kursi wilayah yang tidak terisi dapat dialihkan setelah batas waktu konfirmasi.",
+        "q": "Mengapa usul memberikan semua kursi kepada wilayah Tengah tidak mengikuti rancangan seleksi?",
+        "choices": [
+          "karena Tengah tidak memiliki pendaftar",
+          "karena rancangan menetapkan alokasi minimum wilayah dan pembagian sisa menurut peserta yang memenuhi ambang",
+          "karena kursi harus dibagi sama rata seluruh peserta",
+          "karena wilayah Selatan memiliki nilai tertinggi",
+          "karena bantuan belajar hanya untuk wilayah Utara"
         ],
         "answer": 1,
-        "explain": "Data arsip yang terenkripsi pasti memiliki kunci; karena sebagian arsip terenkripsi, sebagian arsip berkunci."
+        "explain": "Usul tersebut mengabaikan alokasi minimum dan prinsip proporsional berdasarkan jumlah yang memenuhi ambang."
       },
       {
-        "topic": "Penalaran dan analisis",
-        "difficulty": "Sedang",
-        "stimulus": "",
-        "q": "Dalam 8 hari, sebuah proyek selesai 3/5 bagian. Dengan laju tetap, total waktu proyek …",
+        "topic": "Logika kondisi",
+        "difficulty": "Sulit",
+        "stimulus": "Sebuah program bantuan belajar memiliki 120 kursi. Pendaftar dibagi ke tiga wilayah: Utara 90 orang, Tengah 150 orang, dan Selatan 60 orang. Seleksi awal memberi nilai berdasarkan tes diagnostik dan kebutuhan akses internet. Panitia menetapkan sekurang-kurangnya 30 kursi bagi tiap wilayah, lalu mengalokasikan sisa kursi secara proporsional terhadap jumlah pendaftar yang memenuhi ambang nilai. Setelah verifikasi, jumlah yang memenuhi ambang adalah 60 di Utara, 90 di Tengah, dan 30 di Selatan. Seorang panitia berpendapat seluruh kursi sebaiknya diberikan ke wilayah Tengah karena pendaftarnya paling banyak. Panitia lain menilai kebutuhan wilayah dan peluang akses harus tetap diperhitungkan. Aturan juga menyatakan kursi wilayah yang tidak terisi dapat dialihkan setelah batas waktu konfirmasi.",
+        "q": "Jika 4 kursi Selatan tidak dikonfirmasi hingga tenggat, aturan yang paling sesuai adalah …",
         "choices": [
-          "10 hari",
-          "12 hari",
-          "13⅓ hari",
-          "14 hari",
-          "15 hari"
+          "membatalkan seluruh program",
+          "menahan kursi itu selamanya",
+          "mengalihkan kursi yang tidak terisi setelah tenggat sesuai aturan lanjutan",
+          "memberikan kursi kepada pendaftar yang belum memenuhi ambang",
+          "mengubah nilai semua peserta"
         ],
         "answer": 2,
-        "explain": "Laju 3/5 dalam 8 hari; total waktu 8÷(3/5)=40/3=13⅓ hari."
+        "explain": "Aturan secara eksplisit memperbolehkan pengalihan kursi yang tidak terisi setelah batas waktu konfirmasi."
       },
       {
-        "topic": "Penalaran dan analisis",
-        "difficulty": "Sedang",
-        "stimulus": "",
-        "q": "Pola 1, 1, 2, 3, 5, 8, … merupakan pola …",
+        "topic": "Kecukupan bukti",
+        "difficulty": "Sulit",
+        "stimulus": "Sebuah program bantuan belajar memiliki 120 kursi. Pendaftar dibagi ke tiga wilayah: Utara 90 orang, Tengah 150 orang, dan Selatan 60 orang. Seleksi awal memberi nilai berdasarkan tes diagnostik dan kebutuhan akses internet. Panitia menetapkan sekurang-kurangnya 30 kursi bagi tiap wilayah, lalu mengalokasikan sisa kursi secara proporsional terhadap jumlah pendaftar yang memenuhi ambang nilai. Setelah verifikasi, jumlah yang memenuhi ambang adalah 60 di Utara, 90 di Tengah, dan 30 di Selatan. Seorang panitia berpendapat seluruh kursi sebaiknya diberikan ke wilayah Tengah karena pendaftarnya paling banyak. Panitia lain menilai kebutuhan wilayah dan peluang akses harus tetap diperhitungkan. Aturan juga menyatakan kursi wilayah yang tidak terisi dapat dialihkan setelah batas waktu konfirmasi.",
+        "q": "Untuk menilai apakah alokasi memperluas akses, data yang paling relevan selain jumlah pendaftar adalah …",
         "choices": [
-          "Aritmetika",
-          "Geometri",
-          "Fibonacci",
-          "Kuadrat",
-          "Prima"
-        ],
-        "answer": 2,
-        "explain": "Setiap suku merupakan jumlah dua suku sebelumnya."
-      },
-      {
-        "topic": "Penalaran dan analisis",
-        "difficulty": "Sedang",
-        "stimulus": "",
-        "q": "Jika pernyataan P benar dan implikasi P→Q benar, maka …",
-        "choices": [
-          "Q benar",
-          "Q salah",
-          "P dan Q salah",
-          "Q tidak berkaitan",
-          "P harus salah"
+          "jumlah peserta yang sebelumnya memiliki akses internet stabil dan tingkat penyelesaian program per wilayah",
+          "warna formulir pendaftaran",
+          "jumlah rapat panitia",
+          "nama perangkat yang digunakan",
+          "jumlah kursi di ruang rapat"
         ],
         "answer": 0,
-        "explain": "Modus ponens: P dan P→Q mengakibatkan Q."
+        "explain": "Tujuan menyangkut akses dan manfaat. Kondisi akses awal serta penyelesaian program membantu menilai apakah sasaran tercapai."
       },
       {
-        "topic": "Penalaran dan analisis",
-        "difficulty": "Sedang",
-        "stimulus": "",
-        "q": "Dari 200 produk, 8 cacat. Jika tingkat cacat sama, perkiraan produk cacat dari 750 produk …",
+        "topic": "Kendala kapasitas",
+        "difficulty": "Sulit",
+        "stimulus": "Koperasi mengirim paket bahan ke tiga sekolah menggunakan satu kendaraan berkapasitas 900 kilogram. Rute langsung ke A, B, lalu C menempuh 18, 24, dan 31 kilometer dari gudang; jarak antarsekolah berturut-turut adalah 9 kilometer dari A ke B dan 11 kilometer dari B ke C. Paket untuk A, B, dan C masing-masing berbobot 260, 310, dan 280 kilogram. Pengemudi melaporkan konsumsi bahan bakar meningkat ketika kendaraan mendekati kapasitas penuh, sedangkan jalan ke C sering macet pada pukul tujuh. Pengelola ingin mengurangi waktu dan biaya, tetapi tidak boleh mengirim sebagian paket pada hari berbeda karena bahan segar cepat rusak. Catatan jarak adalah jarak satu arah dan belum memasukkan waktu bongkar muat.",
+        "q": "Berat seluruh muatan adalah …",
         "choices": [
-          "20",
-          "24",
-          "30",
-          "32",
-          "36"
+          "750 kg",
+          "800 kg",
+          "850 kg",
+          "900 kg",
+          "950 kg"
         ],
         "answer": 2,
-        "explain": "Proporsi cacat 8/200=4%; 4%×750=30."
+        "explain": "260+310+280=850 kilogram. Muatan masih di bawah kapasitas kendaraan 900 kilogram."
+      },
+      {
+        "topic": "Menyusun rute",
+        "difficulty": "Sulit",
+        "stimulus": "Koperasi mengirim paket bahan ke tiga sekolah menggunakan satu kendaraan berkapasitas 900 kilogram. Rute langsung ke A, B, lalu C menempuh 18, 24, dan 31 kilometer dari gudang; jarak antarsekolah berturut-turut adalah 9 kilometer dari A ke B dan 11 kilometer dari B ke C. Paket untuk A, B, dan C masing-masing berbobot 260, 310, dan 280 kilogram. Pengemudi melaporkan konsumsi bahan bakar meningkat ketika kendaraan mendekati kapasitas penuh, sedangkan jalan ke C sering macet pada pukul tujuh. Pengelola ingin mengurangi waktu dan biaya, tetapi tidak boleh mengirim sebagian paket pada hari berbeda karena bahan segar cepat rusak. Catatan jarak adalah jarak satu arah dan belum memasukkan waktu bongkar muat.",
+        "q": "Jika rute dimulai dari gudang ke A, lanjut B, C, lalu kembali ke gudang, jarak totalnya adalah …",
+        "choices": [
+          "62 km",
+          "69 km",
+          "73 km",
+          "84 km",
+          "95 km"
+        ],
+        "answer": 1,
+        "explain": "Jaraknya 18+9+11+31=69 km. Pilihan B sesuai dengan jumlah seluruh ruas perjalanan."
+      },
+      {
+        "topic": "Menguji data rute",
+        "difficulty": "Sulit",
+        "stimulus": "Koperasi mengirim paket bahan ke tiga sekolah menggunakan satu kendaraan berkapasitas 900 kilogram. Rute langsung ke A, B, lalu C menempuh 18, 24, dan 31 kilometer dari gudang; jarak antarsekolah berturut-turut adalah 9 kilometer dari A ke B dan 11 kilometer dari B ke C. Paket untuk A, B, dan C masing-masing berbobot 260, 310, dan 280 kilogram. Pengemudi melaporkan konsumsi bahan bakar meningkat ketika kendaraan mendekati kapasitas penuh, sedangkan jalan ke C sering macet pada pukul tujuh. Pengelola ingin mengurangi waktu dan biaya, tetapi tidak boleh mengirim sebagian paket pada hari berbeda karena bahan segar cepat rusak. Catatan jarak adalah jarak satu arah dan belum memasukkan waktu bongkar muat.",
+        "q": "Informasi yang belum tersedia dan paling diperlukan untuk membandingkan rute alternatif secara waktu adalah …",
+        "choices": [
+          "jarak dan perkiraan waktu perjalanan antartitik pada jam pengiriman",
+          "warna kendaraan",
+          "jumlah paket yang dipesan minggu lalu",
+          "harga bahan bakar tahun lalu saja",
+          "nama pengemudi"
+        ],
+        "answer": 0,
+        "explain": "Jarak satu arah saja belum mencakup waktu antartitik, kemacetan, dan bongkar muat. Waktu perjalanan antarrute diperlukan untuk membandingkan durasi."
+      },
+      {
+        "topic": "Mengevaluasi trade-off",
+        "difficulty": "Sulit",
+        "stimulus": "Koperasi mengirim paket bahan ke tiga sekolah menggunakan satu kendaraan berkapasitas 900 kilogram. Rute langsung ke A, B, lalu C menempuh 18, 24, dan 31 kilometer dari gudang; jarak antarsekolah berturut-turut adalah 9 kilometer dari A ke B dan 11 kilometer dari B ke C. Paket untuk A, B, dan C masing-masing berbobot 260, 310, dan 280 kilogram. Pengemudi melaporkan konsumsi bahan bakar meningkat ketika kendaraan mendekati kapasitas penuh, sedangkan jalan ke C sering macet pada pukul tujuh. Pengelola ingin mengurangi waktu dan biaya, tetapi tidak boleh mengirim sebagian paket pada hari berbeda karena bahan segar cepat rusak. Catatan jarak adalah jarak satu arah dan belum memasukkan waktu bongkar muat.",
+        "q": "Mengapa rute dengan jarak terpendek belum tentu menghasilkan biaya terendah?",
+        "choices": [
+          "karena biaya hanya dipengaruhi warna jalan",
+          "karena kemacetan, konsumsi saat muatan berat, dan waktu bongkar muat ikut memengaruhi biaya",
+          "karena kendaraan tidak membawa muatan",
+          "karena jarak tidak pernah berkaitan dengan bahan bakar",
+          "karena sekolah C selalu dapat dibatalkan"
+        ],
+        "answer": 1,
+        "explain": "Jarak adalah salah satu komponen. Kemacetan, beban kendaraan, dan waktu operasi juga memengaruhi konsumsi serta biaya."
+      },
+      {
+        "topic": "Kesimpulan logis",
+        "difficulty": "Sulit",
+        "stimulus": "Koperasi mengirim paket bahan ke tiga sekolah menggunakan satu kendaraan berkapasitas 900 kilogram. Rute langsung ke A, B, lalu C menempuh 18, 24, dan 31 kilometer dari gudang; jarak antarsekolah berturut-turut adalah 9 kilometer dari A ke B dan 11 kilometer dari B ke C. Paket untuk A, B, dan C masing-masing berbobot 260, 310, dan 280 kilogram. Pengemudi melaporkan konsumsi bahan bakar meningkat ketika kendaraan mendekati kapasitas penuh, sedangkan jalan ke C sering macet pada pukul tujuh. Pengelola ingin mengurangi waktu dan biaya, tetapi tidak boleh mengirim sebagian paket pada hari berbeda karena bahan segar cepat rusak. Catatan jarak adalah jarak satu arah dan belum memasukkan waktu bongkar muat.",
+        "q": "Pernyataan yang dapat dipastikan dari data adalah …",
+        "choices": [
+          "muatan melebihi kapasitas kendaraan",
+          "rute langsung pasti paling murah",
+          "seluruh paket dapat dibawa satu perjalanan tanpa melampaui kapasitas",
+          "pengiriman ke C harus dibatalkan",
+          "kemacetan tidak memengaruhi jadwal"
+        ],
+        "answer": 2,
+        "explain": "Total muatan 850 kg, lebih kecil dari kapasitas 900 kg. Data tidak cukup untuk memastikan biaya termurah atau dampak waktu."
+      },
+      {
+        "topic": "Membandingkan perubahan",
+        "difficulty": "Sulit",
+        "stimulus": "Tim kesehatan sekolah membandingkan tingkat kehadiran pada 12 kelas yang mengikuti kampanye tidur cukup dan 12 kelas yang tidak mengikuti kampanye. Enam pekan kemudian, kehadiran rata-rata kelompok kampanye naik dari 91% menjadi 94%, sedangkan kelompok pembanding naik dari 92% menjadi 93%. Kelas kampanye dipilih oleh wali kelas yang secara sukarela mendaftar; mereka juga lebih sering mengirim pengingat kepada orang tua. Tidak ada pengukuran durasi tidur, dan periode pengamatan bertepatan dengan berakhirnya musim hujan. Tim menyimpulkan kampanye meningkatkan kehadiran sebesar tiga poin persentase. Seorang penelaah menyarankan agar hasil dilaporkan sebagai hubungan yang teramati, lalu diuji lagi dengan kelas yang dialokasikan secara sebanding dan pengukuran tidur yang konsisten.",
+        "q": "Kenaikan kehadiran kelompok pembanding adalah …",
+        "choices": [
+          "1 poin persentase",
+          "2 poin persentase",
+          "3 poin persentase",
+          "4 poin persentase",
+          "5 poin persentase"
+        ],
+        "answer": 0,
+        "explain": "Kelompok pembanding naik dari 92% menjadi 93%, sehingga kenaikannya 1 poin persentase."
+      },
+      {
+        "topic": "Selisih perubahan",
+        "difficulty": "Sulit",
+        "stimulus": "Tim kesehatan sekolah membandingkan tingkat kehadiran pada 12 kelas yang mengikuti kampanye tidur cukup dan 12 kelas yang tidak mengikuti kampanye. Enam pekan kemudian, kehadiran rata-rata kelompok kampanye naik dari 91% menjadi 94%, sedangkan kelompok pembanding naik dari 92% menjadi 93%. Kelas kampanye dipilih oleh wali kelas yang secara sukarela mendaftar; mereka juga lebih sering mengirim pengingat kepada orang tua. Tidak ada pengukuran durasi tidur, dan periode pengamatan bertepatan dengan berakhirnya musim hujan. Tim menyimpulkan kampanye meningkatkan kehadiran sebesar tiga poin persentase. Seorang penelaah menyarankan agar hasil dilaporkan sebagai hubungan yang teramati, lalu diuji lagi dengan kelas yang dialokasikan secara sebanding dan pengukuran tidur yang konsisten.",
+        "q": "Selisih kenaikan antara kelompok kampanye dan pembanding adalah …",
+        "choices": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5 poin persentase"
+        ],
+        "answer": 1,
+        "explain": "Kelompok kampanye naik 3 poin persentase dan pembanding 1 poin. Selisih perubahan adalah 2 poin persentase."
+      },
+      {
+        "topic": "Faktor perancu",
+        "difficulty": "Sulit",
+        "stimulus": "Tim kesehatan sekolah membandingkan tingkat kehadiran pada 12 kelas yang mengikuti kampanye tidur cukup dan 12 kelas yang tidak mengikuti kampanye. Enam pekan kemudian, kehadiran rata-rata kelompok kampanye naik dari 91% menjadi 94%, sedangkan kelompok pembanding naik dari 92% menjadi 93%. Kelas kampanye dipilih oleh wali kelas yang secara sukarela mendaftar; mereka juga lebih sering mengirim pengingat kepada orang tua. Tidak ada pengukuran durasi tidur, dan periode pengamatan bertepatan dengan berakhirnya musim hujan. Tim menyimpulkan kampanye meningkatkan kehadiran sebesar tiga poin persentase. Seorang penelaah menyarankan agar hasil dilaporkan sebagai hubungan yang teramati, lalu diuji lagi dengan kelas yang dialokasikan secara sebanding dan pengukuran tidur yang konsisten.",
+        "q": "Faktor yang paling jelas dapat mengaburkan dampak kampanye adalah …",
+        "choices": [
+          "kelas memilih ikut secara sukarela dan menerima pengingat tambahan",
+          "persentase dicatat dalam angka",
+          "jumlah kelas kedua kelompok sama",
+          "pengamatan berlangsung enam pekan",
+          "kehadiran diukur pada kedua kelompok"
+        ],
+        "answer": 0,
+        "explain": "Kesukarelaan dan pengingat tambahan dapat berkaitan dengan kehadiran. Keduanya membuat kelompok berbeda selain kampanye tidur."
+      },
+      {
+        "topic": "Menilai kesimpulan",
+        "difficulty": "Sulit",
+        "stimulus": "Tim kesehatan sekolah membandingkan tingkat kehadiran pada 12 kelas yang mengikuti kampanye tidur cukup dan 12 kelas yang tidak mengikuti kampanye. Enam pekan kemudian, kehadiran rata-rata kelompok kampanye naik dari 91% menjadi 94%, sedangkan kelompok pembanding naik dari 92% menjadi 93%. Kelas kampanye dipilih oleh wali kelas yang secara sukarela mendaftar; mereka juga lebih sering mengirim pengingat kepada orang tua. Tidak ada pengukuran durasi tidur, dan periode pengamatan bertepatan dengan berakhirnya musim hujan. Tim menyimpulkan kampanye meningkatkan kehadiran sebesar tiga poin persentase. Seorang penelaah menyarankan agar hasil dilaporkan sebagai hubungan yang teramati, lalu diuji lagi dengan kelas yang dialokasikan secara sebanding dan pengukuran tidur yang konsisten.",
+        "q": "Pernyataan yang paling tepat untuk menggantikan klaim kausal tim adalah …",
+        "choices": [
+          "kampanye terbukti menjadi satu-satunya penyebab kenaikan",
+          "kehadiran kelompok kampanye naik lebih besar, tetapi rancangan ini belum memastikan kampanye sebagai penyebabnya",
+          "kampanye menurunkan kehadiran",
+          "tidur tidak berkaitan dengan kesehatan",
+          "musim hujan menyebabkan seluruh perubahan"
+        ],
+        "answer": 1,
+        "explain": "Perubahan lebih besar memang teramati, tetapi pemilihan sukarela, pengingat, dan perubahan musim belum dikendalikan."
+      },
+      {
+        "topic": "Perbaikan metode",
+        "difficulty": "Sulit",
+        "stimulus": "Tim kesehatan sekolah membandingkan tingkat kehadiran pada 12 kelas yang mengikuti kampanye tidur cukup dan 12 kelas yang tidak mengikuti kampanye. Enam pekan kemudian, kehadiran rata-rata kelompok kampanye naik dari 91% menjadi 94%, sedangkan kelompok pembanding naik dari 92% menjadi 93%. Kelas kampanye dipilih oleh wali kelas yang secara sukarela mendaftar; mereka juga lebih sering mengirim pengingat kepada orang tua. Tidak ada pengukuran durasi tidur, dan periode pengamatan bertepatan dengan berakhirnya musim hujan. Tim menyimpulkan kampanye meningkatkan kehadiran sebesar tiga poin persentase. Seorang penelaah menyarankan agar hasil dilaporkan sebagai hubungan yang teramati, lalu diuji lagi dengan kelas yang dialokasikan secara sebanding dan pengukuran tidur yang konsisten.",
+        "q": "Pengukuran tambahan yang paling sesuai dengan tujuan kampanye adalah …",
+        "choices": [
+          "durasi dan konsistensi tidur sebelum serta sesudah kampanye dengan metode yang sama",
+          "warna poster kampanye",
+          "jumlah wali kelas yang menghadiri rapat",
+          "jumlah bangku kelas",
+          "daftar mata pelajaran"
+        ],
+        "answer": 0,
+        "explain": "Tanpa mengukur tidur, tidak diketahui apakah perilaku sasaran berubah. Pengukuran konsisten memungkinkan hubungan antara kampanye, tidur, dan kehadiran dianalisis."
+      },
+      {
+        "topic": "Membaca tingkat cacat",
+        "difficulty": "Sulit",
+        "stimulus": "Pabrik menguji alarm otomatis pada lini produksi. Sebelum pemasangan, rata-rata terjadi 18 produk cacat per 1.000 unit pada sif pagi dan 20 pada sif malam. Setelah pemasangan, angka menjadi 12 pada pagi dan 15 pada malam. Namun, pada waktu yang sama pabrik mengganti pemasok bahan pada sif pagi saja dan menambah satu petugas pemeriksa pada sif malam. Jumlah produksi tiap sif juga berbeda: sebelum uji pagi memproduksi 8.000 unit dan malam 6.000 unit; setelah uji masing-masing 10.000 dan 5.000 unit. Manajer menyatakan alarm menurunkan cacat di semua sif. Tim mutu meminta angka cacat absolut dan persentase dihitung terpisah, lalu menyarankan uji silang agar perubahan bahan dan pemeriksaan tidak bercampur dengan dampak alarm.",
+        "q": "Setelah pemasangan, jumlah cacat pada sif pagi adalah …",
+        "choices": [
+          "12",
+          "60",
+          "100",
+          "120",
+          "1.200"
+        ],
+        "answer": 3,
+        "explain": "Angka 12 cacat per 1.000 unit dikalikan 10 kelompok seribu pada produksi 10.000 unit: 120 cacat."
+      },
+      {
+        "topic": "Perbandingan tingkat",
+        "difficulty": "Sulit",
+        "stimulus": "Pabrik menguji alarm otomatis pada lini produksi. Sebelum pemasangan, rata-rata terjadi 18 produk cacat per 1.000 unit pada sif pagi dan 20 pada sif malam. Setelah pemasangan, angka menjadi 12 pada pagi dan 15 pada malam. Namun, pada waktu yang sama pabrik mengganti pemasok bahan pada sif pagi saja dan menambah satu petugas pemeriksa pada sif malam. Jumlah produksi tiap sif juga berbeda: sebelum uji pagi memproduksi 8.000 unit dan malam 6.000 unit; setelah uji masing-masing 10.000 dan 5.000 unit. Manajer menyatakan alarm menurunkan cacat di semua sif. Tim mutu meminta angka cacat absolut dan persentase dihitung terpisah, lalu menyarankan uji silang agar perubahan bahan dan pemeriksaan tidak bercampur dengan dampak alarm.",
+        "q": "Penurunan tingkat cacat sif malam dari 20 menjadi 15 per 1.000 setara dengan …",
+        "choices": [
+          "10%",
+          "20%",
+          "25%",
+          "30%",
+          "35%"
+        ],
+        "answer": 2,
+        "explain": "Penurunan 5 dari tingkat awal 20 adalah 5/20×100%=25%."
+      },
+      {
+        "topic": "Identifikasi faktor campuran",
+        "difficulty": "Sulit",
+        "stimulus": "Pabrik menguji alarm otomatis pada lini produksi. Sebelum pemasangan, rata-rata terjadi 18 produk cacat per 1.000 unit pada sif pagi dan 20 pada sif malam. Setelah pemasangan, angka menjadi 12 pada pagi dan 15 pada malam. Namun, pada waktu yang sama pabrik mengganti pemasok bahan pada sif pagi saja dan menambah satu petugas pemeriksa pada sif malam. Jumlah produksi tiap sif juga berbeda: sebelum uji pagi memproduksi 8.000 unit dan malam 6.000 unit; setelah uji masing-masing 10.000 dan 5.000 unit. Manajer menyatakan alarm menurunkan cacat di semua sif. Tim mutu meminta angka cacat absolut dan persentase dihitung terpisah, lalu menyarankan uji silang agar perubahan bahan dan pemeriksaan tidak bercampur dengan dampak alarm.",
+        "q": "Mengapa perubahan jumlah cacat absolut tidak cukup untuk menyimpulkan efektivitas alarm?",
+        "choices": [
+          "jumlah produksi berubah dan perlakuan lain juga berubah pada tiap sif",
+          "angka cacat tidak dapat dihitung",
+          "alarm hanya dipakai di malam hari",
+          "pabrik tidak memiliki sif pagi",
+          "setiap produk memiliki harga berbeda"
+        ],
+        "answer": 0,
+        "explain": "Volume produksi berbeda sehingga jumlah absolut perlu dinormalisasi. Selain itu, pemasok dan petugas pemeriksa berubah bersamaan."
+      },
+      {
+        "topic": "Rancangan uji silang",
+        "difficulty": "Sulit",
+        "stimulus": "Pabrik menguji alarm otomatis pada lini produksi. Sebelum pemasangan, rata-rata terjadi 18 produk cacat per 1.000 unit pada sif pagi dan 20 pada sif malam. Setelah pemasangan, angka menjadi 12 pada pagi dan 15 pada malam. Namun, pada waktu yang sama pabrik mengganti pemasok bahan pada sif pagi saja dan menambah satu petugas pemeriksa pada sif malam. Jumlah produksi tiap sif juga berbeda: sebelum uji pagi memproduksi 8.000 unit dan malam 6.000 unit; setelah uji masing-masing 10.000 dan 5.000 unit. Manajer menyatakan alarm menurunkan cacat di semua sif. Tim mutu meminta angka cacat absolut dan persentase dihitung terpisah, lalu menyarankan uji silang agar perubahan bahan dan pemeriksaan tidak bercampur dengan dampak alarm.",
+        "q": "Uji silang yang paling informatif adalah …",
+        "choices": [
+          "memasang alarm pada semua lini sekaligus tanpa pencatatan",
+          "mengacak lini atau periode penggunaan alarm sambil menjaga pemasok dan jumlah pemeriksa sebanding",
+          "menghitung cacat hanya setelah produk dijual",
+          "menghapus data sif malam",
+          "membandingkan dua hari yang dipilih setelah melihat hasil"
+        ],
+        "answer": 1,
+        "explain": "Pengacakan atau pergiliran kondisi alarm dengan faktor lain yang sebanding membantu memisahkan pengaruh alarm dari perubahan lain."
+      },
+      {
+        "topic": "Simpulan terbatas",
+        "difficulty": "Sulit",
+        "stimulus": "Pabrik menguji alarm otomatis pada lini produksi. Sebelum pemasangan, rata-rata terjadi 18 produk cacat per 1.000 unit pada sif pagi dan 20 pada sif malam. Setelah pemasangan, angka menjadi 12 pada pagi dan 15 pada malam. Namun, pada waktu yang sama pabrik mengganti pemasok bahan pada sif pagi saja dan menambah satu petugas pemeriksa pada sif malam. Jumlah produksi tiap sif juga berbeda: sebelum uji pagi memproduksi 8.000 unit dan malam 6.000 unit; setelah uji masing-masing 10.000 dan 5.000 unit. Manajer menyatakan alarm menurunkan cacat di semua sif. Tim mutu meminta angka cacat absolut dan persentase dihitung terpisah, lalu menyarankan uji silang agar perubahan bahan dan pemeriksaan tidak bercampur dengan dampak alarm.",
+        "q": "Bukti yang tersedia paling mendukung pernyataan …",
+        "choices": [
+          "tingkat cacat tercatat turun pada kedua sif setelah perubahan, tetapi dampak alarm belum terisolasi",
+          "alarm pasti menyebabkan seluruh penurunan",
+          "sif malam menghasilkan lebih sedikit cacat absolut sebelum uji",
+          "perubahan pemasok menaikkan cacat",
+          "volume produksi tidak memengaruhi interpretasi"
+        ],
+        "answer": 0,
+        "explain": "Data menunjukkan penurunan tingkat tercatat, tetapi beberapa kondisi berubah pada waktu bersamaan sehingga sebabnya belum dapat dipastikan."
       }
     ]
   },
@@ -468,304 +467,304 @@ export const SNBT_TRYOUT_DATA = {
     "note": "Makna kata, konteks, hubungan gagasan, dan pemahaman informasi umum.",
     "questions": [
       {
-        "topic": "Penalaran dan analisis",
-        "difficulty": "Sedang",
-        "stimulus": "",
-        "q": "Dalam kalimat 'Kebijakan itu menuai polemik di kalangan warga', makna kata polemik adalah …",
+        "topic": "Makna istilah",
+        "difficulty": "Sulit",
+        "stimulus": "Dalam diskusi tentang arsip digital, seorang kurator menyatakan bahwa memindai dokumen tidak otomatis membuat pengetahuan di dalamnya mudah ditemukan. Berkas yang gambarnya jelas tetapi tidak memiliki metadata tetap sulit ditelusuri; sebaliknya, katalog yang rinci tidak dapat menolong bila hasil pindai terpotong. Karena itu, lembaga arsip perlu menyeimbangkan mutu citra, deskripsi konteks, hak akses, dan pemeliharaan format. Kurator juga mengingatkan bahwa angka “dokumen telah didigitalisasi” lebih tepat disebut ukuran keluaran daripada dampak. Dampak baru tampak ketika peneliti dapat menemukan, memahami, dan memakai dokumen secara bertanggung jawab. Digitalisasi yang berhasil bukan sekadar memindahkan kertas ke layar, melainkan menjaga hubungan antara dokumen, asal-usulnya, dan cara orang menggunakannya.",
+        "q": "Dalam konteks bacaan, “metadata” paling dekat maknanya dengan …",
         "choices": [
-          "Kesepakatan bulat",
-          "Perdebatan atau pertentangan pendapat",
-          "Pujian terbuka",
-          "Keputusan administratif",
-          "Kegiatan seremonial"
-        ],
-        "answer": 1,
-        "explain": "Polemik berarti perdebatan yang mempertentangkan pandangan."
-      },
-      {
-        "topic": "Penalaran dan analisis",
-        "difficulty": "Sedang",
-        "stimulus": "",
-        "q": "Kata 'inklusif' dalam konteks layanan publik paling dekat maknanya dengan …",
-        "choices": [
-          "Terbatas",
-          "Terbuka dan melibatkan berbagai kelompok",
-          "Eksklusif untuk ahli",
-          "Tidak berubah",
-          "Bersifat sementara"
-        ],
-        "answer": 1,
-        "explain": "Inklusif berarti mencakup dan memberi ruang bagi berbagai pihak."
-      },
-      {
-        "topic": "Penalaran dan analisis",
-        "difficulty": "Sedang",
-        "stimulus": "",
-        "q": "Pasangan hubungan kata yang setara dengan 'kompas : arah' adalah …",
-        "choices": [
-          "Termometer : suhu",
-          "Kertas : tinta",
-          "Buku : rak",
-          "Pohon : hutan",
-          "Kunci : pintu"
+          "keterangan terstruktur yang membantu mengenali dan menelusuri dokumen",
+          "salinan fisik dokumen yang disimpan di gudang",
+          "perangkat untuk memperbesar gambar",
+          "izin untuk menghapus arsip lama",
+          "ukuran biaya pemindaian"
         ],
         "answer": 0,
-        "explain": "Kompas digunakan untuk mengetahui arah; termometer untuk mengukur suhu."
+        "explain": "Metadata adalah informasi deskriptif tentang dokumen, misalnya tanggal, pencipta, subjek, atau asal-usul, yang membantu pencarian."
       },
       {
-        "topic": "Penalaran dan analisis",
-        "difficulty": "Sedang",
-        "stimulus": "",
-        "q": "Makna konotatif frasa 'tangan kanan pimpinan' adalah …",
+        "topic": "Hubungan gagasan",
+        "difficulty": "Sulit",
+        "stimulus": "Dalam diskusi tentang arsip digital, seorang kurator menyatakan bahwa memindai dokumen tidak otomatis membuat pengetahuan di dalamnya mudah ditemukan. Berkas yang gambarnya jelas tetapi tidak memiliki metadata tetap sulit ditelusuri; sebaliknya, katalog yang rinci tidak dapat menolong bila hasil pindai terpotong. Karena itu, lembaga arsip perlu menyeimbangkan mutu citra, deskripsi konteks, hak akses, dan pemeliharaan format. Kurator juga mengingatkan bahwa angka “dokumen telah didigitalisasi” lebih tepat disebut ukuran keluaran daripada dampak. Dampak baru tampak ketika peneliti dapat menemukan, memahami, dan memakai dokumen secara bertanggung jawab. Digitalisasi yang berhasil bukan sekadar memindahkan kertas ke layar, melainkan menjaga hubungan antara dokumen, asal-usulnya, dan cara orang menggunakannya.",
+        "q": "Hubungan antara mutu citra dan katalog pada kalimat kedua menunjukkan bahwa …",
         "choices": [
-          "Tangan sebelah kanan",
-          "Orang kepercayaan",
-          "Petugas medis",
-          "Penulis laporan",
-          "Pengganti sementara"
+          "salah satunya selalu cukup untuk menemukan dokumen",
+          "keduanya saling melengkapi dan kelemahan salah satunya dapat menghambat akses",
+          "katalog rinci membuat mutu citra tidak penting",
+          "dokumen terpotong tetap mudah dipahami",
+          "metadata hanya diperlukan setelah dokumen dipakai"
         ],
         "answer": 1,
-        "explain": "Ungkapan tangan kanan berarti orang kepercayaan atau pembantu utama."
+        "explain": "Kalimat memberi dua contoh hambatan yang berbeda. Akses memerlukan citra yang layak sekaligus deskripsi yang dapat ditelusuri."
       },
       {
-        "topic": "Penalaran dan analisis",
-        "difficulty": "Sedang",
-        "stimulus": "",
-        "q": "Bentuk baku dari kata 'resiko' adalah …",
+        "topic": "Membedakan keluaran dan dampak",
+        "difficulty": "Sulit",
+        "stimulus": "Dalam diskusi tentang arsip digital, seorang kurator menyatakan bahwa memindai dokumen tidak otomatis membuat pengetahuan di dalamnya mudah ditemukan. Berkas yang gambarnya jelas tetapi tidak memiliki metadata tetap sulit ditelusuri; sebaliknya, katalog yang rinci tidak dapat menolong bila hasil pindai terpotong. Karena itu, lembaga arsip perlu menyeimbangkan mutu citra, deskripsi konteks, hak akses, dan pemeliharaan format. Kurator juga mengingatkan bahwa angka “dokumen telah didigitalisasi” lebih tepat disebut ukuran keluaran daripada dampak. Dampak baru tampak ketika peneliti dapat menemukan, memahami, dan memakai dokumen secara bertanggung jawab. Digitalisasi yang berhasil bukan sekadar memindahkan kertas ke layar, melainkan menjaga hubungan antara dokumen, asal-usulnya, dan cara orang menggunakannya.",
+        "q": "Jumlah dokumen yang dipindai disebut ukuran keluaran karena …",
         "choices": [
-          "Resikho",
-          "Risiko",
-          "Resikoo",
-          "Riziko",
-          "Risikho"
-        ],
-        "answer": 1,
-        "explain": "Bentuk baku menurut kaidah bahasa Indonesia adalah risiko."
-      },
-      {
-        "topic": "Penalaran dan analisis",
-        "difficulty": "Sedang",
-        "stimulus": "",
-        "q": "Kata berimbuhan 'memperluas' terbentuk dari …",
-        "choices": [
-          "meN- + luas",
-          "memper- + luas",
-          "per- + me- + luas",
-          "mem- + perluas",
-          "memper- + luas + -kan"
-        ],
-        "answer": 1,
-        "explain": "Kata memperluas dibentuk dengan prefiks gabung memper- pada kata dasar luas."
-      },
-      {
-        "topic": "Penalaran dan analisis",
-        "difficulty": "Sedang",
-        "stimulus": "",
-        "q": "Makna kata 'kredibel' dalam kalimat 'sumber tersebut kredibel' adalah …",
-        "choices": [
-          "Mudah berubah",
-          "Dapat dipercaya",
-          "Sulit dibaca",
-          "Tidak lengkap",
-          "Bersifat rahasia"
-        ],
-        "answer": 1,
-        "explain": "Kredibel berarti dapat dipercaya atau memiliki reputasi yang dapat diandalkan."
-      },
-      {
-        "topic": "Penalaran dan analisis",
-        "difficulty": "Sedang",
-        "stimulus": "",
-        "q": "Hubungan 'benih : tanaman' paling dekat dengan …",
-        "choices": [
-          "Telur : burung",
-          "Air : gelas",
-          "Buku : perpustakaan",
-          "Pena : tulisan",
-          "Atap : rumah"
+          "menunjukkan kegiatan yang telah dilakukan, belum membuktikan manfaat bagi pengguna",
+          "mengukur seluruh dampak sosial secara langsung",
+          "menunjukkan dokumen pasti dibaca",
+          "mengukur mutu setiap metadata",
+          "menentukan hak akses peneliti"
         ],
         "answer": 0,
-        "explain": "Benih berkembang menjadi tanaman, sebagaimana telur berkembang menjadi burung."
+        "explain": "Jumlah pemindaian adalah hasil langsung kegiatan. Dampak memerlukan bukti bahwa dokumen ditemukan, dipahami, dan digunakan."
       },
       {
-        "topic": "Penalaran dan analisis",
-        "difficulty": "Sedang",
-        "stimulus": "",
-        "q": "Kata 'mereka' pada paragraf umumnya berfungsi sebagai …",
+        "topic": "Tujuan penulis",
+        "difficulty": "Sulit",
+        "stimulus": "Dalam diskusi tentang arsip digital, seorang kurator menyatakan bahwa memindai dokumen tidak otomatis membuat pengetahuan di dalamnya mudah ditemukan. Berkas yang gambarnya jelas tetapi tidak memiliki metadata tetap sulit ditelusuri; sebaliknya, katalog yang rinci tidak dapat menolong bila hasil pindai terpotong. Karena itu, lembaga arsip perlu menyeimbangkan mutu citra, deskripsi konteks, hak akses, dan pemeliharaan format. Kurator juga mengingatkan bahwa angka “dokumen telah didigitalisasi” lebih tepat disebut ukuran keluaran daripada dampak. Dampak baru tampak ketika peneliti dapat menemukan, memahami, dan memakai dokumen secara bertanggung jawab. Digitalisasi yang berhasil bukan sekadar memindahkan kertas ke layar, melainkan menjaga hubungan antara dokumen, asal-usulnya, dan cara orang menggunakannya.",
+        "q": "Tujuan utama bacaan adalah …",
         "choices": [
-          "Konjungsi",
-          "Pronomina persona",
-          "Preposisi",
-          "Numeralia",
-          "Interjeksi"
-        ],
-        "answer": 1,
-        "explain": "Mereka merupakan kata ganti orang ketiga jamak."
-      },
-      {
-        "topic": "Penalaran dan analisis",
-        "difficulty": "Sedang",
-        "stimulus": "",
-        "q": "Kalimat 'Harga bahan meningkat, sedangkan permintaan tetap' menunjukkan hubungan …",
-        "choices": [
-          "Penambahan",
-          "Pertentangan/perbandingan",
-          "Tujuan",
-          "Syarat",
-          "Sebab tunggal"
-        ],
-        "answer": 1,
-        "explain": "Kata sedangkan menghubungkan dua keadaan yang diperbandingkan atau dipertentangkan."
-      },
-      {
-        "topic": "Penalaran dan analisis",
-        "difficulty": "Sedang",
-        "stimulus": "",
-        "q": "Istilah 'mitigasi' dalam konteks bencana berarti …",
-        "choices": [
-          "Pemulihan setelah bencana saja",
-          "Upaya mengurangi risiko dan dampak",
-          "Pencatatan korban",
-          "Pemindahan seluruh penduduk",
-          "Perkiraan cuaca harian"
-        ],
-        "answer": 1,
-        "explain": "Mitigasi mencakup tindakan untuk mengurangi risiko dan dampak bencana."
-      },
-      {
-        "topic": "Penalaran dan analisis",
-        "difficulty": "Sedang",
-        "stimulus": "",
-        "q": "Kata 'pascapanen' ditulis serangkai karena …",
-        "choices": [
-          "Semua kata asing digabung",
-          "Bentuk terikat pasca- dirangkaikan dengan kata yang mengikutinya",
-          "Merupakan kata ulang",
-          "Memakai kata depan",
-          "Harus memakai tanda hubung selalu"
-        ],
-        "answer": 1,
-        "explain": "Bentuk terikat seperti pasca- ditulis serangkai dengan kata dasar."
-      },
-      {
-        "topic": "Penalaran dan analisis",
-        "difficulty": "Sedang",
-        "stimulus": "",
-        "q": "Dalam konteks ekonomi, 'daya beli' merujuk pada …",
-        "choices": [
-          "Jumlah barang di gudang",
-          "Kemampuan konsumen membeli barang/jasa",
-          "Nilai ekspor tahunan",
-          "Besarnya pajak perusahaan",
-          "Jumlah produsen"
-        ],
-        "answer": 1,
-        "explain": "Daya beli adalah kemampuan seseorang atau kelompok memperoleh barang dan jasa."
-      },
-      {
-        "topic": "Penalaran dan analisis",
-        "difficulty": "Sedang",
-        "stimulus": "",
-        "q": "Antonim paling tepat dari 'sporadis' adalah …",
-        "choices": [
-          "Terpencar",
-          "Sesekali",
-          "Teratur dan merata",
-          "Tidak menentu",
-          "Jarang"
-        ],
-        "answer": 2,
-        "explain": "Sporadis berarti tersebar atau terjadi tidak teratur; lawan makna yang sesuai ialah teratur dan merata."
-      },
-      {
-        "topic": "Penalaran dan analisis",
-        "difficulty": "Sedang",
-        "stimulus": "",
-        "q": "Frasa nominal terdapat pada pilihan …",
-        "choices": [
-          "Sangat cepat",
-          "Sedang membaca",
-          "Pembangunan berkelanjutan",
-          "Di halaman",
-          "Akan berangkat"
-        ],
-        "answer": 2,
-        "explain": "Pembangunan berkelanjutan berinti nomina pembangunan."
-      },
-      {
-        "topic": "Penalaran dan analisis",
-        "difficulty": "Sedang",
-        "stimulus": "",
-        "q": "Makna 'mengurai persoalan' dalam konteks analisis adalah …",
-        "choices": [
-          "Menyembunyikan masalah",
-          "Memecah masalah menjadi bagian yang dapat dikaji",
-          "Menghapus data",
-          "Mengalihkan pembicaraan",
-          "Menyederhanakan tanpa bukti"
-        ],
-        "answer": 1,
-        "explain": "Mengurai berarti memeriksa atau memecah persoalan ke unsur-unsurnya."
-      },
-      {
-        "topic": "Penalaran dan analisis",
-        "difficulty": "Sedang",
-        "stimulus": "",
-        "q": "Kata 'bank' yang dapat berarti lembaga keuangan dan tepian sungai merupakan contoh …",
-        "choices": [
-          "Homonim",
-          "Sinonim",
-          "Antonim",
-          "Hiponim",
-          "Akronim"
+          "menjelaskan bahwa digitalisasi arsip memerlukan mutu, konteks, akses, dan penggunaan yang bertanggung jawab",
+          "mendorong semua dokumen kertas dimusnahkan",
+          "membandingkan merek pemindai",
+          "menolak katalog digital",
+          "menetapkan tarif pemindaian"
         ],
         "answer": 0,
-        "explain": "Bentuk sama dengan makna berbeda yang tidak berhubungan disebut homonim."
+        "explain": "Seluruh paragraf menekankan bahwa digitalisasi lebih luas daripada memindai; bacaan tidak membahas perangkat atau tarif."
       },
       {
-        "topic": "Penalaran dan analisis",
-        "difficulty": "Sedang",
-        "stimulus": "",
-        "q": "Kalimat 'Ia membaca laporan secara saksama' kata saksama bermakna …",
+        "topic": "Inferensi",
+        "difficulty": "Sulit",
+        "stimulus": "Dalam diskusi tentang arsip digital, seorang kurator menyatakan bahwa memindai dokumen tidak otomatis membuat pengetahuan di dalamnya mudah ditemukan. Berkas yang gambarnya jelas tetapi tidak memiliki metadata tetap sulit ditelusuri; sebaliknya, katalog yang rinci tidak dapat menolong bila hasil pindai terpotong. Karena itu, lembaga arsip perlu menyeimbangkan mutu citra, deskripsi konteks, hak akses, dan pemeliharaan format. Kurator juga mengingatkan bahwa angka “dokumen telah didigitalisasi” lebih tepat disebut ukuran keluaran daripada dampak. Dampak baru tampak ketika peneliti dapat menemukan, memahami, dan memakai dokumen secara bertanggung jawab. Digitalisasi yang berhasil bukan sekadar memindahkan kertas ke layar, melainkan menjaga hubungan antara dokumen, asal-usulnya, dan cara orang menggunakannya.",
+        "q": "Jika sebuah lembaga hanya melaporkan jumlah berkas hasil pindai, informasi yang belum diketahui adalah …",
         "choices": [
-          "Terburu-buru",
-          "Teliti dan cermat",
-          "Sekilas",
-          "Dengan suara keras",
-          "Berulang tanpa tujuan"
-        ],
-        "answer": 1,
-        "explain": "Saksama berarti teliti, cermat, dan penuh perhatian."
-      },
-      {
-        "topic": "Penalaran dan analisis",
-        "difficulty": "Sedang",
-        "stimulus": "",
-        "q": "Hubungan kata 'dokter : pasien' setara dengan …",
-        "choices": [
-          "Guru : murid",
-          "Buku : halaman",
-          "Pohon : daun",
-          "Koki : dapur",
-          "Petani : sawah"
+          "apakah pengguna dapat menemukan dan memakai dokumen dengan benar",
+          "apakah pemindaian pernah dilakukan",
+          "berapa jumlah berkas yang dihitung",
+          "apakah kertas pernah ada",
+          "apakah lembaga memiliki layar komputer"
         ],
         "answer": 0,
-        "explain": "Dokter memberikan layanan kepada pasien; guru mengajar murid."
+        "explain": "Angka keluaran tidak menunjukkan ketercarian, pemahaman, akses, maupun penggunaan dokumen."
       },
       {
-        "topic": "Penalaran dan analisis",
-        "difficulty": "Sedang",
-        "stimulus": "",
-        "q": "Dalam bacaan tentang energi, istilah 'efisiensi' paling tepat berarti …",
+        "topic": "Makna dalam konteks",
+        "difficulty": "Sulit",
+        "stimulus": "Istilah “kota 15 menit” sering dipakai untuk menggambarkan lingkungan tempat kebutuhan sehari-hari dapat dijangkau dalam perjalanan singkat. Namun, jarak dekat pada peta tidak selalu berarti akses yang setara. Trotoar yang terputus, penyeberangan berbahaya, biaya layanan, jam operasi, serta kondisi tubuh pengguna dapat mengubah pengalaman perjalanan. Sebuah klinik mungkin berjarak satu kilometer, tetapi tidak benar-benar terjangkau oleh lansia bila rutenya hanya memiliki tangga. Perencana kota karena itu membedakan kedekatan geografis dari keterjangkauan yang dialami. Mereka juga menyarankan agar warga dilibatkan ketika peta akses disusun, sebab data perjalanan rata-rata dapat menutupi hambatan yang dialami kelompok tertentu. Ukuran yang baik perlu menjelaskan siapa yang dapat mencapai layanan, dengan cara apa, dan pada biaya berapa.",
+        "q": "“Keterjangkauan yang dialami” merujuk pada …",
         "choices": [
-          "Banyaknya alat yang digunakan",
-          "Perbandingan keluaran bermanfaat terhadap masukan",
-          "Harga alat paling mahal",
-          "Kecepatan tanpa batas",
-          "Jumlah pekerja"
+          "kemampuan nyata seseorang mencapai layanan dengan mempertimbangkan rute, biaya, waktu, dan kondisi pengguna",
+          "jarak lurus antara dua titik pada peta",
+          "jumlah gedung yang terlihat dari jalan",
+          "harga rumah di pusat kota",
+          "kecepatan kendaraan pribadi"
+        ],
+        "answer": 0,
+        "explain": "Bacaan membedakan jarak geometris dari hambatan perjalanan, biaya, jam layanan, dan kondisi tubuh."
+      },
+      {
+        "topic": "Inferensi",
+        "difficulty": "Sulit",
+        "stimulus": "Istilah “kota 15 menit” sering dipakai untuk menggambarkan lingkungan tempat kebutuhan sehari-hari dapat dijangkau dalam perjalanan singkat. Namun, jarak dekat pada peta tidak selalu berarti akses yang setara. Trotoar yang terputus, penyeberangan berbahaya, biaya layanan, jam operasi, serta kondisi tubuh pengguna dapat mengubah pengalaman perjalanan. Sebuah klinik mungkin berjarak satu kilometer, tetapi tidak benar-benar terjangkau oleh lansia bila rutenya hanya memiliki tangga. Perencana kota karena itu membedakan kedekatan geografis dari keterjangkauan yang dialami. Mereka juga menyarankan agar warga dilibatkan ketika peta akses disusun, sebab data perjalanan rata-rata dapat menutupi hambatan yang dialami kelompok tertentu. Ukuran yang baik perlu menjelaskan siapa yang dapat mencapai layanan, dengan cara apa, dan pada biaya berapa.",
+        "q": "Peta jarak saja dapat menyesatkan karena …",
+        "choices": [
+          "semua layanan selalu berpindah lokasi",
+          "jarak dekat belum tentu dapat ditempuh dengan aman atau sesuai kemampuan pengguna",
+          "peta tidak pernah memuat jalan",
+          "lansia tidak menggunakan layanan",
+          "biaya tidak pernah memengaruhi akses"
         ],
         "answer": 1,
-        "explain": "Efisiensi mengukur seberapa efektif masukan diubah menjadi keluaran yang berguna."
+        "explain": "Contoh klinik dan tangga menunjukkan kedekatan tidak menjamin rute yang dapat digunakan."
+      },
+      {
+        "topic": "Mengidentifikasi contoh",
+        "difficulty": "Sulit",
+        "stimulus": "Istilah “kota 15 menit” sering dipakai untuk menggambarkan lingkungan tempat kebutuhan sehari-hari dapat dijangkau dalam perjalanan singkat. Namun, jarak dekat pada peta tidak selalu berarti akses yang setara. Trotoar yang terputus, penyeberangan berbahaya, biaya layanan, jam operasi, serta kondisi tubuh pengguna dapat mengubah pengalaman perjalanan. Sebuah klinik mungkin berjarak satu kilometer, tetapi tidak benar-benar terjangkau oleh lansia bila rutenya hanya memiliki tangga. Perencana kota karena itu membedakan kedekatan geografis dari keterjangkauan yang dialami. Mereka juga menyarankan agar warga dilibatkan ketika peta akses disusun, sebab data perjalanan rata-rata dapat menutupi hambatan yang dialami kelompok tertentu. Ukuran yang baik perlu menjelaskan siapa yang dapat mencapai layanan, dengan cara apa, dan pada biaya berapa.",
+        "q": "Situasi yang paling jelas menunjukkan kesenjangan akses adalah …",
+        "choices": [
+          "dua taman berjarak sama dari rumah",
+          "klinik dekat tetapi hanya dapat dicapai melalui tangga oleh pengguna kursi roda",
+          "layanan buka pada jam yang diumumkan",
+          "peta mencantumkan nama jalan",
+          "warga menggunakan lebih dari satu rute"
+        ],
+        "answer": 1,
+        "explain": "Hambatan fisik membuat jarak yang dekat tidak berubah menjadi akses yang nyata bagi pengguna kursi roda."
+      },
+      {
+        "topic": "Sikap penulis",
+        "difficulty": "Sulit",
+        "stimulus": "Istilah “kota 15 menit” sering dipakai untuk menggambarkan lingkungan tempat kebutuhan sehari-hari dapat dijangkau dalam perjalanan singkat. Namun, jarak dekat pada peta tidak selalu berarti akses yang setara. Trotoar yang terputus, penyeberangan berbahaya, biaya layanan, jam operasi, serta kondisi tubuh pengguna dapat mengubah pengalaman perjalanan. Sebuah klinik mungkin berjarak satu kilometer, tetapi tidak benar-benar terjangkau oleh lansia bila rutenya hanya memiliki tangga. Perencana kota karena itu membedakan kedekatan geografis dari keterjangkauan yang dialami. Mereka juga menyarankan agar warga dilibatkan ketika peta akses disusun, sebab data perjalanan rata-rata dapat menutupi hambatan yang dialami kelompok tertentu. Ukuran yang baik perlu menjelaskan siapa yang dapat mencapai layanan, dengan cara apa, dan pada biaya berapa.",
+        "q": "Sikap penulis terhadap konsep kota 15 menit adalah …",
+        "choices": [
+          "mendukung gagasannya dengan catatan bahwa akses harus dinilai secara inklusif",
+          "menolaknya tanpa alasan",
+          "menganggap jarak peta satu-satunya ukuran",
+          "menganggap semua warga memiliki pengalaman sama",
+          "menyatakan layanan lokal tidak diperlukan"
+        ],
+        "answer": 0,
+        "explain": "Penulis tidak menolak konsep kedekatan, tetapi mengingatkan ukuran akses harus mencakup hambatan dan perbedaan pengguna."
+      },
+      {
+        "topic": "Informasi penentu",
+        "difficulty": "Sulit",
+        "stimulus": "Istilah “kota 15 menit” sering dipakai untuk menggambarkan lingkungan tempat kebutuhan sehari-hari dapat dijangkau dalam perjalanan singkat. Namun, jarak dekat pada peta tidak selalu berarti akses yang setara. Trotoar yang terputus, penyeberangan berbahaya, biaya layanan, jam operasi, serta kondisi tubuh pengguna dapat mengubah pengalaman perjalanan. Sebuah klinik mungkin berjarak satu kilometer, tetapi tidak benar-benar terjangkau oleh lansia bila rutenya hanya memiliki tangga. Perencana kota karena itu membedakan kedekatan geografis dari keterjangkauan yang dialami. Mereka juga menyarankan agar warga dilibatkan ketika peta akses disusun, sebab data perjalanan rata-rata dapat menutupi hambatan yang dialami kelompok tertentu. Ukuran yang baik perlu menjelaskan siapa yang dapat mencapai layanan, dengan cara apa, dan pada biaya berapa.",
+        "q": "Data tambahan yang paling sesuai untuk melengkapi peta jarak adalah …",
+        "choices": [
+          "waktu tempuh aktual, kondisi jalur, biaya, jam layanan, dan pengalaman kelompok pengguna",
+          "warna bangunan di pusat kota",
+          "jumlah kendaraan yang dimiliki perencana",
+          "luas peta yang dicetak",
+          "nama perusahaan pembuat peta saja"
+        ],
+        "answer": 0,
+        "explain": "Data tersebut langsung mengukur dimensi akses yang disebut dalam bacaan dan menampakkan variasi pengalaman."
+      },
+      {
+        "topic": "Makna argumen",
+        "difficulty": "Sulit",
+        "stimulus": "Dalam debat mengenai bahasa di ruang publik, sebagian pihak beranggapan bahwa penggunaan istilah asing selalu membuat informasi tampak modern. Pihak lain mengusulkan agar semua istilah asing dihapus. Kedua sikap itu mengabaikan tujuan komunikasi. Istilah teknis dapat dipertahankan bila maknanya presisi dan pembaca sasaran mengenalnya; tetapi pada pengumuman layanan umum, istilah yang tidak akrab dapat menghalangi pemahaman. Padanan bahasa Indonesia pun tidak otomatis lebih jelas bila bentuknya terlalu panjang atau jarang digunakan. Penyunting perlu menilai konteks, pembaca, konsistensi, dan kemungkinan salah tafsir. Dengan demikian, pilihan kata bukan perlombaan kemurnian, melainkan keputusan praktis agar pesan akurat dan dapat diakses tanpa kehilangan makna penting.",
+        "q": "Gagasan utama bacaan adalah …",
+        "choices": [
+          "pemilihan istilah sebaiknya didasarkan pada ketepatan makna dan pembaca sasaran",
+          "semua istilah asing harus dihapus",
+          "bahasa asing selalu lebih modern",
+          "padanan Indonesia selalu lebih panjang",
+          "pengumuman layanan tidak memerlukan penyuntingan"
+        ],
+        "answer": 0,
+        "explain": "Bacaan menolak aturan mutlak dan mengutamakan konteks, ketepatan, konsistensi, serta keterpahaman."
+      },
+      {
+        "topic": "Inferensi",
+        "difficulty": "Sulit",
+        "stimulus": "Dalam debat mengenai bahasa di ruang publik, sebagian pihak beranggapan bahwa penggunaan istilah asing selalu membuat informasi tampak modern. Pihak lain mengusulkan agar semua istilah asing dihapus. Kedua sikap itu mengabaikan tujuan komunikasi. Istilah teknis dapat dipertahankan bila maknanya presisi dan pembaca sasaran mengenalnya; tetapi pada pengumuman layanan umum, istilah yang tidak akrab dapat menghalangi pemahaman. Padanan bahasa Indonesia pun tidak otomatis lebih jelas bila bentuknya terlalu panjang atau jarang digunakan. Penyunting perlu menilai konteks, pembaca, konsistensi, dan kemungkinan salah tafsir. Dengan demikian, pilihan kata bukan perlombaan kemurnian, melainkan keputusan praktis agar pesan akurat dan dapat diakses tanpa kehilangan makna penting.",
+        "q": "Untuk istilah teknis yang belum akrab bagi khalayak umum, penyunting paling mungkin …",
+        "choices": [
+          "memakai istilah tanpa penjelasan",
+          "menambahkan padanan atau uraian singkat yang menjaga ketepatan",
+          "menghapus seluruh informasi teknis",
+          "mengganti istilah dengan kata yang tidak terkait",
+          "mengutamakan kesan modern"
+        ],
+        "answer": 1,
+        "explain": "Penulis mengutamakan komunikasi efektif. Penjelasan ringkas dapat menjembatani presisi teknis dan keterpahaman pembaca."
+      },
+      {
+        "topic": "Menilai pernyataan",
+        "difficulty": "Sulit",
+        "stimulus": "Dalam debat mengenai bahasa di ruang publik, sebagian pihak beranggapan bahwa penggunaan istilah asing selalu membuat informasi tampak modern. Pihak lain mengusulkan agar semua istilah asing dihapus. Kedua sikap itu mengabaikan tujuan komunikasi. Istilah teknis dapat dipertahankan bila maknanya presisi dan pembaca sasaran mengenalnya; tetapi pada pengumuman layanan umum, istilah yang tidak akrab dapat menghalangi pemahaman. Padanan bahasa Indonesia pun tidak otomatis lebih jelas bila bentuknya terlalu panjang atau jarang digunakan. Penyunting perlu menilai konteks, pembaca, konsistensi, dan kemungkinan salah tafsir. Dengan demikian, pilihan kata bukan perlombaan kemurnian, melainkan keputusan praktis agar pesan akurat dan dapat diakses tanpa kehilangan makna penting.",
+        "q": "Pernyataan yang paling sejalan dengan bacaan adalah …",
+        "choices": [
+          "kejelasan selalu berarti memakai kata paling pendek",
+          "istilah asing dapat digunakan jika presisi dan dipahami pembaca yang dituju",
+          "semua padanan lokal pasti mudah dimengerti",
+          "konsistensi tidak penting",
+          "pilihan kata tidak memengaruhi akses informasi"
+        ],
+        "answer": 1,
+        "explain": "Bacaan menyebut istilah teknis dapat dipertahankan bila presisi dan dikenal pembaca sasaran."
+      },
+      {
+        "topic": "Tujuan penulis",
+        "difficulty": "Sulit",
+        "stimulus": "Dalam debat mengenai bahasa di ruang publik, sebagian pihak beranggapan bahwa penggunaan istilah asing selalu membuat informasi tampak modern. Pihak lain mengusulkan agar semua istilah asing dihapus. Kedua sikap itu mengabaikan tujuan komunikasi. Istilah teknis dapat dipertahankan bila maknanya presisi dan pembaca sasaran mengenalnya; tetapi pada pengumuman layanan umum, istilah yang tidak akrab dapat menghalangi pemahaman. Padanan bahasa Indonesia pun tidak otomatis lebih jelas bila bentuknya terlalu panjang atau jarang digunakan. Penyunting perlu menilai konteks, pembaca, konsistensi, dan kemungkinan salah tafsir. Dengan demikian, pilihan kata bukan perlombaan kemurnian, melainkan keputusan praktis agar pesan akurat dan dapat diakses tanpa kehilangan makna penting.",
+        "q": "Penulis terutama ingin …",
+        "choices": [
+          "mengajak pembaca menilai pilihan kata secara kontekstual",
+          "menyusun daftar istilah asing yang dilarang",
+          "membuktikan bahasa Indonesia tidak memiliki istilah teknis",
+          "membandingkan sejarah bahasa",
+          "menghapus peran penyunting"
+        ],
+        "answer": 0,
+        "explain": "Struktur bacaan menimbang dua posisi ekstrem lalu menawarkan prinsip pemilihan istilah berdasarkan tujuan komunikasi."
+      },
+      {
+        "topic": "Penerapan prinsip",
+        "difficulty": "Sulit",
+        "stimulus": "Dalam debat mengenai bahasa di ruang publik, sebagian pihak beranggapan bahwa penggunaan istilah asing selalu membuat informasi tampak modern. Pihak lain mengusulkan agar semua istilah asing dihapus. Kedua sikap itu mengabaikan tujuan komunikasi. Istilah teknis dapat dipertahankan bila maknanya presisi dan pembaca sasaran mengenalnya; tetapi pada pengumuman layanan umum, istilah yang tidak akrab dapat menghalangi pemahaman. Padanan bahasa Indonesia pun tidak otomatis lebih jelas bila bentuknya terlalu panjang atau jarang digunakan. Penyunting perlu menilai konteks, pembaca, konsistensi, dan kemungkinan salah tafsir. Dengan demikian, pilihan kata bukan perlombaan kemurnian, melainkan keputusan praktis agar pesan akurat dan dapat diakses tanpa kehilangan makna penting.",
+        "q": "Pada papan petunjuk layanan publik, istilah teknis yang jarang dikenal sebaiknya …",
+        "choices": [
+          "dipertahankan hanya agar tampak profesional",
+          "dijelaskan atau diganti dengan padanan yang akurat dan akrab bagi pengguna",
+          "dihilangkan bersama informasi inti",
+          "ditulis dalam bahasa asing saja",
+          "diganti dengan singkatan tanpa penjelasan"
+        ],
+        "answer": 1,
+        "explain": "Papan layanan ditujukan bagi khalayak luas. Pilihan yang akurat dan mudah dipahami paling sesuai dengan prinsip bacaan."
+      },
+      {
+        "topic": "Memahami istilah",
+        "difficulty": "Sulit",
+        "stimulus": "Ketika sebuah aplikasi menampilkan rekomendasi berita, urutan yang tampak personal dapat membuat pengguna mengira semua informasi penting telah disajikan. Padahal, sistem biasanya mengoptimalkan ukuran tertentu, misalnya kemungkinan pengguna mengeklik atau lama membaca. Ukuran itu tidak identik dengan ketepatan, keragaman, atau kepentingan publik. Jika pengguna hanya berinteraksi dengan satu jenis pandangan, sistem dapat terus menyajikan materi serupa karena perilaku sebelumnya dipakai untuk memperkirakan minat berikutnya. Hal ini bukan berarti setiap rekomendasi keliru atau semua pengguna terjebak dalam ruang gema. Penilaian memerlukan pemahaman tentang tujuan sistem, pilihan pengaturan, dan kebiasaan pengguna. Literasi digital mencakup kemampuan bertanya mengapa suatu informasi muncul dan informasi apa yang mungkin tidak terlihat.",
+        "q": "“Mengoptimalkan ukuran tertentu” berarti sistem …",
+        "choices": [
+          "diatur untuk meningkatkan hasil pada indikator yang dipilih, bukan seluruh kualitas sekaligus",
+          "menjamin setiap berita benar",
+          "menghapus minat pengguna",
+          "menampilkan semua informasi yang ada",
+          "bekerja tanpa data perilaku"
+        ],
+        "answer": 0,
+        "explain": "Sistem dapat mengoptimalkan klik atau waktu baca. Indikator itu hanya satu sasaran dan tidak otomatis mewakili seluruh kualitas."
+      },
+      {
+        "topic": "Inferensi",
+        "difficulty": "Sulit",
+        "stimulus": "Ketika sebuah aplikasi menampilkan rekomendasi berita, urutan yang tampak personal dapat membuat pengguna mengira semua informasi penting telah disajikan. Padahal, sistem biasanya mengoptimalkan ukuran tertentu, misalnya kemungkinan pengguna mengeklik atau lama membaca. Ukuran itu tidak identik dengan ketepatan, keragaman, atau kepentingan publik. Jika pengguna hanya berinteraksi dengan satu jenis pandangan, sistem dapat terus menyajikan materi serupa karena perilaku sebelumnya dipakai untuk memperkirakan minat berikutnya. Hal ini bukan berarti setiap rekomendasi keliru atau semua pengguna terjebak dalam ruang gema. Penilaian memerlukan pemahaman tentang tujuan sistem, pilihan pengaturan, dan kebiasaan pengguna. Literasi digital mencakup kemampuan bertanya mengapa suatu informasi muncul dan informasi apa yang mungkin tidak terlihat.",
+        "q": "Mengapa rekomendasi serupa dapat terus muncul?",
+        "choices": [
+          "interaksi sebelumnya digunakan untuk memperkirakan minat berikutnya",
+          "semua berita memiliki isi identik",
+          "pengguna tidak pernah memilih topik",
+          "sistem selalu memprioritaskan kepentingan publik",
+          "algoritma tidak menggunakan riwayat"
+        ],
+        "answer": 0,
+        "explain": "Bacaan menyebut perilaku sebelumnya menjadi masukan untuk memperkirakan minat, sehingga pola interaksi dapat berulang."
+      },
+      {
+        "topic": "Batas klaim",
+        "difficulty": "Sulit",
+        "stimulus": "Ketika sebuah aplikasi menampilkan rekomendasi berita, urutan yang tampak personal dapat membuat pengguna mengira semua informasi penting telah disajikan. Padahal, sistem biasanya mengoptimalkan ukuran tertentu, misalnya kemungkinan pengguna mengeklik atau lama membaca. Ukuran itu tidak identik dengan ketepatan, keragaman, atau kepentingan publik. Jika pengguna hanya berinteraksi dengan satu jenis pandangan, sistem dapat terus menyajikan materi serupa karena perilaku sebelumnya dipakai untuk memperkirakan minat berikutnya. Hal ini bukan berarti setiap rekomendasi keliru atau semua pengguna terjebak dalam ruang gema. Penilaian memerlukan pemahaman tentang tujuan sistem, pilihan pengaturan, dan kebiasaan pengguna. Literasi digital mencakup kemampuan bertanya mengapa suatu informasi muncul dan informasi apa yang mungkin tidak terlihat.",
+        "q": "Penulis menyatakan bukan berarti semua pengguna terjebak ruang gema untuk menegaskan bahwa …",
+        "choices": [
+          "risiko perlu dinilai, tetapi tidak boleh digeneralisasi tanpa bukti",
+          "rekomendasi tidak pernah memengaruhi pengguna",
+          "semua sistem rekomendasi sama",
+          "pengguna tidak punya pilihan pengaturan",
+          "berita personal selalu keliru"
+        ],
+        "answer": 0,
+        "explain": "Penulis memberi batas pada klaim dan meminta penilaian berbasis tujuan sistem serta perilaku pengguna."
+      },
+      {
+        "topic": "Penerapan literasi digital",
+        "difficulty": "Sulit",
+        "stimulus": "Ketika sebuah aplikasi menampilkan rekomendasi berita, urutan yang tampak personal dapat membuat pengguna mengira semua informasi penting telah disajikan. Padahal, sistem biasanya mengoptimalkan ukuran tertentu, misalnya kemungkinan pengguna mengeklik atau lama membaca. Ukuran itu tidak identik dengan ketepatan, keragaman, atau kepentingan publik. Jika pengguna hanya berinteraksi dengan satu jenis pandangan, sistem dapat terus menyajikan materi serupa karena perilaku sebelumnya dipakai untuk memperkirakan minat berikutnya. Hal ini bukan berarti setiap rekomendasi keliru atau semua pengguna terjebak dalam ruang gema. Penilaian memerlukan pemahaman tentang tujuan sistem, pilihan pengaturan, dan kebiasaan pengguna. Literasi digital mencakup kemampuan bertanya mengapa suatu informasi muncul dan informasi apa yang mungkin tidak terlihat.",
+        "q": "Pertanyaan yang paling mencerminkan literasi digital menurut bacaan adalah …",
+        "choices": [
+          "“Mengapa berita ini direkomendasikan dan perspektif apa yang belum saya lihat?”",
+          "“Berapa banyak iklan di layar?”",
+          "“Apakah berita ini memiliki judul pendek?”",
+          "“Siapa pengguna pertama aplikasi?”",
+          "“Dapatkah saya mengabaikan semua sumber?”"
+        ],
+        "answer": 0,
+        "explain": "Bacaan mendorong pengguna menelaah alasan kemunculan informasi dan kemungkinan informasi yang tidak ditampilkan."
+      },
+      {
+        "topic": "Simpulan",
+        "difficulty": "Sulit",
+        "stimulus": "Ketika sebuah aplikasi menampilkan rekomendasi berita, urutan yang tampak personal dapat membuat pengguna mengira semua informasi penting telah disajikan. Padahal, sistem biasanya mengoptimalkan ukuran tertentu, misalnya kemungkinan pengguna mengeklik atau lama membaca. Ukuran itu tidak identik dengan ketepatan, keragaman, atau kepentingan publik. Jika pengguna hanya berinteraksi dengan satu jenis pandangan, sistem dapat terus menyajikan materi serupa karena perilaku sebelumnya dipakai untuk memperkirakan minat berikutnya. Hal ini bukan berarti setiap rekomendasi keliru atau semua pengguna terjebak dalam ruang gema. Penilaian memerlukan pemahaman tentang tujuan sistem, pilihan pengaturan, dan kebiasaan pengguna. Literasi digital mencakup kemampuan bertanya mengapa suatu informasi muncul dan informasi apa yang mungkin tidak terlihat.",
+        "q": "Simpulan yang paling seimbang adalah …",
+        "choices": [
+          "rekomendasi membantu memilih konten tetapi ukuran sistem dan perilaku pengguna dapat membatasi ragam paparan",
+          "semua rekomendasi merupakan propaganda",
+          "pengguna tidak dapat mengubah pengaturan",
+          "klik adalah ukuran kebenaran",
+          "berita yang tidak muncul pasti tidak penting"
+        ],
+        "answer": 0,
+        "explain": "Bacaan mengakui fungsi rekomendasi sambil menjelaskan keterbatasan indikator dan perlunya kesadaran pengguna."
       }
     ]
   },
@@ -1084,304 +1083,304 @@ export const SNBT_TRYOUT_DATA = {
     "note": "Aritmetika, rasio, aljabar, geometri, data, dan kuantifikasi.",
     "questions": [
       {
-        "topic": "Penalaran dan analisis",
-        "difficulty": "Sedang",
-        "stimulus": "",
-        "q": "Sebuah toko memberi diskon 20% lalu diskon tambahan 10% dari harga setelah diskon pertama. Jika harga awal Rp250.000, harga akhir …",
+        "topic": "Laju dan waktu",
+        "difficulty": "Sulit",
+        "stimulus": "Sebuah percetakan sekolah menerima pesanan 1.200 buku panduan. Mesin A mencetak 240 buku per jam, tetapi setiap mulai bekerja memerlukan persiapan 20 menit. Mesin B mencetak 180 buku per jam dengan persiapan 10 menit. Jika kedua mesin digunakan bersamaan, biaya operasi per jam A adalah Rp90.000 dan B Rp70.000. Pesanan dapat dibagi di antara mesin, tetapi buku dari kedua mesin harus melewati pemeriksaan akhir yang mampu memeriksa 300 buku per jam. Pemeriksaan baru dimulai setelah buku dari mesin terkait selesai dicetak. Sekolah memberi batas waktu empat jam sejak persiapan dimulai dan ingin menghindari lembur. Pengelola perlu menentukan apakah memakai satu mesin atau keduanya, serta membedakan waktu cetak dari waktu pemeriksaan.",
+        "q": "Waktu total mesin A untuk mencetak sendiri 1.200 buku, termasuk persiapan, adalah …",
         "choices": [
-          "Rp175.000",
-          "Rp180.000",
-          "Rp185.000",
-          "Rp190.000",
-          "Rp200.000"
-        ],
-        "answer": 1,
-        "explain": "Setelah diskon pertama: 250.000×0,8=200.000. Diskon kedua: 200.000×0,9=180.000."
-      },
-      {
-        "topic": "Penalaran dan analisis",
-        "difficulty": "Sedang",
-        "stimulus": "",
-        "q": "Jika 3x−7=2x+9, nilai x adalah …",
-        "choices": [
-          "−16",
-          "−2",
-          "2",
-          "9",
-          "16"
-        ],
-        "answer": 4,
-        "explain": "3x−2x=9+7, sehingga x=16."
-      },
-      {
-        "topic": "Penalaran dan analisis",
-        "difficulty": "Sedang",
-        "stimulus": "",
-        "q": "Sebuah persegi panjang memiliki panjang 3 kali lebar dan keliling 64 cm. Luasnya …",
-        "choices": [
-          "128 cm²",
-          "160 cm²",
-          "192 cm²",
-          "224 cm²",
-          "256 cm²"
+          "4 jam 20 menit",
+          "5 jam",
+          "5 jam 20 menit",
+          "5 jam 40 menit",
+          "6 jam"
         ],
         "answer": 2,
-        "explain": "2(3l+l)=64, l=8 dan p=24. Luas=192 cm²."
+        "explain": "Waktu cetak 1.200/240=5 jam. Ditambah persiapan 20 menit menjadi 5 jam 20 menit."
       },
       {
-        "topic": "Penalaran dan analisis",
-        "difficulty": "Sedang",
-        "stimulus": "",
-        "q": "Median data 4, 7, 8, 10, 11, 15 adalah …",
+        "topic": "Perbandingan biaya",
+        "difficulty": "Sulit",
+        "stimulus": "Sebuah percetakan sekolah menerima pesanan 1.200 buku panduan. Mesin A mencetak 240 buku per jam, tetapi setiap mulai bekerja memerlukan persiapan 20 menit. Mesin B mencetak 180 buku per jam dengan persiapan 10 menit. Jika kedua mesin digunakan bersamaan, biaya operasi per jam A adalah Rp90.000 dan B Rp70.000. Pesanan dapat dibagi di antara mesin, tetapi buku dari kedua mesin harus melewati pemeriksaan akhir yang mampu memeriksa 300 buku per jam. Pemeriksaan baru dimulai setelah buku dari mesin terkait selesai dicetak. Sekolah memberi batas waktu empat jam sejak persiapan dimulai dan ingin menghindari lembur. Pengelola perlu menentukan apakah memakai satu mesin atau keduanya, serta membedakan waktu cetak dari waktu pemeriksaan.",
+        "q": "Jika A dan B masing-masing beroperasi satu jam penuh, biaya gabungannya adalah …",
         "choices": [
-          "8",
-          "9",
-          "9,5",
-          "10",
-          "10,5"
+          "Rp140.000",
+          "Rp150.000",
+          "Rp160.000",
+          "Rp170.000",
+          "Rp180.000"
+        ],
+        "answer": 2,
+        "explain": "Rp90.000+Rp70.000=Rp160.000 untuk satu jam operasi masing-masing."
+      },
+      {
+        "topic": "Kapasitas pemeriksaan",
+        "difficulty": "Sulit",
+        "stimulus": "Sebuah percetakan sekolah menerima pesanan 1.200 buku panduan. Mesin A mencetak 240 buku per jam, tetapi setiap mulai bekerja memerlukan persiapan 20 menit. Mesin B mencetak 180 buku per jam dengan persiapan 10 menit. Jika kedua mesin digunakan bersamaan, biaya operasi per jam A adalah Rp90.000 dan B Rp70.000. Pesanan dapat dibagi di antara mesin, tetapi buku dari kedua mesin harus melewati pemeriksaan akhir yang mampu memeriksa 300 buku per jam. Pemeriksaan baru dimulai setelah buku dari mesin terkait selesai dicetak. Sekolah memberi batas waktu empat jam sejak persiapan dimulai dan ingin menghindari lembur. Pengelola perlu menentukan apakah memakai satu mesin atau keduanya, serta membedakan waktu cetak dari waktu pemeriksaan.",
+        "q": "Jika 1.200 buku harus diperiksa satu per satu setelah pencetakan, waktu pemeriksaan minimumnya adalah …",
+        "choices": [
+          "3 jam",
+          "4 jam",
+          "5 jam",
+          "6 jam",
+          "7 jam"
         ],
         "answer": 1,
-        "explain": "Median enam data adalah rata-rata data ke-3 dan ke-4: (8+10)/2=9."
+        "explain": "Kapasitas 300 buku per jam, sehingga 1.200/300=4 jam pemeriksaan."
       },
       {
-        "topic": "Penalaran dan analisis",
-        "difficulty": "Sedang",
-        "stimulus": "",
-        "q": "Jika f(x)=2x²−3, maka f(−2)= …",
+        "topic": "Menguji kelayakan jadwal",
+        "difficulty": "Sulit",
+        "stimulus": "Sebuah percetakan sekolah menerima pesanan 1.200 buku panduan. Mesin A mencetak 240 buku per jam, tetapi setiap mulai bekerja memerlukan persiapan 20 menit. Mesin B mencetak 180 buku per jam dengan persiapan 10 menit. Jika kedua mesin digunakan bersamaan, biaya operasi per jam A adalah Rp90.000 dan B Rp70.000. Pesanan dapat dibagi di antara mesin, tetapi buku dari kedua mesin harus melewati pemeriksaan akhir yang mampu memeriksa 300 buku per jam. Pemeriksaan baru dimulai setelah buku dari mesin terkait selesai dicetak. Sekolah memberi batas waktu empat jam sejak persiapan dimulai dan ingin menghindari lembur. Pengelola perlu menentukan apakah memakai satu mesin atau keduanya, serta membedakan waktu cetak dari waktu pemeriksaan.",
+        "q": "Kesimpulan yang benar untuk batas empat jam adalah …",
         "choices": [
-          "1",
-          "5",
-          "7",
-          "8",
-          "11"
+          "A sendiri pasti menyelesaikan cetak dan pemeriksaan",
+          "waktu cetak A sendiri sudah melampaui batas sebelum pemeriksaan",
+          "B sendiri selalu lebih cepat dari A",
+          "pemeriksaan tidak membutuhkan waktu",
+          "pesanan dapat selesai dalam empat jam dengan A tanpa pemeriksaan"
         ],
         "answer": 1,
-        "explain": "2(4)−3=5."
+        "explain": "A sendiri perlu 5 jam 20 menit termasuk persiapan hanya untuk mencetak. Pemeriksaan menambah waktu, jadi batas empat jam tidak mungkin terpenuhi."
       },
       {
-        "topic": "Penalaran dan analisis",
-        "difficulty": "Sedang",
-        "stimulus": "",
-        "q": "KPK dari 12 dan 18 adalah …",
+        "topic": "Sistem persamaan",
+        "difficulty": "Sulit",
+        "stimulus": "Panitia kegiatan menjual tiket reguler dan pelajar. Pada hari pertama, 80 tiket reguler dan 120 tiket pelajar menghasilkan penerimaan Rp13.200.000. Pada hari kedua, 110 tiket reguler dan 90 tiket pelajar menghasilkan Rp15.300.000. Harga satu tiket tetap selama dua hari dan semua tiket terjual. Untuk acara tambahan, panitia berencana memberi potongan 10% hanya pada tiket pelajar, sementara harga reguler tidak berubah. Biaya tetap kegiatan Rp4.500.000 dan biaya variabel Rp25.000 untuk setiap pengunjung. Kapasitas gedung 250 orang. Panitia ingin mengetahui harga satuan dan penerimaan bersih jika acara tambahan menjual 100 tiket reguler serta 120 tiket pelajar setelah potongan, tanpa melampaui kapasitas.",
+        "q": "Harga tiket reguler adalah …",
+        "choices": [
+          "Rp60.000",
+          "Rp75.000",
+          "Rp90.000",
+          "Rp108.000",
+          "Rp120.000"
+        ],
+        "answer": 3,
+        "explain": "Misalkan R dan P dalam ribuan rupiah. 80R+120P=13.200 dan 110R+90P=15.300. Persamaan pertama disederhanakan menjadi 2R+3P=330; eliminasi memberi R=108 dan P=38."
+      },
+      {
+        "topic": "Diskon persentase",
+        "difficulty": "Sulit",
+        "stimulus": "Panitia kegiatan menjual tiket reguler dan pelajar. Pada hari pertama, 80 tiket reguler dan 120 tiket pelajar menghasilkan penerimaan Rp13.200.000. Pada hari kedua, 110 tiket reguler dan 90 tiket pelajar menghasilkan Rp15.300.000. Harga satu tiket tetap selama dua hari dan semua tiket terjual. Untuk acara tambahan, panitia berencana memberi potongan 10% hanya pada tiket pelajar, sementara harga reguler tidak berubah. Biaya tetap kegiatan Rp4.500.000 dan biaya variabel Rp25.000 untuk setiap pengunjung. Kapasitas gedung 250 orang. Panitia ingin mengetahui harga satuan dan penerimaan bersih jika acara tambahan menjual 100 tiket reguler serta 120 tiket pelajar setelah potongan, tanpa melampaui kapasitas.",
+        "q": "Harga tiket pelajar setelah potongan 10% adalah …",
+        "choices": [
+          "Rp30.000",
+          "Rp34.200",
+          "Rp38.000",
+          "Rp42.000",
+          "Rp45.000"
+        ],
+        "answer": 1,
+        "explain": "Harga pelajar Rp38.000. Setelah potongan 10%, harganya 90%×38.000=Rp34.200."
+      },
+      {
+        "topic": "Penerimaan dan biaya",
+        "difficulty": "Sulit",
+        "stimulus": "Panitia kegiatan menjual tiket reguler dan pelajar. Pada hari pertama, 80 tiket reguler dan 120 tiket pelajar menghasilkan penerimaan Rp13.200.000. Pada hari kedua, 110 tiket reguler dan 90 tiket pelajar menghasilkan Rp15.300.000. Harga satu tiket tetap selama dua hari dan semua tiket terjual. Untuk acara tambahan, panitia berencana memberi potongan 10% hanya pada tiket pelajar, sementara harga reguler tidak berubah. Biaya tetap kegiatan Rp4.500.000 dan biaya variabel Rp25.000 untuk setiap pengunjung. Kapasitas gedung 250 orang. Panitia ingin mengetahui harga satuan dan penerimaan bersih jika acara tambahan menjual 100 tiket reguler serta 120 tiket pelajar setelah potongan, tanpa melampaui kapasitas.",
+        "q": "Penerimaan acara tambahan sebelum biaya adalah …",
+        "choices": [
+          "Rp14.100.000",
+          "Rp14.400.000",
+          "Rp14.700.000",
+          "Rp14.904.000",
+          "Rp15.200.000"
+        ],
+        "answer": 3,
+        "explain": "100×Rp108.000 + 120×Rp34.200 = Rp10.800.000+Rp4.104.000=Rp14.904.000."
+      },
+      {
+        "topic": "Kendala kapasitas",
+        "difficulty": "Sulit",
+        "stimulus": "Panitia kegiatan menjual tiket reguler dan pelajar. Pada hari pertama, 80 tiket reguler dan 120 tiket pelajar menghasilkan penerimaan Rp13.200.000. Pada hari kedua, 110 tiket reguler dan 90 tiket pelajar menghasilkan Rp15.300.000. Harga satu tiket tetap selama dua hari dan semua tiket terjual. Untuk acara tambahan, panitia berencana memberi potongan 10% hanya pada tiket pelajar, sementara harga reguler tidak berubah. Biaya tetap kegiatan Rp4.500.000 dan biaya variabel Rp25.000 untuk setiap pengunjung. Kapasitas gedung 250 orang. Panitia ingin mengetahui harga satuan dan penerimaan bersih jika acara tambahan menjual 100 tiket reguler serta 120 tiket pelajar setelah potongan, tanpa melampaui kapasitas.",
+        "q": "Rencana 100 reguler dan 120 pelajar memenuhi kapasitas karena …",
+        "choices": [
+          "jumlahnya 220, kurang dari batas 250",
+          "jumlahnya tepat 250",
+          "jumlahnya 270",
+          "jumlahnya 300",
+          "harga pelajar turun"
+        ],
+        "answer": 0,
+        "explain": "Total pengunjung 100+120=220 orang, sehingga masih 30 kursi di bawah kapasitas."
+      },
+      {
+        "topic": "Konsumsi energi",
+        "difficulty": "Sulit",
+        "stimulus": "Laboratorium menguji dua metode pendinginan sampel. Metode X memerlukan 18 menit per sampel dan dapat berjalan pada dua perangkat. Metode Y memerlukan 12 menit per sampel tetapi hanya satu perangkat yang tersedia. Setiap perangkat perlu kalibrasi awal 15 menit. Laboratorium memiliki 72 sampel, dan tiap sampel harus diproses tepat satu kali. Dua petugas dapat bekerja paralel, tetapi satu petugas hanya boleh mengoperasikan satu perangkat pada satu waktu. Metode X menghabiskan 0,4 kWh per sampel, sedangkan Y menghabiskan 0,7 kWh. Batas energi untuk seluruh pekerjaan adalah 40 kWh. Kepala lab ingin meminimalkan waktu penyelesaian tanpa melampaui batas energi; mutu hasil kedua metode dianggap setara berdasarkan uji pendahuluan.",
+        "q": "Jika semua 72 sampel diproses dengan X, energi yang digunakan adalah …",
+        "choices": [
+          "24,8 kWh",
+          "26,8 kWh",
+          "28,8 kWh",
+          "30,8 kWh",
+          "32,8 kWh"
+        ],
+        "answer": 2,
+        "explain": "72×0,4=28,8 kWh, masih di bawah batas 40 kWh."
+      },
+      {
+        "topic": "Waktu minimum sederhana",
+        "difficulty": "Sulit",
+        "stimulus": "Laboratorium menguji dua metode pendinginan sampel. Metode X memerlukan 18 menit per sampel dan dapat berjalan pada dua perangkat. Metode Y memerlukan 12 menit per sampel tetapi hanya satu perangkat yang tersedia. Setiap perangkat perlu kalibrasi awal 15 menit. Laboratorium memiliki 72 sampel, dan tiap sampel harus diproses tepat satu kali. Dua petugas dapat bekerja paralel, tetapi satu petugas hanya boleh mengoperasikan satu perangkat pada satu waktu. Metode X menghabiskan 0,4 kWh per sampel, sedangkan Y menghabiskan 0,7 kWh. Batas energi untuk seluruh pekerjaan adalah 40 kWh. Kepala lab ingin meminimalkan waktu penyelesaian tanpa melampaui batas energi; mutu hasil kedua metode dianggap setara berdasarkan uji pendahuluan.",
+        "q": "Jika semua sampel diproses dengan Y pada satu perangkat, waktu termasuk kalibrasi adalah …",
+        "choices": [
+          "14 jam 24 menit",
+          "14 jam 39 menit",
+          "15 jam",
+          "15 jam 15 menit",
+          "16 jam"
+        ],
+        "answer": 1,
+        "explain": "72×12=864 menit atau 14 jam 24 menit. Tambahkan kalibrasi 15 menit menjadi 14 jam 39 menit."
+      },
+      {
+        "topic": "Batas energi",
+        "difficulty": "Sulit",
+        "stimulus": "Laboratorium menguji dua metode pendinginan sampel. Metode X memerlukan 18 menit per sampel dan dapat berjalan pada dua perangkat. Metode Y memerlukan 12 menit per sampel tetapi hanya satu perangkat yang tersedia. Setiap perangkat perlu kalibrasi awal 15 menit. Laboratorium memiliki 72 sampel, dan tiap sampel harus diproses tepat satu kali. Dua petugas dapat bekerja paralel, tetapi satu petugas hanya boleh mengoperasikan satu perangkat pada satu waktu. Metode X menghabiskan 0,4 kWh per sampel, sedangkan Y menghabiskan 0,7 kWh. Batas energi untuk seluruh pekerjaan adalah 40 kWh. Kepala lab ingin meminimalkan waktu penyelesaian tanpa melampaui batas energi; mutu hasil kedua metode dianggap setara berdasarkan uji pendahuluan.",
+        "q": "Jika x sampel memakai X dan sisanya Y, syarat energi dapat ditulis …",
+        "choices": [
+          "0,4x+0,7(72−x)≤40",
+          "0,4x+0,7x≤40",
+          "0,7x+0,4(72+x)≤40",
+          "x+72≤40",
+          "0,4(72−x)≤40"
+        ],
+        "answer": 0,
+        "explain": "Energi X adalah 0,4x dan energi Y untuk 72−x sampel adalah 0,7(72−x); jumlahnya tidak boleh lebih dari 40."
+      },
+      {
+        "topic": "Menilai pilihan",
+        "difficulty": "Sulit",
+        "stimulus": "Laboratorium menguji dua metode pendinginan sampel. Metode X memerlukan 18 menit per sampel dan dapat berjalan pada dua perangkat. Metode Y memerlukan 12 menit per sampel tetapi hanya satu perangkat yang tersedia. Setiap perangkat perlu kalibrasi awal 15 menit. Laboratorium memiliki 72 sampel, dan tiap sampel harus diproses tepat satu kali. Dua petugas dapat bekerja paralel, tetapi satu petugas hanya boleh mengoperasikan satu perangkat pada satu waktu. Metode X menghabiskan 0,4 kWh per sampel, sedangkan Y menghabiskan 0,7 kWh. Batas energi untuk seluruh pekerjaan adalah 40 kWh. Kepala lab ingin meminimalkan waktu penyelesaian tanpa melampaui batas energi; mutu hasil kedua metode dianggap setara berdasarkan uji pendahuluan.",
+        "q": "Alasan memakai Y untuk semua sampel tidak otomatis menjadi pilihan tercepat adalah …",
+        "choices": [
+          "Y hanya memiliki satu perangkat, sementara X dapat berjalan pada dua perangkat",
+          "Y menghabiskan energi lebih sedikit",
+          "kalibrasi X berlangsung lebih lama dari seluruh proses",
+          "jumlah sampel berubah",
+          "mutu X dinyatakan tidak setara"
+        ],
+        "answer": 0,
+        "explain": "Waktu total dipengaruhi kapasitas paralel, bukan hanya durasi per sampel. Dua perangkat X dapat memproses beberapa sampel bersamaan."
+      },
+      {
+        "topic": "Memodelkan stok",
+        "difficulty": "Sulit",
+        "stimulus": "Sebuah toko perlengkapan sekolah mengemas dua jenis paket. Paket A berisi 3 buku tulis dan 2 pena; biaya bahan Rp19.000. Paket B berisi 2 buku tulis dan 5 pena; biaya bahan Rp26.000. Harga beli satu buku tulis Rp5.000 dan satu pena Rp2.000. Toko mempunyai persediaan 240 buku tulis dan 300 pena untuk membuat paket, tetapi harus menyisakan sekurang-kurangnya 30 buku tulis untuk penjualan satuan. Permintaan paket A paling banyak 50 dan paket B paling banyak 40. Keuntungan kotor per paket A Rp7.000 dan per paket B Rp8.000. Pengelola ingin menentukan kombinasi produksi dengan keuntungan terbesar, sambil memastikan penggunaan stok tidak melewati batas dan permintaan maksimum.",
+        "q": "Jika dibuat a paket A dan b paket B, batas buku tulis yang benar adalah …",
+        "choices": [
+          "3a+2b≤210",
+          "3a+2b≤240",
+          "2a+5b≤270",
+          "a+b≤210",
+          "3a+2b≥210"
+        ],
+        "answer": 0,
+        "explain": "Dari 240 buku, minimal 30 harus disisakan untuk penjualan satuan. Jadi maksimal dipakai 210 buku: 3a+2b≤210."
+      },
+      {
+        "topic": "Memodelkan pena",
+        "difficulty": "Sulit",
+        "stimulus": "Sebuah toko perlengkapan sekolah mengemas dua jenis paket. Paket A berisi 3 buku tulis dan 2 pena; biaya bahan Rp19.000. Paket B berisi 2 buku tulis dan 5 pena; biaya bahan Rp26.000. Harga beli satu buku tulis Rp5.000 dan satu pena Rp2.000. Toko mempunyai persediaan 240 buku tulis dan 300 pena untuk membuat paket, tetapi harus menyisakan sekurang-kurangnya 30 buku tulis untuk penjualan satuan. Permintaan paket A paling banyak 50 dan paket B paling banyak 40. Keuntungan kotor per paket A Rp7.000 dan per paket B Rp8.000. Pengelola ingin menentukan kombinasi produksi dengan keuntungan terbesar, sambil memastikan penggunaan stok tidak melewati batas dan permintaan maksimum.",
+        "q": "Batas penggunaan pena yang benar adalah …",
+        "choices": [
+          "2a+5b≤300",
+          "5a+2b≤300",
+          "3a+2b≤300",
+          "a+b≤300",
+          "2a+5b≥300"
+        ],
+        "answer": 0,
+        "explain": "Setiap A memakai 2 pena dan setiap B memakai 5 pena, dengan stok 300."
+      },
+      {
+        "topic": "Menghitung keuntungan",
+        "difficulty": "Sulit",
+        "stimulus": "Sebuah toko perlengkapan sekolah mengemas dua jenis paket. Paket A berisi 3 buku tulis dan 2 pena; biaya bahan Rp19.000. Paket B berisi 2 buku tulis dan 5 pena; biaya bahan Rp26.000. Harga beli satu buku tulis Rp5.000 dan satu pena Rp2.000. Toko mempunyai persediaan 240 buku tulis dan 300 pena untuk membuat paket, tetapi harus menyisakan sekurang-kurangnya 30 buku tulis untuk penjualan satuan. Permintaan paket A paling banyak 50 dan paket B paling banyak 40. Keuntungan kotor per paket A Rp7.000 dan per paket B Rp8.000. Pengelola ingin menentukan kombinasi produksi dengan keuntungan terbesar, sambil memastikan penggunaan stok tidak melewati batas dan permintaan maksimum.",
+        "q": "Keuntungan jika toko membuat 40 paket A dan 30 paket B adalah …",
+        "choices": [
+          "Rp440.000",
+          "Rp480.000",
+          "Rp520.000",
+          "Rp560.000",
+          "Rp600.000"
+        ],
+        "answer": 2,
+        "explain": "40×Rp7.000 + 30×Rp8.000 = Rp280.000+Rp240.000=Rp520.000. Stok buku 180 dan pena 230, sehingga kombinasi layak."
+      },
+      {
+        "topic": "Memeriksa kelayakan",
+        "difficulty": "Sulit",
+        "stimulus": "Sebuah toko perlengkapan sekolah mengemas dua jenis paket. Paket A berisi 3 buku tulis dan 2 pena; biaya bahan Rp19.000. Paket B berisi 2 buku tulis dan 5 pena; biaya bahan Rp26.000. Harga beli satu buku tulis Rp5.000 dan satu pena Rp2.000. Toko mempunyai persediaan 240 buku tulis dan 300 pena untuk membuat paket, tetapi harus menyisakan sekurang-kurangnya 30 buku tulis untuk penjualan satuan. Permintaan paket A paling banyak 50 dan paket B paling banyak 40. Keuntungan kotor per paket A Rp7.000 dan per paket B Rp8.000. Pengelola ingin menentukan kombinasi produksi dengan keuntungan terbesar, sambil memastikan penggunaan stok tidak melewati batas dan permintaan maksimum.",
+        "q": "Kombinasi 50 paket A dan 40 paket B tidak dapat diproduksi karena …",
+        "choices": [
+          "memerlukan 230 pena, lebih dari stok",
+          "memerlukan 230 buku, lebih dari batas 210",
+          "permintaan paket A terlampaui",
+          "keuntungan bernilai negatif",
+          "jumlah paket kurang dari 30"
+        ],
+        "answer": 1,
+        "explain": "Kebutuhan buku 3×50+2×40=230, sedangkan batas penggunaan hanya 210. Kebutuhan pena 300 tepat sesuai stok."
+      },
+      {
+        "topic": "Persentase dan jumlah",
+        "difficulty": "Sulit",
+        "stimulus": "Sebuah klinik mengatur jadwal pemeriksaan untuk 180 pasien. Ruang pemeriksaan umum dapat melayani 12 pasien per jam, sedangkan ruang konsultasi lanjutan melayani 8 pasien per jam. Setiap pasien lanjutan harus lebih dahulu menjalani pemeriksaan umum; 25% pasien diperkirakan memerlukan konsultasi lanjutan. Kedua ruang dapat beroperasi bersamaan dengan petugas berbeda. Pendaftaran dilakukan selama 30 menit sebelum layanan dimulai dan tidak dihitung sebagai waktu pemeriksaan. Klinik memiliki tiga jam operasional. Pengelola ingin menilai apakah semua pasien dapat melewati tahap umum dan pasien yang memerlukan konsultasi juga selesai dalam jangka waktu tersebut. Waktu perpindahan antarruang diabaikan, tetapi antrean lanjutan baru terbentuk setelah pemeriksaan umum selesai.",
+        "q": "Jumlah pasien yang diperkirakan memerlukan konsultasi lanjutan adalah …",
+        "choices": [
+          "36",
+          "40",
+          "45",
+          "48",
+          "54"
+        ],
+        "answer": 2,
+        "explain": "25%×180=45 pasien, yaitu pilihan C."
+      },
+      {
+        "topic": "Laju layanan",
+        "difficulty": "Sulit",
+        "stimulus": "Sebuah klinik mengatur jadwal pemeriksaan untuk 180 pasien. Ruang pemeriksaan umum dapat melayani 12 pasien per jam, sedangkan ruang konsultasi lanjutan melayani 8 pasien per jam. Setiap pasien lanjutan harus lebih dahulu menjalani pemeriksaan umum; 25% pasien diperkirakan memerlukan konsultasi lanjutan. Kedua ruang dapat beroperasi bersamaan dengan petugas berbeda. Pendaftaran dilakukan selama 30 menit sebelum layanan dimulai dan tidak dihitung sebagai waktu pemeriksaan. Klinik memiliki tiga jam operasional. Pengelola ingin menilai apakah semua pasien dapat melewati tahap umum dan pasien yang memerlukan konsultasi juga selesai dalam jangka waktu tersebut. Waktu perpindahan antarruang diabaikan, tetapi antrean lanjutan baru terbentuk setelah pemeriksaan umum selesai.",
+        "q": "Waktu minimum untuk menyelesaikan tahap umum bagi 180 pasien adalah …",
+        "choices": [
+          "12 jam",
+          "15 jam",
+          "18 jam",
+          "20 jam",
+          "24 jam"
+        ],
+        "answer": 1,
+        "explain": "180÷12=15 jam. Dengan kapasitas satu ruang tersebut, tiga jam tidak cukup untuk seluruh pasien."
+      },
+      {
+        "topic": "Kapasitas dan kelayakan",
+        "difficulty": "Sulit",
+        "stimulus": "Sebuah klinik mengatur jadwal pemeriksaan untuk 180 pasien. Ruang pemeriksaan umum dapat melayani 12 pasien per jam, sedangkan ruang konsultasi lanjutan melayani 8 pasien per jam. Setiap pasien lanjutan harus lebih dahulu menjalani pemeriksaan umum; 25% pasien diperkirakan memerlukan konsultasi lanjutan. Kedua ruang dapat beroperasi bersamaan dengan petugas berbeda. Pendaftaran dilakukan selama 30 menit sebelum layanan dimulai dan tidak dihitung sebagai waktu pemeriksaan. Klinik memiliki tiga jam operasional. Pengelola ingin menilai apakah semua pasien dapat melewati tahap umum dan pasien yang memerlukan konsultasi juga selesai dalam jangka waktu tersebut. Waktu perpindahan antarruang diabaikan, tetapi antrean lanjutan baru terbentuk setelah pemeriksaan umum selesai.",
+        "q": "Berapa pasien maksimum yang dapat menyelesaikan pemeriksaan umum dalam tiga jam?",
         "choices": [
           "24",
           "30",
           "36",
-          "48",
-          "72"
+          "40",
+          "48"
         ],
         "answer": 2,
-        "explain": "12=2²×3 dan 18=2×3²; KPK=2²×3²=36."
+        "explain": "12 pasien per jam×3 jam=36 pasien, yaitu pilihan C."
       },
       {
-        "topic": "Penalaran dan analisis",
-        "difficulty": "Sedang",
-        "stimulus": "",
-        "q": "Sebuah tabung berjari-jari 7 cm dan tinggi 10 cm. Dengan π=22/7, volumenya …",
+        "topic": "Membaca ketergantungan",
+        "difficulty": "Sulit",
+        "stimulus": "Sebuah klinik mengatur jadwal pemeriksaan untuk 180 pasien. Ruang pemeriksaan umum dapat melayani 12 pasien per jam, sedangkan ruang konsultasi lanjutan melayani 8 pasien per jam. Setiap pasien lanjutan harus lebih dahulu menjalani pemeriksaan umum; 25% pasien diperkirakan memerlukan konsultasi lanjutan. Kedua ruang dapat beroperasi bersamaan dengan petugas berbeda. Pendaftaran dilakukan selama 30 menit sebelum layanan dimulai dan tidak dihitung sebagai waktu pemeriksaan. Klinik memiliki tiga jam operasional. Pengelola ingin menilai apakah semua pasien dapat melewati tahap umum dan pasien yang memerlukan konsultasi juga selesai dalam jangka waktu tersebut. Waktu perpindahan antarruang diabaikan, tetapi antrean lanjutan baru terbentuk setelah pemeriksaan umum selesai.",
+        "q": "Mengapa kapasitas konsultasi lanjutan tidak dapat langsung dianggap sebagai kapasitas seluruh layanan?",
         "choices": [
-          "1.100 cm³",
-          "1.320 cm³",
-          "1.440 cm³",
-          "1.540 cm³",
-          "1.760 cm³"
+          "karena pasien lanjutan harus menunggu tahap umum terlebih dahulu",
+          "karena ruang umum hanya melayani pasien lanjutan",
+          "karena persentase pasien tidak diketahui",
+          "karena pendaftaran berlangsung setelah klinik tutup",
+          "karena kedua ruang tidak dapat beroperasi bersamaan"
         ],
-        "answer": 3,
-        "explain": "V=πr²t=(22/7)×49×10=1.540 cm³."
-      },
-      {
-        "topic": "Penalaran dan analisis",
-        "difficulty": "Sedang",
-        "stimulus": "",
-        "q": "Dalam kantong ada 4 bola merah, 3 biru, dan 5 putih. Peluang mengambil bola bukan biru …",
-        "choices": [
-          "1/4",
-          "1/3",
-          "1/2",
-          "3/4",
-          "5/6"
-        ],
-        "answer": 3,
-        "explain": "Bukan biru ada 9 dari 12 bola, peluang 9/12=3/4."
-      },
-      {
-        "topic": "Penalaran dan analisis",
-        "difficulty": "Sedang",
-        "stimulus": "",
-        "q": "Barisan aritmetika memiliki suku pertama 5 dan beda 4. Suku ke-12 adalah …",
-        "choices": [
-          "41",
-          "45",
-          "49",
-          "53",
-          "57"
-        ],
-        "answer": 2,
-        "explain": "U12=5+11×4=49."
-      },
-      {
-        "topic": "Penalaran dan analisis",
-        "difficulty": "Sedang",
-        "stimulus": "",
-        "q": "Jika 2x+y=11 dan x−y=1, pasangan (x,y) adalah …",
-        "choices": [
-          "(2,5)",
-          "(3,5)",
-          "(4,3)",
-          "(5,1)",
-          "(6,−1)"
-        ],
-        "answer": 2,
-        "explain": "Dari x−y=1, y=x−1. Substitusi: 3x−1=11, x=4 dan y=3."
-      },
-      {
-        "topic": "Penalaran dan analisis",
-        "difficulty": "Sedang",
-        "stimulus": "",
-        "q": "Jarak titik (−1,2) dan (3,5) adalah …",
-        "choices": [
-          "4",
-          "5",
-          "√20",
-          "6",
-          "7"
-        ],
-        "answer": 1,
-        "explain": "Jarak=√[(4)²+(3)²]=√25=5."
-      },
-      {
-        "topic": "Penalaran dan analisis",
-        "difficulty": "Sedang",
-        "stimulus": "",
-        "q": "Rata-rata 5 nilai adalah 72. Setelah satu nilai ditambahkan, rata-rata 6 nilai menjadi 74. Nilai tambahan …",
-        "choices": [
-          "78",
-          "80",
-          "82",
-          "84",
-          "86"
-        ],
-        "answer": 3,
-        "explain": "Jumlah awal 360; jumlah baru 444; nilai tambahan 84."
-      },
-      {
-        "topic": "Penalaran dan analisis",
-        "difficulty": "Sedang",
-        "stimulus": "",
-        "q": "Jika 40% dari x sama dengan 28, maka 15% dari x adalah …",
-        "choices": [
-          "7",
-          "9",
-          "10,5",
-          "12",
-          "14"
-        ],
-        "answer": 2,
-        "explain": "x=70; 15%×70=10,5."
-      },
-      {
-        "topic": "Penalaran dan analisis",
-        "difficulty": "Sedang",
-        "stimulus": "",
-        "q": "Luas segitiga dengan alas 14 cm dan tinggi 9 cm adalah …",
-        "choices": [
-          "54",
-          "63",
-          "72",
-          "81",
-          "126"
-        ],
-        "answer": 1,
-        "explain": "L=½×14×9=63 cm²."
-      },
-      {
-        "topic": "Penalaran dan analisis",
-        "difficulty": "Sedang",
-        "stimulus": "",
-        "q": "Sebuah barang dibeli Rp80.000 dan dijual Rp92.000. Persentase keuntungan terhadap harga beli …",
-        "choices": [
-          "10%",
-          "12%",
-          "15%",
-          "18%",
-          "20%"
-        ],
-        "answer": 2,
-        "explain": "Untung 12.000; persentase=12.000/80.000×100%=15%."
-      },
-      {
-        "topic": "Penalaran dan analisis",
-        "difficulty": "Sedang",
-        "stimulus": "",
-        "q": "Bentuk sederhana dari √72 adalah …",
-        "choices": [
-          "2√6",
-          "3√6",
-          "4√2",
-          "6√2",
-          "8√2"
-        ],
-        "answer": 3,
-        "explain": "√72=√(36×2)=6√2."
-      },
-      {
-        "topic": "Penalaran dan analisis",
-        "difficulty": "Sedang",
-        "stimulus": "",
-        "q": "Dua dadu dilempar bersamaan. Peluang jumlah mata dadu 7 adalah …",
-        "choices": [
-          "1/12",
-          "1/9",
-          "1/6",
-          "1/5",
-          "1/4"
-        ],
-        "answer": 2,
-        "explain": "Pasangan berjumlah 7 ada enam dari 36 kemungkinan, jadi 1/6."
-      },
-      {
-        "topic": "Penalaran dan analisis",
-        "difficulty": "Sedang",
-        "stimulus": "",
-        "q": "Persamaan garis melalui (0,3) dan (2,7) adalah …",
-        "choices": [
-          "y=x+3",
-          "y=2x+3",
-          "y=3x+2",
-          "y=2x−3",
-          "y=4x+3"
-        ],
-        "answer": 1,
-        "explain": "Gradien (7−3)/2=2 dan titik potong y=3."
-      },
-      {
-        "topic": "Penalaran dan analisis",
-        "difficulty": "Sedang",
-        "stimulus": "",
-        "q": "Jika A:B=4:7 dan B=21, nilai A adalah …",
-        "choices": [
-          "8",
-          "10",
-          "12",
-          "14",
-          "16"
-        ],
-        "answer": 2,
-        "explain": "Faktor skala 21/7=3, maka A=4×3=12."
-      },
-      {
-        "topic": "Penalaran dan analisis",
-        "difficulty": "Sedang",
-        "stimulus": "",
-        "q": "Sebuah dadu dilempar. Peluang muncul bilangan prima adalah …",
-        "choices": [
-          "1/6",
-          "1/3",
-          "1/2",
-          "2/3",
-          "5/6"
-        ],
-        "answer": 2,
-        "explain": "Bilangan prima pada dadu: 2, 3, 5; ada 3 dari 6 sisi, peluang 1/2."
+        "answer": 0,
+        "explain": "Tahap lanjutan bergantung pada selesainya pemeriksaan umum. Kapasitas kedua ruang tidak menggantikan kendala tahap pertama."
       }
     ]
   },
@@ -2158,304 +2157,304 @@ export const SNBT_TRYOUT_DATA = {
     "note": "Pemodelan masalah, interpretasi data, strategi hitung, dan evaluasi hasil.",
     "questions": [
       {
-        "topic": "Penalaran dan analisis",
-        "difficulty": "Sedang",
-        "stimulus": "Koperasi pangan sekolah dan keputusan berbasis data\n\nSebuah koperasi sekolah memasok paket makan siang bagi tiga sekolah yang berada di wilayah berbeda. Pengelola ingin menjaga harga tetap terjangkau sekaligus mengurangi makanan tersisa. Selama ini, jumlah paket ditentukan dari rata-rata kehadiran bulanan, padahal kehadiran berubah menurut hari, cuaca, dan kegiatan sekolah.\n\nCatatan selama empat pekan menunjukkan bahwa sekolah A memiliki rata-rata 420 siswa hadir per hari, sekolah B 360 siswa, dan sekolah C 300 siswa. Pada hari kegiatan olahraga, kehadiran sekolah A turun sekitar 5 persen, sedangkan sekolah B naik 4 persen karena ada pertandingan antarkelas. Sekolah C tidak menunjukkan perubahan yang berarti.\n\nKoperasi membeli bahan dalam dua kelompok. Bahan segar harus dipesan sehari sebelumnya dan memiliki masa simpan pendek. Bahan kering dapat disimpan lebih lama, tetapi pembelian dalam jumlah besar membutuhkan ruang penyimpanan. Oleh sebab itu, keputusan pembelian tidak hanya ditentukan oleh harga satuan, melainkan juga risiko sisa dan kapasitas gudang.\n\nData harga menunjukkan satu paket standar membutuhkan bahan senilai Rp8.000. Biaya pengemasan dan distribusi tetap sebesar Rp1.200 per paket. Sekolah membayar Rp12.000 untuk setiap paket yang diterima. Selisih antara pembayaran dan biaya variabel menjadi kontribusi untuk menutup biaya operasional koperasi.\n\nPengelola mempertimbangkan dua skenario. Skenario pertama memesan tepat sebanyak perkiraan kehadiran. Skenario kedua menambah cadangan 3 persen untuk mengantisipasi perubahan mendadak. Cadangan dapat mengurangi risiko kekurangan, tetapi juga dapat meningkatkan sisa makanan apabila perkiraan terlalu tinggi.\n\nUntuk mengevaluasi kedua skenario, pengelola perlu membandingkan jumlah paket terjual, biaya total, sisa makanan, dan tingkat layanan. Rata-rata saja belum cukup; median dan variasi harian dapat menunjukkan apakah terdapat hari-hari ekstrem yang perlu diperlakukan secara khusus.\n\nKeputusan terbaik bukan selalu skenario dengan biaya terendah. Koperasi harus menetapkan batas sisa yang dapat diterima, memastikan semua sekolah memperoleh layanan yang layak, dan memperbarui perkiraan berdasarkan data terbaru. Model matematika membantu membuat asumsi terlihat, tetapi keputusan akhir tetap harus mempertimbangkan tujuan sosial program.",
-        "q": "Berdasarkan data tiga sekolah, total rata-rata kehadiran harian adalah …",
+        "topic": "Membangun kebutuhan",
+        "difficulty": "Sulit",
+        "stimulus": "Sekolah menyiapkan air minum untuk kegiatan luar ruang yang berlangsung selama dua hari. Hari pertama diperkirakan diikuti 420 orang dan hari kedua 560 orang. Setiap orang direncanakan memperoleh 0,75 liter per hari. Air dibeli dalam jeriken 19 liter dan botol cadangan 1,5 liter. Panitia ingin membawa jumlah minimum jeriken, tetapi tetap menyediakan sedikitnya 5% cadangan dari kebutuhan total. Jeriken yang sudah dibuka dapat dibagi ke beberapa wadah, sedangkan botol cadangan hanya dibawa utuh. Kendaraan mampu memuat paling banyak 45 jeriken dan 60 botol. Panitia juga harus menyediakan air untuk 12 petugas selama kedua hari, di luar jumlah peserta. Perkiraan konsumsi tidak boleh dibulatkan turun karena titik pengisian ulang berjarak jauh.",
+        "q": "Kebutuhan air dasar peserta untuk dua hari adalah …",
         "choices": [
-          "980 siswa",
-          "1.020 siswa",
-          "1.080 siswa",
-          "1.120 siswa",
-          "1.180 siswa"
+          "630 liter",
+          "705 liter",
+          "735 liter",
+          "750 liter",
+          "780 liter"
         ],
         "answer": 2,
-        "explain": "Jumlah rata-rata = 420+360+300 = 1.080 siswa."
+        "explain": "Jumlah orang-hari 420+560=980. Kebutuhan 980×0,75=735 liter, belum termasuk petugas."
       },
       {
-        "topic": "Penalaran dan analisis",
-        "difficulty": "Sedang",
-        "stimulus": "Koperasi pangan sekolah dan keputusan berbasis data\n\nSebuah koperasi sekolah memasok paket makan siang bagi tiga sekolah yang berada di wilayah berbeda. Pengelola ingin menjaga harga tetap terjangkau sekaligus mengurangi makanan tersisa. Selama ini, jumlah paket ditentukan dari rata-rata kehadiran bulanan, padahal kehadiran berubah menurut hari, cuaca, dan kegiatan sekolah.\n\nCatatan selama empat pekan menunjukkan bahwa sekolah A memiliki rata-rata 420 siswa hadir per hari, sekolah B 360 siswa, dan sekolah C 300 siswa. Pada hari kegiatan olahraga, kehadiran sekolah A turun sekitar 5 persen, sedangkan sekolah B naik 4 persen karena ada pertandingan antarkelas. Sekolah C tidak menunjukkan perubahan yang berarti.\n\nKoperasi membeli bahan dalam dua kelompok. Bahan segar harus dipesan sehari sebelumnya dan memiliki masa simpan pendek. Bahan kering dapat disimpan lebih lama, tetapi pembelian dalam jumlah besar membutuhkan ruang penyimpanan. Oleh sebab itu, keputusan pembelian tidak hanya ditentukan oleh harga satuan, melainkan juga risiko sisa dan kapasitas gudang.\n\nData harga menunjukkan satu paket standar membutuhkan bahan senilai Rp8.000. Biaya pengemasan dan distribusi tetap sebesar Rp1.200 per paket. Sekolah membayar Rp12.000 untuk setiap paket yang diterima. Selisih antara pembayaran dan biaya variabel menjadi kontribusi untuk menutup biaya operasional koperasi.\n\nPengelola mempertimbangkan dua skenario. Skenario pertama memesan tepat sebanyak perkiraan kehadiran. Skenario kedua menambah cadangan 3 persen untuk mengantisipasi perubahan mendadak. Cadangan dapat mengurangi risiko kekurangan, tetapi juga dapat meningkatkan sisa makanan apabila perkiraan terlalu tinggi.\n\nUntuk mengevaluasi kedua skenario, pengelola perlu membandingkan jumlah paket terjual, biaya total, sisa makanan, dan tingkat layanan. Rata-rata saja belum cukup; median dan variasi harian dapat menunjukkan apakah terdapat hari-hari ekstrem yang perlu diperlakukan secara khusus.\n\nKeputusan terbaik bukan selalu skenario dengan biaya terendah. Koperasi harus menetapkan batas sisa yang dapat diterima, memastikan semua sekolah memperoleh layanan yang layak, dan memperbarui perkiraan berdasarkan data terbaru. Model matematika membantu membuat asumsi terlihat, tetapi keputusan akhir tetap harus mempertimbangkan tujuan sosial program.",
-        "q": "Pada hari olahraga, perkiraan kehadiran sekolah A adalah …",
+        "topic": "Tambahan petugas",
+        "difficulty": "Sulit",
+        "stimulus": "Sekolah menyiapkan air minum untuk kegiatan luar ruang yang berlangsung selama dua hari. Hari pertama diperkirakan diikuti 420 orang dan hari kedua 560 orang. Setiap orang direncanakan memperoleh 0,75 liter per hari. Air dibeli dalam jeriken 19 liter dan botol cadangan 1,5 liter. Panitia ingin membawa jumlah minimum jeriken, tetapi tetap menyediakan sedikitnya 5% cadangan dari kebutuhan total. Jeriken yang sudah dibuka dapat dibagi ke beberapa wadah, sedangkan botol cadangan hanya dibawa utuh. Kendaraan mampu memuat paling banyak 45 jeriken dan 60 botol. Panitia juga harus menyediakan air untuk 12 petugas selama kedua hari, di luar jumlah peserta. Perkiraan konsumsi tidak boleh dibulatkan turun karena titik pengisian ulang berjarak jauh.",
+        "q": "Jika 12 petugas juga mengonsumsi 0,75 liter per hari selama dua hari, kebutuhan total sebelum cadangan adalah …",
         "choices": [
-          "389",
-          "399",
-          "409",
-          "420",
-          "441"
+          "741 liter",
+          "747 liter",
+          "753 liter",
+          "765 liter",
+          "780 liter"
+        ],
+        "answer": 2,
+        "explain": "Petugas memerlukan 12×2×0,75=18 liter. Total 735+18=753 liter."
+      },
+      {
+        "topic": "Cadangan dan pembulatan",
+        "difficulty": "Sulit",
+        "stimulus": "Sekolah menyiapkan air minum untuk kegiatan luar ruang yang berlangsung selama dua hari. Hari pertama diperkirakan diikuti 420 orang dan hari kedua 560 orang. Setiap orang direncanakan memperoleh 0,75 liter per hari. Air dibeli dalam jeriken 19 liter dan botol cadangan 1,5 liter. Panitia ingin membawa jumlah minimum jeriken, tetapi tetap menyediakan sedikitnya 5% cadangan dari kebutuhan total. Jeriken yang sudah dibuka dapat dibagi ke beberapa wadah, sedangkan botol cadangan hanya dibawa utuh. Kendaraan mampu memuat paling banyak 45 jeriken dan 60 botol. Panitia juga harus menyediakan air untuk 12 petugas selama kedua hari, di luar jumlah peserta. Perkiraan konsumsi tidak boleh dibulatkan turun karena titik pengisian ulang berjarak jauh.",
+        "q": "Jumlah minimum air yang harus direncanakan setelah menambahkan cadangan 5% adalah …",
+        "choices": [
+          "780,65 liter",
+          "790,65 liter",
+          "795,00 liter",
+          "800,65 liter",
+          "815,00 liter"
         ],
         "answer": 1,
-        "explain": "Turun 5% dari 420: 420×0,95=399 siswa."
+        "explain": "Cadangan 5% dari 753 adalah 37,65 liter. Kebutuhan rencana 790,65 liter."
       },
       {
-        "topic": "Penalaran dan analisis",
-        "difficulty": "Sedang",
-        "stimulus": "Koperasi pangan sekolah dan keputusan berbasis data\n\nSebuah koperasi sekolah memasok paket makan siang bagi tiga sekolah yang berada di wilayah berbeda. Pengelola ingin menjaga harga tetap terjangkau sekaligus mengurangi makanan tersisa. Selama ini, jumlah paket ditentukan dari rata-rata kehadiran bulanan, padahal kehadiran berubah menurut hari, cuaca, dan kegiatan sekolah.\n\nCatatan selama empat pekan menunjukkan bahwa sekolah A memiliki rata-rata 420 siswa hadir per hari, sekolah B 360 siswa, dan sekolah C 300 siswa. Pada hari kegiatan olahraga, kehadiran sekolah A turun sekitar 5 persen, sedangkan sekolah B naik 4 persen karena ada pertandingan antarkelas. Sekolah C tidak menunjukkan perubahan yang berarti.\n\nKoperasi membeli bahan dalam dua kelompok. Bahan segar harus dipesan sehari sebelumnya dan memiliki masa simpan pendek. Bahan kering dapat disimpan lebih lama, tetapi pembelian dalam jumlah besar membutuhkan ruang penyimpanan. Oleh sebab itu, keputusan pembelian tidak hanya ditentukan oleh harga satuan, melainkan juga risiko sisa dan kapasitas gudang.\n\nData harga menunjukkan satu paket standar membutuhkan bahan senilai Rp8.000. Biaya pengemasan dan distribusi tetap sebesar Rp1.200 per paket. Sekolah membayar Rp12.000 untuk setiap paket yang diterima. Selisih antara pembayaran dan biaya variabel menjadi kontribusi untuk menutup biaya operasional koperasi.\n\nPengelola mempertimbangkan dua skenario. Skenario pertama memesan tepat sebanyak perkiraan kehadiran. Skenario kedua menambah cadangan 3 persen untuk mengantisipasi perubahan mendadak. Cadangan dapat mengurangi risiko kekurangan, tetapi juga dapat meningkatkan sisa makanan apabila perkiraan terlalu tinggi.\n\nUntuk mengevaluasi kedua skenario, pengelola perlu membandingkan jumlah paket terjual, biaya total, sisa makanan, dan tingkat layanan. Rata-rata saja belum cukup; median dan variasi harian dapat menunjukkan apakah terdapat hari-hari ekstrem yang perlu diperlakukan secara khusus.\n\nKeputusan terbaik bukan selalu skenario dengan biaya terendah. Koperasi harus menetapkan batas sisa yang dapat diterima, memastikan semua sekolah memperoleh layanan yang layak, dan memperbarui perkiraan berdasarkan data terbaru. Model matematika membantu membuat asumsi terlihat, tetapi keputusan akhir tetap harus mempertimbangkan tujuan sosial program.",
-        "q": "Pada hari pertandingan, perkiraan kehadiran sekolah B adalah …",
+        "topic": "Kendala logistik",
+        "difficulty": "Sulit",
+        "stimulus": "Sekolah menyiapkan air minum untuk kegiatan luar ruang yang berlangsung selama dua hari. Hari pertama diperkirakan diikuti 420 orang dan hari kedua 560 orang. Setiap orang direncanakan memperoleh 0,75 liter per hari. Air dibeli dalam jeriken 19 liter dan botol cadangan 1,5 liter. Panitia ingin membawa jumlah minimum jeriken, tetapi tetap menyediakan sedikitnya 5% cadangan dari kebutuhan total. Jeriken yang sudah dibuka dapat dibagi ke beberapa wadah, sedangkan botol cadangan hanya dibawa utuh. Kendaraan mampu memuat paling banyak 45 jeriken dan 60 botol. Panitia juga harus menyediakan air untuk 12 petugas selama kedua hari, di luar jumlah peserta. Perkiraan konsumsi tidak boleh dibulatkan turun karena titik pengisian ulang berjarak jauh.",
+        "q": "Jika seluruh kebutuhan rencana hanya dipenuhi dengan jeriken 19 liter, minimum jeriken yang diperlukan adalah …",
         "choices": [
-          "360",
-          "368",
-          "374,4",
-          "384",
-          "396"
+          "40",
+          "41",
+          "42",
+          "43",
+          "44"
         ],
         "answer": 2,
-        "explain": "Naik 4% dari 360: 360×1,04=374,4."
+        "explain": "790,65÷19≈41,61. Karena jeriken harus utuh, dibulatkan ke atas menjadi 42 jeriken."
       },
       {
-        "topic": "Penalaran dan analisis",
-        "difficulty": "Sedang",
-        "stimulus": "Koperasi pangan sekolah dan keputusan berbasis data\n\nSebuah koperasi sekolah memasok paket makan siang bagi tiga sekolah yang berada di wilayah berbeda. Pengelola ingin menjaga harga tetap terjangkau sekaligus mengurangi makanan tersisa. Selama ini, jumlah paket ditentukan dari rata-rata kehadiran bulanan, padahal kehadiran berubah menurut hari, cuaca, dan kegiatan sekolah.\n\nCatatan selama empat pekan menunjukkan bahwa sekolah A memiliki rata-rata 420 siswa hadir per hari, sekolah B 360 siswa, dan sekolah C 300 siswa. Pada hari kegiatan olahraga, kehadiran sekolah A turun sekitar 5 persen, sedangkan sekolah B naik 4 persen karena ada pertandingan antarkelas. Sekolah C tidak menunjukkan perubahan yang berarti.\n\nKoperasi membeli bahan dalam dua kelompok. Bahan segar harus dipesan sehari sebelumnya dan memiliki masa simpan pendek. Bahan kering dapat disimpan lebih lama, tetapi pembelian dalam jumlah besar membutuhkan ruang penyimpanan. Oleh sebab itu, keputusan pembelian tidak hanya ditentukan oleh harga satuan, melainkan juga risiko sisa dan kapasitas gudang.\n\nData harga menunjukkan satu paket standar membutuhkan bahan senilai Rp8.000. Biaya pengemasan dan distribusi tetap sebesar Rp1.200 per paket. Sekolah membayar Rp12.000 untuk setiap paket yang diterima. Selisih antara pembayaran dan biaya variabel menjadi kontribusi untuk menutup biaya operasional koperasi.\n\nPengelola mempertimbangkan dua skenario. Skenario pertama memesan tepat sebanyak perkiraan kehadiran. Skenario kedua menambah cadangan 3 persen untuk mengantisipasi perubahan mendadak. Cadangan dapat mengurangi risiko kekurangan, tetapi juga dapat meningkatkan sisa makanan apabila perkiraan terlalu tinggi.\n\nUntuk mengevaluasi kedua skenario, pengelola perlu membandingkan jumlah paket terjual, biaya total, sisa makanan, dan tingkat layanan. Rata-rata saja belum cukup; median dan variasi harian dapat menunjukkan apakah terdapat hari-hari ekstrem yang perlu diperlakukan secara khusus.\n\nKeputusan terbaik bukan selalu skenario dengan biaya terendah. Koperasi harus menetapkan batas sisa yang dapat diterima, memastikan semua sekolah memperoleh layanan yang layak, dan memperbarui perkiraan berdasarkan data terbaru. Model matematika membantu membuat asumsi terlihat, tetapi keputusan akhir tetap harus mempertimbangkan tujuan sosial program.",
-        "q": "Biaya variabel per paket, termasuk pengemasan dan distribusi, adalah …",
+        "topic": "Persamaan dimensi",
+        "difficulty": "Sulit",
+        "stimulus": "Sebuah kelompok warga mengelola kebun berbentuk persegi panjang dengan keliling 84 meter. Panjang kebun 6 meter lebih besar daripada lebarnya. Seperempat luas kebun digunakan untuk rumah bibit, sedangkan sisanya dibagi menjadi petak sayur yang sama luas. Setiap petak memerlukan 18 meter selang tetes. Selang dijual dalam gulungan 25 meter dan sisa potongan tidak dapat disambung kembali. Pengelola ingin membuat petak sebanyak mungkin tanpa menggunakan area rumah bibit, dan setiap petak harus berbentuk persegi dengan sisi minimal 3 meter. Jalur selebar 1 meter di sepanjang sisi utara dan timur tidak boleh ditanami; jalur tersebut diambil dari area kebun selain rumah bibit.",
+        "q": "Lebar kebun adalah …",
         "choices": [
-          "Rp8.000",
-          "Rp8.800",
-          "Rp9.000",
-          "Rp9.200",
-          "Rp10.000"
+          "15 m",
+          "18 m",
+          "21 m",
+          "24 m",
+          "27 m"
+        ],
+        "answer": 1,
+        "explain": "Misalkan lebar w dan panjang w+6. Keliling 2(2w+6)=84, sehingga 4w+12=84 dan w=18 meter."
+      },
+      {
+        "topic": "Luas bersih",
+        "difficulty": "Sulit",
+        "stimulus": "Sebuah kelompok warga mengelola kebun berbentuk persegi panjang dengan keliling 84 meter. Panjang kebun 6 meter lebih besar daripada lebarnya. Seperempat luas kebun digunakan untuk rumah bibit, sedangkan sisanya dibagi menjadi petak sayur yang sama luas. Setiap petak memerlukan 18 meter selang tetes. Selang dijual dalam gulungan 25 meter dan sisa potongan tidak dapat disambung kembali. Pengelola ingin membuat petak sebanyak mungkin tanpa menggunakan area rumah bibit, dan setiap petak harus berbentuk persegi dengan sisi minimal 3 meter. Jalur selebar 1 meter di sepanjang sisi utara dan timur tidak boleh ditanami; jalur tersebut diambil dari area kebun selain rumah bibit.",
+        "q": "Luas kebun sebelum dikurangi rumah bibit dan jalur adalah …",
+        "choices": [
+          "360 m²",
+          "396 m²",
+          "420 m²",
+          "432 m²",
+          "450 m²"
         ],
         "answer": 3,
-        "explain": "Biaya variabel = Rp8.000 + Rp1.200 = Rp9.200."
+        "explain": "Panjang 24 m dan lebar 18 m. Luasnya 24×18=432 meter persegi."
       },
       {
-        "topic": "Penalaran dan analisis",
-        "difficulty": "Sedang",
-        "stimulus": "Koperasi pangan sekolah dan keputusan berbasis data\n\nSebuah koperasi sekolah memasok paket makan siang bagi tiga sekolah yang berada di wilayah berbeda. Pengelola ingin menjaga harga tetap terjangkau sekaligus mengurangi makanan tersisa. Selama ini, jumlah paket ditentukan dari rata-rata kehadiran bulanan, padahal kehadiran berubah menurut hari, cuaca, dan kegiatan sekolah.\n\nCatatan selama empat pekan menunjukkan bahwa sekolah A memiliki rata-rata 420 siswa hadir per hari, sekolah B 360 siswa, dan sekolah C 300 siswa. Pada hari kegiatan olahraga, kehadiran sekolah A turun sekitar 5 persen, sedangkan sekolah B naik 4 persen karena ada pertandingan antarkelas. Sekolah C tidak menunjukkan perubahan yang berarti.\n\nKoperasi membeli bahan dalam dua kelompok. Bahan segar harus dipesan sehari sebelumnya dan memiliki masa simpan pendek. Bahan kering dapat disimpan lebih lama, tetapi pembelian dalam jumlah besar membutuhkan ruang penyimpanan. Oleh sebab itu, keputusan pembelian tidak hanya ditentukan oleh harga satuan, melainkan juga risiko sisa dan kapasitas gudang.\n\nData harga menunjukkan satu paket standar membutuhkan bahan senilai Rp8.000. Biaya pengemasan dan distribusi tetap sebesar Rp1.200 per paket. Sekolah membayar Rp12.000 untuk setiap paket yang diterima. Selisih antara pembayaran dan biaya variabel menjadi kontribusi untuk menutup biaya operasional koperasi.\n\nPengelola mempertimbangkan dua skenario. Skenario pertama memesan tepat sebanyak perkiraan kehadiran. Skenario kedua menambah cadangan 3 persen untuk mengantisipasi perubahan mendadak. Cadangan dapat mengurangi risiko kekurangan, tetapi juga dapat meningkatkan sisa makanan apabila perkiraan terlalu tinggi.\n\nUntuk mengevaluasi kedua skenario, pengelola perlu membandingkan jumlah paket terjual, biaya total, sisa makanan, dan tingkat layanan. Rata-rata saja belum cukup; median dan variasi harian dapat menunjukkan apakah terdapat hari-hari ekstrem yang perlu diperlakukan secara khusus.\n\nKeputusan terbaik bukan selalu skenario dengan biaya terendah. Koperasi harus menetapkan batas sisa yang dapat diterima, memastikan semua sekolah memperoleh layanan yang layak, dan memperbarui perkiraan berdasarkan data terbaru. Model matematika membantu membuat asumsi terlihat, tetapi keputusan akhir tetap harus mempertimbangkan tujuan sosial program.",
-        "q": "Kontribusi per paket terhadap biaya operasional koperasi adalah …",
+        "topic": "Penggunaan area",
+        "difficulty": "Sulit",
+        "stimulus": "Sebuah kelompok warga mengelola kebun berbentuk persegi panjang dengan keliling 84 meter. Panjang kebun 6 meter lebih besar daripada lebarnya. Seperempat luas kebun digunakan untuk rumah bibit, sedangkan sisanya dibagi menjadi petak sayur yang sama luas. Setiap petak memerlukan 18 meter selang tetes. Selang dijual dalam gulungan 25 meter dan sisa potongan tidak dapat disambung kembali. Pengelola ingin membuat petak sebanyak mungkin tanpa menggunakan area rumah bibit, dan setiap petak harus berbentuk persegi dengan sisi minimal 3 meter. Jalur selebar 1 meter di sepanjang sisi utara dan timur tidak boleh ditanami; jalur tersebut diambil dari area kebun selain rumah bibit.",
+        "q": "Luas rumah bibit adalah …",
         "choices": [
-          "Rp1.800",
+          "96 m²",
+          "102 m²",
+          "108 m²",
+          "112 m²",
+          "120 m²"
+        ],
+        "answer": 2,
+        "explain": "Seperempat dari 432 m² adalah 108 m²."
+      },
+      {
+        "topic": "Kebutuhan material",
+        "difficulty": "Sulit",
+        "stimulus": "Sebuah kelompok warga mengelola kebun berbentuk persegi panjang dengan keliling 84 meter. Panjang kebun 6 meter lebih besar daripada lebarnya. Seperempat luas kebun digunakan untuk rumah bibit, sedangkan sisanya dibagi menjadi petak sayur yang sama luas. Setiap petak memerlukan 18 meter selang tetes. Selang dijual dalam gulungan 25 meter dan sisa potongan tidak dapat disambung kembali. Pengelola ingin membuat petak sebanyak mungkin tanpa menggunakan area rumah bibit, dan setiap petak harus berbentuk persegi dengan sisi minimal 3 meter. Jalur selebar 1 meter di sepanjang sisi utara dan timur tidak boleh ditanami; jalur tersebut diambil dari area kebun selain rumah bibit.",
+        "q": "Untuk membuat 17 petak, jumlah minimum gulungan selang yang harus dibeli adalah …",
+        "choices": [
+          "10",
+          "11",
+          "12",
+          "13",
+          "14"
+        ],
+        "answer": 3,
+        "explain": "Kebutuhan 17×18=306 meter. 306/25=12,24, sehingga harus membeli 13 gulungan utuh."
+      },
+      {
+        "topic": "Kapasitas perjalanan",
+        "difficulty": "Sulit",
+        "stimulus": "Sebuah layanan antar menggunakan dua jenis kendaraan. Sepeda listrik mengantar paling banyak 18 paket per perjalanan dengan biaya tetap Rp24.000 per perjalanan dan biaya energi Rp1.000 per paket. Kendaraan kecil membawa paling banyak 35 paket, dengan biaya tetap Rp45.000 per perjalanan dan biaya operasional Rp500 per paket. Pada hari tertentu ada 91 paket yang harus tiba sebelum pukul 16.00. Setiap kendaraan dapat melakukan lebih dari satu perjalanan, tetapi setiap perjalanan membutuhkan waktu rata-rata 50 menit untuk sepeda listrik dan 80 menit untuk kendaraan kecil, termasuk pemuatan. Tersedia dua sepeda dan satu kendaraan kecil, masing-masing dapat berjalan paralel. Pengelola mengutamakan biaya minimum selama seluruh paket terkirim sebelum tenggat, dan waktu tempuh antarwilayah dianggap tercakup dalam rata-rata perjalanan.",
+        "q": "Jumlah perjalanan sepeda listrik minimum untuk mengangkut 91 paket adalah …",
+        "choices": [
+          "4",
+          "5",
+          "6",
+          "7",
+          "8"
+        ],
+        "answer": 2,
+        "explain": "91/18≈5,06 sehingga harus dibulatkan ke atas menjadi 6 perjalanan."
+      },
+      {
+        "topic": "Biaya total",
+        "difficulty": "Sulit",
+        "stimulus": "Sebuah layanan antar menggunakan dua jenis kendaraan. Sepeda listrik mengantar paling banyak 18 paket per perjalanan dengan biaya tetap Rp24.000 per perjalanan dan biaya energi Rp1.000 per paket. Kendaraan kecil membawa paling banyak 35 paket, dengan biaya tetap Rp45.000 per perjalanan dan biaya operasional Rp500 per paket. Pada hari tertentu ada 91 paket yang harus tiba sebelum pukul 16.00. Setiap kendaraan dapat melakukan lebih dari satu perjalanan, tetapi setiap perjalanan membutuhkan waktu rata-rata 50 menit untuk sepeda listrik dan 80 menit untuk kendaraan kecil, termasuk pemuatan. Tersedia dua sepeda dan satu kendaraan kecil, masing-masing dapat berjalan paralel. Pengelola mengutamakan biaya minimum selama seluruh paket terkirim sebelum tenggat, dan waktu tempuh antarwilayah dianggap tercakup dalam rata-rata perjalanan.",
+        "q": "Biaya mengangkut 35 paket dengan satu perjalanan kendaraan kecil adalah …",
+        "choices": [
+          "Rp57.500",
+          "Rp62.500",
+          "Rp65.000",
+          "Rp67.500",
+          "Rp72.500"
+        ],
+        "answer": 1,
+        "explain": "Biaya Rp45.000 + 35×Rp500 = Rp62.500, yaitu pilihan B."
+      },
+      {
+        "topic": "Perbandingan model biaya",
+        "difficulty": "Sulit",
+        "stimulus": "Sebuah layanan antar menggunakan dua jenis kendaraan. Sepeda listrik mengantar paling banyak 18 paket per perjalanan dengan biaya tetap Rp24.000 per perjalanan dan biaya energi Rp1.000 per paket. Kendaraan kecil membawa paling banyak 35 paket, dengan biaya tetap Rp45.000 per perjalanan dan biaya operasional Rp500 per paket. Pada hari tertentu ada 91 paket yang harus tiba sebelum pukul 16.00. Setiap kendaraan dapat melakukan lebih dari satu perjalanan, tetapi setiap perjalanan membutuhkan waktu rata-rata 50 menit untuk sepeda listrik dan 80 menit untuk kendaraan kecil, termasuk pemuatan. Tersedia dua sepeda dan satu kendaraan kecil, masing-masing dapat berjalan paralel. Pengelola mengutamakan biaya minimum selama seluruh paket terkirim sebelum tenggat, dan waktu tempuh antarwilayah dianggap tercakup dalam rata-rata perjalanan.",
+        "q": "Untuk satu perjalanan penuh, biaya per paket sepeda listrik adalah …",
+        "choices": [
+          "Rp1.833,33",
           "Rp2.000",
-          "Rp2.400",
-          "Rp2.800",
-          "Rp3.200"
-        ],
-        "answer": 3,
-        "explain": "Pembayaran Rp12.000 dikurangi biaya variabel Rp9.200 = Rp2.800."
-      },
-      {
-        "topic": "Penalaran dan analisis",
-        "difficulty": "Sedang",
-        "stimulus": "Koperasi pangan sekolah dan keputusan berbasis data\n\nSebuah koperasi sekolah memasok paket makan siang bagi tiga sekolah yang berada di wilayah berbeda. Pengelola ingin menjaga harga tetap terjangkau sekaligus mengurangi makanan tersisa. Selama ini, jumlah paket ditentukan dari rata-rata kehadiran bulanan, padahal kehadiran berubah menurut hari, cuaca, dan kegiatan sekolah.\n\nCatatan selama empat pekan menunjukkan bahwa sekolah A memiliki rata-rata 420 siswa hadir per hari, sekolah B 360 siswa, dan sekolah C 300 siswa. Pada hari kegiatan olahraga, kehadiran sekolah A turun sekitar 5 persen, sedangkan sekolah B naik 4 persen karena ada pertandingan antarkelas. Sekolah C tidak menunjukkan perubahan yang berarti.\n\nKoperasi membeli bahan dalam dua kelompok. Bahan segar harus dipesan sehari sebelumnya dan memiliki masa simpan pendek. Bahan kering dapat disimpan lebih lama, tetapi pembelian dalam jumlah besar membutuhkan ruang penyimpanan. Oleh sebab itu, keputusan pembelian tidak hanya ditentukan oleh harga satuan, melainkan juga risiko sisa dan kapasitas gudang.\n\nData harga menunjukkan satu paket standar membutuhkan bahan senilai Rp8.000. Biaya pengemasan dan distribusi tetap sebesar Rp1.200 per paket. Sekolah membayar Rp12.000 untuk setiap paket yang diterima. Selisih antara pembayaran dan biaya variabel menjadi kontribusi untuk menutup biaya operasional koperasi.\n\nPengelola mempertimbangkan dua skenario. Skenario pertama memesan tepat sebanyak perkiraan kehadiran. Skenario kedua menambah cadangan 3 persen untuk mengantisipasi perubahan mendadak. Cadangan dapat mengurangi risiko kekurangan, tetapi juga dapat meningkatkan sisa makanan apabila perkiraan terlalu tinggi.\n\nUntuk mengevaluasi kedua skenario, pengelola perlu membandingkan jumlah paket terjual, biaya total, sisa makanan, dan tingkat layanan. Rata-rata saja belum cukup; median dan variasi harian dapat menunjukkan apakah terdapat hari-hari ekstrem yang perlu diperlakukan secara khusus.\n\nKeputusan terbaik bukan selalu skenario dengan biaya terendah. Koperasi harus menetapkan batas sisa yang dapat diterima, memastikan semua sekolah memperoleh layanan yang layak, dan memperbarui perkiraan berdasarkan data terbaru. Model matematika membantu membuat asumsi terlihat, tetapi keputusan akhir tetap harus mempertimbangkan tujuan sosial program.",
-        "q": "Jika koperasi memasok 1.080 paket, total pembayaran sekolah adalah …",
-        "choices": [
-          "Rp10.800.000",
-          "Rp11.800.000",
-          "Rp12.960.000",
-          "Rp13.200.000",
-          "Rp14.400.000"
+          "Rp2.333,33",
+          "Rp2.500",
+          "Rp3.000"
         ],
         "answer": 2,
-        "explain": "1.080×Rp12.000=Rp12.960.000."
+        "explain": "Biaya satu perjalanan penuh 24.000+18.000=42.000. Dibagi 18 paket = Rp2.333,33 per paket."
       },
       {
-        "topic": "Penalaran dan analisis",
-        "difficulty": "Sedang",
-        "stimulus": "Koperasi pangan sekolah dan keputusan berbasis data\n\nSebuah koperasi sekolah memasok paket makan siang bagi tiga sekolah yang berada di wilayah berbeda. Pengelola ingin menjaga harga tetap terjangkau sekaligus mengurangi makanan tersisa. Selama ini, jumlah paket ditentukan dari rata-rata kehadiran bulanan, padahal kehadiran berubah menurut hari, cuaca, dan kegiatan sekolah.\n\nCatatan selama empat pekan menunjukkan bahwa sekolah A memiliki rata-rata 420 siswa hadir per hari, sekolah B 360 siswa, dan sekolah C 300 siswa. Pada hari kegiatan olahraga, kehadiran sekolah A turun sekitar 5 persen, sedangkan sekolah B naik 4 persen karena ada pertandingan antarkelas. Sekolah C tidak menunjukkan perubahan yang berarti.\n\nKoperasi membeli bahan dalam dua kelompok. Bahan segar harus dipesan sehari sebelumnya dan memiliki masa simpan pendek. Bahan kering dapat disimpan lebih lama, tetapi pembelian dalam jumlah besar membutuhkan ruang penyimpanan. Oleh sebab itu, keputusan pembelian tidak hanya ditentukan oleh harga satuan, melainkan juga risiko sisa dan kapasitas gudang.\n\nData harga menunjukkan satu paket standar membutuhkan bahan senilai Rp8.000. Biaya pengemasan dan distribusi tetap sebesar Rp1.200 per paket. Sekolah membayar Rp12.000 untuk setiap paket yang diterima. Selisih antara pembayaran dan biaya variabel menjadi kontribusi untuk menutup biaya operasional koperasi.\n\nPengelola mempertimbangkan dua skenario. Skenario pertama memesan tepat sebanyak perkiraan kehadiran. Skenario kedua menambah cadangan 3 persen untuk mengantisipasi perubahan mendadak. Cadangan dapat mengurangi risiko kekurangan, tetapi juga dapat meningkatkan sisa makanan apabila perkiraan terlalu tinggi.\n\nUntuk mengevaluasi kedua skenario, pengelola perlu membandingkan jumlah paket terjual, biaya total, sisa makanan, dan tingkat layanan. Rata-rata saja belum cukup; median dan variasi harian dapat menunjukkan apakah terdapat hari-hari ekstrem yang perlu diperlakukan secara khusus.\n\nKeputusan terbaik bukan selalu skenario dengan biaya terendah. Koperasi harus menetapkan batas sisa yang dapat diterima, memastikan semua sekolah memperoleh layanan yang layak, dan memperbarui perkiraan berdasarkan data terbaru. Model matematika membantu membuat asumsi terlihat, tetapi keputusan akhir tetap harus mempertimbangkan tujuan sosial program.",
-        "q": "Biaya variabel untuk 1.080 paket adalah …",
+        "topic": "Menilai batas jadwal",
+        "difficulty": "Sulit",
+        "stimulus": "Sebuah layanan antar menggunakan dua jenis kendaraan. Sepeda listrik mengantar paling banyak 18 paket per perjalanan dengan biaya tetap Rp24.000 per perjalanan dan biaya energi Rp1.000 per paket. Kendaraan kecil membawa paling banyak 35 paket, dengan biaya tetap Rp45.000 per perjalanan dan biaya operasional Rp500 per paket. Pada hari tertentu ada 91 paket yang harus tiba sebelum pukul 16.00. Setiap kendaraan dapat melakukan lebih dari satu perjalanan, tetapi setiap perjalanan membutuhkan waktu rata-rata 50 menit untuk sepeda listrik dan 80 menit untuk kendaraan kecil, termasuk pemuatan. Tersedia dua sepeda dan satu kendaraan kecil, masing-masing dapat berjalan paralel. Pengelola mengutamakan biaya minimum selama seluruh paket terkirim sebelum tenggat, dan waktu tempuh antarwilayah dianggap tercakup dalam rata-rata perjalanan.",
+        "q": "Mengapa memilih biaya per paket terendah saja belum cukup menentukan rencana?",
         "choices": [
-          "Rp8.936.000",
-          "Rp9.200.000",
-          "Rp9.936.000",
-          "Rp10.080.000",
-          "Rp10.800.000"
-        ],
-        "answer": 2,
-        "explain": "1.080×Rp9.200=Rp9.936.000."
-      },
-      {
-        "topic": "Penalaran dan analisis",
-        "difficulty": "Sedang",
-        "stimulus": "Koperasi pangan sekolah dan keputusan berbasis data\n\nSebuah koperasi sekolah memasok paket makan siang bagi tiga sekolah yang berada di wilayah berbeda. Pengelola ingin menjaga harga tetap terjangkau sekaligus mengurangi makanan tersisa. Selama ini, jumlah paket ditentukan dari rata-rata kehadiran bulanan, padahal kehadiran berubah menurut hari, cuaca, dan kegiatan sekolah.\n\nCatatan selama empat pekan menunjukkan bahwa sekolah A memiliki rata-rata 420 siswa hadir per hari, sekolah B 360 siswa, dan sekolah C 300 siswa. Pada hari kegiatan olahraga, kehadiran sekolah A turun sekitar 5 persen, sedangkan sekolah B naik 4 persen karena ada pertandingan antarkelas. Sekolah C tidak menunjukkan perubahan yang berarti.\n\nKoperasi membeli bahan dalam dua kelompok. Bahan segar harus dipesan sehari sebelumnya dan memiliki masa simpan pendek. Bahan kering dapat disimpan lebih lama, tetapi pembelian dalam jumlah besar membutuhkan ruang penyimpanan. Oleh sebab itu, keputusan pembelian tidak hanya ditentukan oleh harga satuan, melainkan juga risiko sisa dan kapasitas gudang.\n\nData harga menunjukkan satu paket standar membutuhkan bahan senilai Rp8.000. Biaya pengemasan dan distribusi tetap sebesar Rp1.200 per paket. Sekolah membayar Rp12.000 untuk setiap paket yang diterima. Selisih antara pembayaran dan biaya variabel menjadi kontribusi untuk menutup biaya operasional koperasi.\n\nPengelola mempertimbangkan dua skenario. Skenario pertama memesan tepat sebanyak perkiraan kehadiran. Skenario kedua menambah cadangan 3 persen untuk mengantisipasi perubahan mendadak. Cadangan dapat mengurangi risiko kekurangan, tetapi juga dapat meningkatkan sisa makanan apabila perkiraan terlalu tinggi.\n\nUntuk mengevaluasi kedua skenario, pengelola perlu membandingkan jumlah paket terjual, biaya total, sisa makanan, dan tingkat layanan. Rata-rata saja belum cukup; median dan variasi harian dapat menunjukkan apakah terdapat hari-hari ekstrem yang perlu diperlakukan secara khusus.\n\nKeputusan terbaik bukan selalu skenario dengan biaya terendah. Koperasi harus menetapkan batas sisa yang dapat diterima, memastikan semua sekolah memperoleh layanan yang layak, dan memperbarui perkiraan berdasarkan data terbaru. Model matematika membantu membuat asumsi terlihat, tetapi keputusan akhir tetap harus mempertimbangkan tujuan sosial program.",
-        "q": "Kontribusi total untuk 1.080 paket adalah …",
-        "choices": [
-          "Rp2.016.000",
-          "Rp2.520.000",
-          "Rp2.800.000",
-          "Rp3.024.000",
-          "Rp3.360.000"
-        ],
-        "answer": 3,
-        "explain": "Kontribusi per paket Rp2.800; total 1.080×2.800=Rp3.024.000."
-      },
-      {
-        "topic": "Penalaran dan analisis",
-        "difficulty": "Sedang",
-        "stimulus": "Koperasi pangan sekolah dan keputusan berbasis data\n\nSebuah koperasi sekolah memasok paket makan siang bagi tiga sekolah yang berada di wilayah berbeda. Pengelola ingin menjaga harga tetap terjangkau sekaligus mengurangi makanan tersisa. Selama ini, jumlah paket ditentukan dari rata-rata kehadiran bulanan, padahal kehadiran berubah menurut hari, cuaca, dan kegiatan sekolah.\n\nCatatan selama empat pekan menunjukkan bahwa sekolah A memiliki rata-rata 420 siswa hadir per hari, sekolah B 360 siswa, dan sekolah C 300 siswa. Pada hari kegiatan olahraga, kehadiran sekolah A turun sekitar 5 persen, sedangkan sekolah B naik 4 persen karena ada pertandingan antarkelas. Sekolah C tidak menunjukkan perubahan yang berarti.\n\nKoperasi membeli bahan dalam dua kelompok. Bahan segar harus dipesan sehari sebelumnya dan memiliki masa simpan pendek. Bahan kering dapat disimpan lebih lama, tetapi pembelian dalam jumlah besar membutuhkan ruang penyimpanan. Oleh sebab itu, keputusan pembelian tidak hanya ditentukan oleh harga satuan, melainkan juga risiko sisa dan kapasitas gudang.\n\nData harga menunjukkan satu paket standar membutuhkan bahan senilai Rp8.000. Biaya pengemasan dan distribusi tetap sebesar Rp1.200 per paket. Sekolah membayar Rp12.000 untuk setiap paket yang diterima. Selisih antara pembayaran dan biaya variabel menjadi kontribusi untuk menutup biaya operasional koperasi.\n\nPengelola mempertimbangkan dua skenario. Skenario pertama memesan tepat sebanyak perkiraan kehadiran. Skenario kedua menambah cadangan 3 persen untuk mengantisipasi perubahan mendadak. Cadangan dapat mengurangi risiko kekurangan, tetapi juga dapat meningkatkan sisa makanan apabila perkiraan terlalu tinggi.\n\nUntuk mengevaluasi kedua skenario, pengelola perlu membandingkan jumlah paket terjual, biaya total, sisa makanan, dan tingkat layanan. Rata-rata saja belum cukup; median dan variasi harian dapat menunjukkan apakah terdapat hari-hari ekstrem yang perlu diperlakukan secara khusus.\n\nKeputusan terbaik bukan selalu skenario dengan biaya terendah. Koperasi harus menetapkan batas sisa yang dapat diterima, memastikan semua sekolah memperoleh layanan yang layak, dan memperbarui perkiraan berdasarkan data terbaru. Model matematika membantu membuat asumsi terlihat, tetapi keputusan akhir tetap harus mempertimbangkan tujuan sosial program.",
-        "q": "Cadangan 3% dari 1.080 paket menghasilkan jumlah paket …",
-        "choices": [
-          "1.092",
-          "1.102",
-          "1.113",
-          "1.120",
-          "1.140"
-        ],
-        "answer": 2,
-        "explain": "Cadangan 3%=32,4 paket. Total 1.112,4; karena paket harus utuh dan kebutuhan tidak boleh kurang, dibulatkan ke atas menjadi 1.113."
-      },
-      {
-        "topic": "Penalaran dan analisis",
-        "difficulty": "Sedang",
-        "stimulus": "Koperasi pangan sekolah dan keputusan berbasis data\n\nSebuah koperasi sekolah memasok paket makan siang bagi tiga sekolah yang berada di wilayah berbeda. Pengelola ingin menjaga harga tetap terjangkau sekaligus mengurangi makanan tersisa. Selama ini, jumlah paket ditentukan dari rata-rata kehadiran bulanan, padahal kehadiran berubah menurut hari, cuaca, dan kegiatan sekolah.\n\nCatatan selama empat pekan menunjukkan bahwa sekolah A memiliki rata-rata 420 siswa hadir per hari, sekolah B 360 siswa, dan sekolah C 300 siswa. Pada hari kegiatan olahraga, kehadiran sekolah A turun sekitar 5 persen, sedangkan sekolah B naik 4 persen karena ada pertandingan antarkelas. Sekolah C tidak menunjukkan perubahan yang berarti.\n\nKoperasi membeli bahan dalam dua kelompok. Bahan segar harus dipesan sehari sebelumnya dan memiliki masa simpan pendek. Bahan kering dapat disimpan lebih lama, tetapi pembelian dalam jumlah besar membutuhkan ruang penyimpanan. Oleh sebab itu, keputusan pembelian tidak hanya ditentukan oleh harga satuan, melainkan juga risiko sisa dan kapasitas gudang.\n\nData harga menunjukkan satu paket standar membutuhkan bahan senilai Rp8.000. Biaya pengemasan dan distribusi tetap sebesar Rp1.200 per paket. Sekolah membayar Rp12.000 untuk setiap paket yang diterima. Selisih antara pembayaran dan biaya variabel menjadi kontribusi untuk menutup biaya operasional koperasi.\n\nPengelola mempertimbangkan dua skenario. Skenario pertama memesan tepat sebanyak perkiraan kehadiran. Skenario kedua menambah cadangan 3 persen untuk mengantisipasi perubahan mendadak. Cadangan dapat mengurangi risiko kekurangan, tetapi juga dapat meningkatkan sisa makanan apabila perkiraan terlalu tinggi.\n\nUntuk mengevaluasi kedua skenario, pengelola perlu membandingkan jumlah paket terjual, biaya total, sisa makanan, dan tingkat layanan. Rata-rata saja belum cukup; median dan variasi harian dapat menunjukkan apakah terdapat hari-hari ekstrem yang perlu diperlakukan secara khusus.\n\nKeputusan terbaik bukan selalu skenario dengan biaya terendah. Koperasi harus menetapkan batas sisa yang dapat diterima, memastikan semua sekolah memperoleh layanan yang layak, dan memperbarui perkiraan berdasarkan data terbaru. Model matematika membantu membuat asumsi terlihat, tetapi keputusan akhir tetap harus mempertimbangkan tujuan sosial program.",
-        "q": "Jika 1.113 paket disiapkan dan 1.080 terpakai, jumlah sisa maksimum adalah …",
-        "choices": [
-          "23",
-          "30",
-          "33",
-          "36",
-          "43"
-        ],
-        "answer": 2,
-        "explain": "Sisa = 1.113−1.080=33 paket."
-      },
-      {
-        "topic": "Penalaran dan analisis",
-        "difficulty": "Sedang",
-        "stimulus": "Koperasi pangan sekolah dan keputusan berbasis data\n\nSebuah koperasi sekolah memasok paket makan siang bagi tiga sekolah yang berada di wilayah berbeda. Pengelola ingin menjaga harga tetap terjangkau sekaligus mengurangi makanan tersisa. Selama ini, jumlah paket ditentukan dari rata-rata kehadiran bulanan, padahal kehadiran berubah menurut hari, cuaca, dan kegiatan sekolah.\n\nCatatan selama empat pekan menunjukkan bahwa sekolah A memiliki rata-rata 420 siswa hadir per hari, sekolah B 360 siswa, dan sekolah C 300 siswa. Pada hari kegiatan olahraga, kehadiran sekolah A turun sekitar 5 persen, sedangkan sekolah B naik 4 persen karena ada pertandingan antarkelas. Sekolah C tidak menunjukkan perubahan yang berarti.\n\nKoperasi membeli bahan dalam dua kelompok. Bahan segar harus dipesan sehari sebelumnya dan memiliki masa simpan pendek. Bahan kering dapat disimpan lebih lama, tetapi pembelian dalam jumlah besar membutuhkan ruang penyimpanan. Oleh sebab itu, keputusan pembelian tidak hanya ditentukan oleh harga satuan, melainkan juga risiko sisa dan kapasitas gudang.\n\nData harga menunjukkan satu paket standar membutuhkan bahan senilai Rp8.000. Biaya pengemasan dan distribusi tetap sebesar Rp1.200 per paket. Sekolah membayar Rp12.000 untuk setiap paket yang diterima. Selisih antara pembayaran dan biaya variabel menjadi kontribusi untuk menutup biaya operasional koperasi.\n\nPengelola mempertimbangkan dua skenario. Skenario pertama memesan tepat sebanyak perkiraan kehadiran. Skenario kedua menambah cadangan 3 persen untuk mengantisipasi perubahan mendadak. Cadangan dapat mengurangi risiko kekurangan, tetapi juga dapat meningkatkan sisa makanan apabila perkiraan terlalu tinggi.\n\nUntuk mengevaluasi kedua skenario, pengelola perlu membandingkan jumlah paket terjual, biaya total, sisa makanan, dan tingkat layanan. Rata-rata saja belum cukup; median dan variasi harian dapat menunjukkan apakah terdapat hari-hari ekstrem yang perlu diperlakukan secara khusus.\n\nKeputusan terbaik bukan selalu skenario dengan biaya terendah. Koperasi harus menetapkan batas sisa yang dapat diterima, memastikan semua sekolah memperoleh layanan yang layak, dan memperbarui perkiraan berdasarkan data terbaru. Model matematika membantu membuat asumsi terlihat, tetapi keputusan akhir tetap harus mempertimbangkan tujuan sosial program.",
-        "q": "Jika biaya bahan segar Rp5.000 per paket dan bahan kering Rp3.000, proporsi biaya bahan segar adalah …",
-        "choices": [
-          "25%",
-          "37,5%",
-          "50%",
-          "62,5%",
-          "75%"
-        ],
-        "answer": 3,
-        "explain": "5.000/8.000=62,5%."
-      },
-      {
-        "topic": "Penalaran dan analisis",
-        "difficulty": "Sedang",
-        "stimulus": "Koperasi pangan sekolah dan keputusan berbasis data\n\nSebuah koperasi sekolah memasok paket makan siang bagi tiga sekolah yang berada di wilayah berbeda. Pengelola ingin menjaga harga tetap terjangkau sekaligus mengurangi makanan tersisa. Selama ini, jumlah paket ditentukan dari rata-rata kehadiran bulanan, padahal kehadiran berubah menurut hari, cuaca, dan kegiatan sekolah.\n\nCatatan selama empat pekan menunjukkan bahwa sekolah A memiliki rata-rata 420 siswa hadir per hari, sekolah B 360 siswa, dan sekolah C 300 siswa. Pada hari kegiatan olahraga, kehadiran sekolah A turun sekitar 5 persen, sedangkan sekolah B naik 4 persen karena ada pertandingan antarkelas. Sekolah C tidak menunjukkan perubahan yang berarti.\n\nKoperasi membeli bahan dalam dua kelompok. Bahan segar harus dipesan sehari sebelumnya dan memiliki masa simpan pendek. Bahan kering dapat disimpan lebih lama, tetapi pembelian dalam jumlah besar membutuhkan ruang penyimpanan. Oleh sebab itu, keputusan pembelian tidak hanya ditentukan oleh harga satuan, melainkan juga risiko sisa dan kapasitas gudang.\n\nData harga menunjukkan satu paket standar membutuhkan bahan senilai Rp8.000. Biaya pengemasan dan distribusi tetap sebesar Rp1.200 per paket. Sekolah membayar Rp12.000 untuk setiap paket yang diterima. Selisih antara pembayaran dan biaya variabel menjadi kontribusi untuk menutup biaya operasional koperasi.\n\nPengelola mempertimbangkan dua skenario. Skenario pertama memesan tepat sebanyak perkiraan kehadiran. Skenario kedua menambah cadangan 3 persen untuk mengantisipasi perubahan mendadak. Cadangan dapat mengurangi risiko kekurangan, tetapi juga dapat meningkatkan sisa makanan apabila perkiraan terlalu tinggi.\n\nUntuk mengevaluasi kedua skenario, pengelola perlu membandingkan jumlah paket terjual, biaya total, sisa makanan, dan tingkat layanan. Rata-rata saja belum cukup; median dan variasi harian dapat menunjukkan apakah terdapat hari-hari ekstrem yang perlu diperlakukan secara khusus.\n\nKeputusan terbaik bukan selalu skenario dengan biaya terendah. Koperasi harus menetapkan batas sisa yang dapat diterima, memastikan semua sekolah memperoleh layanan yang layak, dan memperbarui perkiraan berdasarkan data terbaru. Model matematika membantu membuat asumsi terlihat, tetapi keputusan akhir tetap harus mempertimbangkan tujuan sosial program.",
-        "q": "Jika satu hari kehadiran A hanya 380, rata-rata empat hari lainnya agar rata-rata mingguan tetap 420 adalah …",
-        "choices": [
-          "420",
-          "425",
-          "430",
-          "435",
-          "440"
-        ],
-        "answer": 2,
-        "explain": "Target total 2.100; empat hari harus berjumlah 1.720, rata-rata 430."
-      },
-      {
-        "topic": "Penalaran dan analisis",
-        "difficulty": "Sedang",
-        "stimulus": "Koperasi pangan sekolah dan keputusan berbasis data\n\nSebuah koperasi sekolah memasok paket makan siang bagi tiga sekolah yang berada di wilayah berbeda. Pengelola ingin menjaga harga tetap terjangkau sekaligus mengurangi makanan tersisa. Selama ini, jumlah paket ditentukan dari rata-rata kehadiran bulanan, padahal kehadiran berubah menurut hari, cuaca, dan kegiatan sekolah.\n\nCatatan selama empat pekan menunjukkan bahwa sekolah A memiliki rata-rata 420 siswa hadir per hari, sekolah B 360 siswa, dan sekolah C 300 siswa. Pada hari kegiatan olahraga, kehadiran sekolah A turun sekitar 5 persen, sedangkan sekolah B naik 4 persen karena ada pertandingan antarkelas. Sekolah C tidak menunjukkan perubahan yang berarti.\n\nKoperasi membeli bahan dalam dua kelompok. Bahan segar harus dipesan sehari sebelumnya dan memiliki masa simpan pendek. Bahan kering dapat disimpan lebih lama, tetapi pembelian dalam jumlah besar membutuhkan ruang penyimpanan. Oleh sebab itu, keputusan pembelian tidak hanya ditentukan oleh harga satuan, melainkan juga risiko sisa dan kapasitas gudang.\n\nData harga menunjukkan satu paket standar membutuhkan bahan senilai Rp8.000. Biaya pengemasan dan distribusi tetap sebesar Rp1.200 per paket. Sekolah membayar Rp12.000 untuk setiap paket yang diterima. Selisih antara pembayaran dan biaya variabel menjadi kontribusi untuk menutup biaya operasional koperasi.\n\nPengelola mempertimbangkan dua skenario. Skenario pertama memesan tepat sebanyak perkiraan kehadiran. Skenario kedua menambah cadangan 3 persen untuk mengantisipasi perubahan mendadak. Cadangan dapat mengurangi risiko kekurangan, tetapi juga dapat meningkatkan sisa makanan apabila perkiraan terlalu tinggi.\n\nUntuk mengevaluasi kedua skenario, pengelola perlu membandingkan jumlah paket terjual, biaya total, sisa makanan, dan tingkat layanan. Rata-rata saja belum cukup; median dan variasi harian dapat menunjukkan apakah terdapat hari-hari ekstrem yang perlu diperlakukan secara khusus.\n\nKeputusan terbaik bukan selalu skenario dengan biaya terendah. Koperasi harus menetapkan batas sisa yang dapat diterima, memastikan semua sekolah memperoleh layanan yang layak, dan memperbarui perkiraan berdasarkan data terbaru. Model matematika membantu membuat asumsi terlihat, tetapi keputusan akhir tetap harus mempertimbangkan tujuan sosial program.",
-        "q": "Untuk menentukan apakah cadangan 3% layak, data yang paling relevan adalah …",
-        "choices": [
-          "Warna kemasan",
-          "Variasi kesalahan perkiraan dan jumlah sisa harian",
-          "Jumlah meja koperasi",
-          "Nama pemasok",
-          "Ukuran logo"
-        ],
-        "answer": 1,
-        "explain": "Keputusan cadangan perlu mempertimbangkan variasi permintaan dan konsekuensi sisa/kekurangan."
-      },
-      {
-        "topic": "Penalaran dan analisis",
-        "difficulty": "Sedang",
-        "stimulus": "Koperasi pangan sekolah dan keputusan berbasis data\n\nSebuah koperasi sekolah memasok paket makan siang bagi tiga sekolah yang berada di wilayah berbeda. Pengelola ingin menjaga harga tetap terjangkau sekaligus mengurangi makanan tersisa. Selama ini, jumlah paket ditentukan dari rata-rata kehadiran bulanan, padahal kehadiran berubah menurut hari, cuaca, dan kegiatan sekolah.\n\nCatatan selama empat pekan menunjukkan bahwa sekolah A memiliki rata-rata 420 siswa hadir per hari, sekolah B 360 siswa, dan sekolah C 300 siswa. Pada hari kegiatan olahraga, kehadiran sekolah A turun sekitar 5 persen, sedangkan sekolah B naik 4 persen karena ada pertandingan antarkelas. Sekolah C tidak menunjukkan perubahan yang berarti.\n\nKoperasi membeli bahan dalam dua kelompok. Bahan segar harus dipesan sehari sebelumnya dan memiliki masa simpan pendek. Bahan kering dapat disimpan lebih lama, tetapi pembelian dalam jumlah besar membutuhkan ruang penyimpanan. Oleh sebab itu, keputusan pembelian tidak hanya ditentukan oleh harga satuan, melainkan juga risiko sisa dan kapasitas gudang.\n\nData harga menunjukkan satu paket standar membutuhkan bahan senilai Rp8.000. Biaya pengemasan dan distribusi tetap sebesar Rp1.200 per paket. Sekolah membayar Rp12.000 untuk setiap paket yang diterima. Selisih antara pembayaran dan biaya variabel menjadi kontribusi untuk menutup biaya operasional koperasi.\n\nPengelola mempertimbangkan dua skenario. Skenario pertama memesan tepat sebanyak perkiraan kehadiran. Skenario kedua menambah cadangan 3 persen untuk mengantisipasi perubahan mendadak. Cadangan dapat mengurangi risiko kekurangan, tetapi juga dapat meningkatkan sisa makanan apabila perkiraan terlalu tinggi.\n\nUntuk mengevaluasi kedua skenario, pengelola perlu membandingkan jumlah paket terjual, biaya total, sisa makanan, dan tingkat layanan. Rata-rata saja belum cukup; median dan variasi harian dapat menunjukkan apakah terdapat hari-hari ekstrem yang perlu diperlakukan secara khusus.\n\nKeputusan terbaik bukan selalu skenario dengan biaya terendah. Koperasi harus menetapkan batas sisa yang dapat diterima, memastikan semua sekolah memperoleh layanan yang layak, dan memperbarui perkiraan berdasarkan data terbaru. Model matematika membantu membuat asumsi terlihat, tetapi keputusan akhir tetap harus mempertimbangkan tujuan sosial program.",
-        "q": "Jika permintaan harian berdistribusi relatif stabil, ukuran pusat yang lebih tahan terhadap hari ekstrem adalah …",
-        "choices": [
-          "Mean",
-          "Median",
-          "Nilai maksimum",
-          "Jangkauan",
-          "Jumlah observasi"
-        ],
-        "answer": 1,
-        "explain": "Median lebih tahan terhadap pencilan dibandingkan rata-rata."
-      },
-      {
-        "topic": "Penalaran dan analisis",
-        "difficulty": "Sedang",
-        "stimulus": "Koperasi pangan sekolah dan keputusan berbasis data\n\nSebuah koperasi sekolah memasok paket makan siang bagi tiga sekolah yang berada di wilayah berbeda. Pengelola ingin menjaga harga tetap terjangkau sekaligus mengurangi makanan tersisa. Selama ini, jumlah paket ditentukan dari rata-rata kehadiran bulanan, padahal kehadiran berubah menurut hari, cuaca, dan kegiatan sekolah.\n\nCatatan selama empat pekan menunjukkan bahwa sekolah A memiliki rata-rata 420 siswa hadir per hari, sekolah B 360 siswa, dan sekolah C 300 siswa. Pada hari kegiatan olahraga, kehadiran sekolah A turun sekitar 5 persen, sedangkan sekolah B naik 4 persen karena ada pertandingan antarkelas. Sekolah C tidak menunjukkan perubahan yang berarti.\n\nKoperasi membeli bahan dalam dua kelompok. Bahan segar harus dipesan sehari sebelumnya dan memiliki masa simpan pendek. Bahan kering dapat disimpan lebih lama, tetapi pembelian dalam jumlah besar membutuhkan ruang penyimpanan. Oleh sebab itu, keputusan pembelian tidak hanya ditentukan oleh harga satuan, melainkan juga risiko sisa dan kapasitas gudang.\n\nData harga menunjukkan satu paket standar membutuhkan bahan senilai Rp8.000. Biaya pengemasan dan distribusi tetap sebesar Rp1.200 per paket. Sekolah membayar Rp12.000 untuk setiap paket yang diterima. Selisih antara pembayaran dan biaya variabel menjadi kontribusi untuk menutup biaya operasional koperasi.\n\nPengelola mempertimbangkan dua skenario. Skenario pertama memesan tepat sebanyak perkiraan kehadiran. Skenario kedua menambah cadangan 3 persen untuk mengantisipasi perubahan mendadak. Cadangan dapat mengurangi risiko kekurangan, tetapi juga dapat meningkatkan sisa makanan apabila perkiraan terlalu tinggi.\n\nUntuk mengevaluasi kedua skenario, pengelola perlu membandingkan jumlah paket terjual, biaya total, sisa makanan, dan tingkat layanan. Rata-rata saja belum cukup; median dan variasi harian dapat menunjukkan apakah terdapat hari-hari ekstrem yang perlu diperlakukan secara khusus.\n\nKeputusan terbaik bukan selalu skenario dengan biaya terendah. Koperasi harus menetapkan batas sisa yang dapat diterima, memastikan semua sekolah memperoleh layanan yang layak, dan memperbarui perkiraan berdasarkan data terbaru. Model matematika membantu membuat asumsi terlihat, tetapi keputusan akhir tetap harus mempertimbangkan tujuan sosial program.",
-        "q": "Koperasi mempunyai kapasitas gudang 250 paket bahan kering. Jika bahan kering untuk satu paket setara satu unit, pemesanan 1.113 paket melampaui kapasitas sebanyak …",
-        "choices": [
-          "763",
-          "813",
-          "843",
-          "863",
-          "913"
-        ],
-        "answer": 3,
-        "explain": "1.113−250=863 unit di atas kapasitas, jika seluruhnya disimpan bersamaan."
-      },
-      {
-        "topic": "Penalaran dan analisis",
-        "difficulty": "Sedang",
-        "stimulus": "Koperasi pangan sekolah dan keputusan berbasis data\n\nSebuah koperasi sekolah memasok paket makan siang bagi tiga sekolah yang berada di wilayah berbeda. Pengelola ingin menjaga harga tetap terjangkau sekaligus mengurangi makanan tersisa. Selama ini, jumlah paket ditentukan dari rata-rata kehadiran bulanan, padahal kehadiran berubah menurut hari, cuaca, dan kegiatan sekolah.\n\nCatatan selama empat pekan menunjukkan bahwa sekolah A memiliki rata-rata 420 siswa hadir per hari, sekolah B 360 siswa, dan sekolah C 300 siswa. Pada hari kegiatan olahraga, kehadiran sekolah A turun sekitar 5 persen, sedangkan sekolah B naik 4 persen karena ada pertandingan antarkelas. Sekolah C tidak menunjukkan perubahan yang berarti.\n\nKoperasi membeli bahan dalam dua kelompok. Bahan segar harus dipesan sehari sebelumnya dan memiliki masa simpan pendek. Bahan kering dapat disimpan lebih lama, tetapi pembelian dalam jumlah besar membutuhkan ruang penyimpanan. Oleh sebab itu, keputusan pembelian tidak hanya ditentukan oleh harga satuan, melainkan juga risiko sisa dan kapasitas gudang.\n\nData harga menunjukkan satu paket standar membutuhkan bahan senilai Rp8.000. Biaya pengemasan dan distribusi tetap sebesar Rp1.200 per paket. Sekolah membayar Rp12.000 untuk setiap paket yang diterima. Selisih antara pembayaran dan biaya variabel menjadi kontribusi untuk menutup biaya operasional koperasi.\n\nPengelola mempertimbangkan dua skenario. Skenario pertama memesan tepat sebanyak perkiraan kehadiran. Skenario kedua menambah cadangan 3 persen untuk mengantisipasi perubahan mendadak. Cadangan dapat mengurangi risiko kekurangan, tetapi juga dapat meningkatkan sisa makanan apabila perkiraan terlalu tinggi.\n\nUntuk mengevaluasi kedua skenario, pengelola perlu membandingkan jumlah paket terjual, biaya total, sisa makanan, dan tingkat layanan. Rata-rata saja belum cukup; median dan variasi harian dapat menunjukkan apakah terdapat hari-hari ekstrem yang perlu diperlakukan secara khusus.\n\nKeputusan terbaik bukan selalu skenario dengan biaya terendah. Koperasi harus menetapkan batas sisa yang dapat diterima, memastikan semua sekolah memperoleh layanan yang layak, dan memperbarui perkiraan berdasarkan data terbaru. Model matematika membantu membuat asumsi terlihat, tetapi keputusan akhir tetap harus mempertimbangkan tujuan sosial program.",
-        "q": "Jika koperasi ingin menekan sisa, model yang lebih tepat daripada satu rata-rata bulanan adalah …",
-        "choices": [
-          "Perkiraan harian dengan mempertimbangkan kalender kegiatan",
-          "Memesan jumlah maksimum setiap hari",
-          "Mengabaikan data cuaca",
-          "Menggunakan angka tahun lalu tanpa penyesuaian",
-          "Membeli bahan segar untuk sebulan"
+          "karena tenggat, jumlah kendaraan yang tersedia, kapasitas perjalanan, dan paralelisme ikut membatasi kelayakan",
+          "karena biaya tidak dapat dihitung",
+          "karena semua paket memiliki tujuan sama",
+          "karena waktu perjalanan tidak disebutkan",
+          "karena sepeda tidak dapat mengangkut paket"
         ],
         "answer": 0,
-        "explain": "Variasi hari dan kegiatan sekolah membuat perkiraan harian lebih responsif."
+        "explain": "Rencana harus memenuhi kapasitas armada dan selesai sebelum tenggat. Perbandingan biaya satuan saja tidak menguji jadwal keseluruhan."
       },
       {
-        "topic": "Penalaran dan analisis",
-        "difficulty": "Sedang",
-        "stimulus": "Koperasi pangan sekolah dan keputusan berbasis data\n\nSebuah koperasi sekolah memasok paket makan siang bagi tiga sekolah yang berada di wilayah berbeda. Pengelola ingin menjaga harga tetap terjangkau sekaligus mengurangi makanan tersisa. Selama ini, jumlah paket ditentukan dari rata-rata kehadiran bulanan, padahal kehadiran berubah menurut hari, cuaca, dan kegiatan sekolah.\n\nCatatan selama empat pekan menunjukkan bahwa sekolah A memiliki rata-rata 420 siswa hadir per hari, sekolah B 360 siswa, dan sekolah C 300 siswa. Pada hari kegiatan olahraga, kehadiran sekolah A turun sekitar 5 persen, sedangkan sekolah B naik 4 persen karena ada pertandingan antarkelas. Sekolah C tidak menunjukkan perubahan yang berarti.\n\nKoperasi membeli bahan dalam dua kelompok. Bahan segar harus dipesan sehari sebelumnya dan memiliki masa simpan pendek. Bahan kering dapat disimpan lebih lama, tetapi pembelian dalam jumlah besar membutuhkan ruang penyimpanan. Oleh sebab itu, keputusan pembelian tidak hanya ditentukan oleh harga satuan, melainkan juga risiko sisa dan kapasitas gudang.\n\nData harga menunjukkan satu paket standar membutuhkan bahan senilai Rp8.000. Biaya pengemasan dan distribusi tetap sebesar Rp1.200 per paket. Sekolah membayar Rp12.000 untuk setiap paket yang diterima. Selisih antara pembayaran dan biaya variabel menjadi kontribusi untuk menutup biaya operasional koperasi.\n\nPengelola mempertimbangkan dua skenario. Skenario pertama memesan tepat sebanyak perkiraan kehadiran. Skenario kedua menambah cadangan 3 persen untuk mengantisipasi perubahan mendadak. Cadangan dapat mengurangi risiko kekurangan, tetapi juga dapat meningkatkan sisa makanan apabila perkiraan terlalu tinggi.\n\nUntuk mengevaluasi kedua skenario, pengelola perlu membandingkan jumlah paket terjual, biaya total, sisa makanan, dan tingkat layanan. Rata-rata saja belum cukup; median dan variasi harian dapat menunjukkan apakah terdapat hari-hari ekstrem yang perlu diperlakukan secara khusus.\n\nKeputusan terbaik bukan selalu skenario dengan biaya terendah. Koperasi harus menetapkan batas sisa yang dapat diterima, memastikan semua sekolah memperoleh layanan yang layak, dan memperbarui perkiraan berdasarkan data terbaru. Model matematika membantu membuat asumsi terlihat, tetapi keputusan akhir tetap harus mempertimbangkan tujuan sosial program.",
-        "q": "Jika biaya tetap operasional Rp1.500.000 dan kontribusi per paket Rp2.800, jumlah paket minimum untuk menutup biaya tetap adalah …",
+        "topic": "Kapasitas efektif",
+        "difficulty": "Sulit",
+        "stimulus": "Sebuah pusat belajar memiliki 6 ruang kelas. Setiap ruang dapat menampung 24 siswa, tetapi aturan jarak mengurangi kapasitas efektif menjadi 20 siswa per ruang. Ada 103 siswa yang mendaftar. Pusat belajar memiliki 5 pengajar matematika dan 4 pengajar bahasa; tiap kelas harus didampingi satu pengajar sesuai mata pelajaran. Seorang pengajar hanya dapat mengajar satu kelas pada satu sesi. Pusat belajar dapat membuka sesi pagi dan sore, tetapi 17 siswa hanya dapat hadir pada pagi hari karena jadwal transportasi. Pihak pengelola ingin menempatkan semua siswa tanpa melampaui kapasitas dan tanpa menempatkan siswa pagi ke sesi sore. Ruang dapat digunakan ulang di sesi berikutnya, tetapi tidak ada siswa yang dapat mengikuti dua sesi pada hari yang sama.",
+        "q": "Kapasitas efektif seluruh ruang dalam satu sesi adalah …",
         "choices": [
-          "500",
-          "526",
-          "536",
-          "550",
-          "600"
+          "100 siswa",
+          "110 siswa",
+          "120 siswa",
+          "130 siswa",
+          "144 siswa"
         ],
         "answer": 2,
-        "explain": "1.500.000/2.800≈535,71; perlu 536 paket agar menutup biaya tetap."
+        "explain": "Enam ruang×20 siswa efektif=120 siswa per sesi."
       },
       {
-        "topic": "Penalaran dan analisis",
-        "difficulty": "Sedang",
-        "stimulus": "Koperasi pangan sekolah dan keputusan berbasis data\n\nSebuah koperasi sekolah memasok paket makan siang bagi tiga sekolah yang berada di wilayah berbeda. Pengelola ingin menjaga harga tetap terjangkau sekaligus mengurangi makanan tersisa. Selama ini, jumlah paket ditentukan dari rata-rata kehadiran bulanan, padahal kehadiran berubah menurut hari, cuaca, dan kegiatan sekolah.\n\nCatatan selama empat pekan menunjukkan bahwa sekolah A memiliki rata-rata 420 siswa hadir per hari, sekolah B 360 siswa, dan sekolah C 300 siswa. Pada hari kegiatan olahraga, kehadiran sekolah A turun sekitar 5 persen, sedangkan sekolah B naik 4 persen karena ada pertandingan antarkelas. Sekolah C tidak menunjukkan perubahan yang berarti.\n\nKoperasi membeli bahan dalam dua kelompok. Bahan segar harus dipesan sehari sebelumnya dan memiliki masa simpan pendek. Bahan kering dapat disimpan lebih lama, tetapi pembelian dalam jumlah besar membutuhkan ruang penyimpanan. Oleh sebab itu, keputusan pembelian tidak hanya ditentukan oleh harga satuan, melainkan juga risiko sisa dan kapasitas gudang.\n\nData harga menunjukkan satu paket standar membutuhkan bahan senilai Rp8.000. Biaya pengemasan dan distribusi tetap sebesar Rp1.200 per paket. Sekolah membayar Rp12.000 untuk setiap paket yang diterima. Selisih antara pembayaran dan biaya variabel menjadi kontribusi untuk menutup biaya operasional koperasi.\n\nPengelola mempertimbangkan dua skenario. Skenario pertama memesan tepat sebanyak perkiraan kehadiran. Skenario kedua menambah cadangan 3 persen untuk mengantisipasi perubahan mendadak. Cadangan dapat mengurangi risiko kekurangan, tetapi juga dapat meningkatkan sisa makanan apabila perkiraan terlalu tinggi.\n\nUntuk mengevaluasi kedua skenario, pengelola perlu membandingkan jumlah paket terjual, biaya total, sisa makanan, dan tingkat layanan. Rata-rata saja belum cukup; median dan variasi harian dapat menunjukkan apakah terdapat hari-hari ekstrem yang perlu diperlakukan secara khusus.\n\nKeputusan terbaik bukan selalu skenario dengan biaya terendah. Koperasi harus menetapkan batas sisa yang dapat diterima, memastikan semua sekolah memperoleh layanan yang layak, dan memperbarui perkiraan berdasarkan data terbaru. Model matematika membantu membuat asumsi terlihat, tetapi keputusan akhir tetap harus mempertimbangkan tujuan sosial program.",
-        "q": "Jika harga pembayaran turun menjadi Rp11.500 sementara biaya variabel tetap Rp9.200, kontribusi per paket menjadi …",
+        "topic": "Jumlah sesi",
+        "difficulty": "Sulit",
+        "stimulus": "Sebuah pusat belajar memiliki 6 ruang kelas. Setiap ruang dapat menampung 24 siswa, tetapi aturan jarak mengurangi kapasitas efektif menjadi 20 siswa per ruang. Ada 103 siswa yang mendaftar. Pusat belajar memiliki 5 pengajar matematika dan 4 pengajar bahasa; tiap kelas harus didampingi satu pengajar sesuai mata pelajaran. Seorang pengajar hanya dapat mengajar satu kelas pada satu sesi. Pusat belajar dapat membuka sesi pagi dan sore, tetapi 17 siswa hanya dapat hadir pada pagi hari karena jadwal transportasi. Pihak pengelola ingin menempatkan semua siswa tanpa melampaui kapasitas dan tanpa menempatkan siswa pagi ke sesi sore. Ruang dapat digunakan ulang di sesi berikutnya, tetapi tidak ada siswa yang dapat mengikuti dua sesi pada hari yang sama.",
+        "q": "Secara kapasitas ruang saja, jumlah sesi minimum untuk 103 siswa adalah …",
         "choices": [
-          "Rp1.800",
-          "Rp2.000",
-          "Rp2.300",
-          "Rp2.500",
-          "Rp2.800"
-        ],
-        "answer": 2,
-        "explain": "Rp11.500−Rp9.200=Rp2.300."
-      },
-      {
-        "topic": "Penalaran dan analisis",
-        "difficulty": "Sedang",
-        "stimulus": "Koperasi pangan sekolah dan keputusan berbasis data\n\nSebuah koperasi sekolah memasok paket makan siang bagi tiga sekolah yang berada di wilayah berbeda. Pengelola ingin menjaga harga tetap terjangkau sekaligus mengurangi makanan tersisa. Selama ini, jumlah paket ditentukan dari rata-rata kehadiran bulanan, padahal kehadiran berubah menurut hari, cuaca, dan kegiatan sekolah.\n\nCatatan selama empat pekan menunjukkan bahwa sekolah A memiliki rata-rata 420 siswa hadir per hari, sekolah B 360 siswa, dan sekolah C 300 siswa. Pada hari kegiatan olahraga, kehadiran sekolah A turun sekitar 5 persen, sedangkan sekolah B naik 4 persen karena ada pertandingan antarkelas. Sekolah C tidak menunjukkan perubahan yang berarti.\n\nKoperasi membeli bahan dalam dua kelompok. Bahan segar harus dipesan sehari sebelumnya dan memiliki masa simpan pendek. Bahan kering dapat disimpan lebih lama, tetapi pembelian dalam jumlah besar membutuhkan ruang penyimpanan. Oleh sebab itu, keputusan pembelian tidak hanya ditentukan oleh harga satuan, melainkan juga risiko sisa dan kapasitas gudang.\n\nData harga menunjukkan satu paket standar membutuhkan bahan senilai Rp8.000. Biaya pengemasan dan distribusi tetap sebesar Rp1.200 per paket. Sekolah membayar Rp12.000 untuk setiap paket yang diterima. Selisih antara pembayaran dan biaya variabel menjadi kontribusi untuk menutup biaya operasional koperasi.\n\nPengelola mempertimbangkan dua skenario. Skenario pertama memesan tepat sebanyak perkiraan kehadiran. Skenario kedua menambah cadangan 3 persen untuk mengantisipasi perubahan mendadak. Cadangan dapat mengurangi risiko kekurangan, tetapi juga dapat meningkatkan sisa makanan apabila perkiraan terlalu tinggi.\n\nUntuk mengevaluasi kedua skenario, pengelola perlu membandingkan jumlah paket terjual, biaya total, sisa makanan, dan tingkat layanan. Rata-rata saja belum cukup; median dan variasi harian dapat menunjukkan apakah terdapat hari-hari ekstrem yang perlu diperlakukan secara khusus.\n\nKeputusan terbaik bukan selalu skenario dengan biaya terendah. Koperasi harus menetapkan batas sisa yang dapat diterima, memastikan semua sekolah memperoleh layanan yang layak, dan memperbarui perkiraan berdasarkan data terbaru. Model matematika membantu membuat asumsi terlihat, tetapi keputusan akhir tetap harus mempertimbangkan tujuan sosial program.",
-        "q": "Mengapa keputusan terbaik tidak selalu skenario dengan biaya terendah?",
-        "choices": [
-          "Karena biaya tidak pernah penting",
-          "Karena mutu layanan, kecukupan pasokan, dan sisa pangan juga perlu dipertimbangkan",
-          "Karena matematika tidak dapat digunakan",
-          "Karena semua skenario sama",
-          "Karena data harus diabaikan"
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
         ],
         "answer": 1,
-        "explain": "Paragraf akhir menegaskan keputusan perlu menyeimbangkan biaya, layanan, sisa, dan tujuan sosial."
+        "explain": "Satu sesi menampung maksimal 120 siswa, sehingga secara kapasitas saja 103 siswa dapat masuk satu sesi."
       },
       {
-        "topic": "Penalaran dan analisis",
-        "difficulty": "Sedang",
-        "stimulus": "Koperasi pangan sekolah dan keputusan berbasis data\n\nSebuah koperasi sekolah memasok paket makan siang bagi tiga sekolah yang berada di wilayah berbeda. Pengelola ingin menjaga harga tetap terjangkau sekaligus mengurangi makanan tersisa. Selama ini, jumlah paket ditentukan dari rata-rata kehadiran bulanan, padahal kehadiran berubah menurut hari, cuaca, dan kegiatan sekolah.\n\nCatatan selama empat pekan menunjukkan bahwa sekolah A memiliki rata-rata 420 siswa hadir per hari, sekolah B 360 siswa, dan sekolah C 300 siswa. Pada hari kegiatan olahraga, kehadiran sekolah A turun sekitar 5 persen, sedangkan sekolah B naik 4 persen karena ada pertandingan antarkelas. Sekolah C tidak menunjukkan perubahan yang berarti.\n\nKoperasi membeli bahan dalam dua kelompok. Bahan segar harus dipesan sehari sebelumnya dan memiliki masa simpan pendek. Bahan kering dapat disimpan lebih lama, tetapi pembelian dalam jumlah besar membutuhkan ruang penyimpanan. Oleh sebab itu, keputusan pembelian tidak hanya ditentukan oleh harga satuan, melainkan juga risiko sisa dan kapasitas gudang.\n\nData harga menunjukkan satu paket standar membutuhkan bahan senilai Rp8.000. Biaya pengemasan dan distribusi tetap sebesar Rp1.200 per paket. Sekolah membayar Rp12.000 untuk setiap paket yang diterima. Selisih antara pembayaran dan biaya variabel menjadi kontribusi untuk menutup biaya operasional koperasi.\n\nPengelola mempertimbangkan dua skenario. Skenario pertama memesan tepat sebanyak perkiraan kehadiran. Skenario kedua menambah cadangan 3 persen untuk mengantisipasi perubahan mendadak. Cadangan dapat mengurangi risiko kekurangan, tetapi juga dapat meningkatkan sisa makanan apabila perkiraan terlalu tinggi.\n\nUntuk mengevaluasi kedua skenario, pengelola perlu membandingkan jumlah paket terjual, biaya total, sisa makanan, dan tingkat layanan. Rata-rata saja belum cukup; median dan variasi harian dapat menunjukkan apakah terdapat hari-hari ekstrem yang perlu diperlakukan secara khusus.\n\nKeputusan terbaik bukan selalu skenario dengan biaya terendah. Koperasi harus menetapkan batas sisa yang dapat diterima, memastikan semua sekolah memperoleh layanan yang layak, dan memperbarui perkiraan berdasarkan data terbaru. Model matematika membantu membuat asumsi terlihat, tetapi keputusan akhir tetap harus mempertimbangkan tujuan sosial program.",
-        "q": "Tahap 'interpreting and evaluating' dalam konteks ini ditunjukkan oleh …",
+        "topic": "Kendala pengajar",
+        "difficulty": "Sulit",
+        "stimulus": "Sebuah pusat belajar memiliki 6 ruang kelas. Setiap ruang dapat menampung 24 siswa, tetapi aturan jarak mengurangi kapasitas efektif menjadi 20 siswa per ruang. Ada 103 siswa yang mendaftar. Pusat belajar memiliki 5 pengajar matematika dan 4 pengajar bahasa; tiap kelas harus didampingi satu pengajar sesuai mata pelajaran. Seorang pengajar hanya dapat mengajar satu kelas pada satu sesi. Pusat belajar dapat membuka sesi pagi dan sore, tetapi 17 siswa hanya dapat hadir pada pagi hari karena jadwal transportasi. Pihak pengelola ingin menempatkan semua siswa tanpa melampaui kapasitas dan tanpa menempatkan siswa pagi ke sesi sore. Ruang dapat digunakan ulang di sesi berikutnya, tetapi tidak ada siswa yang dapat mengikuti dua sesi pada hari yang sama.",
+        "q": "Jika seluruh 103 siswa mengikuti satu kelas matematika per kelompok maksimal 20, jumlah pengajar matematika minimum yang dibutuhkan serentak adalah …",
         "choices": [
-          "Mengubah jumlah hadir menjadi variabel",
-          "Mengalikan harga dan jumlah paket",
-          "Menilai apakah hasil perhitungan masuk akal dan sesuai batas sisa",
-          "Menyalin data ke tabel",
-          "Menentukan simbol variabel"
+          "4",
+          "5",
+          "6",
+          "7",
+          "8"
         ],
         "answer": 2,
-        "explain": "Tahap ini menafsirkan hasil dalam konteks dan memeriksa kewajaran serta kesesuaiannya."
+        "explain": "103 siswa memerlukan ceil(103/20)=6 kelas, sehingga dibutuhkan 6 pengajar serentak. Tersedia hanya 5, jadi kendala pengajar membuat satu sesi tidak cukup."
+      },
+      {
+        "topic": "Menggabungkan kendala",
+        "difficulty": "Sulit",
+        "stimulus": "Sebuah pusat belajar memiliki 6 ruang kelas. Setiap ruang dapat menampung 24 siswa, tetapi aturan jarak mengurangi kapasitas efektif menjadi 20 siswa per ruang. Ada 103 siswa yang mendaftar. Pusat belajar memiliki 5 pengajar matematika dan 4 pengajar bahasa; tiap kelas harus didampingi satu pengajar sesuai mata pelajaran. Seorang pengajar hanya dapat mengajar satu kelas pada satu sesi. Pusat belajar dapat membuka sesi pagi dan sore, tetapi 17 siswa hanya dapat hadir pada pagi hari karena jadwal transportasi. Pihak pengelola ingin menempatkan semua siswa tanpa melampaui kapasitas dan tanpa menempatkan siswa pagi ke sesi sore. Ruang dapat digunakan ulang di sesi berikutnya, tetapi tidak ada siswa yang dapat mengikuti dua sesi pada hari yang sama.",
+        "q": "Kesimpulan paling tepat tentang rencana satu sesi adalah …",
+        "choices": [
+          "pasti layak karena kursi cukup",
+          "tidak layak untuk satu mata pelajaran sekaligus bila semua perlu kelas berbeda dan pengajar matematika terbatas lima",
+          "tidak layak karena jumlah ruang kurang dari 103",
+          "pasti membutuhkan enam sesi",
+          "siswa yang hanya dapat pagi harus dipindah ke sore"
+        ],
+        "answer": 1,
+        "explain": "Kapasitas ruang cukup, tetapi untuk pembagian kelas matematika berisi maksimal 20, diperlukan enam kelas sementara hanya lima pengajar tersedia. Kelayakan harus memeriksa semua kendala, bukan kursi saja."
+      },
+      {
+        "topic": "Volume awal",
+        "difficulty": "Sulit",
+        "stimulus": "Sebuah kolam penampung berbentuk balok memiliki ukuran bagian dalam 4 meter × 3 meter × 2,5 meter. Kolam terisi 60% pada awal pekan. Pompa masuk mengalirkan 1.200 liter per jam, sementara kebocoran mengurangi air 80 liter per jam. Pada jam keempat, pompa dimatikan selama 30 menit untuk pemeriksaan dan kebocoran tetap berlangsung. Satu meter kubik setara 1.000 liter. Pengelola harus menghentikan pengisian ketika volume mencapai 90% kapasitas agar tersedia ruang untuk hujan. Sensor volume memiliki toleransi kesalahan ±100 liter. Pengelola ingin memperkirakan kapan batas tersebut tercapai dan menentukan apakah sensor perlu diperiksa ulang sebelum keputusan penghentian.",
+        "q": "Volume air pada awal pekan adalah …",
+        "choices": [
+          "12.000 liter",
+          "15.000 liter",
+          "18.000 liter",
+          "20.000 liter",
+          "24.000 liter"
+        ],
+        "answer": 2,
+        "explain": "Kapasitas kolam 4×3×2,5=30 m³=30.000 liter. Enam puluh persennya 18.000 liter."
+      },
+      {
+        "topic": "Laju bersih",
+        "difficulty": "Sulit",
+        "stimulus": "Sebuah kolam penampung berbentuk balok memiliki ukuran bagian dalam 4 meter × 3 meter × 2,5 meter. Kolam terisi 60% pada awal pekan. Pompa masuk mengalirkan 1.200 liter per jam, sementara kebocoran mengurangi air 80 liter per jam. Pada jam keempat, pompa dimatikan selama 30 menit untuk pemeriksaan dan kebocoran tetap berlangsung. Satu meter kubik setara 1.000 liter. Pengelola harus menghentikan pengisian ketika volume mencapai 90% kapasitas agar tersedia ruang untuk hujan. Sensor volume memiliki toleransi kesalahan ±100 liter. Pengelola ingin memperkirakan kapan batas tersebut tercapai dan menentukan apakah sensor perlu diperiksa ulang sebelum keputusan penghentian.",
+        "q": "Saat pompa berjalan normal, volume bertambah bersih sebesar …",
+        "choices": [
+          "80 liter/jam",
+          "1.120 liter/jam",
+          "1.200 liter/jam",
+          "1.280 liter/jam",
+          "1.360 liter/jam"
+        ],
+        "answer": 1,
+        "explain": "Aliran masuk 1.200 dikurangi kebocoran 80, sehingga kenaikan bersih 1.120 liter per jam."
+      },
+      {
+        "topic": "Target aman",
+        "difficulty": "Sulit",
+        "stimulus": "Sebuah kolam penampung berbentuk balok memiliki ukuran bagian dalam 4 meter × 3 meter × 2,5 meter. Kolam terisi 60% pada awal pekan. Pompa masuk mengalirkan 1.200 liter per jam, sementara kebocoran mengurangi air 80 liter per jam. Pada jam keempat, pompa dimatikan selama 30 menit untuk pemeriksaan dan kebocoran tetap berlangsung. Satu meter kubik setara 1.000 liter. Pengelola harus menghentikan pengisian ketika volume mencapai 90% kapasitas agar tersedia ruang untuk hujan. Sensor volume memiliki toleransi kesalahan ±100 liter. Pengelola ingin memperkirakan kapan batas tersebut tercapai dan menentukan apakah sensor perlu diperiksa ulang sebelum keputusan penghentian.",
+        "q": "Batas 90% kapasitas kolam adalah …",
+        "choices": [
+          "24.000 liter",
+          "25.000 liter",
+          "26.000 liter",
+          "27.000 liter",
+          "28.000 liter"
+        ],
+        "answer": 3,
+        "explain": "90%×30.000=27.000 liter."
+      },
+      {
+        "topic": "Menilai ketidakpastian",
+        "difficulty": "Sulit",
+        "stimulus": "Sebuah kolam penampung berbentuk balok memiliki ukuran bagian dalam 4 meter × 3 meter × 2,5 meter. Kolam terisi 60% pada awal pekan. Pompa masuk mengalirkan 1.200 liter per jam, sementara kebocoran mengurangi air 80 liter per jam. Pada jam keempat, pompa dimatikan selama 30 menit untuk pemeriksaan dan kebocoran tetap berlangsung. Satu meter kubik setara 1.000 liter. Pengelola harus menghentikan pengisian ketika volume mencapai 90% kapasitas agar tersedia ruang untuk hujan. Sensor volume memiliki toleransi kesalahan ±100 liter. Pengelola ingin memperkirakan kapan batas tersebut tercapai dan menentukan apakah sensor perlu diperiksa ulang sebelum keputusan penghentian.",
+        "q": "Mengapa toleransi sensor perlu dipertimbangkan dekat batas penghentian?",
+        "choices": [
+          "karena kesalahan ±100 liter dapat membuat pembacaan berbeda dari volume sebenarnya dan memicu penghentian terlalu cepat atau terlambat",
+          "karena sensor mengubah kapasitas kolam",
+          "karena kebocoran berhenti saat sensor aktif",
+          "karena satu meter kubik sama dengan 100 liter",
+          "karena pompa selalu mengalirkan tepat 100 liter"
+        ],
+        "answer": 0,
+        "explain": "Pembacaan sensor adalah estimasi dengan rentang ketidakpastian. Keputusan keselamatan dekat ambang harus memperhitungkan rentang tersebut."
       }
     ]
   }
