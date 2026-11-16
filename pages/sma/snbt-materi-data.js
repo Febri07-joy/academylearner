@@ -1,2120 +1,2301 @@
-// Materi belajar UTBK-SNBT. Pengembangan pedagogis: bukan kisi-kisi yang menjamin butir soal.
-export const SNBT_MATERIALS={
+// Paket 1 FJIS — 160 soal orisinal dengan bacaan individual.
+// Setiap soal memiliki bacaan tersendiri; tidak ada bacaan yang dipakai ulang.
+// Tidak ada label tingkat kesulitan.
+export const SNBT_TRYOUT_DATA = {
   "pu": {
-    "name": "1. PENALARAN UMUM (PU)",
-    "format": "FORMAT RESMI 2026: 30 soal: Penalaran Induktif 10 soal/10 menit; Penalaran Deduktif 10 soal/10 menit; Penalaran Kuantitatif 10 soal/10 menit.",
-    "intro": "PU menilai kemampuan menggunakan prosedur berpikir secara terarah untuk memecahkan masalah baru. Fokusnya bukan mengingat fakta, melainkan menemukan aturan dari data, menarik konsekuensi dari premis, dan bernalar dengan kuantitas serta operasi aritmetika dasar.",
-    "topics": [
+    "name": "Penalaran Umum",
+    "count": 30,
+    "minutes": 30,
+    "note": "Pola, kesimpulan logis, evaluasi argumen, dan penalaran berbasis data.",
+    "questions": [
       {
-        "letter": "A",
-        "title": "Penalaran induktif: menemukan pola dan aturan",
-        "paragraphs": [
-          "Induksi bergerak dari beberapa fakta khusus menuju dugaan aturan umum. Bentuk stimulus dapat berupa deret angka, susunan objek, tabel, situasi, atau beberapa pernyataan. Cari perubahan yang konsisten: selisih, rasio, pergantian operasi, pola posisi, atau kombinasi aturan. Jangan menganggap pola benar hanya karena cocok pada dua data; uji pada seluruh data.",
-          "Mulailah dengan memeriksa jenis objek yang berubah: bilangan, posisi, bentuk, kategori, urutan kejadian, atau hubungan antardata. Untuk deret bilangan, uji selisih berurutan, rasio, selisih tingkat kedua, pergantian operasi, dan pola yang bergantung pada posisi. Untuk tabel atau susunan, bandingkan baris, kolom, dan perubahan antarperiode.",
-          "Sebuah pola adalah dugaan yang harus cocok terhadap seluruh informasi, bukan tebakan yang kebetulan cocok di awal. Setelah menemukan aturan, uji kembali pada setiap pasangan dan cari aturan sederhana yang menjelaskan data dengan paling sedikit asumsi. Kesimpulan induktif tetap bersifat paling didukung, bukan kepastian deduktif."
+        "topic": "Evaluasi klaim kausal",
+        "stimulus": "Kota Arunika membuka perpustakaan sampai pukul sembilan malam di dua kecamatan. Sebelum kebijakan itu, kunjungan malam di Kecamatan Purnama rata-rata 84 orang per pekan; delapan pekan kemudian tercatat 126. Pada periode yang sama, Kecamatan Wana yang belum mengubah jam layanan naik dari 80 menjadi 91 kunjungan. Di Purnama, perpustakaan juga menerima koleksi baru dan mengadakan promosi ke sekolah-sekolah.\n\nKepala dinas mengaitkan seluruh kenaikan dengan jam malam. Tim evaluasi mengingatkan bahwa jumlah kunjungan dapat berubah karena beberapa sebab sekaligus. Mereka mencatat bahwa kecamatan pembanding tidak sepenuhnya serupa, tetapi tetap berguna untuk memperkirakan perubahan umum yang mungkin terjadi tanpa kebijakan baru.\n\nPetugas juga membedakan kunjungan untuk membaca, meminjam, dan mengikuti acara. Catatan terpisah mencegah satu angka dipakai untuk menjawab semua tujuan evaluasi. Perpustakaan juga mewawancarai pengunjung yang tidak datang malam hari. Jawaban mereka membantu menjelaskan apakah jam baru mengubah akses atau hanya menggeser waktu kunjungan.\n\nPengelola tidak memakai jumlah pendaftar sebagai satu-satunya ukuran. Survei menanyakan alasan kunjungan dan kebutuhan jam layanan.",
+        "q": "Perubahan di Kawasan B paling berguna untuk …",
+        "choices": [
+          "membuktikan semua kenaikan A berasal dari koleksi baru",
+          "memberi gambaran perubahan yang mungkin terjadi tanpa program, meski kedua kawasan belum tentu setara",
+          "menghapus kebutuhan data sebelum program",
+          "menunjukkan promosi tidak memengaruhi kunjungan",
+          "membuktikan jam malam menurunkan peminjaman"
         ],
-        "body": "Induksi bergerak dari beberapa fakta khusus menuju dugaan aturan umum. Bentuk stimulus dapat berupa deret angka, susunan objek, tabel, situasi, atau beberapa pernyataan. Cari perubahan yang konsisten: selisih, rasio, pergantian operasi, pola posisi, atau kombinasi aturan. Jangan menganggap pola benar hanya karena cocok pada dua data; uji pada seluruh data.",
-        "masteryLabel": "Saya bisa menjelaskan konsep ini dengan kata-kata sendiri dan membedakan kapan konsep ini berlaku.",
-        "subtopics": [
-          {
-            "title": "Selisih dan rasio antarunsur",
-            "detail": "Hitung selisih antara setiap pasangan berurutan; selisih tetap menunjukkan pola tambah atau kurang yang tetap."
-          },
-          {
-            "title": "Pola bertingkat dan operasi berselang-seling",
-            "detail": "Jika selisih berubah teratur, bandingkan selisih tingkat berikutnya; pola itu sering menjelaskan deret kuadrat atau pertumbuhan bertahap."
-          },
-          {
-            "title": "Pola posisi, pengelompokan, dan siklus",
-            "detail": "Rasio digunakan saat setiap nilai diperoleh dengan mengalikan nilai sebelumnya; pastikan rasionya konsisten pada seluruh pasangan."
-          },
-          {
-            "title": "Uji aturan pada seluruh data",
-            "detail": "Jangan berhenti pada satu kecocokan. Uji aturan pada semua angka dan pilih penjelasan paling sederhana yang sesuai semua data."
-          }
-        ],
-        "masteryCriteria": [
-          "Dapat menjelaskan konsep tanpa menyalin definisi.",
-          "Dapat membedakan konsep ini dari konsep yang mirip dan menyebutkan batas penggunaannya.",
-          "Dapat membaca informasi terkait secara teliti dan menyampaikan alasan yang didukung konsep."
-        ]
+        "answer": 1,
+        "explain": "Kawasan B memberi pembanding atas perubahan umum selama periode yang sama. Namun perbedaan karakter kawasan dan faktor tambahan di A tetap membuatnya bukan pembanding sempurna."
       },
       {
-        "letter": "B",
-        "title": "Generalisasi, klasifikasi, dan analogi",
-        "paragraphs": [
-          "Generalisasi menyimpulkan kecenderungan dari contoh yang tersedia. Klasifikasi mencari ciri bersama atau objek yang menyimpang. Analogi membandingkan hubungan, bukan sekadar kemiripan kata. Bedakan kesimpulan yang pasti, mungkin, dan tidak didukung data. Sampel kecil tidak cukup untuk klaim universal.",
-          "Generalisasi bergerak dari sampel menuju kelompok lebih luas. Kekuatan simpulan dipengaruhi ukuran sampel, cara pemilihan sampel, keragaman kasus, serta adanya kasus yang bertentangan. Bedakan klaim tentang semua anggota dengan kecenderungan yang hanya berlaku pada sebagian pengamatan.",
-          "Dalam klasifikasi, tetapkan ciri pembeda yang relevan dan konsisten. Dalam analogi, petakan hubungan peran atau fungsi antara pasangan, bukan hanya kemiripan kata. Periksa apakah hubungan itu searah, setara, sebab-akibat, bagian-keseluruhan, atau alat-tujuan; jangan menyamakan objek yang tampak serupa tetapi relasinya berbeda."
+        "topic": "Perbandingan kuantitatif",
+        "stimulus": "Dalam delapan pekan, perpustakaan Purnama mencatat kenaikan kunjungan malam dari 84 menjadi 126 orang per pekan. Pengelola juga membagikan brosur dan menambah koleksi bacaan populer. Kecamatan Wana tidak menerima perubahan layanan atau promosi khusus; kunjungannya bertambah dari 80 menjadi 91.\n\nSeorang analis ingin menyatakan seberapa besar kenaikan di Purnama dibandingkan keadaan awal, bukan sekadar menyebut selisih jumlah orang. Ia memilih nilai sebelum program sebagai pembagi agar perbandingan mencerminkan proporsi perubahan dari titik awal.\n\nPerubahan relatif membantu membandingkan cabang dengan ukuran awal berbeda. Angka itu tetap perlu dibaca bersama jumlah pengunjung agar skala perubahan tidak disalahartikan. Perbandingan juga dapat disajikan dalam jumlah absolut agar pengelola mengetahui skala layanan yang perlu disediakan setiap malam.\n\nPerbandingan persentase disertai jumlah awal agar pembaca melihat besaran perubahan secara utuh.",
+        "q": "Kenaikan relatif kunjungan di A dibandingkan nilai awalnya adalah …",
+        "choices": [
+          "35%",
+          "42%",
+          "50%",
+          "55%",
+          "66%"
         ],
-        "body": "Generalisasi menyimpulkan kecenderungan dari contoh yang tersedia. Klasifikasi mencari ciri bersama atau objek yang menyimpang. Analogi membandingkan hubungan, bukan sekadar kemiripan kata. Bedakan kesimpulan yang pasti, mungkin, dan tidak didukung data. Sampel kecil tidak cukup untuk klaim universal.",
-        "masteryLabel": "Saya bisa menjelaskan konsep ini dengan kata-kata sendiri dan membedakan kapan konsep ini berlaku.",
-        "subtopics": [
-          {
-            "title": "Generalisasi dari sampel",
-            "detail": "Generalisasi hanya kuat jika kasus yang diamati cukup beragam dan mewakili kelompok yang dibicarakan."
-          },
-          {
-            "title": "Kekuatan dan keterwakilan sampel",
-            "detail": "Sampel kecil atau dipilih sepihak membuat simpulan untuk seluruh populasi rapuh; cari batas data sebelum menerima klaim."
-          },
-          {
-            "title": "Klasifikasi berdasarkan ciri relevan",
-            "detail": "Untuk klasifikasi, cari ciri yang diperlukan dan cukup menurut aturan soal; ciri kebetulan tidak menentukan keanggotaan."
-          },
-          {
-            "title": "Analogi berdasarkan relasi fungsi",
-            "detail": "Dalam analogi, sebutkan hubungan pasangan pertama dengan tepat, lalu cari pasangan kedua yang memiliki hubungan sama."
-          }
-        ],
-        "masteryCriteria": [
-          "Dapat menjelaskan konsep tanpa menyalin definisi.",
-          "Dapat membedakan konsep ini dari konsep yang mirip dan menyebutkan batas penggunaannya.",
-          "Dapat membaca informasi terkait secara teliti dan menyampaikan alasan yang didukung konsep."
-        ]
+        "answer": 2,
+        "explain": "Kenaikannya 126−84=42 kunjungan. Dibanding nilai awal 84, persentasenya 42/84×100%=50%."
       },
       {
-        "letter": "C",
-        "title": "Sebab-akibat dan interpretasi bukti",
-        "paragraphs": [
-          "Kenali urutan waktu, mekanisme sebab, variabel pengganggu, dan hubungan korelasi. Dua hal yang berubah bersama belum tentu salah satunya menyebabkan yang lain. Perhatikan apakah teks menyatakan sebab, hubungan, atau sekadar kebersamaan.",
-          "Pisahkan klaim sebab, korelasi, urutan waktu, dan mekanisme. Korelasi menunjukkan dua hal bergerak bersama; ia belum membuktikan bahwa salah satunya menyebabkan yang lain. Cari variabel ketiga, perubahan komposisi kelompok, sebab terbalik, kebetulan, dan cara data dikumpulkan.",
-          "Bukti sebab-akibat lebih kuat bila penyebab mendahului akibat, mekanismenya masuk akal, pola bertahan pada pengamatan lain, dan penjelasan alternatif diuji. Dalam soal argumen, tanyakan data tambahan apa yang paling membantu membedakan dua penjelasan; jangan menyimpulkan melampaui desain pengamatan."
+        "topic": "Menguji penjelasan alternatif",
+        "stimulus": "Dinas ingin mengetahui apakah jam malam meningkatkan kunjungan, tetapi kebijakan di Purnama berjalan bersamaan dengan penambahan koleksi serta promosi sekolah. Di kota lain, tiga cabang memiliki pola pengunjung dan fasilitas sebanding. Dua cabang dapat mempertahankan jam biasa, sedangkan satu cabang membuka layanan malam secara bertahap.\n\nTim menyarankan agar data kunjungan, peminjaman, dan karakter pengunjung dicatat dalam periode yang sama. Dengan rancangan itu, pengaruh perubahan jam lebih mudah dibedakan dari pengaruh koleksi baru atau kampanye promosi.\n\nTim dapat membandingkan cabang bertahap jika promosi, koleksi, dan kondisi wilayah dicatat. Perbedaan yang tersisa tetap dibahas sebelum klaim sebab-akibat dibuat. Cabang dipilih berdasarkan kesamaan jumlah penduduk, koleksi, dan akses angkutan. Catatan itu menjelaskan batas perbandingan yang digunakan.\n\nSebelum uji diperluas, tim memeriksa apakah jadwal cabang dan kelompok pengunjung benar-benar sebanding.",
+        "q": "Data tambahan yang paling membantu memisahkan pengaruh jam malam dari promosi dan koleksi adalah …",
+        "choices": [
+          "jumlah kursi perpustakaan pada hari pertama",
+          "perbandingan beberapa cabang dengan waktu pembukaan berbeda tetapi promosi dan koleksi sebanding",
+          "jumlah komentar media sosial setelah program",
+          "daftar buku terlaris di seluruh kota",
+          "jumlah petugas yang menyukai program"
         ],
-        "body": "Kenali urutan waktu, mekanisme sebab, variabel pengganggu, dan hubungan korelasi. Dua hal yang berubah bersama belum tentu salah satunya menyebabkan yang lain. Perhatikan apakah teks menyatakan sebab, hubungan, atau sekadar kebersamaan.",
-        "masteryLabel": "Saya bisa menjelaskan konsep ini dengan kata-kata sendiri dan membedakan kapan konsep ini berlaku.",
-        "subtopics": [
-          {
-            "title": "Urutan waktu dan mekanisme",
-            "detail": "Urutan waktu penting: penyebab harus terjadi sebelum akibat, tetapi urutan saja belum membuktikan sebab."
-          },
-          {
-            "title": "Korelasi dan sebab-akibat",
-            "detail": "Korelasi menunjukkan perubahan bersama; faktor ketiga dapat menyebabkan keduanya tanpa hubungan sebab langsung."
-          },
-          {
-            "title": "Variabel perancu dan penjelasan alternatif",
-            "detail": "Mekanisme sebab yang masuk akal harus menjelaskan bagaimana perubahan pertama menghasilkan perubahan berikutnya."
-          },
-          {
-            "title": "Kecukupan bukti kausal",
-            "detail": "Bukti kausal lebih meyakinkan bila membandingkan kondisi setara, mengendalikan faktor lain, dan berulang pada data berbeda."
-          }
-        ],
-        "masteryCriteria": [
-          "Dapat menjelaskan konsep tanpa menyalin definisi.",
-          "Dapat membedakan konsep ini dari konsep yang mirip dan menyebutkan batas penggunaannya.",
-          "Dapat membaca informasi terkait secara teliti dan menyampaikan alasan yang didukung konsep."
-        ]
+        "answer": 1,
+        "explain": "Desain pembanding yang menahan faktor lain tetap sebanding membantu mengisolasi dampak jam layanan. Komentar dan popularitas tidak mengendalikan faktor perancu."
       },
       {
-        "letter": "D",
-        "title": "Penalaran deduktif: premis dan kesimpulan",
-        "paragraphs": [
-          "Deduksi bergerak dari aturan/premis menuju konsekuensi logis. Premis dianggap benar untuk keperluan penalaran. Tugas peserta adalah menilai apakah kesimpulan wajib mengikuti premis, bukan apakah premis benar di dunia nyata.",
-          "Deduksi dimulai dari premis yang diperlakukan benar untuk keperluan soal. Tugasnya ialah menentukan apakah simpulan wajib mengikuti premis, bukan menilai apakah premis itu benar menurut pengetahuan sehari-hari. Tandai subjek, kelompok, syarat, dan cakupan setiap pernyataan sebelum menggabungkannya.",
-          "Validitas berhubungan dengan bentuk hubungan premis-simpulan; kebenaran premis adalah hal terpisah. Simpulan dapat valid secara bentuk meski premis hipotetis. Saat ada beberapa premis, gunakan hanya informasi yang tersedia dan jangan menyisipkan aturan umum yang tidak diberikan."
+        "topic": "Kesimpulan hati-hati",
+        "stimulus": "Kunjungan malam di Purnama bertambah setelah perpustakaan memperpanjang jam layanan. Namun, perpustakaan tersebut juga menerima buku baru dan melakukan promosi, sedangkan kecamatan pembanding tidak mengalami perubahan serupa. Data sebelum dan sesudah memperlihatkan urutan waktu, tetapi tidak secara otomatis menunjukkan penyebab tunggal.\n\nPenelaah menyarankan pengamatan lebih lama dan kelompok pembanding yang lebih sebanding. Sampai pengujian itu dilakukan, laporan sebaiknya menyebut bahwa kenaikan terjadi sesudah program, sambil menjelaskan bahwa faktor lain belum dipisahkan.\n\nKenaikan yang terjadi sesudah program adalah urutan waktu, bukan bukti tunggal penyebab. Laporan juga memuat keterbatasan dan alternatif penjelasan yang belum diuji. Jika faktor lain belum tercatat, hasil evaluasi disebut sementara. Kesimpulan dapat diperbarui ketika data tambahan tersedia.\n\nLaporan membedakan fakta teramati dengan kesimpulan yang masih memerlukan pengujian.",
+        "q": "Simpulan yang paling kuat berdasarkan informasi yang tersedia adalah …",
+        "choices": [
+          "program pasti menjadi satu-satunya penyebab kenaikan",
+          "kunjungan A meningkat setelah program, tetapi penyebab kenaikannya belum dapat dipastikan",
+          "Kawasan B membuktikan program tidak efektif",
+          "koleksi baru tidak memiliki hubungan dengan kunjungan",
+          "seluruh warga kota membutuhkan layanan malam"
         ],
-        "body": "Deduksi bergerak dari aturan/premis menuju konsekuensi logis. Premis dianggap benar untuk keperluan penalaran. Tugas peserta adalah menilai apakah kesimpulan wajib mengikuti premis, bukan apakah premis benar di dunia nyata.",
-        "masteryLabel": "Saya bisa menjelaskan konsep ini dengan kata-kata sendiri dan membedakan kapan konsep ini berlaku.",
-        "subtopics": [
-          {
-            "title": "Premis, aturan, dan simpulan",
-            "detail": "Premis adalah informasi yang diberikan sebagai dasar; jangan menolaknya hanya karena terasa tidak sesuai kenyataan."
-          },
-          {
-            "title": "Validitas bentuk argumen",
-            "detail": "Simpulan valid harus mengikuti aturan dan fakta yang tersedia pada soal, tanpa menambah syarat baru."
-          },
-          {
-            "title": "Simpulan pasti versus mungkin",
-            "detail": "Kepastian simpulan bergantung pada bentuk premis: “pasti” lebih kuat daripada “mungkin” atau “cenderung”."
-          },
-          {
-            "title": "Membatasi diri pada informasi premis",
-            "detail": "Tuliskan hubungan antar-premis secara ringkas untuk melihat apakah simpulan memang wajib atau hanya masuk akal."
-          }
-        ],
-        "masteryCriteria": [
-          "Dapat menjelaskan konsep tanpa menyalin definisi.",
-          "Dapat membedakan konsep ini dari konsep yang mirip dan menyebutkan batas penggunaannya.",
-          "Dapat membaca informasi terkait secara teliti dan menyampaikan alasan yang didukung konsep."
-        ]
+        "answer": 1,
+        "explain": "Data menunjukkan urutan waktu dan perubahan yang terjadi, tetapi ada faktor lain yang berubah bersamaan. Karena itu, simpulan kausal tunggal terlalu jauh."
       },
       {
-        "letter": "E",
-        "title": "Implikasi, negasi, dan bentuk argumen",
-        "paragraphs": [
-          "Pahami pernyataan bersyarat “jika P, maka Q”; artinya ketika P terjadi, Q harus mengikuti. Modus ponens menyatakan bahwa bila P terjadi, Q mengikuti. Modus tollens menyatakan bahwa bila Q tidak terjadi, P juga tidak terjadi. Membalik aturan menjadi “jika Q, maka P” tidak otomatis sah.",
-          "Dalam pernyataan bersyarat “jika P maka Q”, P adalah syarat cukup bagi Q dan Q merupakan syarat perlu bagi P. Bentuk kontrapositif “jika bukan Q maka bukan P” setara secara logis. Membaliknya menjadi “jika Q maka P” tidak setara, karena Q mungkin mempunyai penyebab lain.",
-          "Pahami negasi atas pernyataan majemuk: negasi “P dan Q” berarti setidaknya satu tidak benar; negasi “P atau Q” berarti keduanya tidak benar pada makna inklusif. Kenali modus ponens dan modus tollens sebagai pola sah, serta kekeliruan afirmasi konsekuen dan penyangkalan anteseden."
+        "topic": "Informasi lanjutan",
+        "stimulus": "Perpustakaan Purnama ingin mengetahui apakah pengunjung yang datang malam menggunakan koleksi atau hanya memasuki gedung untuk kegiatan komunitas. Catatan pintu masuk menunjukkan jumlah kunjungan, sedangkan formulir peminjaman mencatat transaksi buku. Kedua ukuran itu menjawab pertanyaan berbeda.\n\nPengelola membandingkan cabang sebelum dan sesudah layanan malam. Mereka mencari indikator yang secara langsung menunjukkan perubahan perilaku membaca, bukan sekadar perubahan lalu lintas di pintu masuk.\n\nPengunjung yang masuk belum tentu menggunakan buku. Transaksi peminjaman per pengunjung memberi ukuran lebih dekat pada tujuan literasi daripada hitungan pintu masuk. Petugas memeriksa apakah peminjaman meningkat pada kelompok yang sebelumnya jarang datang. Dampak program dapat berbeda antarjenis pengunjung.\n\nJumlah peminjaman dapat dibandingkan menurut jenis koleksi dan kelompok usia.",
+        "q": "Jika tujuan evaluasi adalah mengetahui apakah lebih banyak pengunjung benar-benar meminjam buku, indikator paling relevan adalah …",
+        "choices": [
+          "jumlah unggahan promosi",
+          "jumlah peminjaman per pengunjung dan per periode",
+          "luas bangunan",
+          "jumlah judul koleksi tanpa data penggunaan",
+          "lama perjalanan petugas"
         ],
-        "body": "Pahami pernyataan bersyarat “jika P, maka Q”; artinya ketika P terjadi, Q harus mengikuti. Modus ponens menyatakan bahwa bila P terjadi, Q mengikuti. Modus tollens menyatakan bahwa bila Q tidak terjadi, P juga tidak terjadi. Membalik aturan menjadi “jika Q, maka P” tidak otomatis sah.",
-        "masteryLabel": "Saya bisa menjelaskan konsep ini dengan kata-kata sendiri dan membedakan kapan konsep ini berlaku.",
-        "subtopics": [
-          {
-            "title": "Implikasi dan kontraposisi",
-            "detail": "Pernyataan “jika P, maka Q” berarti setiap keadaan yang memenuhi P juga memenuhi Q; tidak otomatis berlaku sebaliknya."
-          },
-          {
-            "title": "Modus ponens dan modus tollens",
-            "detail": "Kontraposisi menyatakan: bila Q tidak terjadi, P juga tidak terjadi. Bentuk ini setara dengan aturan bersyarat awal."
-          },
-          {
-            "title": "Negasi konjungsi dan disjungsi",
-            "detail": "Modus ponens: syarat P terpenuhi, maka akibat Q mengikuti. Modus tollens: akibat Q gagal, maka syarat P gagal."
-          },
-          {
-            "title": "Afirmasi konsekuen dan penyangkalan anteseden",
-            "detail": "Jangan menyimpulkan P hanya karena Q benar; Q bisa muncul melalui sebab lain. Jangan menyimpulkan bukan Q hanya karena P belum terbukti."
-          }
-        ],
-        "masteryCriteria": [
-          "Dapat menjelaskan konsep tanpa menyalin definisi.",
-          "Dapat membedakan konsep ini dari konsep yang mirip dan menyebutkan batas penggunaannya.",
-          "Dapat membaca informasi terkait secara teliti dan menyampaikan alasan yang didukung konsep."
-        ]
+        "answer": 1,
+        "explain": "Kunjungan tidak otomatis berarti pemanfaatan koleksi. Rasio peminjaman per pengunjung mengukur perubahan perilaku yang dituju secara lebih langsung."
       },
       {
-        "letter": "F",
-        "title": "Silogisme dan kuantor",
-        "paragraphs": [
-          "Pahami 'semua', 'sebagian', 'tidak satu pun', dan hubungan himpunan. 'Semua A adalah B' tidak berarti 'semua B adalah A'. 'Sebagian A adalah B' tidak berarti semua A termasuk B. Buat diagram himpunan bila hubungan kalimat membingungkan.",
-          "Kuantor memberi batas cakupan: semua, setiap, sebagian, setidaknya satu, tidak satu pun. “Semua A adalah B” menempatkan A di dalam B, tetapi tidak menyatakan bahwa semua B adalah A. “Sebagian” berarti ada anggota yang memenuhi hubungan; kata itu tidak menyatakan mayoritas atau seluruh kelompok.",
-          "Ubah kalimat menjadi hubungan himpunan atau diagram sederhana. Rantai “semua A adalah B” dan “semua B adalah C” membolehkan kesimpulan bahwa semua A adalah C. Namun, dari “sebagian A adalah B” dan “sebagian B adalah C” belum tentu anggota yang dimaksud sama. Cermati negasi dan irisan himpunan."
+        "topic": "Menguji generalisasi",
+        "stimulus": "Empat petak sawah diuji dengan jadwal pengairan berbeda. Petak P memakai jadwal tetap dan menggunakan 4.000 meter kubik air per hektare. Petak Q memakai sensor kelembapan dan menggunakan 3.500 meter kubik. Petak R juga memakai sensor, tetapi katupnya bocor; konsumsi airnya mencapai 4.100 meter kubik. Petak S memakai jadwal tetap, namun menerima pupuk tambahan.\n\nKepala proyek menyatakan sensor selalu menghemat air. Tim teknis menilai klaim itu terlalu mutlak: hasil R menunjukkan bahwa penggunaan sensor saja tidak menjamin konsumsi rendah ketika pemeliharaan gagal.\n\nOperator perlu mencatat kebocoran serta waktu perbaikan sebelum membandingkan teknologi. Keandalan sistem merupakan bagian dari kondisi penggunaan sebenarnya. Perbaikan katup, pelatihan operator, serta jenis tanah dicatat sebagai bagian dari kondisi uji. Hasil alat selalu bergantung pada tata kelola.\n\nTim menguji katup secara berkala agar perbedaan hasil tidak semata-mata berasal dari kerusakan alat.",
+        "q": "Petak yang paling langsung melemahkan klaim “sensor selalu menghemat air” adalah …",
+        "choices": [
+          "P",
+          "Q",
+          "R",
+          "S",
+          "tidak ada"
         ],
-        "body": "Pahami 'semua', 'sebagian', 'tidak satu pun', dan hubungan himpunan. 'Semua A adalah B' tidak berarti 'semua B adalah A'. 'Sebagian A adalah B' tidak berarti semua A termasuk B. Buat diagram himpunan bila hubungan kalimat membingungkan.",
-        "masteryLabel": "Saya bisa menjelaskan konsep ini dengan kata-kata sendiri dan membedakan kapan konsep ini berlaku.",
-        "subtopics": [
-          {
-            "title": "Semua, sebagian, dan tidak satu pun",
-            "detail": "“Semua A adalah B” berarti anggota A masuk kelompok B; anggota B belum tentu semuanya anggota A."
-          },
-          {
-            "title": "Hubungan himpunan dan diagram",
-            "detail": "“Sebagian A adalah B” berarti sedikitnya ada satu anggota bersama, bukan mayoritas atau semua anggota."
-          },
-          {
-            "title": "Rantai inklusi kelompok",
-            "detail": "Diagram lingkaran dapat membantu melihat apakah kelompok saling masuk, beririsan, atau terpisah."
-          },
-          {
-            "title": "Negasi kuantor dan irisan",
-            "detail": "Negasi “semua A adalah B” berarti ada setidaknya satu A yang bukan B; negasi “sebagian” berarti tidak ada anggota yang memenuhi hubungan itu."
-          }
-        ],
-        "masteryCriteria": [
-          "Dapat menjelaskan konsep tanpa menyalin definisi.",
-          "Dapat membedakan konsep ini dari konsep yang mirip dan menyebutkan batas penggunaannya.",
-          "Dapat membaca informasi terkait secara teliti dan menyampaikan alasan yang didukung konsep."
-        ]
+        "answer": 2,
+        "explain": "Petak R menggunakan sensor tetapi memakai 4.100 meter kubik, lebih banyak daripada P yang memakai jadwal tetap. Kebocoran menjadi faktor penting yang perlu ditelaah."
       },
       {
-        "letter": "G",
-        "title": "Penalaran kuantitatif dalam PU",
-        "paragraphs": [
-          "Bagian ini memakai angka dan relasi kuantitas dengan aritmetika dasar: tambah, kurang, kali, bagi; rasio; selisih; perbandingan; estimasi; dan interpretasi angka. Utamakan struktur hubungan sebelum melakukan hitungan.",
-          "Penalaran kuantitatif dalam PU berpusat pada hubungan antarangka, bukan pada rumus panjang. Kenali besaran tetap dan berubah, rasio, laju per satuan, perbandingan, persentase, selisih, serta perubahan relatif. Tuliskan hubungan dengan operasi dasar sebelum menghitung agar angka tidak dipasangkan secara keliru.",
-          "Estimasi berguna untuk mengenali orde besar dan menguji kewajaran hasil, sedangkan hitungan tepat diperlukan bila pilihan berdekatan. Samakan satuan, bedakan selisih dari rasio, serta bedakan persentase dari poin persentase. Bila data disajikan dalam tabel, pastikan periode, label, dan penyebut perbandingan sama."
+        "topic": "Mengenali faktor perancu",
+        "stimulus": "Petak P dan S sama-sama memakai jadwal pengairan tetap. Hasil panen S lebih besar, tetapi S menerima pupuk tambahan yang tidak diberikan kepada P. Perbedaan hasil itu membuat perbandingan kedua petak tidak dapat digunakan untuk mengukur dampak jadwal pengairan secara terpisah.\n\nDalam evaluasi lapangan, satu perubahan yang terjadi bersamaan dengan perlakuan utama dapat menjadi faktor perancu. Peneliti perlu menyamakan atau mencatat pemupukan sebelum menarik kesimpulan tentang metode irigasi.\n\nPetak dengan pupuk tambahan berbeda pada lebih dari satu faktor. Analisis yang adil memerlukan kondisi nutrisi serupa atau pencatatan rinci. Peneliti dapat membandingkan dua petak dengan jenis tanah dan dosis pupuk sama. Dengan begitu, pengaruh jadwal lebih mudah ditelaah.\n\nSampel tanah dan catatan pupuk membantu menjelaskan perbedaan produktivitas petak.",
+        "q": "Perbandingan hasil S dengan P tidak dapat mengisolasi dampak jadwal karena …",
+        "choices": [
+          "keduanya memakai jadwal tetap",
+          "S menerima pupuk tambahan yang tidak diterima P",
+          "hasil P ditulis dalam ton",
+          "penggunaan air selalu sama",
+          "sensor tidak digunakan di S"
         ],
-        "body": "Bagian ini memakai angka dan relasi kuantitas dengan aritmetika dasar: tambah, kurang, kali, bagi; rasio; selisih; perbandingan; estimasi; dan interpretasi angka. Utamakan struktur hubungan sebelum melakukan hitungan.",
-        "masteryLabel": "Saya bisa menjelaskan konsep ini dengan kata-kata sendiri dan membedakan kapan konsep ini berlaku.",
-        "subtopics": [
-          {
-            "title": "Rasio, laju, dan perbandingan",
-            "detail": "Rasio membandingkan dua besaran; sederhanakan hanya jika kedua besaran memakai satuan dan dasar yang sepadan."
-          },
-          {
-            "title": "Persentase dan perubahan relatif",
-            "detail": "Laju adalah jumlah suatu besaran untuk setiap satuan besaran lain, misalnya jarak per waktu; satuan harus ikut dihitung."
-          },
-          {
-            "title": "Estimasi dan operasi dasar",
-            "detail": "Persentase perubahan dihitung dari nilai awal. Bedakan perubahan 5 persen dari perubahan 5 poin persentase."
-          },
-          {
-            "title": "Membaca tabel, satuan, dan penyebut",
-            "detail": "Untuk tabel, samakan periode dan penyebut. Estimasi membantu memeriksa kewajaran sebelum menetapkan hasil hitung."
-          }
+        "answer": 1,
+        "explain": "Pupuk tambahan berbeda bersamaan dengan petak yang dibandingkan. Perbedaan hasil dapat dipengaruhi pupuk, bukan hanya sistem irigasi."
+      },
+      {
+        "topic": "Membaca rasio",
+        "stimulus": "Petak Q menghasilkan 5,6 ton per hektare dengan pemakaian 3.500 meter kubik air. Untuk membandingkan efisiensi, penyuluh menyatakan konsumsi air dalam ribuan meter kubik sehingga penyebutnya 3,5. Cara itu memudahkan perbandingan dengan petak yang menggunakan skala luas serupa.\n\nEfisiensi yang dicari bukan total hasil panen dan bukan pula total air. Ukurannya adalah banyaknya hasil yang diperoleh untuk setiap 1.000 meter kubik air yang digunakan.\n\nSatuan yang seragam mencegah hasil tampak lebih besar hanya karena skala penyebut berubah. Pembaca dapat membandingkan efisiensi antarlokasi secara tepat. Hasil panen per satuan air berguna ketika sumber air terbatas. Penyebut yang sama membuat perbandingan antarpetak dapat dibaca langsung.\n\nKonsumsi air diukur menggunakan meter yang telah dikalibrasi sebelum musim tanam.",
+        "q": "Efisiensi hasil per 1.000 meter kubik air pada Q adalah …",
+        "choices": [
+          "1,2 ton",
+          "1,4 ton",
+          "1,6 ton",
+          "1,8 ton",
+          "2,0 ton"
         ],
-        "masteryCriteria": [
-          "Dapat menjelaskan konsep tanpa menyalin definisi.",
-          "Dapat membedakan konsep ini dari konsep yang mirip dan menyebutkan batas penggunaannya.",
-          "Dapat membaca informasi terkait secara teliti dan menyampaikan alasan yang didukung konsep."
-        ]
+        "answer": 2,
+        "explain": "Q menghasilkan 5,6 ton dengan 3,5 ribu meter kubik. Rasio 5,6÷3,5=1,6 ton per seribu meter kubik."
+      },
+      {
+        "topic": "Rancangan bukti",
+        "stimulus": "Satu musim percobaan menunjukkan hasil yang berbeda-beda. Petak Q yang menggunakan sensor menghasilkan 5,6 ton per hektare, sedangkan petak R dengan sensor menghasilkan 5,1 ton karena katupnya terlambat diperbaiki. Jenis tanah dan curah hujan juga sedikit berubah antarlokasi.\n\nTim tidak ingin memilih hanya petak yang hasilnya mendukung dugaan awal. Mereka merancang pengulangan pada beberapa petak dan musim, sambil mencatat jenis tanah, pupuk, kebocoran, serta perawatan alat.\n\nPengulangan dilakukan pada lokasi dan musim berbeda agar hasil tidak bergantung pada satu petak. Catatan perawatan juga membantu menjelaskan penyimpangan. Pengulangan mencegah hasil kebetulan dianggap sebagai pola tetap. Tim menetapkan prosedur ukur sebelum musim berikutnya dimulai.\n\nPengamatan tambahan memperkecil pengaruh anomali cuaca pada hasil satu lokasi.",
+        "q": "Langkah berikut yang paling kuat untuk menilai pengaruh sensor adalah …",
+        "choices": [
+          "mengulang uji pada lebih banyak petak dengan jenis tanah, pupuk, perawatan, dan musim yang dikendalikan atau dicatat",
+          "menghapus hasil R karena tidak sesuai harapan",
+          "menggunakan hasil S sebagai bukti sensor",
+          "menyimpulkan dari petak dengan hasil tertinggi",
+          "menghentikan pencatatan penggunaan air"
+        ],
+        "answer": 0,
+        "explain": "Pengulangan dan pengendalian atau pencatatan faktor lain membuat perbandingan lebih adil. Menghapus data yang tidak mendukung klaim menimbulkan bias."
+      },
+      {
+        "topic": "Menilai batas data",
+        "stimulus": "Sebuah dinas membandingkan irigasi sensor pada satu musim tanam yang curah hujannya tidak biasa. Petani di wilayah lain mengalami musim lebih kering dan memiliki tanah yang lebih berpasir. Teknologi yang bekerja pada satu kombinasi kondisi belum tentu memberi hasil sama pada kombinasi berbeda.\n\nKata “selalu” dalam klaim kepala dinas memerlukan bukti yang mewakili variasi kondisi. Pengamatan lintas musim dan lahan membantu menunjukkan apakah hasil bertahan ketika cuaca, tanah, serta keterampilan operator berubah.\n\nCuaca, struktur tanah, dan operator dapat memengaruhi hasil panen. Klaim yang luas memerlukan bukti pada kondisi beragam, bukan hanya satu musim. Petani juga memiliki pengalaman dan cara perawatan yang berbeda. Catatan praktik membantu menafsirkan mengapa hasil tidak seragam.\n\nKesimpulan dibatasi pada kondisi yang benar-benar dicakup dalam pengujian.",
+        "q": "Mengapa data satu musim belum cukup untuk menyatakan sensor selalu meningkatkan hasil?",
+        "choices": [
+          "karena hasil panen tidak dapat diukur",
+          "karena variasi cuaca dan kondisi lahan antarmusim dapat mengubah hasil",
+          "karena semua petak harus menghasilkan angka identik",
+          "karena penggunaan air tidak berkaitan dengan irigasi",
+          "karena sensor hanya bekerja pada malam hari"
+        ],
+        "answer": 1,
+        "explain": "Kata “selalu” menuntut bukti lintas kondisi. Satu musim dan sedikit petak belum mewakili perubahan cuaca, lahan, dan pengelolaan."
+      },
+      {
+        "topic": "Proporsi dan alokasi",
+        "stimulus": "Program bantuan belajar menyediakan 120 kursi bagi tiga wilayah. Sebelum pembagian berdasarkan nilai, panitia menjamin minimal 30 kursi untuk Utara, Tengah, dan Selatan. Sesudah alokasi minimum itu, tersedia sisa kursi yang dibagi sebanding dengan jumlah pendaftar yang melewati ambang kelayakan.\n\nJumlah yang memenuhi ambang adalah 60 orang di Utara, 90 di Tengah, dan 30 di Selatan. Panitia harus memisahkan dua langkah perhitungan: terlebih dahulu memenuhi jaminan wilayah, lalu membagi sisa menurut proporsi kelompok yang lolos.\n\nJaminan wilayah dihitung sebelum pembagian prestasi. Urutan tersebut melindungi akses minimum sekaligus tetap memakai kriteria kelayakan. Panitia menerbitkan aturan sebelum pendaftaran dibuka. Peserta dapat memeriksa alasan pembagian kursi tanpa menunggu hasil seleksi.\n\nSetiap wilayah menerima rincian alokasi sebelum peserta menyelesaikan pendaftaran.",
+        "q": "Setelah alokasi minimum 30 kursi per wilayah, kursi tersisa adalah …",
+        "choices": [
+          "20",
+          "25",
+          "30",
+          "35",
+          "40"
+        ],
+        "answer": 2,
+        "explain": "Alokasi minimum memakai 3×30=90 kursi. Dari 120 kursi, tersisa 30 untuk alokasi proporsional."
+      },
+      {
+        "topic": "Penalaran proporsional",
+        "stimulus": "Setelah jatah minimum 30 kursi untuk setiap wilayah dipenuhi, panitia membagi 30 kursi sisanya menurut jumlah peserta yang memenuhi ambang. Data kelayakan menunjukkan 60 orang dari Utara, 90 dari Tengah, dan 30 dari Selatan.\n\nProporsi wilayah Tengah dihitung terhadap keseluruhan 180 peserta yang memenuhi ambang, bukan terhadap jumlah pendaftar awal. Panitia memakai rasio tersebut untuk menentukan bagian Tengah dari kursi tambahan.\n\nProporsi harus memakai kelompok yang memenuhi ambang sebagai penyebut. Menggunakan jumlah pendaftar awal akan menghasilkan pembagian yang berbeda dari aturan. Pembagian proporsional menghasilkan bilangan yang dapat berupa pecahan sebelum dibulatkan menurut aturan administrasi.\n\nAturan pembulatan untuk kursi sisa diumumkan agar hasil pembagian dapat diperiksa.",
+        "q": "Jika 30 kursi sisa dibagi menurut jumlah peserta yang memenuhi ambang, bagian Tengah adalah …",
+        "choices": [
+          "10",
+          "12",
+          "15",
+          "18",
+          "20"
+        ],
+        "answer": 2,
+        "explain": "Jumlah yang memenuhi ambang 60+90+30=180. Bagian Tengah 90/180 dari 30, yaitu 15 kursi."
+      },
+      {
+        "topic": "Menilai aturan",
+        "stimulus": "Wilayah Tengah memiliki pendaftar terbanyak, tetapi aturan program menetapkan batas minimum untuk tiga wilayah. Sesudah batas itu dipenuhi, kursi tambahan mengikuti jumlah peserta yang memenuhi ambang, bukan jumlah pendaftar mentah.\n\nSeorang panitia mengusulkan seluruh kursi diberikan ke Tengah karena jumlah pendaftarnya lebih besar. Usul tersebut mengabaikan dua tahap alokasi yang sudah ditetapkan dan dapat meniadakan jaminan akses wilayah lain.\n\nAturan alokasi berlaku bagi semua wilayah. Jumlah peminat saja tidak menggantikan jaminan pemerataan dan kriteria penerima yang telah diumumkan. Pemerataan tidak berarti semua penerima harus memiliki nilai identik. Aturan menggabungkan akses wilayah dan kelayakan peserta.\n\nKriteria pemerataan ditetapkan sebelum data nilai diproses untuk menghindari perubahan mendadak.",
+        "q": "Mengapa usul memberikan semua kursi kepada wilayah Tengah tidak mengikuti rancangan seleksi?",
+        "choices": [
+          "karena Tengah tidak memiliki pendaftar",
+          "karena rancangan menetapkan alokasi minimum wilayah dan pembagian sisa menurut peserta yang memenuhi ambang",
+          "karena kursi harus dibagi sama rata seluruh peserta",
+          "karena wilayah Selatan memiliki nilai tertinggi",
+          "karena bantuan belajar hanya untuk wilayah Utara"
+        ],
+        "answer": 1,
+        "explain": "Usul tersebut mengabaikan alokasi minimum dan prinsip proporsional berdasarkan jumlah yang memenuhi ambang."
+      },
+      {
+        "topic": "Logika kondisi",
+        "stimulus": "Empat peserta dari Selatan belum mengonfirmasi keikutsertaan sampai tenggat. Pedoman program menyatakan bahwa kursi yang tidak dikonfirmasi dapat dialihkan setelah batas waktu berakhir. Pengalihan dilakukan melalui daftar cadangan sesuai urutan kelayakan.\n\nPanitia tetap harus mencatat waktu konfirmasi dan dasar pemilihan penerima berikutnya. Dengan begitu, kursi yang kosong dapat digunakan tanpa mengubah aturan seleksi secara mendadak.\n\nDaftar cadangan dan batas waktu konfirmasi membuat pemindahan kursi dapat diaudit. Panitia menyimpan alasan setiap perubahan alokasi. Proses pengalihan dilakukan setelah waktu konfirmasi berakhir untuk memberi kesempatan yang sama kepada semua penerima.\n\nPanitia mengarsipkan pesan konfirmasi dan daftar cadangan sebagai bukti proses.",
+        "q": "Jika 4 kursi Selatan tidak dikonfirmasi hingga tenggat, aturan yang paling sesuai adalah …",
+        "choices": [
+          "membatalkan seluruh program",
+          "menahan kursi itu selamanya",
+          "mengalihkan kursi yang tidak terisi setelah tenggat sesuai aturan lanjutan",
+          "memberikan kursi kepada pendaftar yang belum memenuhi ambang",
+          "mengubah nilai semua peserta"
+        ],
+        "answer": 2,
+        "explain": "Aturan secara eksplisit memperbolehkan pengalihan kursi yang tidak terisi setelah batas waktu konfirmasi."
+      },
+      {
+        "topic": "Kecukupan bukti",
+        "stimulus": "Program bantuan belajar hendak menjangkau siswa yang selama ini sulit mengikuti kelas daring. Jumlah pendaftar menunjukkan minat, tetapi tidak menjelaskan apakah peserta memiliki perangkat dan koneksi stabil atau mampu menyelesaikan program setelah diterima.\n\nEvaluator menyarankan membandingkan kondisi akses awal dan tingkat penyelesaian pada tiap wilayah. Data itu membantu menilai apakah alokasi kursi benar-benar memperluas kesempatan, bukan hanya menambah angka penerimaan.\n\nKetersediaan perangkat dan keberhasilan menyelesaikan kelas menggambarkan akses yang lebih nyata. Keduanya melengkapi data jumlah pendaftar. Pemantauan setelah kelas selesai membedakan penerimaan program dari manfaat belajar yang benar-benar diperoleh.\n\nEvaluasi membandingkan akses awal, partisipasi, dan penyelesaian program setelah kelas berakhir.",
+        "q": "Untuk menilai apakah alokasi memperluas akses, data yang paling relevan selain jumlah pendaftar adalah …",
+        "choices": [
+          "jumlah peserta yang sebelumnya memiliki akses internet stabil dan tingkat penyelesaian program per wilayah",
+          "warna formulir pendaftaran",
+          "jumlah rapat panitia",
+          "nama perangkat yang digunakan",
+          "jumlah kursi di ruang rapat"
+        ],
+        "answer": 0,
+        "explain": "Tujuan menyangkut akses dan manfaat. Kondisi akses awal serta penyelesaian program membantu menilai apakah sasaran tercapai."
+      },
+      {
+        "topic": "Kendala kapasitas",
+        "stimulus": "Koperasi sekolah mengirim bahan segar ke tiga sekolah dengan kendaraan berkapasitas 900 kilogram. Paket A berbobot 260 kilogram, B 310 kilogram, dan C 280 kilogram. Pengelola harus memastikan seluruh kebutuhan tiba dalam satu perjalanan karena bahan tidak dapat disimpan sampai hari berikutnya.\n\nPetugas menimbang setiap paket sebelum keberangkatan dan membandingkan jumlahnya dengan kapasitas kendaraan. Berat total menentukan apakah perjalanan tunggal layak dilakukan, terlepas dari pertimbangan rute dan kemacetan.\n\nTimbangan digunakan sebelum keberangkatan dan setelah paket ditambahkan. Pencatatan aktual mengurangi risiko muatan melampaui batas keselamatan. Pengemudi memeriksa label berat dan kondisi wadah. Kelebihan beban dapat membahayakan kendaraan dan merusak bahan.\n\nMuatan disebar agar keseimbangan kendaraan tetap terjaga pada jalan menanjak.",
+        "q": "Berat seluruh muatan adalah …",
+        "choices": [
+          "750 kg",
+          "800 kg",
+          "850 kg",
+          "900 kg",
+          "950 kg"
+        ],
+        "answer": 2,
+        "explain": "260+310+280=850 kilogram. Muatan masih di bawah kapasitas kendaraan 900 kilogram."
+      },
+      {
+        "topic": "Menyusun rute",
+        "stimulus": "Dari gudang, kendaraan menempuh 18 kilometer menuju sekolah A. Jarak A ke B adalah 9 kilometer, B ke C 11 kilometer, dan jarak langsung C kembali ke gudang 31 kilometer. Pengemudi mengikuti urutan A, B, lalu C untuk menyerahkan bahan segar.\n\nPencatat logistik menghitung jarak perjalanan dengan menjumlahkan setiap ruas yang benar-benar dilalui. Jarak dari gudang ke sekolah tidak boleh dijumlahkan lagi jika rute sudah berpindah melalui antarsekolah.\n\nSetiap ruas rute dicatat satu kali sesuai urutan perjalanan. Perkiraan jarak harus cocok dengan odometer agar keputusan logistik dapat diverifikasi. Sistem navigasi menyimpan waktu tempuh tiap ruas. Data dapat dibandingkan kembali setelah rute alternatif dicoba.\n\nPengemudi mencatat pembacaan odometer pada awal dan akhir perjalanan.",
+        "q": "Jika rute dimulai dari gudang ke A, lanjut B, C, lalu kembali ke gudang, jarak totalnya adalah …",
+        "choices": [
+          "62 km",
+          "69 km",
+          "73 km",
+          "84 km",
+          "95 km"
+        ],
+        "answer": 1,
+        "explain": "Jaraknya 18+9+11+31=69 km. Pilihan B sesuai dengan jumlah seluruh ruas perjalanan."
+      },
+      {
+        "topic": "Menguji data rute",
+        "stimulus": "Koperasi membandingkan dua rute yang sama-sama melewati tiga sekolah. Peta menunjukkan jarak, tetapi waktu berangkat berbeda: rute utara melewati pasar yang ramai pukul tujuh, sedangkan rute selatan memiliki jalan lebih panjang namun lalu lintas lebih lancar.\n\nUntuk menyusun jadwal yang paling cepat, pengelola memerlukan data waktu tempuh aktual antartitik pada jam pengiriman, bukan jarak saja. Waktu bongkar muat juga perlu dicatat karena kendaraan berhenti di tiap sekolah.\n\nPencatat dapat melakukan uji perjalanan pada jam yang sama selama beberapa hari. Rata-rata waktu membantu mengantisipasi variasi lalu lintas. Uji perjalanan dilakukan tanpa muatan dan dengan muatan agar variasi waktu operasional terlihat.\n\nWaktu perjalanan dikumpulkan pada hari kerja dan akhir pekan.",
+        "q": "Informasi yang belum tersedia dan paling diperlukan untuk membandingkan rute alternatif secara waktu adalah …",
+        "choices": [
+          "jarak dan perkiraan waktu perjalanan antartitik pada jam pengiriman",
+          "warna kendaraan",
+          "jumlah paket yang dipesan minggu lalu",
+          "harga bahan bakar tahun lalu saja",
+          "nama pengemudi"
+        ],
+        "answer": 0,
+        "explain": "Jarak satu arah saja belum mencakup waktu antartitik, kemacetan, dan bongkar muat. Waktu perjalanan antarrute diperlukan untuk membandingkan durasi."
+      },
+      {
+        "topic": "Mengevaluasi trade-off",
+        "stimulus": "Manajer logistik menemukan rute alternatif yang lebih pendek, tetapi rute itu melewati kemacetan, memiliki beberapa tanjakan, dan memerlukan waktu bongkar muat lebih lama. Kendaraan mengangkut muatan mendekati kapasitas maksimum.\n\nBiaya operasi dipengaruhi konsumsi bahan bakar, waktu kerja, serta kondisi perjalanan. Karena itu, rute dengan kilometer paling sedikit belum tentu menghasilkan total biaya paling rendah.\n\nBiaya bahan bakar bukan satu-satunya komponen. Waktu kerja pengemudi dan risiko keterlambatan ikut dinilai saat membandingkan pilihan rute. Rute yang lambat dapat menambah biaya tenaga kerja meskipun jarak lebih pendek. Perhitungan biaya harus memakai tujuan yang sama.\n\nPerawatan mesin dan waktu tunggu masuk ke perhitungan total operasi.",
+        "q": "Mengapa rute dengan jarak terpendek belum tentu menghasilkan biaya terendah?",
+        "choices": [
+          "karena biaya hanya dipengaruhi warna jalan",
+          "karena kemacetan, konsumsi saat muatan berat, dan waktu bongkar muat ikut memengaruhi biaya",
+          "karena kendaraan tidak membawa muatan",
+          "karena jarak tidak pernah berkaitan dengan bahan bakar",
+          "karena sekolah C selalu dapat dibatalkan"
+        ],
+        "answer": 1,
+        "explain": "Jarak adalah salah satu komponen. Kemacetan, beban kendaraan, dan waktu operasi juga memengaruhi konsumsi serta biaya."
+      },
+      {
+        "topic": "Kesimpulan logis",
+        "stimulus": "Satu kendaraan mengangkut paket untuk A, B, dan C. Berat masing-masing paket adalah 260, 310, dan 280 kilogram, sedangkan kapasitas angkut kendaraan 900 kilogram. Catatan jarak rute tidak mengubah batas muatan yang tercantum pada spesifikasi kendaraan.\n\nPengelola ingin memastikan fakta yang dapat dipastikan langsung dari data sebelum memperkirakan biaya. Ketiga paket dapat dimuat jika jumlah beratnya tidak melampaui kapasitas.\n\nKapasitas maksimum merupakan batas, bukan target yang harus selalu dipenuhi. Distribusi beban dan keamanan muatan tetap menjadi syarat perjalanan. Muatan disusun merata dan diikat sebelum kendaraan berangkat. Batas total tidak menggantikan prosedur keselamatan.\n\nPemeriksaan keselamatan dilakukan meskipun total berat masih di bawah batas.",
+        "q": "Pernyataan yang dapat dipastikan dari data adalah …",
+        "choices": [
+          "muatan melebihi kapasitas kendaraan",
+          "rute langsung pasti paling murah",
+          "seluruh paket dapat dibawa satu perjalanan tanpa melampaui kapasitas",
+          "pengiriman ke C harus dibatalkan",
+          "kemacetan tidak memengaruhi jadwal"
+        ],
+        "answer": 2,
+        "explain": "Total muatan 850 kg, lebih kecil dari kapasitas 900 kg. Data tidak cukup untuk memastikan biaya termurah atau dampak waktu."
+      },
+      {
+        "topic": "Membandingkan perubahan",
+        "stimulus": "Kampanye tidur cukup diikuti secara sukarela oleh 12 kelas. Kehadiran rata-rata kelompok itu naik dari 91% menjadi 94% selama enam pekan. Dua belas kelas pembanding naik dari 92% menjadi 93%. Wali kelas peserta kampanye juga lebih sering mengingatkan orang tua.\n\nTim kesehatan mengingatkan bahwa perbedaan sebelum-sesudah kelompok tidak sepenuhnya membuktikan sebab-akibat. Pengingat tambahan dan pilihan sukarela dapat memengaruhi kehadiran, sementara durasi tidur siswa belum diukur.\n\nPerbandingan dua kelompok memerlukan definisi pengukuran yang konsisten. Hari libur, cuaca, dan perubahan kalender sekolah juga dapat menggeser kehadiran. Tim mengulang pengukuran pada hari biasa dan hari kegiatan khusus. Kehadiran dipengaruhi konteks kalender sekolah.\n\nSurvei kehadiran menggunakan definisi hadir yang sama di seluruh kelas.",
+        "q": "Kenaikan kehadiran kelompok pembanding adalah …",
+        "choices": [
+          "1 poin persentase",
+          "2 poin persentase",
+          "3 poin persentase",
+          "4 poin persentase",
+          "5 poin persentase"
+        ],
+        "answer": 0,
+        "explain": "Kelompok pembanding naik dari 92% menjadi 93%, sehingga kenaikannya 1 poin persentase."
+      },
+      {
+        "topic": "Selisih perubahan",
+        "stimulus": "Kelompok kampanye mencatat kehadiran rata-rata 91% sebelum program dan 94% sesudahnya. Kelompok pembanding berubah dari 92% menjadi 93%. Tim ingin membandingkan perubahan kedua kelompok, bukan membandingkan persentase akhir saja.\n\nPenghitungan dilakukan dalam poin persentase: perubahan kelompok kampanye adalah selisih 94 dan 91, sedangkan perubahan pembanding adalah selisih 93 dan 92. Selisih perubahan menunjukkan tambahan kenaikan relatif terhadap pembanding.\n\nPoin persentase menunjukkan selisih angka persentase, berbeda dari persen perubahan relatif. Laporan menyebut satuan agar pembaca memahami perbandingan. Laporan menyebut satuan poin persentase agar perubahan 3% tidak tertukar dengan kenaikan relatif tiga persen.\n\nPerubahan dilaporkan dalam poin persentase dan nilai relatif secara terpisah.",
+        "q": "Selisih kenaikan antara kelompok kampanye dan pembanding adalah …",
+        "choices": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5 poin persentase"
+        ],
+        "answer": 1,
+        "explain": "Kelompok kampanye naik 3 poin persentase dan pembanding 1 poin. Selisih perubahan adalah 2 poin persentase."
+      },
+      {
+        "topic": "Faktor perancu",
+        "stimulus": "Wali kelas memilih sendiri untuk mengikuti kampanye tidur cukup. Mereka kemudian lebih sering mengirim pengingat kepada keluarga. Kelas yang tidak ikut tidak menerima pengingat dengan intensitas sama.\n\nJika kehadiran berubah, dampaknya mungkin berasal dari kampanye, pengingat, atau motivasi awal wali kelas. Perbedaan itu perlu diperhitungkan sebelum menilai apakah kampanye menjadi penyebab utama.\n\nKesediaan mengikuti kampanye dapat berkaitan dengan motivasi awal. Peneliti mencatat alasan partisipasi sebelum menggeneralisasi hasil ke semua kelas. Kelas sukarela mungkin berbeda sejak awal dalam kedisiplinan dan dukungan orang tua.\n\nTim menyamakan metode pengingat pada kelompok pembanding bila rancangan memungkinkan.",
+        "q": "Faktor yang paling jelas dapat mengaburkan dampak kampanye adalah …",
+        "choices": [
+          "kelas memilih ikut secara sukarela dan menerima pengingat tambahan",
+          "persentase dicatat dalam angka",
+          "jumlah kelas kedua kelompok sama",
+          "pengamatan berlangsung enam pekan",
+          "kehadiran diukur pada kedua kelompok"
+        ],
+        "answer": 0,
+        "explain": "Kesukarelaan dan pengingat tambahan dapat berkaitan dengan kehadiran. Keduanya membuat kelompok berbeda selain kampanye tidur."
+      },
+      {
+        "topic": "Menilai kesimpulan",
+        "stimulus": "Sesudah kampanye, kehadiran kelas peserta meningkat lebih besar daripada kelas pembanding. Namun, kelompok peserta mendaftar secara sukarela, pengingat kepada keluarga bertambah, dan pengamatan berlangsung ketika musim hujan berakhir.\n\nTim melaporkan pola yang teramati tetapi menolak menyebutnya bukti pasti bahwa kampanye menyebabkan seluruh perubahan. Rancangan yang lebih sebanding diperlukan untuk mengisolasi pengaruh program.\n\nPengamatan tanpa pengacakan menghasilkan bukti hubungan, bukan kepastian bahwa kampanye menyebabkan perubahan. Kelompok setara dapat memperkuat evaluasi. Penelitian lanjutan dapat menggunakan kelompok pembanding yang sebanding dan pengukuran sebelum program.\n\nPengacakan kelas mengurangi kecenderungan kelompok tertentu memilih program sejak awal.",
+        "q": "Pernyataan yang paling tepat untuk menggantikan klaim kausal tim adalah …",
+        "choices": [
+          "kampanye terbukti menjadi satu-satunya penyebab kenaikan",
+          "kehadiran kelompok kampanye naik lebih besar, tetapi rancangan ini belum memastikan kampanye sebagai penyebabnya",
+          "kampanye menurunkan kehadiran",
+          "tidur tidak berkaitan dengan kesehatan",
+          "musim hujan menyebabkan seluruh perubahan"
+        ],
+        "answer": 1,
+        "explain": "Perubahan lebih besar memang teramati, tetapi pemilihan sukarela, pengingat, dan perubahan musim belum dikendalikan."
+      },
+      {
+        "topic": "Perbaikan metode",
+        "stimulus": "Kampanye sekolah bertujuan memperbaiki kebiasaan tidur, bukan sekadar meningkatkan angka kehadiran. Tim belum mencatat jam tidur siswa. Sebagai gantinya, mereka memiliki persentase hadir dan daftar kelas yang menerima poster kampanye.\n\nUntuk menguji apakah perilaku sasaran berubah, peneliti memerlukan catatan tidur sebelum dan sesudah kampanye dengan cara ukur yang sama, misalnya jurnal harian yang diverifikasi secara konsisten.\n\nJurnal tidur perlu mencakup hari sekolah dan akhir pekan. Pengukuran berulang mengurangi ketergantungan pada ingatan satu hari. Siswa mencatat waktu tidur tanpa menyimpulkan penyebab perubahan kehadiran dari satu malam saja.\n\nJurnal siswa diperiksa secara berkala tanpa mengumpulkan informasi pribadi yang tidak diperlukan.",
+        "q": "Pengukuran tambahan yang paling sesuai dengan tujuan kampanye adalah …",
+        "choices": [
+          "durasi dan konsistensi tidur sebelum serta sesudah kampanye dengan metode yang sama",
+          "warna poster kampanye",
+          "jumlah wali kelas yang menghadiri rapat",
+          "jumlah bangku kelas",
+          "daftar mata pelajaran"
+        ],
+        "answer": 0,
+        "explain": "Tanpa mengukur tidur, tidak diketahui apakah perilaku sasaran berubah. Pengukuran konsisten memungkinkan hubungan antara kampanye, tidur, dan kehadiran dianalisis."
+      },
+      {
+        "topic": "Membaca tingkat cacat",
+        "stimulus": "Pabrik memasang alarm otomatis pada dua sif. Tingkat cacat sif pagi turun dari 18 menjadi 12 per seribu unit; tingkat sif malam turun dari 20 menjadi 15. Produksi pagi berubah dari 8.000 menjadi 10.000 unit, sedangkan produksi malam berubah dari 6.000 menjadi 5.000 unit.\n\nManajer ingin mengetahui jumlah produk cacat aktual pada sif pagi setelah pemasangan. Angka tingkat harus dikalikan dengan banyaknya kelompok seribu unit yang diproduksi.\n\nJumlah produk dihitung dari tingkat cacat per seribu dan volume yang dibuat. Tingkat dan jumlah absolut menjawab pertanyaan berbeda. Pengawas mutu meninjau sampel produk dari setiap sif untuk menghindari perbedaan prosedur pemeriksaan.\n\nPemeriksa memakai standar cacat yang sama sebelum dan sesudah alarm dipasang.",
+        "q": "Setelah pemasangan, jumlah cacat pada sif pagi adalah …",
+        "choices": [
+          "12",
+          "60",
+          "100",
+          "120",
+          "1.200"
+        ],
+        "answer": 3,
+        "explain": "Angka 12 cacat per 1.000 unit dikalikan 10 kelompok seribu pada produksi 10.000 unit: 120 cacat."
+      },
+      {
+        "topic": "Perbandingan tingkat",
+        "stimulus": "Sif malam mencatat 20 produk cacat per seribu unit sebelum alarm dan 15 sesudahnya. Persentase penurunan harus dihitung terhadap nilai awal, bukan terhadap nilai akhir atau jumlah produksi total.\n\nKepala sif menggunakan selisih lima cacat per seribu sebagai pembilang. Ia membaginya dengan tingkat awal 20 untuk memperoleh besarnya perubahan relatif.\n\nPenurunan relatif menggunakan kondisi awal sebagai pembanding. Persentase tanpa nilai dasar dapat membuat perubahan kecil dan besar tampak sama. Nilai relatif memungkinkan perbandingan saat jumlah produksi berubah, tetapi jumlah cacat aktual tetap penting bagi konsumen.\n\nPembilang dan penyebut dicatat agar tingkat cacat dapat dihitung ulang.",
+        "q": "Penurunan tingkat cacat sif malam dari 20 menjadi 15 per 1.000 setara dengan …",
+        "choices": [
+          "10%",
+          "20%",
+          "25%",
+          "30%",
+          "35%"
+        ],
+        "answer": 2,
+        "explain": "Penurunan 5 dari tingkat awal 20 adalah 5/20×100%=25%."
+      },
+      {
+        "topic": "Identifikasi faktor campuran",
+        "stimulus": "Setelah alarm dipasang, jumlah produksi berubah pada kedua sif. Selain itu, sif pagi menerima bahan dari pemasok baru dan sif malam menambah petugas pemeriksa. Jika hanya jumlah cacat absolut yang dibandingkan, volume produksi yang berbeda dapat memberi gambaran keliru.\n\nEvaluasi perlu menghitung tingkat cacat per unit sekaligus mencatat perubahan lain. Tanpa itu, dampak alarm bercampur dengan pemasok, inspeksi, dan jumlah produk yang dibuat.\n\nTingkat cacat per unit menormalkan jumlah terhadap volume. Pemasok, pemeriksa, dan jadwal dicatat agar perubahan proses tidak tercampur. Perubahan pemasok dan petugas pemeriksa dicatat dalam jadwal proses sebagai variabel yang mungkin memengaruhi hasil.\n\nCatatan proses mengidentifikasi apakah masalah muncul saat bahan masuk atau saat perakitan.",
+        "q": "Mengapa perubahan jumlah cacat absolut tidak cukup untuk menyimpulkan efektivitas alarm?",
+        "choices": [
+          "jumlah produksi berubah dan perlakuan lain juga berubah pada tiap sif",
+          "angka cacat tidak dapat dihitung",
+          "alarm hanya dipakai di malam hari",
+          "pabrik tidak memiliki sif pagi",
+          "setiap produk memiliki harga berbeda"
+        ],
+        "answer": 0,
+        "explain": "Volume produksi berbeda sehingga jumlah absolut perlu dinormalisasi. Selain itu, pemasok dan petugas pemeriksa berubah bersamaan."
+      },
+      {
+        "topic": "Rancangan uji silang",
+        "stimulus": "Tim mutu menguji alarm otomatis dengan mengacak lini produksi atau periode penggunaan. Selama perbandingan, pemasok bahan, jumlah petugas, dan prosedur pemeriksaan dijaga sebanding.\n\nUji silang membuat setiap lini mengalami kondisi alarm aktif dan nonaktif pada waktu berbeda. Hasilnya dapat dibandingkan setelah mempertimbangkan volume produksi dan faktor proses lainnya.\n\nPeriode silang harus cukup panjang untuk mengamati variasi proses. Tim mutu menetapkan kriteria cacat sebelum hasil diketahui. Pengacakan urutan mengurangi kemungkinan satu lini selalu mendapat kondisi yang lebih baik.\n\nJadwal silang memastikan semua lini memperoleh kesempatan memakai alarm.",
+        "q": "Uji silang yang paling informatif adalah …",
+        "choices": [
+          "memasang alarm pada semua lini sekaligus tanpa pencatatan",
+          "mengacak lini atau periode penggunaan alarm sambil menjaga pemasok dan jumlah pemeriksa sebanding",
+          "menghitung cacat hanya setelah produk dijual",
+          "menghapus data sif malam",
+          "membandingkan dua hari yang dipilih setelah melihat hasil"
+        ],
+        "answer": 1,
+        "explain": "Pengacakan atau pergiliran kondisi alarm dengan faktor lain yang sebanding membantu memisahkan pengaruh alarm dari perubahan lain."
+      },
+      {
+        "topic": "Simpulan terbatas",
+        "stimulus": "Catatan pabrik menunjukkan tingkat cacat turun setelah alarm dipasang pada sif pagi maupun malam. Pada saat yang sama, pemasok bahan berubah di pagi hari dan jumlah petugas pemeriksa berubah pada malam hari.\n\nLaporan yang hati-hati menyatakan penurunan tercatat setelah perubahan, tetapi tidak mengatribusikan seluruh dampak kepada alarm sebelum faktor lain diuji.\n\nData mendukung adanya penurunan tercatat, tetapi penyebabnya masih terbuka. Evaluasi berikutnya menguji alarm sambil menjaga kondisi proses sebanding. Laporan membedakan temuan yang terukur dari dugaan mengenai penyebab penurunan.\n\nEvaluasi berikutnya menetapkan faktor yang dikendalikan sebelum produksi dimulai.",
+        "q": "Bukti yang tersedia paling mendukung pernyataan …",
+        "choices": [
+          "tingkat cacat tercatat turun pada kedua sif setelah perubahan, tetapi dampak alarm belum terisolasi",
+          "alarm pasti menyebabkan seluruh penurunan",
+          "sif malam menghasilkan lebih sedikit cacat absolut sebelum uji",
+          "perubahan pemasok menaikkan cacat",
+          "volume produksi tidak memengaruhi interpretasi"
+        ],
+        "answer": 0,
+        "explain": "Data menunjukkan penurunan tingkat tercatat, tetapi beberapa kondisi berubah pada waktu bersamaan sehingga sebabnya belum dapat dipastikan."
       }
-    ],
-    "checklist": "Checklist penguasaan\nMampu menemukan pola yang konsisten; membedakan induksi dan deduksi; menilai validitas argumen; menggunakan implikasi/kontraposisi; memahami kuantor; membandingkan rasio dan laju; tidak membuat klaim melebihi data.",
-    "pitfalls": "Kesalahan yang perlu dihindari\nMenganggap korelasi sebagai sebab; membalik implikasi; menganggap 'sebagian' berarti 'semua'; memilih pola yang hanya cocok pada sebagian data; menyimpulkan hal yang tidak disebutkan.",
-    "scopeNote": "Subtopik ini adalah uraian belajar yang dikembangkan dari framework resmi dan bahan ajar, bukan daftar bocoran atau jaminan soal.",
-    "learningPath": [
-      "Kenali fakta, pola, dan kata pembatas sebelum membuat simpulan.",
-      "Latih induksi, deduksi, kuantor, dan penalaran angka sebagai proses yang berbeda.",
-      "Uji validitas simpulan, asumsi, serta kekuatan bukti dan jelaskan batas kepastiannya."
     ]
   },
   "ppu": {
-    "name": "2. PENGETAHUAN DAN PEMAHAMAN UMUM (PPU)",
-    "format": "FORMAT RESMI 2026: 20 soal, 15 menit. Framework menyebut pengetahuan leksikal, informasi dan pengetahuan umum dalam lingkup sosial budaya Indonesia, perkembangan bahasa, serta analisis kata, frasa, dan kalimat dalam konteks bacaan.",
-    "intro": "PPU menguji ketepatan memahami bahasa dan informasi. Soal dapat berupa pertanyaan singkat, bacaan pendek dengan satu pertanyaan, atau bacaan panjang dengan beberapa pertanyaan. Kunci utamanya adalah memahami makna sesuai konteks, bukan menebak berdasarkan kemiripan bunyi.",
-    "topics": [
+    "name": "Pengetahuan dan Pemahaman Umum",
+    "count": 20,
+    "minutes": 15,
+    "note": "Makna kata, konteks, hubungan gagasan, dan pemahaman informasi umum.",
+    "questions": [
       {
-        "letter": "A",
-        "title": "Makna denotatif, konotatif, dan kontekstual",
-        "paragraphs": [
-          "Denotasi adalah makna lugas; konotasi adalah nilai rasa/asosiasi. Makna kontekstual ditentukan oleh kalimat dan situasi. Satu kata dapat memiliki arti berbeda pada bidang berbeda. Periksa kata di sekitarnya dan tujuan kalimat.",
-          "Makna denotatif menunjuk arti lugas, sedangkan konotatif membawa asosiasi atau nilai rasa. Makna kontekstual ditentukan oleh kalimat, paragraf, bidang pembicaraan, tujuan penutur, dan hubungan kata di sekitarnya. Karena itu, arti kamus adalah titik awal; pemilihan makna akhir harus cocok dengan konteks.",
-          "Saat menafsirkan kata, perhatikan definisi yang diberikan teks, contoh, pertentangan, kata penjelas, imbuhan, dan pasangan kata yang lazim. Uji apakah penggantian dengan padanan tertentu mempertahankan maksud serta nuansa. Hindari memilih arti pertama yang terlintas bila konteks mengarahkan pada penggunaan kiasan atau istilah bidang."
+        "topic": "Makna istilah",
+        "stimulus": "Museum daerah memindai surat-surat lama dan menyimpan setiap berkas dalam katalog digital. Petugas menambahkan nama penulis, tanggal, lokasi asal, serta pokok bahasan agar peneliti dapat mencari dokumen tanpa membuka semua berkas satu per satu. Keterangan terstruktur tersebut disebut metadata dan disusun dalam kolom yang konsisten.\n\nSebagian arsip masih sulit ditemukan karena deskripsinya kosong, meskipun hasil pindainya jelas. Kurator menyebut data pengenal terstruktur sebagai bagian penting dari katalog, sebab berkas digital tanpa keterangan hanya memindahkan masalah pencarian dari lemari ke komputer.\n\nMetadata yang konsisten membuat pencarian dapat difilter menurut pencipta, masa, atau pokok bahasan. Isinya tidak menggantikan gambar dokumen. Pengelola menggunakan istilah tersebut dalam formulir pencarian, bukan sebagai pengganti isi arsip. Pengguna tetap dapat membuka dokumen asli.\n\nDeskripsi arsip mengikuti kosakata yang disepakati agar pencarian menghasilkan dokumen relevan.",
+        "q": "Dalam konteks bacaan, “metadata” paling dekat maknanya dengan …",
+        "choices": [
+          "keterangan terstruktur yang membantu mengenali dan menelusuri dokumen",
+          "salinan fisik dokumen yang disimpan di gudang",
+          "perangkat untuk memperbesar gambar",
+          "izin untuk menghapus arsip lama",
+          "ukuran biaya pemindaian"
         ],
-        "body": "Denotasi adalah makna lugas; konotasi adalah nilai rasa/asosiasi. Makna kontekstual ditentukan oleh kalimat dan situasi. Satu kata dapat memiliki arti berbeda pada bidang berbeda. Periksa kata di sekitarnya dan tujuan kalimat.",
-        "masteryLabel": "Saya bisa menjelaskan konsep ini dengan kata-kata sendiri dan membedakan kapan konsep ini berlaku.",
-        "subtopics": [
-          {
-            "title": "Denotasi dan konotasi",
-            "detail": "Makna denotatif adalah arti langsung; makna konotatif menambahkan asosiasi atau rasa tertentu pada kata."
-          },
-          {
-            "title": "Makna kontekstual",
-            "detail": "Makna kontekstual ditentukan kalimat dan topik. Pilih arti yang membuat hubungan kalimat tetap masuk akal."
-          },
-          {
-            "title": "Makna lugas, kiasan, dan istilah bidang",
-            "detail": "Kata dapat bermakna kiasan atau teknis. Petunjuk biasanya muncul lewat definisi, contoh, kontras, atau bidang bahasan."
-          },
-          {
-            "title": "Kolokasi dan nuansa pemakaian",
-            "detail": "Nuansa kata juga dipengaruhi pasangan katanya. Padanan yang mirip belum tentu dapat menggantikan kata asal di semua kalimat."
-          }
-        ],
-        "masteryCriteria": [
-          "Dapat menjelaskan konsep tanpa menyalin definisi.",
-          "Dapat membedakan konsep ini dari konsep yang mirip dan menyebutkan batas penggunaannya.",
-          "Dapat membaca informasi terkait secara teliti dan menyampaikan alasan yang didukung konsep."
-        ]
+        "answer": 0,
+        "explain": "Metadata adalah informasi deskriptif tentang dokumen, misalnya tanggal, pencipta, subjek, atau asal-usul, yang membantu pencarian."
       },
       {
-        "letter": "B",
-        "title": "Relasi makna: sinonim, antonim, homonim, polisemi",
-        "paragraphs": [
-          "Sinonim memiliki makna mirip tetapi belum tentu dapat saling menggantikan di semua konteks. Antonim menunjukkan pertentangan. Homonim memiliki bentuk sama tetapi makna berbeda; polisemi memiliki beberapa makna yang masih berhubungan. Hipernim adalah kategori umum, hiponim adalah anggota khusus.",
-          "Sinonim memiliki makna berdekatan, tetapi sering berbeda ragam, intensitas, atau pasangan katanya. Antonim dapat menyatakan pertentangan mutlak, bertingkat, atau berbalikan. Homonim mempunyai bentuk sama dengan makna yang tidak berkaitan, sedangkan polisemi memiliki beberapa makna yang masih berhubungan.",
-          "Hipernim adalah kategori yang lebih umum dan hiponim adalah anggota yang lebih khusus. Relasi makna dibaca dari konteks pemakaian, bukan sekadar daftar pasangan. Periksa juga perubahan makna akibat imbuhan dan kolokasi; dua kata yang dianggap sinonim belum tentu dapat saling menggantikan tanpa mengubah ketepatan kalimat."
+        "topic": "Hubungan gagasan",
+        "stimulus": "Sebuah arsip memindai dokumen rapuh dalam resolusi tinggi. Namun, katalog tidak mencatat tahun, pembuat, atau asal dokumen. Peneliti yang mencari surat dari periode tertentu harus membuka ratusan gambar satu per satu.\n\nDi lembaga lain, katalog rinci membantu pencarian, tetapi sebagian gambar terpotong sehingga isi dokumen tidak dapat dibaca. Kedua pengalaman menunjukkan bahwa mutu salinan dan keterangan penelusuran bekerja bersama.\n\nPeneliti memerlukan gambar yang terbaca dan keterangan yang dapat ditelusuri. Kekurangan salah satu unsur dapat membuat arsip sulit digunakan. Petugas memeriksa metadata dan citra secara terpisah sebelum menyatakan suatu koleksi siap diakses.\n\nKualitas gambar dan keterangan koleksi diuji sebelum berkas diumumkan untuk umum.",
+        "q": "Hubungan antara mutu citra dan katalog pada kalimat kedua menunjukkan bahwa …",
+        "choices": [
+          "salah satunya selalu cukup untuk menemukan dokumen",
+          "keduanya saling melengkapi dan kelemahan salah satunya dapat menghambat akses",
+          "katalog rinci membuat mutu citra tidak penting",
+          "dokumen terpotong tetap mudah dipahami",
+          "metadata hanya diperlukan setelah dokumen dipakai"
         ],
-        "body": "Sinonim memiliki makna mirip tetapi belum tentu dapat saling menggantikan di semua konteks. Antonim menunjukkan pertentangan. Homonim memiliki bentuk sama tetapi makna berbeda; polisemi memiliki beberapa makna yang masih berhubungan. Hipernim adalah kategori umum, hiponim adalah anggota khusus.",
-        "masteryLabel": "Saya bisa menjelaskan konsep ini dengan kata-kata sendiri dan membedakan kapan konsep ini berlaku.",
-        "subtopics": [
-          {
-            "title": "Sinonim dan antonim",
-            "detail": "Sinonim memiliki arti berdekatan tetapi dapat berbeda tingkat formalitas dan nuansa. Uji dalam kalimat lengkap."
-          },
-          {
-            "title": "Homonim dan polisemi",
-            "detail": "Antonim dapat berlawanan mutlak atau bertingkat; “panas” dan “dingin” memiliki derajat, sedangkan beberapa pasangan tidak."
-          },
-          {
-            "title": "Hipernim dan hiponim",
-            "detail": "Homonim berbentuk sama dengan arti yang tidak berhubungan; polisemi memiliki beberapa arti yang masih berkaitan."
-          },
-          {
-            "title": "Relasi makna dalam konteks kalimat",
-            "detail": "Hipernim adalah kelompok umum dan hiponim anggota khususnya. Hubungan kategori ini membantu memahami cakupan istilah."
-          }
-        ],
-        "masteryCriteria": [
-          "Dapat menjelaskan konsep tanpa menyalin definisi.",
-          "Dapat membedakan konsep ini dari konsep yang mirip dan menyebutkan batas penggunaannya.",
-          "Dapat membaca informasi terkait secara teliti dan menyampaikan alasan yang didukung konsep."
-        ]
+        "answer": 1,
+        "explain": "Kalimat memberi dua contoh hambatan yang berbeda. Akses memerlukan citra yang layak sekaligus deskripsi yang dapat ditelusuri."
       },
       {
-        "letter": "C",
-        "title": "Bentuk kata dan proses morfologi",
-        "paragraphs": [
-          "Pelajari kata dasar, afiksasi (prefiks, sufiks, infiks, konfiks), reduplikasi, pemajemukan, dan kata serapan. Imbuhan dapat mengubah kelas kata atau makna. Bedakan kata depan yang ditulis terpisah dengan imbuhan yang melekat.",
-          "Morfologi mempelajari pembentukan kata. Kenali kata dasar, prefiks, sufiks, infiks, konfiks, reduplikasi, pemajemukan, dan penyerapan. Imbuhan dapat mengubah makna, kelas kata, atau peran pelaku dan tindakan. Analisis bentuk kata dengan memisahkan unsur pembentuknya, lalu hubungkan hasilnya dengan fungsi kata dalam kalimat.",
-          "Bedakan imbuhan yang melekat dari kata depan yang ditulis terpisah. Perhatikan perubahan bunyi pada proses pembentukan kata, bentuk baku, dan makna gramatikal seperti pelaku, proses, hasil, keadaan, atau alat. Pemahaman morfologi membantu menebak makna kata baru secara terarah tanpa mengandalkan kemiripan bentuk saja."
+        "topic": "Membedakan keluaran dan dampak",
+        "stimulus": "Lembaga arsip melaporkan telah memindai 40.000 halaman selama setahun. Angka itu menunjukkan pekerjaan yang sudah dilakukan, tetapi belum menjelaskan apakah pengguna berhasil menemukan atau memanfaatkan dokumen.\n\nPengelola berencana mengukur waktu pencarian, jumlah permintaan yang berhasil, dan pengalaman peneliti. Ukuran tersebut menggambarkan manfaat bagi pengguna, berbeda dari jumlah berkas yang sekadar dihasilkan.\n\nLembaga juga mengukur apakah pencarian berhasil dan dokumen dipahami. Jumlah pindai saja hanya mencatat kegiatan proyek. Keberhasilan proyek dapat dinilai dari waktu temu dokumen, bukan hanya jumlah halaman yang diproses.\n\nWaktu temu dan keberhasilan permintaan dicatat sebagai indikator layanan.",
+        "q": "Jumlah dokumen yang dipindai disebut ukuran keluaran karena …",
+        "choices": [
+          "menunjukkan kegiatan yang telah dilakukan, belum membuktikan manfaat bagi pengguna",
+          "mengukur seluruh dampak sosial secara langsung",
+          "menunjukkan dokumen pasti dibaca",
+          "mengukur mutu setiap metadata",
+          "menentukan hak akses peneliti"
         ],
-        "body": "Pelajari kata dasar, afiksasi (prefiks, sufiks, infiks, konfiks), reduplikasi, pemajemukan, dan kata serapan. Imbuhan dapat mengubah kelas kata atau makna. Bedakan kata depan yang ditulis terpisah dengan imbuhan yang melekat.",
-        "masteryLabel": "Saya bisa menjelaskan konsep ini dengan kata-kata sendiri dan membedakan kapan konsep ini berlaku.",
-        "subtopics": [
-          {
-            "title": "Kata dasar dan afiksasi",
-            "detail": "Kata dasar menjadi pangkal pembentukan kata. Imbuhan dapat mengubah kelas kata, makna, atau peran pelaku dan tindakan."
-          },
-          {
-            "title": "Prefiks, sufiks, infiks, konfiks",
-            "detail": "Prefiks berada di awal, sufiks di akhir, infiks di tengah, dan konfiks mengapit bentuk dasar. Perhatikan makna setelah imbuhan ditambahkan."
-          },
-          {
-            "title": "Reduplikasi dan pemajemukan",
-            "detail": "Reduplikasi dapat menunjukkan jamak, ragam, intensitas, atau makna khusus; pemajemukan membentuk satu kesatuan makna."
-          },
-          {
-            "title": "Kata depan dan imbuhan",
-            "detail": "Kata depan seperti “di” penanda tempat ditulis terpisah; imbuhan pembentuk kata kerja melekat pada kata dasarnya."
-          }
-        ],
-        "masteryCriteria": [
-          "Dapat menjelaskan konsep tanpa menyalin definisi.",
-          "Dapat membedakan konsep ini dari konsep yang mirip dan menyebutkan batas penggunaannya.",
-          "Dapat membaca informasi terkait secara teliti dan menyampaikan alasan yang didukung konsep."
-        ]
+        "answer": 0,
+        "explain": "Jumlah pemindaian adalah hasil langsung kegiatan. Dampak memerlukan bukti bahwa dokumen ditemukan, dipahami, dan digunakan."
       },
       {
-        "letter": "D",
-        "title": "Kelas kata dan fungsi kata",
-        "paragraphs": [
-          "Kenali nomina, verba, adjektiva, adverbia, pronomina, numeralia, preposisi, dan konjungsi. Kelas kata menjelaskan jenis kata; fungsi sintaksis menjelaskan perannya dalam kalimat. Satu kelas kata dapat menempati fungsi berbeda.",
-          "Kelas kata mengelompokkan bentuk berdasarkan sifat dan penggunaannya: nomina, verba, adjektiva, adverbia, pronomina, numeralia, preposisi, konjungsi, dan partikel. Satu kata dapat berubah kelas melalui afiksasi atau pemakaian tertentu. Identifikasi kelas kata dengan melihat bentuk, makna, dan posisi sintaksisnya.",
-          "Fungsi sintaksis menjelaskan pekerjaan unsur dalam kalimat, seperti subjek, predikat, objek, pelengkap, dan keterangan. Kelas kata tidak sama dengan fungsi: nomina sering menjadi subjek atau objek, tetapi tidak selalu; frasa verbal dapat menjadi predikat. Menentukan keduanya membantu menafsirkan struktur dan menghindari salah membaca hubungan pelaku-tindakan."
+        "topic": "Tujuan penulis",
+        "stimulus": "Sebuah proyek digitalisasi dimulai setelah dokumen sejarah rusak karena kelembapan. Tim memilih pemindai, menyusun metadata, menetapkan akses publik, dan membuat rencana pemeliharaan format. Mereka juga memberi batas penggunaan untuk dokumen yang memuat data pribadi.\n\nKurator menjelaskan bahwa pekerjaan itu bukan sekadar memotret kertas. Hubungan antara dokumen, asal-usul, hak akses, dan cara pengguna memanfaatkan informasi perlu dipertahankan.\n\nHak akses dan pemeliharaan format perlu dirancang bersama proses pemindaian. Tanpa itu, salinan digital dapat sulit dibuka atau digunakan secara tidak tepat. Aturan akses melindungi informasi sensitif sekaligus memungkinkan penelitian yang sah.\n\nKebijakan pemeliharaan mencegah berkas usang ketika perangkat lunak berubah.",
+        "q": "Tujuan utama bacaan adalah …",
+        "choices": [
+          "menjelaskan bahwa digitalisasi arsip memerlukan mutu, konteks, akses, dan penggunaan yang bertanggung jawab",
+          "mendorong semua dokumen kertas dimusnahkan",
+          "membandingkan merek pemindai",
+          "menolak katalog digital",
+          "menetapkan tarif pemindaian"
         ],
-        "body": "Kenali nomina, verba, adjektiva, adverbia, pronomina, numeralia, preposisi, dan konjungsi. Kelas kata menjelaskan jenis kata; fungsi sintaksis menjelaskan perannya dalam kalimat. Satu kelas kata dapat menempati fungsi berbeda.",
-        "masteryLabel": "Saya bisa menjelaskan konsep ini dengan kata-kata sendiri dan membedakan kapan konsep ini berlaku.",
-        "subtopics": [
-          {
-            "title": "Nomina, verba, adjektiva, adverbia",
-            "detail": "Nomina menamai benda atau konsep; verba menyatakan tindakan atau keadaan; adjektiva menyatakan sifat."
-          },
-          {
-            "title": "Pronomina, numeralia, preposisi, konjungsi",
-            "detail": "Adverbia menerangkan, pronomina menggantikan nama, numeralia menyatakan jumlah, sedangkan preposisi dan konjungsi menghubungkan unsur."
-          },
-          {
-            "title": "Subjek, predikat, objek, pelengkap, keterangan",
-            "detail": "Subjek adalah pokok yang dibicarakan; predikat menyatakan tindakan atau keadaan; objek dan pelengkap melengkapi predikat."
-          },
-          {
-            "title": "Perbedaan kelas kata dan fungsi sintaksis",
-            "detail": "Kelas kata menjawab “jenis katanya apa”, sedangkan fungsi sintaksis menjawab “perannya apa” pada kalimat tertentu."
-          }
-        ],
-        "masteryCriteria": [
-          "Dapat menjelaskan konsep tanpa menyalin definisi.",
-          "Dapat membedakan konsep ini dari konsep yang mirip dan menyebutkan batas penggunaannya.",
-          "Dapat membaca informasi terkait secara teliti dan menyampaikan alasan yang didukung konsep."
-        ]
+        "answer": 0,
+        "explain": "Seluruh paragraf menekankan bahwa digitalisasi lebih luas daripada memindai; bacaan tidak membahas perangkat atau tarif."
       },
       {
-        "letter": "E",
-        "title": "Frasa, klausa, dan kalimat",
-        "paragraphs": [
-          "Frasa adalah gabungan kata tanpa hubungan predikatif; klausa memiliki predikat; kalimat menyampaikan pikiran utuh. Pahami inti frasa, pewatas, pola subjek-predikat-objek-pelengkap-keterangan, kalimat tunggal dan majemuk.",
-          "Frasa adalah gabungan kata yang tidak membentuk hubungan predikatif; klausa memiliki hubungan subjek-predikat; kalimat menyampaikan pikiran yang relatif lengkap. Pahami inti frasa dan unsur yang menerangkannya. Dalam kalimat, cari predikat utama sebelum menilai fungsi unsur lain.",
-          "Kalimat majemuk menghubungkan klausa melalui hubungan setara atau bertingkat. Konjungsi memberi petunjuk hubungan makna, tetapi harus cocok dengan struktur dan maksud. Periksa batas klausa, subjek yang dipakai bersama, perluasan frasa, dan kemungkinan ambiguitas. Struktur yang rapi membantu memahami siapa melakukan apa dan bagian mana menerangkan bagian lain."
+        "topic": "Inferensi",
+        "stimulus": "Peneliti mengunjungi portal arsip yang menampilkan ribuan gambar. Mereka tidak dapat memastikan tanggal atau pencipta dokumen karena kolom deskripsi kosong. Di portal lain, keterangan lengkap tersedia, tetapi gambar beberapa halaman buram dan terpotong.\n\nLaporan jumlah berkas saja tidak memberi tahu apakah peneliti dapat menelusuri, membaca, dan menggunakan informasi. Untuk mengetahui manfaat proyek, lembaga perlu mengamati pengalaman pengguna dalam mencari serta memahami dokumen.\n\nPermintaan pengguna dan tingkat keberhasilan pencarian memberi gambaran manfaat. Kualitas hasil pindai serta deskripsi konteks dinilai terpisah. Survei pengguna menanyakan apakah dokumen dapat ditemukan dan dipahami tanpa bantuan petugas.\n\nPeneliti dapat melaporkan istilah pencarian yang gagal menemukan koleksi terkait.",
+        "q": "Jika sebuah lembaga hanya melaporkan jumlah berkas hasil pindai, informasi yang belum diketahui adalah …",
+        "choices": [
+          "apakah pengguna dapat menemukan dan memakai dokumen dengan benar",
+          "apakah pemindaian pernah dilakukan",
+          "berapa jumlah berkas yang dihitung",
+          "apakah kertas pernah ada",
+          "apakah lembaga memiliki layar komputer"
         ],
-        "body": "Frasa adalah gabungan kata tanpa hubungan predikatif; klausa memiliki predikat; kalimat menyampaikan pikiran utuh. Pahami inti frasa, pewatas, pola subjek-predikat-objek-pelengkap-keterangan, kalimat tunggal dan majemuk.",
-        "masteryLabel": "Saya bisa menjelaskan konsep ini dengan kata-kata sendiri dan membedakan kapan konsep ini berlaku.",
-        "subtopics": [
-          {
-            "title": "Frasa dan inti frasa",
-            "detail": "Frasa memiliki inti dan pewatas tetapi tidak membentuk hubungan predikat yang lengkap. Cari kata yang menjadi pusat maknanya."
-          },
-          {
-            "title": "Klausa dan predikasi",
-            "detail": "Klausa memiliki predikasi; kalimat menyampaikan pikiran relatif lengkap dengan struktur serta tanda akhir yang sesuai."
-          },
-          {
-            "title": "Kalimat tunggal dan majemuk",
-            "detail": "Kalimat tunggal memiliki satu predikat utama; kalimat majemuk menghubungkan dua klausa atau lebih."
-          },
-          {
-            "title": "Pola hubungan antarklausa",
-            "detail": "Konjungsi subordinatif menandai hubungan bertingkat seperti sebab atau syarat; konjungsi koordinatif menghubungkan unsur setara."
-          }
-        ],
-        "masteryCriteria": [
-          "Dapat menjelaskan konsep tanpa menyalin definisi.",
-          "Dapat membedakan konsep ini dari konsep yang mirip dan menyebutkan batas penggunaannya.",
-          "Dapat membaca informasi terkait secara teliti dan menyampaikan alasan yang didukung konsep."
-        ]
+        "answer": 0,
+        "explain": "Angka keluaran tidak menunjukkan ketercarian, pemahaman, akses, maupun penggunaan dokumen."
       },
       {
-        "letter": "F",
-        "title": "Rujukan, hubungan antarkalimat, dan kepaduan",
-        "paragraphs": [
-          "Kata seperti 'ini', 'itu', 'tersebut', 'ia', dan 'mereka' merujuk pada unsur lain. Tentukan rujukan paling dekat yang sesuai makna dan jumlahnya. Pahami hubungan penambahan, pertentangan, sebab-akibat, syarat, tujuan, dan simpulan.",
-          "Kohesi adalah keterkaitan bentuk bahasa, misalnya melalui pronomina, pengulangan terkendali, substitusi, dan konjungsi. Koherensi adalah kepaduan makna antaride. Kata rujukan seperti “ia”, “mereka”, “ini”, atau “tersebut” harus ditautkan ke anteseden yang sesuai jumlah, makna, dan perannya.",
-          "Untuk membaca hubungan antarkalimat, tandai penambahan, kontras, sebab-akibat, syarat, tujuan, urutan, contoh, dan simpulan. Rujukan yang paling dekat belum tentu benar bila tidak cocok secara makna. Pengetahuan umum dapat membantu mengenali konteks, tetapi jawaban tetap perlu didukung informasi di bacaan."
+        "topic": "Makna dalam konteks",
+        "stimulus": "Kota menetapkan bahwa layanan dasar idealnya berada dalam perjalanan singkat dari rumah. Peta menunjukkan klinik hanya berjarak satu kilometer dari sebuah permukiman. Namun, rute menuju klinik memiliki tangga dan penyeberangan tanpa lampu, sementara beberapa warga menggunakan kursi roda atau berjalan dengan bantuan.\n\nPerencana menyebut akses nyata itu sebagai keterjangkauan yang dialami. Mereka lalu mengukur waktu tempuh, biaya, kondisi trotoar, jam layanan, dan kebutuhan pengguna. Jarak pada peta tetap berguna, tetapi bukan gambaran lengkap tentang apakah seseorang sungguh dapat mencapai layanan.\n\nWaktu tempuh aktual dapat berbeda karena kondisi trotoar, penyeberangan, dan kemiringan. Pengalaman kelompok pengguna melengkapi ukuran jarak. Perencana mencatat pengalaman penyandang disabilitas untuk mengetahui titik rute yang tidak dapat dilalui.\n\nUji akses melibatkan pengguna dengan kemampuan mobilitas yang beragam.",
+        "q": "“Keterjangkauan yang dialami” merujuk pada …",
+        "choices": [
+          "kemampuan nyata seseorang mencapai layanan dengan mempertimbangkan rute, biaya, waktu, dan kondisi pengguna",
+          "jarak lurus antara dua titik pada peta",
+          "jumlah gedung yang terlihat dari jalan",
+          "harga rumah di pusat kota",
+          "kecepatan kendaraan pribadi"
         ],
-        "body": "Kata seperti 'ini', 'itu', 'tersebut', 'ia', dan 'mereka' merujuk pada unsur lain. Tentukan rujukan paling dekat yang sesuai makna dan jumlahnya. Pahami hubungan penambahan, pertentangan, sebab-akibat, syarat, tujuan, dan simpulan.",
-        "masteryLabel": "Saya bisa menjelaskan konsep ini dengan kata-kata sendiri dan membedakan kapan konsep ini berlaku.",
-        "subtopics": [
-          {
-            "title": "Rujukan pronomina dan anteseden",
-            "detail": "Anteseden adalah unsur yang dirujuk kata seperti “ia”, “mereka”, “ini”, atau “tersebut”; cocokkan jumlah dan maknanya."
-          },
-          {
-            "title": "Konjungsi dan relasi antarkalimat",
-            "detail": "Konjungsi seperti “namun”, “karena”, dan “selain itu” memberi petunjuk pertentangan, sebab, atau tambahan."
-          },
-          {
-            "title": "Kohesi gramatikal dan leksikal",
-            "detail": "Kohesi tampak melalui kata rujukan, pengulangan terkendali, dan penghubung; koherensi adalah kesinambungan makna."
-          },
-          {
-            "title": "Koherensi serta kepaduan paragraf",
-            "detail": "Kepaduan harus dibuktikan dari alur ide. Kedekatan posisi kata saja tidak menjamin rujukannya tepat."
-          }
-        ],
-        "masteryCriteria": [
-          "Dapat menjelaskan konsep tanpa menyalin definisi.",
-          "Dapat membedakan konsep ini dari konsep yang mirip dan menyebutkan batas penggunaannya.",
-          "Dapat membaca informasi terkait secara teliti dan menyampaikan alasan yang didukung konsep."
-        ]
+        "answer": 0,
+        "explain": "Bacaan membedakan jarak geometris dari hambatan perjalanan, biaya, jam layanan, dan kondisi tubuh."
       },
       {
-        "letter": "G",
-        "title": "Informasi umum dan konteks sosial budaya",
-        "paragraphs": [
-          "Bacaan dapat membawa konteks masyarakat, budaya, sejarah, sains populer, ekonomi, dan kewargaan. Pengetahuan umum membantu memahami konteks, tetapi jawaban tetap harus selaras dengan informasi bacaan dan tidak boleh menambahkan asumsi yang tidak tersedia.",
-          "PPU menggabungkan pengetahuan leksikal, informasi, dan konteks sosial-budaya Indonesia dengan kemampuan menganalisis bahasa. Bacaan dapat menyentuh masyarakat, sejarah, budaya, sains populer, ekonomi, atau isu kewargaan. Tujuan utamanya bukan menguji hafalan ensiklopedia, melainkan memahami istilah dan hubungan informasi dalam konteks.",
-          "Saat pengetahuan luar terasa bertentangan dengan bacaan, pisahkan fakta yang disediakan teks dari asumsi pribadi. Perhatikan istilah yang berubah makna menurut bidang, sudut pandang, dan ragam bahasa. Kebiasaan membaca sumber beragam memperluas kosakata serta konteks, sementara ketelitian konteks mencegah jawaban yang benar secara umum tetapi tidak menjawab pertanyaan."
+        "topic": "Inferensi",
+        "stimulus": "Peta kota mewarnai semua rumah dalam radius satu kilometer dari klinik sebagai kawasan terlayani. Survei warga menemukan bahwa sebagian orang harus memutar jauh karena jembatan rusak, sementara halte terdekat tidak menyediakan jalur landai.\n\nJarak geometris tidak memasukkan keselamatan, biaya, waktu, kondisi tubuh, atau jam buka layanan. Karena itu, peta dapat memberi kesan akses yang merata padahal pengalaman perjalanan warga berbeda.\n\nRute aman dan bebas hambatan merupakan prasyarat penggunaan layanan. Radius peta tidak mencatat kondisi itu. Perbaikan penyeberangan dapat mengubah akses lebih besar daripada memindahkan fasilitas yang sudah dekat.\n\nRute yang dapat dilalui membantu pengguna menggunakan fasilitas secara mandiri.",
+        "q": "Peta jarak saja dapat menyesatkan karena …",
+        "choices": [
+          "semua layanan selalu berpindah lokasi",
+          "jarak dekat belum tentu dapat ditempuh dengan aman atau sesuai kemampuan pengguna",
+          "peta tidak pernah memuat jalan",
+          "lansia tidak menggunakan layanan",
+          "biaya tidak pernah memengaruhi akses"
         ],
-        "body": "Bacaan dapat membawa konteks masyarakat, budaya, sejarah, sains populer, ekonomi, dan kewargaan. Pengetahuan umum membantu memahami konteks, tetapi jawaban tetap harus selaras dengan informasi bacaan dan tidak boleh menambahkan asumsi yang tidak tersedia.",
-        "masteryLabel": "Saya bisa menjelaskan konsep ini dengan kata-kata sendiri dan membedakan kapan konsep ini berlaku.",
-        "subtopics": [
-          {
-            "title": "Istilah sosial-budaya Indonesia",
-            "detail": "Konteks sosial-budaya mencakup istilah, kebiasaan, lembaga, sejarah, dan wacana masyarakat Indonesia."
-          },
-          {
-            "title": "Konteks sejarah, masyarakat, ekonomi, sains populer",
-            "detail": "Bacaan dapat menggabungkan konteks ekonomi, sejarah, ilmu populer, kewargaan, atau budaya; identifikasi bidang sebelum menafsirkan istilah."
-          },
-          {
-            "title": "Informasi eksplisit dan pengetahuan latar",
-            "detail": "Pengetahuan latar membantu memahami bacaan, tetapi jawaban soal tetap harus sejalan dengan informasi yang diberikan."
-          },
-          {
-            "title": "Batas penggunaan asumsi dari luar teks",
-            "detail": "Pisahkan fakta teks dari asumsi luar. Jika suatu informasi tidak didukung bacaan, jangan perlakukan sebagai simpulan pasti."
-          }
+        "answer": 1,
+        "explain": "Contoh klinik dan tangga menunjukkan kedekatan tidak menjamin rute yang dapat digunakan."
+      },
+      {
+        "topic": "Mengidentifikasi contoh",
+        "stimulus": "Seorang lansia tinggal dekat klinik, tetapi satu-satunya jalur masuk memiliki tangga curam. Pengguna kursi roda harus mengambil jalan memutar melewati jalan raya yang ramai. Tetangganya yang dapat berjalan cepat memiliki akses jauh lebih mudah meskipun jarak tempat tinggal mereka hampir sama.\n\nPerencana kota memakai contoh itu untuk membedakan kedekatan dari akses nyata. Kesenjangan muncul ketika kondisi jalur menghalangi kelompok tertentu menggunakan layanan yang sebenarnya dekat.\n\nContoh akses harus menimbang kemampuan pengguna, bukan hanya posisi klinik. Perbaikan jalur dapat sama pentingnya dengan menambah fasilitas. Pengelola layanan berdiskusi dengan komunitas sebelum menetapkan lokasi dan jalur masuk.\n\nPeta diperbarui setelah perbaikan trotoar atau layanan angkutan dilakukan.",
+        "q": "Situasi yang paling jelas menunjukkan kesenjangan akses adalah …",
+        "choices": [
+          "dua taman berjarak sama dari rumah",
+          "klinik dekat tetapi hanya dapat dicapai melalui tangga oleh pengguna kursi roda",
+          "layanan buka pada jam yang diumumkan",
+          "peta mencantumkan nama jalan",
+          "warga menggunakan lebih dari satu rute"
         ],
-        "masteryCriteria": [
-          "Dapat menjelaskan konsep tanpa menyalin definisi.",
-          "Dapat membedakan konsep ini dari konsep yang mirip dan menyebutkan batas penggunaannya.",
-          "Dapat membaca informasi terkait secara teliti dan menyampaikan alasan yang didukung konsep."
-        ]
+        "answer": 1,
+        "explain": "Hambatan fisik membuat jarak yang dekat tidak berubah menjadi akses yang nyata bagi pengguna kursi roda."
+      },
+      {
+        "topic": "Sikap penulis",
+        "stimulus": "Gagasan kota 15 menit mendorong layanan harian berada dekat dengan warga. Tim perencana mendukung prinsip tersebut, tetapi menemukan bahwa waktu tempuh dan kemudahan akses berbeda menurut kemampuan fisik, biaya perjalanan, dan jam operasional.\n\nMereka tidak menolak konsepnya. Mereka menyarankan agar indikatornya mencakup keselamatan rute dan pengalaman kelompok yang sering terlewat, sehingga kedekatan tidak hanya dihitung dari jarak di peta.\n\nKota tetap dapat menetapkan sasaran jarak dekat, lalu memeriksa hambatan nyata. Pendekatan ini mempertahankan gagasan sambil menghindari asumsi seragam. Ukuran jarak tetap berguna sebagai titik awal, lalu dilengkapi pemeriksaan lapangan.\n\nPengukuran lapangan dilakukan untuk beberapa kelompok pengguna, bukan hanya rata-rata kota.",
+        "q": "Sikap penulis terhadap konsep kota 15 menit adalah …",
+        "choices": [
+          "mendukung gagasannya dengan catatan bahwa akses harus dinilai secara inklusif",
+          "menolaknya tanpa alasan",
+          "menganggap jarak peta satu-satunya ukuran",
+          "menganggap semua warga memiliki pengalaman sama",
+          "menyatakan layanan lokal tidak diperlukan"
+        ],
+        "answer": 0,
+        "explain": "Penulis tidak menolak konsep kedekatan, tetapi mengingatkan ukuran akses harus mencakup hambatan dan perbedaan pengguna."
+      },
+      {
+        "topic": "Informasi penentu",
+        "stimulus": "Survei akses layanan mencatat jarak rumah ke fasilitas, tetapi belum mengukur waktu tempuh aktual. Sebagian rute tidak memiliki trotoar; beberapa fasilitas tutup saat warga selesai bekerja. Biaya angkutan juga membatasi pengguna berpenghasilan rendah.\n\nPeta yang lebih lengkap menggabungkan kondisi jalur, waktu perjalanan, biaya, jam layanan, serta pengalaman warga. Data itu membantu perencana melihat siapa yang benar-benar dapat menggunakan layanan.\n\nData perjalanan perlu dikumpulkan pada waktu layanan beroperasi. Biaya dan kondisi jalur memperlihatkan hambatan yang tidak terlihat pada peta. Pengalaman warga dapat mengungkap hambatan yang tidak terekam oleh sistem transportasi.\n\nJadwal layanan dan keterjangkauan biaya dimasukkan dalam evaluasi akses.",
+        "q": "Data tambahan yang paling sesuai untuk melengkapi peta jarak adalah …",
+        "choices": [
+          "waktu tempuh aktual, kondisi jalur, biaya, jam layanan, dan pengalaman kelompok pengguna",
+          "warna bangunan di pusat kota",
+          "jumlah kendaraan yang dimiliki perencana",
+          "luas peta yang dicetak",
+          "nama perusahaan pembuat peta saja"
+        ],
+        "answer": 0,
+        "explain": "Data tersebut langsung mengukur dimensi akses yang disebut dalam bacaan dan menampakkan variasi pengalaman."
+      },
+      {
+        "topic": "Makna argumen",
+        "stimulus": "Papan informasi sebuah rumah sakit memuat istilah “triase” tanpa penjelasan. Tenaga kesehatan mengenal istilah itu, tetapi banyak pengunjung mengira kata tersebut berarti ruang pemeriksaan umum. Petugas kemudian menambahkan keterangan singkat tentang pengelompokan pasien berdasarkan kebutuhan penanganan.\n\nPenyunting tidak menghapus istilah teknis yang diperlukan. Ia mempertahankan makna presisi sambil membantu pembaca umum memahami istilah sesuai konteks layanan.\n\nPenyunting menguji apakah istilah dipahami pembaca tanpa mengubah makna teknis. Definisi diberikan pada kemunculan pertama. Contoh itu menunjukkan bahwa istilah dipahami melalui kalimat dan bidang pemakaiannya.\n\nContoh pemakaian dalam kalimat membantu pembaca menangkap makna istilah.",
+        "q": "Gagasan utama bacaan adalah …",
+        "choices": [
+          "pemilihan istilah sebaiknya didasarkan pada ketepatan makna dan pembaca sasaran",
+          "semua istilah asing harus dihapus",
+          "bahasa asing selalu lebih modern",
+          "padanan Indonesia selalu lebih panjang",
+          "pengumuman layanan tidak memerlukan penyuntingan"
+        ],
+        "answer": 0,
+        "explain": "Bacaan menolak aturan mutlak dan mengutamakan konteks, ketepatan, konsistensi, serta keterpahaman."
+      },
+      {
+        "topic": "Inferensi",
+        "stimulus": "Sebuah panduan teknis memakai istilah asing yang dipahami para insinyur. Ketika panduan itu diubah menjadi pengumuman untuk warga, beberapa pembaca salah memahami instruksi. Penyunting menambahkan padanan Indonesia yang lazim dan penjelasan singkat pada istilah yang tetap dibutuhkan.\n\nKeterbacaan tidak ditentukan hanya oleh panjang kata atau asal katanya. Istilah harus tepat, konsisten, serta sesuai dengan pengetahuan pembaca yang dituju.\n\nPadanan dipilih berdasarkan kebiasaan pembaca dan ketepatan istilah. Glosarium dapat membantu jika kata teknis harus dipakai berulang. Penyunting membuat daftar istilah yang dipakai konsisten sepanjang dokumen.\n\nPedoman gaya menjaga istilah agar tidak berubah di tengah laporan.",
+        "q": "Untuk istilah teknis yang belum akrab bagi khalayak umum, penyunting paling mungkin …",
+        "choices": [
+          "memakai istilah tanpa penjelasan",
+          "menambahkan padanan atau uraian singkat yang menjaga ketepatan",
+          "menghapus seluruh informasi teknis",
+          "mengganti istilah dengan kata yang tidak terkait",
+          "mengutamakan kesan modern"
+        ],
+        "answer": 1,
+        "explain": "Penulis mengutamakan komunikasi efektif. Penjelasan ringkas dapat menjembatani presisi teknis dan keterpahaman pembaca."
+      },
+      {
+        "topic": "Menilai pernyataan",
+        "stimulus": "Dalam laporan penelitian, istilah “validasi” dipakai untuk proses pemeriksaan hasil ukur. Tim lintas negara memilih istilah itu karena maknanya telah disepakati dalam bidang tersebut, lalu menjelaskan artinya ketika menyampaikan hasil kepada masyarakat.\n\nPenyunting menolak aturan bahwa semua istilah asing harus dilarang. Ia juga tidak menerima penggunaan kata asing hanya demi kesan modern; keputusan bergantung pada ketepatan dan pemahaman audiens.\n\nKonsistensi istilah mencegah satu konsep disebut dengan beberapa nama yang membingungkan. Penjelasan awal membantu pembaca baru. Kata teknis tetap dapat digunakan ketika audiens mengenal maknanya dan konteksnya cukup jelas.\n\nPadanan lokal dapat disertai istilah teknis dalam tanda kurung pada awal teks.",
+        "q": "Pernyataan yang paling sejalan dengan bacaan adalah …",
+        "choices": [
+          "kejelasan selalu berarti memakai kata paling pendek",
+          "istilah asing dapat digunakan jika presisi dan dipahami pembaca yang dituju",
+          "semua padanan lokal pasti mudah dimengerti",
+          "konsistensi tidak penting",
+          "pilihan kata tidak memengaruhi akses informasi"
+        ],
+        "answer": 1,
+        "explain": "Bacaan menyebut istilah teknis dapat dipertahankan bila presisi dan dikenal pembaca sasaran."
+      },
+      {
+        "topic": "Tujuan penulis",
+        "stimulus": "Sebuah kantor layanan meninjau bahasa pada formulirnya. Istilah teknis tertentu tetap diperlukan agar prosedur tidak berubah makna, sedangkan istilah lain diganti dengan kata yang lebih dikenal. Pembaca diuji untuk memastikan penjelasan baru tidak menimbulkan salah tafsir.\n\nPenyunting membandingkan kebutuhan ahli dengan kebutuhan masyarakat umum. Ia memilih kata berdasarkan konteks komunikasi, bukan perlombaan untuk menghapus atau menambah istilah asing.\n\nBahasa pengumuman berbeda dari bahasa panduan ahli. Tujuan dan audiens menentukan seberapa banyak istilah perlu dijelaskan. Pilihan bahasa diperiksa melalui uji keterbacaan, bukan berdasarkan kesan modern semata.\n\nPenyunting menghindari penggantian kata yang justru membuat instruksi lebih kabur.",
+        "q": "Penulis terutama ingin …",
+        "choices": [
+          "mengajak pembaca menilai pilihan kata secara kontekstual",
+          "menyusun daftar istilah asing yang dilarang",
+          "membuktikan bahasa Indonesia tidak memiliki istilah teknis",
+          "membandingkan sejarah bahasa",
+          "menghapus peran penyunting"
+        ],
+        "answer": 0,
+        "explain": "Struktur bacaan menimbang dua posisi ekstrem lalu menawarkan prinsip pemilihan istilah berdasarkan tujuan komunikasi."
+      },
+      {
+        "topic": "Penerapan prinsip",
+        "stimulus": "Pengumuman layanan kota menyebut “verifikasi biometrik” tanpa keterangan. Sejumlah warga mengira mereka harus menyerahkan dokumen fisik, padahal proses itu menggunakan pencocokan identitas melalui ciri tubuh.\n\nPenyunting mempertahankan istilah bila diperlukan, tetapi menambahkan penjelasan atau padanan yang akurat dan akrab. Informasi publik harus dapat dipahami tanpa mengorbankan makna inti.\n\nUji baca dengan warga dapat mengungkap salah tafsir sebelum papan dipasang. Perbaikan dilakukan tanpa menghapus informasi penting. Formulir memuat penjelasan singkat tanpa mengubah persyaratan yang harus dipenuhi pengguna.\n\nPetugas menguji pengumuman dengan pembaca yang akan menggunakannya.",
+        "q": "Pada papan petunjuk layanan publik, istilah teknis yang jarang dikenal sebaiknya …",
+        "choices": [
+          "dipertahankan hanya agar tampak profesional",
+          "dijelaskan atau diganti dengan padanan yang akurat dan akrab bagi pengguna",
+          "dihilangkan bersama informasi inti",
+          "ditulis dalam bahasa asing saja",
+          "diganti dengan singkatan tanpa penjelasan"
+        ],
+        "answer": 1,
+        "explain": "Papan layanan ditujukan bagi khalayak luas. Pilihan yang akurat dan mudah dipahami paling sesuai dengan prinsip bacaan."
+      },
+      {
+        "topic": "Memahami istilah",
+        "stimulus": "Aplikasi berita mengoptimalkan ukuran tertentu untuk menyusun halaman utama, seperti kemungkinan pengguna mengeklik atau lama membaca. Ukuran itu dapat meningkatkan interaksi, tetapi belum tentu mewakili akurasi, keragaman, atau kepentingan publik.\n\nPengguna sering mengira urutan yang personal berarti semua informasi penting sudah ditampilkan. Padahal, sistem mengoptimalkan sasaran tertentu dan mungkin tidak memunculkan materi yang tidak diperkirakan menarik bagi pengguna.\n\nUkuran interaksi memengaruhi urutan materi yang tampil. Pengelola perlu menjelaskan indikator agar pengguna tidak menganggapnya sebagai penilaian mutu. Klik dan lama baca dipakai sebagai perkiraan minat, bukan verifikasi fakta.\n\nSistem mengurutkan materi sesuai indikator yang ditetapkan pengembang.",
+        "q": "“Mengoptimalkan ukuran tertentu” berarti sistem …",
+        "choices": [
+          "diatur untuk meningkatkan hasil pada indikator yang dipilih, bukan seluruh kualitas sekaligus",
+          "menjamin setiap berita benar",
+          "menghapus minat pengguna",
+          "menampilkan semua informasi yang ada",
+          "bekerja tanpa data perilaku"
+        ],
+        "answer": 0,
+        "explain": "Sistem dapat mengoptimalkan klik atau waktu baca. Indikator itu hanya satu sasaran dan tidak otomatis mewakili seluruh kualitas."
+      },
+      {
+        "topic": "Inferensi",
+        "stimulus": "Setelah seorang pembaca membuka banyak artikel tentang satu isu, aplikasi terus merekomendasikan artikel serupa. Sistem menggunakan interaksi sebelumnya untuk memperkirakan minat berikutnya, sehingga urutan konten yang mirip dapat berulang.\n\nPola itu tidak membuktikan semua rekomendasi salah atau setiap orang berada dalam ruang gema. Namun, pengguna dapat memeriksa pengaturan, alasan rekomendasi, dan sudut pandang yang belum muncul.\n\nRiwayat klik hanyalah salah satu masukan. Pengaturan pengguna dan variasi sumber dapat membantu memperluas paparan. Pengguna dapat menghapus riwayat atau memilih topik untuk mengubah rekomendasi.\n\nPilihan “tidak tertarik” membantu mengurangi rekomendasi yang tidak sesuai.",
+        "q": "Mengapa rekomendasi serupa dapat terus muncul?",
+        "choices": [
+          "interaksi sebelumnya digunakan untuk memperkirakan minat berikutnya",
+          "semua berita memiliki isi identik",
+          "pengguna tidak pernah memilih topik",
+          "sistem selalu memprioritaskan kepentingan publik",
+          "algoritma tidak menggunakan riwayat"
+        ],
+        "answer": 0,
+        "explain": "Bacaan menyebut perilaku sebelumnya menjadi masukan untuk memperkirakan minat, sehingga pola interaksi dapat berulang."
+      },
+      {
+        "topic": "Batas klaim",
+        "stimulus": "Seorang peneliti menemukan bahwa sebagian pengguna aplikasi membaca ragam sumber, sementara pengguna lain lebih sering membuka satu jenis pandangan. Dampaknya berbeda menurut kebiasaan, pilihan pengaturan, dan tujuan sistem.\n\nPenulis laporan menghindari generalisasi bahwa setiap orang terperangkap ruang gema. Ia menyebutnya risiko yang perlu diuji dengan data pengguna dan karakter sistem, bukan kesimpulan yang berlaku tanpa pengecualian.\n\nPenilaian sistem dilakukan berdasarkan data dan tujuan yang jelas. Risiko tidak otomatis sama pada setiap platform maupun setiap orang. Peneliti membedakan kemungkinan risiko dengan dampak yang benar-benar telah terukur.\n\nData tentang paparan digunakan untuk menguji, bukan mengasumsikan, adanya ruang gema.",
+        "q": "Penulis menyatakan bukan berarti semua pengguna terjebak ruang gema untuk menegaskan bahwa …",
+        "choices": [
+          "risiko perlu dinilai, tetapi tidak boleh digeneralisasi tanpa bukti",
+          "rekomendasi tidak pernah memengaruhi pengguna",
+          "semua sistem rekomendasi sama",
+          "pengguna tidak punya pilihan pengaturan",
+          "berita personal selalu keliru"
+        ],
+        "answer": 0,
+        "explain": "Penulis memberi batas pada klaim dan meminta penilaian berbasis tujuan sistem serta perilaku pengguna."
+      },
+      {
+        "topic": "Penerapan literasi digital",
+        "stimulus": "Mira menerima berita tentang kebijakan kota dari halaman rekomendasi. Ia membuka beberapa artikel, lalu menyadari seluruhnya mengutip kelompok yang sama. Ia mencari tahu alasan berita itu muncul dan membandingkannya dengan sumber yang jarang direkomendasikan.\n\nKebiasaan tersebut membantu Mira menilai bukan hanya isi yang tampak, melainkan pula kemungkinan perspektif yang tidak disajikan oleh sistem.\n\nMembandingkan sumber dengan sudut pandang berbeda membantu pembaca menguji asumsi. Pengguna juga dapat mengubah preferensi rekomendasi. Mira memeriksa sumber yang berbeda agar tidak bergantung pada satu urutan rekomendasi.\n\nMira membaca sumber asli sebelum membagikan ringkasan yang muncul di aplikasi.",
+        "q": "Pertanyaan yang paling mencerminkan literasi digital menurut bacaan adalah …",
+        "choices": [
+          "“Mengapa berita ini direkomendasikan dan perspektif apa yang belum saya lihat?”",
+          "“Berapa banyak iklan di layar?”",
+          "“Apakah berita ini memiliki judul pendek?”",
+          "“Siapa pengguna pertama aplikasi?”",
+          "“Dapatkah saya mengabaikan semua sumber?”"
+        ],
+        "answer": 0,
+        "explain": "Bacaan mendorong pengguna menelaah alasan kemunculan informasi dan kemungkinan informasi yang tidak ditampilkan."
+      },
+      {
+        "topic": "Simpulan",
+        "stimulus": "Sistem rekomendasi membantu pengguna menemukan materi yang sesuai minat, tetapi indikator klik dapat mempersempit ragam konten bila dipakai sendirian. Riwayat interaksi juga memengaruhi perkiraan minat berikutnya.\n\nPenilaian yang seimbang mengakui manfaat personalisasi sekaligus batasnya. Pengguna dan pengelola dapat memeriksa sasaran sistem, pengaturan, serta keragaman sumber yang muncul.\n\nTransparansi memberi pengguna cara menilai keterbatasan personalisasi. Keragaman sumber dan akurasi tetap perlu dievaluasi. Penerbitan indikator juga memerlukan penjelasan metode dan keterbatasan data.\n\nMetode pengukuran dan batas data dijelaskan bersama indikator tahunan.",
+        "q": "Simpulan yang paling seimbang adalah …",
+        "choices": [
+          "rekomendasi membantu memilih konten tetapi ukuran sistem dan perilaku pengguna dapat membatasi ragam paparan",
+          "semua rekomendasi merupakan propaganda",
+          "pengguna tidak dapat mengubah pengaturan",
+          "klik adalah ukuran kebenaran",
+          "berita yang tidak muncul pasti tidak penting"
+        ],
+        "answer": 0,
+        "explain": "Bacaan mengakui fungsi rekomendasi sambil menjelaskan keterbatasan indikator dan perlunya kesadaran pengguna."
       }
-    ],
-    "checklist": "Checklist penguasaan\nMampu menentukan makna kata berdasarkan konteks; mengenali relasi makna dan proses pembentukan kata; mengurai frasa/klausa/kalimat; menentukan rujukan; memahami informasi umum yang disajikan dalam bacaan.",
-    "pitfalls": "Kesalahan yang perlu dihindari\nMemilih sinonim tanpa mengecek konteks; menyamakan kelas kata dengan fungsi kalimat; salah menentukan anteseden pronomina; mengandalkan pengetahuan luar yang bertentangan dengan teks.",
-    "scopeNote": "Subtopik ini adalah uraian belajar yang dikembangkan dari framework resmi dan bahan ajar, bukan daftar bocoran atau jaminan soal.",
-    "learningPath": [
-      "Perkuat makna kata, bentuk kata, dan fungsi unsur kalimat.",
-      "Telusuri relasi gagasan, rujukan, dan konteks sosial budaya dalam bacaan.",
-      "Evaluasi apakah penafsiran kata dan simpulan benar-benar cocok dengan konteks."
     ]
   },
   "pbm": {
-    "name": "3. PEMAHAMAN BACAAN DAN MENULIS (PBM)",
-    "format": "FORMAT RESMI 2026: 20 soal, 25 menit. Cakupan resmi: pemilihan gagasan, penataan gagasan, dan perbaikan gagasan.",
-    "intro": "PBM berfokus pada kemampuan menulis yang didasarkan pada pemahaman bacaan. Peserta perlu memilih gagasan/diksi yang tepat, menyusun gagasan menjadi kalimat dan paragraf padu, lalu menyunting bagian yang tidak efektif atau tidak sesuai kaidah.",
-    "topics": [
+    "name": "Pemahaman Bacaan dan Menulis",
+    "count": 20,
+    "minutes": 25,
+    "note": "Gagasan utama, kepaduan, kalimat efektif, dan penyuntingan bacaan.",
+    "questions": [
       {
-        "letter": "A",
-        "title": "Pemilihan gagasan dan gagasan utama",
-        "paragraphs": [
-          "Tentukan topik, gagasan utama, dan gagasan penjelas. Judul harus mewakili keseluruhan isi, tidak terlalu sempit atau terlalu luas. Kalimat pelengkap harus meneruskan ide paragraf, bukan membuka topik yang tidak berkaitan.",
-          "Pemilihan gagasan mencakup menentukan topik, gagasan utama, gagasan penjelas, judul, dan kalimat pelengkap. Gagasan utama merangkum fokus paragraf; gagasan penjelas memberi alasan, rincian, data, atau ilustrasi pendukung. Judul yang baik mewakili keseluruhan teks dengan cakupan yang seimbang.",
-          "Untuk menentukan kalimat pelengkap, cocokkan hubungan logis dan tema dengan kalimat sebelum-sesudahnya. Hindari pilihan yang hanya mengulang, terlalu luas, terlalu sempit, atau memperkenalkan pokok baru. Bedakan topik (apa yang dibahas) dari gagasan utama (apa yang dinyatakan tentang topik)."
+        "topic": "Penalaran dan analisis",
+        "stimulus": "SMA Puspa mengadakan lokakarya pengamatan sungai untuk siswa kelas XI. Mereka mencatat warna air, bau, dan sampah di bantaran.\n\nPada hari pertama, peserta dibagi ke dalam beberapa kelompok kecil.\n\nSetiap kelompok menggunakan lembar pencatatan yang sama agar hasilnya dapat dibandingkan.\n\nGuru meminta siswa menulis laporan berdasarkan pengamatan, bukan dugaan pribadi.\n\nData kemudian diperiksa bersama warga yang tinggal di sekitar sungai.\n\nHasil diskusi menunjukkan bahwa sampah lebih banyak ditemukan dekat pasar.\n\nSekolah membagikan laporan itu kepada pengelola pasar dan dinas kebersihan.\n\nPenyusun laporan memisahkan hasil pengamatan dari dugaan tentang penyebab. Pembaca dapat menelusuri setiap kesimpulan ke catatan lapangan. Guru menggunakan hasil laporan sebagai bahan untuk menyusun kegiatan kebersihan pada semester berikutnya. Laporan itu membedakan pengamatan langsung, keterangan warga, dan dugaan penyebab. Pembaca dapat menilai apakah simpulan melampaui bukti yang tersedia.\n\nLaporan akhir menyertakan tanggal pengamatan sehingga perubahan musiman tidak disalahartikan sebagai dampak kegiatan.",
+        "q": "Pilih kalimat efektif.",
+        "choices": [
+          "Para siswa-siswa mengikuti kegiatan itu.",
+          "Kegiatan tersebut diikuti para siswa.",
+          "Kegiatan tersebut adalah merupakan kegiatan siswa.",
+          "Banyak siswa-siswa hadir semua.",
+          "Para siswa mengikuti daripada kegiatan itu."
         ],
-        "body": "Tentukan topik, gagasan utama, dan gagasan penjelas. Judul harus mewakili keseluruhan isi, tidak terlalu sempit atau terlalu luas. Kalimat pelengkap harus meneruskan ide paragraf, bukan membuka topik yang tidak berkaitan.",
-        "masteryLabel": "Saya bisa menjelaskan konsep ini dengan kata-kata sendiri dan membedakan kapan konsep ini berlaku.",
-        "subtopics": [
-          {
-            "title": "Topik dan gagasan utama",
-            "detail": "Topik menyebut hal yang dibahas; gagasan utama menyatakan inti pesan tentang topik itu."
-          },
-          {
-            "title": "Gagasan penjelas dan pelengkap",
-            "detail": "Gagasan penjelas memberi alasan, data, uraian, atau ilustrasi yang menguatkan inti paragraf."
-          },
-          {
-            "title": "Judul yang mewakili seluruh paragraf",
-            "detail": "Judul harus mencakup isi dominan, tidak hanya satu detail dan tidak memperluas bahasan tanpa dukungan."
-          },
-          {
-            "title": "Kecocokan kalimat dengan fokus paragraf",
-            "detail": "Kalimat pelengkap harus melanjutkan gagasan dan hubungan logis paragraf, bukan memperkenalkan isu yang terpisah."
-          }
-        ],
-        "masteryCriteria": [
-          "Dapat menjelaskan konsep tanpa menyalin definisi.",
-          "Dapat membedakan konsep ini dari konsep yang mirip dan menyebutkan batas penggunaannya.",
-          "Dapat membaca informasi terkait secara teliti dan menyampaikan alasan yang didukung konsep."
-        ]
+        "answer": 1,
+        "explain": "Subjek dan predikat jelas, tidak ada pengulangan jamak atau pemborosan."
       },
       {
-        "letter": "B",
-        "title": "Diksi dan ketepatan pilihan kata",
-        "paragraphs": [
-          "Diksi harus tepat makna, sesuai ragam, dan tidak menimbulkan tafsir ganda. Bedakan kata baku dan tidak baku, kata umum dan khusus, serta istilah teknis dan kata sehari-hari. Periksa kolokasi: pasangan kata yang lazim digunakan bersama.",
-          "Diksi adalah pemilihan kata sesuai makna, situasi, ragam, dan hubungan antarkata. Ketepatan tidak cukup ditentukan oleh kata yang terdengar formal; kata itu harus menyampaikan maksud tanpa ambiguitas dan cocok dengan konteks. Perhatikan kata baku, kata umum-khusus, istilah, konotasi, serta kolokasi.",
-          "Dalam mengedit, cari kata yang maknanya tumpang tindih, terlalu luas, bernilai rasa keliru, atau tidak sejajar dengan unsur lain. Padanan sinonim perlu diuji dalam kalimat utuh. Gunakan KBBI untuk memeriksa kebakuan dan makna, lalu gunakan konteks bacaan untuk menetapkan pilihan yang paling tepat."
+        "topic": "Penalaran dan analisis",
+        "stimulus": "Siswa mengikuti kegiatan pengamatan sungai bersama guru dan warga.\n\nPeserta mencatat kondisi air pada beberapa titik.\n\nHasil pengamatan dibahas sebelum laporan disusun.\n\nLaporan memuat lokasi, waktu, dan jenis sampah yang ditemukan.\n\nBeberapa kelompok mengusulkan jadwal kerja bakti.\n\nGuru meminta setiap usulan didukung hasil pengamatan.\n\nSekolah mengirimkan ringkasan temuan kepada kelurahan.\n\nCatatan waktu dan lokasi membantu warga memeriksa ulang temuan. Ringkasan tidak menggantikan data lengkap yang disimpan sekolah. Warga dapat memeriksa kembali lokasi temuan melalui peta yang disertakan bersama laporan. Peta hasil survei menandai posisi setiap titik pengambilan sampel. Warga dapat memberi koreksi bila ada perubahan kondisi di lapangan.\n\nPeta membantu pembaca membedakan titik pengamatan dari lokasi yang belum diperiksa.",
+        "q": "Kalimat yang menggunakan kata depan secara tepat adalah …",
+        "choices": [
+          "Buku itu disimpan diatas meja.",
+          "Ia pergi ke sekolah pagi tadi.",
+          "Rapat dimulai daripada pukul delapan.",
+          "Kami berdiskusi diruang kelas.",
+          "Surat itu di kirim kemarin."
         ],
-        "body": "Diksi harus tepat makna, sesuai ragam, dan tidak menimbulkan tafsir ganda. Bedakan kata baku dan tidak baku, kata umum dan khusus, serta istilah teknis dan kata sehari-hari. Periksa kolokasi: pasangan kata yang lazim digunakan bersama.",
-        "masteryLabel": "Saya bisa menjelaskan konsep ini dengan kata-kata sendiri dan membedakan kapan konsep ini berlaku.",
-        "subtopics": [
-          {
-            "title": "Ketepatan makna dan ragam",
-            "detail": "Pilih kata yang paling tepat maknanya pada konteks, bukan sekadar kata yang terdengar resmi."
-          },
-          {
-            "title": "Kata baku dan tidak baku",
-            "detail": "Kata baku mengikuti bentuk yang diakui; ragam formal dan percakapan memiliki pilihan berbeda."
-          },
-          {
-            "title": "Kata umum, khusus, dan istilah",
-            "detail": "Kata umum mencakup banyak hal, sedangkan kata khusus menunjuk kategori yang lebih sempit dan tepat."
-          },
-          {
-            "title": "Kolokasi, konotasi, dan ambiguitas",
-            "detail": "Perhatikan kolokasi, konotasi, dan kemungkinan makna ganda agar kalimat tidak janggal atau menyesatkan."
-          }
-        ],
-        "masteryCriteria": [
-          "Dapat menjelaskan konsep tanpa menyalin definisi.",
-          "Dapat membedakan konsep ini dari konsep yang mirip dan menyebutkan batas penggunaannya.",
-          "Dapat membaca informasi terkait secara teliti dan menyampaikan alasan yang didukung konsep."
-        ]
+        "answer": 1,
+        "explain": "Kata depan ke ditulis terpisah dari kata tempat."
       },
       {
-        "letter": "C",
-        "title": "Kalimat inti dan struktur kalimat",
-        "paragraphs": [
-          "Temukan subjek dan predikat utama. Kalimat efektif memiliki gagasan jelas, struktur logis, dan tidak mengandung unsur yang mubazir. Hindari subjek ganda yang tidak perlu, predikat tidak jelas, atau keterangan yang salah tempat.",
-          "Kalimat inti membawa hubungan pokok subjek dan predikat; unsur lain memberi objek, pelengkap, atau keterangan. Kalimat efektif memiliki subjek-predikat yang jelas, hubungan logis, serta fokus yang mudah dikenali. Jangan mengira kalimat yang panjang otomatis lengkap atau kalimat pendek pasti efektif.",
-          "Pemeriksaan struktur dapat dilakukan dengan menemukan predikat, menanyakan siapa atau apa yang dibicarakan, lalu memeriksa apakah objek dan keterangan ditempatkan tepat. Waspadai subjek ganda yang tidak perlu, predikat yang hilang, rujukan kabur, dan bentuk perincian yang tidak sejajar. Perbaikan harus mempertahankan informasi utama."
+        "topic": "Penalaran dan analisis",
+        "stimulus": "Tim peneliti mengumpulkan sampel air dari tiga lokasi di sepanjang sungai.\n\nSetiap sampel diberi kode lokasi dan waktu pengambilan.\n\nPetugas laboratorium mengukur tingkat keasaman dan kekeruhan.\n\nHasil pengukuran dicatat dalam tabel yang sama.\n\nPeneliti membandingkan data antarlokasi.\n\nSetelah pola terlihat, mereka menyusun kesimpulan.\n\nLaporan akhir dipublikasikan agar warga dapat memeriksa metode dan hasilnya.\n\nUrutan kerja mengikuti proses penelitian: memperoleh data, menafsirkan, menyusun kesimpulan, lalu menyebarkan hasil. Pembaca mengetahui siapa yang mengambil sampel dan bagaimana hasil diperoleh. Peneliti mencatat prosedur secara runtut agar kelompok lain dapat mengulang pengujian dan membandingkan hasilnya.\n\nPeneliti mencantumkan batas deteksi alat agar hasil laboratorium dapat ditafsirkan secara tepat.",
+        "q": "Susunan paling padu: (1) Data kemudian dianalisis. (2) Peneliti mengumpulkan sampel. (3) Hasil dipublikasikan. (4) Kesimpulan disusun.",
+        "choices": [
+          "1-2-4-3",
+          "2-1-4-3",
+          "2-4-1-3",
+          "3-2-1-4",
+          "4-1-2-3"
         ],
-        "body": "Temukan subjek dan predikat utama. Kalimat efektif memiliki gagasan jelas, struktur logis, dan tidak mengandung unsur yang mubazir. Hindari subjek ganda yang tidak perlu, predikat tidak jelas, atau keterangan yang salah tempat.",
-        "masteryLabel": "Saya bisa menjelaskan konsep ini dengan kata-kata sendiri dan membedakan kapan konsep ini berlaku.",
-        "subtopics": [
-          {
-            "title": "Subjek dan predikat inti",
-            "detail": "Temukan subjek dan predikat utama lebih dahulu; keduanya membentuk inti pernyataan kalimat."
-          },
-          {
-            "title": "Objek, pelengkap, dan keterangan",
-            "detail": "Objek biasanya melengkapi verba transitif; pelengkap menyempurnakan makna predikat dan tidak selalu dapat dipasifkan."
-          },
-          {
-            "title": "Kesejajaran struktur",
-            "detail": "Daftar dan perincian harus sejajar bentuknya, misalnya sama-sama kata benda atau sama-sama kata kerja."
-          },
-          {
-            "title": "Kejelasan rujukan serta hubungan logis",
-            "detail": "Periksa rujukan pronomina dan hubungan pelaku-tindakan agar pembaca tahu siapa melakukan apa."
-          }
-        ],
-        "masteryCriteria": [
-          "Dapat menjelaskan konsep tanpa menyalin definisi.",
-          "Dapat membedakan konsep ini dari konsep yang mirip dan menyebutkan batas penggunaannya.",
-          "Dapat membaca informasi terkait secara teliti dan menyampaikan alasan yang didukung konsep."
-        ]
+        "answer": 1,
+        "explain": "Urutan proses: pengumpulan sampel, analisis, penyusunan kesimpulan, publikasi."
       },
       {
-        "letter": "D",
-        "title": "Penggabungan dan variasi kalimat",
-        "paragraphs": [
-          "Dua kalimat dapat digabung dengan konjungsi yang menunjukkan hubungan tepat: sebab, akibat, pertentangan, syarat, tujuan, atau penambahan. Variasi kalimat dapat mengubah susunan tanpa mengubah inti makna. Pastikan subjek dan rujukan tetap jelas.",
-          "Kalimat dapat digabung untuk memperlihatkan hubungan sebab, akibat, pertentangan, syarat, tujuan, waktu, atau penambahan. Pilih konjungsi berdasarkan hubungan logis, bukan hanya supaya kalimat tampak bervariasi. Pastikan penggabungan tidak membuat subjek, pelaku, atau rujukan berubah tanpa alasan.",
-          "Variasi dapat dilakukan melalui perubahan susunan, penggabungan atau pemisahan kalimat, dan pilihan struktur yang tetap menjaga fokus. Periksa apakah hubungan antarklausa jelas dan apakah tanda baca sesuai. Kalimat majemuk yang padat perlu dibaca ulang untuk memastikan pembaca tidak kehilangan gagasan utama."
+        "topic": "Penalaran dan analisis",
+        "stimulus": "Warga pesisir melihat jumlah kepiting kecil menurun di kawasan mangrove.\n\nPenebangan, sampah, dan perubahan salinitas diperkirakan berpengaruh.\n\nPengelola belum dapat menentukan penyebab hanya dari satu kali kunjungan.\n\nMereka memasang penanda untuk memantau kondisi habitat.\n\nWarga diminta melaporkan perubahan yang terlihat.\n\nData lapangan diperiksa bersama peneliti.\n\nPemantauan rutin diperlukan sebelum kebijakan pemulihan ditetapkan.\n\nPemantauan jangka panjang lebih kuat daripada kunjungan sekali. Masyarakat sekitar dapat membantu menjaga habitat setelah survei selesai. Pemulihan mempertimbangkan kebutuhan satwa serta mata pencaharian masyarakat pesisir. Pemulihan habitat melibatkan pemantauan, perlindungan area, serta kesepakatan masyarakat yang bergantung pada pesisir.\n\nWarga dan pengelola habitat menyepakati jadwal pemantauan setelah kegiatan survei selesai.",
+        "q": "Kalimat yang tepat untuk melengkapi paragraf tentang konservasi adalah …",
+        "choices": [
+          "Karena itu, habitat perlu dijaga melalui pemantauan dan pelibatan masyarakat.",
+          "Namun demikian, semua masalah selesai seketika.",
+          "Dengan demikian, data tidak lagi dibutuhkan.",
+          "Oleh sebab itu, penelitian sebaiknya dihentikan.",
+          "Akan tetapi, konservasi hanya urusan wisata."
         ],
-        "body": "Dua kalimat dapat digabung dengan konjungsi yang menunjukkan hubungan tepat: sebab, akibat, pertentangan, syarat, tujuan, atau penambahan. Variasi kalimat dapat mengubah susunan tanpa mengubah inti makna. Pastikan subjek dan rujukan tetap jelas.",
-        "masteryLabel": "Saya bisa menjelaskan konsep ini dengan kata-kata sendiri dan membedakan kapan konsep ini berlaku.",
-        "subtopics": [
-          {
-            "title": "Sebab, akibat, syarat, tujuan, kontras",
-            "detail": "Konjungsi sebab, akibat, syarat, tujuan, dan pertentangan menyatakan hubungan berbeda; pilih sesuai isi."
-          },
-          {
-            "title": "Penggabungan klausa setara dan bertingkat",
-            "detail": "Dua kalimat dapat digabung jika hubungan maknanya jelas dan subjek yang dirujuk tetap terbaca."
-          },
-          {
-            "title": "Variasi susunan tanpa mengubah makna",
-            "detail": "Variasi susunan boleh mengubah penekanan, tetapi tidak boleh mengubah pelaku, waktu, atau kesimpulan."
-          },
-          {
-            "title": "Konjungsi dan tanda baca yang sesuai",
-            "detail": "Gunakan tanda baca sesuai struktur kalimat; jangan mengandalkan jeda lisan saja."
-          }
-        ],
-        "masteryCriteria": [
-          "Dapat menjelaskan konsep tanpa menyalin definisi.",
-          "Dapat membedakan konsep ini dari konsep yang mirip dan menyebutkan batas penggunaannya.",
-          "Dapat membaca informasi terkait secara teliti dan menyampaikan alasan yang didukung konsep."
-        ]
+        "answer": 0,
+        "explain": "Kalimat pertama paling logis melanjutkan pembahasan konservasi dengan tindakan yang relevan."
       },
       {
-        "letter": "E",
-        "title": "Urutan kalimat dan penempatan kalimat",
-        "paragraphs": [
-          "Paragraf yang padu memiliki alur logis: pengenalan gagasan, penjelasan/contoh, lalu penegasan atau simpulan bila diperlukan. Gunakan penanda rujukan dan konjungsi sebagai petunjuk, tetapi tetap uji alur maknanya.",
-          "Paragraf padu memiliki alur ide yang dapat diikuti. Susunan lazim bergerak dari gagasan utama ke penjelas, dari umum ke khusus, dari sebab ke akibat, dari masalah ke solusi, atau menurut urutan waktu. Tidak ada satu urutan yang selalu benar; petunjuk hubungan dan tujuan paragraf menentukan susunannya.",
-          "Kata rujukan seperti “hal tersebut” membutuhkan informasi sebelumnya, sedangkan konjungsi menandai relasi tetapi tidak menggantikan logika isi. Tentukan fungsi tiap kalimat terlebih dahulu: pembuka, bukti, penjelasan, perbandingan, atau simpulan. Lalu uji urutan dengan membaca paragraf sebagai satu kesatuan."
+        "topic": "Penalaran dan analisis",
+        "stimulus": "Sekolah ingin meningkatkan mutu pembelajaran sains dan kemampuan siswa membaca data.\n\nGuru menemukan bahwa praktikum jarang dilakukan karena alat belum tersusun.\n\nPelatihan dirancang untuk memperkenalkan pemakaian alat dan pencatatan hasil.\n\nKegiatan juga membahas keselamatan di laboratorium.\n\nPeserta menyusun rencana praktikum sederhana.\n\nRencana itu diuji di kelas pada bulan berikutnya.\n\nHasil evaluasi dipakai untuk memperbaiki program.\n\nPelatihan menanggapi kendala yang ditemukan guru. Evaluasi kelas berikutnya menunjukkan apakah keterampilan baru digunakan. Peserta dapat menerapkan teknik tersebut pada percobaan lain setelah memahami urutan kerja. Kepala sekolah mengamati penggunaan metode baru beberapa pekan setelah pelatihan, bukan hanya kehadiran peserta.\n\nGuru mengamati perubahan cara siswa membaca grafik, bukan hanya nilai tes akhir.",
+        "q": "Perbaikan paling ringkas untuk 'Demi untuk meningkatkan mutu, sekolah mengadakan pelatihan' adalah …",
+        "choices": [
+          "Demi untuk peningkatan mutu sekolah mengadakan pelatihan.",
+          "Untuk meningkatkan mutu, sekolah mengadakan pelatihan.",
+          "Demi agar mutu meningkat, sekolah mengadakan pelatihan.",
+          "Untuk demi mutu, sekolah mengadakan pelatihan.",
+          "Sekolah mengadakan pelatihan demi untuk mutu."
         ],
-        "body": "Paragraf yang padu memiliki alur logis: pengenalan gagasan, penjelasan/contoh, lalu penegasan atau simpulan bila diperlukan. Gunakan penanda rujukan dan konjungsi sebagai petunjuk, tetapi tetap uji alur maknanya.",
-        "masteryLabel": "Saya bisa menjelaskan konsep ini dengan kata-kata sendiri dan membedakan kapan konsep ini berlaku.",
-        "subtopics": [
-          {
-            "title": "Urutan umum-khusus dan sebab-akibat",
-            "detail": "Urutan umum ke khusus membawa gagasan besar ke rincian; urutan waktu mengikuti kejadian."
-          },
-          {
-            "title": "Fungsi pembuka, penjelas, dan simpulan",
-            "detail": "Hubungan sebab-akibat menyusun alasan sebelum konsekuensi, kecuali penulis sengaja membuka dengan akibat."
-          },
-          {
-            "title": "Rujukan antar kalimat",
-            "detail": "Kalimat pembuka memperkenalkan fokus, kalimat penjelas mengembangkan, dan kalimat penutup merangkum atau menguatkan."
-          },
-          {
-            "title": "Kepaduan alur paragraf",
-            "detail": "Kata seperti “hal tersebut” harus memiliki rujukan yang jelas pada kalimat sebelumnya."
-          }
-        ],
-        "masteryCriteria": [
-          "Dapat menjelaskan konsep tanpa menyalin definisi.",
-          "Dapat membedakan konsep ini dari konsep yang mirip dan menyebutkan batas penggunaannya.",
-          "Dapat membaca informasi terkait secara teliti dan menyampaikan alasan yang didukung konsep."
-        ]
+        "answer": 1,
+        "explain": "Demi dan untuk tidak perlu digunakan bersamaan; bentuk ini ringkas dan efektif."
       },
       {
-        "letter": "F",
-        "title": "Ejaan, huruf kapital, dan kata serapan",
-        "paragraphs": [
-          "Pelajari penulisan huruf kapital untuk nama diri, lembaga, geografi, dan awal kalimat; penulisan kata depan di/ke/dari; imbuhan di-/ke-; bentuk baku; dan penyesuaian kata serapan. Gunakan EYD Edisi V dan KBBI sebagai rujukan kebahasaan.",
-          "EYD V mengatur penggunaan huruf, penulisan kata, tanda baca, dan unsur serapan. Fokus belajar mencakup huruf kapital, huruf miring, kata dasar dan turunan, kata depan, angka, singkatan, serta penyesuaian ejaan kata serapan. Kaidah harus diterapkan sesuai fungsi unsur dalam kalimat.",
-          "Pembedaan kata depan dan imbuhan penting: kata depan menunjukkan hubungan tempat atau arah dan ditulis terpisah, sedangkan imbuhan membentuk kata dan melekat. Gunakan pedoman resmi ketika ragu, bukan hanya intuisi pengucapan. Dalam soal penyuntingan, cari bentuk yang menyimpang tanpa mengubah makna kalimat."
+        "topic": "Penalaran dan analisis",
+        "stimulus": "Klub baca desa menjalankan kegiatan mingguan untuk anak-anak.\n\nPada pertemuan pertama, fasilitator membacakan cerita pendek.\n\nAnak-anak kemudian menulis tanggapan dan berdiskusi tentang tokoh.\n\nRelawan mencatat buku yang paling sering dipilih.\n\nCatatan itu membantu pengurus menentukan koleksi berikutnya.\n\nProgram tersebut menggabungkan kegiatan membaca, menulis, dan berdiskusi.\n\nWarga dapat meminjam buku untuk dibaca di rumah.\n\nRelawan membagi tugas agar anak dapat membaca, menulis tanggapan, lalu menguji gagasannya dalam diskusi. Pilihan buku baru dibahas dengan anak-anak agar koleksi sesuai kebutuhan mereka. Anak-anak memilih bacaan yang berbeda menurut usia dan minat. Pengurus menggunakan catatan itu untuk menambah koleksi yang relevan.\n\nRelawan menilai apakah jadwal dan koleksi baru sesuai dengan kebutuhan anak.",
+        "q": "Kalimat dengan keparalelan bentuk adalah …",
+        "choices": [
+          "Program itu meliputi membaca, menulis, dan diskusi.",
+          "Program itu meliputi membaca, menulis, dan berdiskusi.",
+          "Program itu meliputi pembacaan, menulis, dan diskusi.",
+          "Program itu meliputi baca, penulisan, dan berdiskusi.",
+          "Program itu meliputi membaca, tulisan, dan diskusi."
         ],
-        "body": "Pelajari penulisan huruf kapital untuk nama diri, lembaga, geografi, dan awal kalimat; penulisan kata depan di/ke/dari; imbuhan di-/ke-; bentuk baku; dan penyesuaian kata serapan. Gunakan EYD Edisi V dan KBBI sebagai rujukan kebahasaan.",
-        "masteryLabel": "Saya bisa menjelaskan konsep ini dengan kata-kata sendiri dan membedakan kapan konsep ini berlaku.",
-        "subtopics": [
-          {
-            "title": "Huruf kapital dan huruf miring",
-            "detail": "Huruf kapital dipakai menurut fungsi nama diri, nama lembaga, dan awal kalimat; bukan untuk semua kata penting."
-          },
-          {
-            "title": "Kata dasar, turunan, dan kata depan",
-            "detail": "Kata depan penanda tempat ditulis terpisah, sedangkan imbuhan pembentuk kata melekat pada kata dasar."
-          },
-          {
-            "title": "Angka, singkatan, dan unsur serapan",
-            "detail": "Perhatikan penulisan angka, singkatan, kata turunan, dan unsur serapan menurut pedoman yang berlaku."
-          },
-          {
-            "title": "Pemeriksaan kaidah melalui EYD V",
-            "detail": "Jika ragu terhadap bentuk baku atau ejaan, cocokkan dengan pedoman resmi EYD V dan KBBI."
-          }
-        ],
-        "masteryCriteria": [
-          "Dapat menjelaskan konsep tanpa menyalin definisi.",
-          "Dapat membedakan konsep ini dari konsep yang mirip dan menyebutkan batas penggunaannya.",
-          "Dapat membaca informasi terkait secara teliti dan menyampaikan alasan yang didukung konsep."
-        ]
+        "answer": 1,
+        "explain": "Ketiga unsur menggunakan bentuk verba berimbuhan yang sejajar."
       },
       {
-        "letter": "G",
-        "title": "Kata gabung, konjungsi, dan tanda baca",
-        "paragraphs": [
-          "Pahami penulisan gabungan kata, tanda koma, titik dua, titik koma, tanda petik, dan tanda hubung sesuai fungsi. Konjungsi intrakalimat dan antarkalimat memiliki penempatan berbeda. Jangan menggunakan koma hanya berdasarkan jeda saat membaca.",
-          "Kata gabung dapat ditulis terpisah atau serangkai menurut kaidah dan bentuk bakunya. Konjungsi intrakalimat menghubungkan unsur di dalam kalimat; konjungsi antarkalimat menghubungkan kalimat dan memiliki posisi serta tanda baca yang berbeda. Pahami fungsi koma, titik, titik dua, titik koma, tanda petik, dan tanda hubung.",
-          "Tanda baca bukan sekadar jeda napas. Penempatannya dipandu struktur sintaksis, perincian, kutipan, dan hubungan gagasan. Periksa apakah konjungsi membuat struktur paralel dan apakah koma memisahkan unsur yang memang perlu dipisahkan. Untuk bentuk yang berubah atau meragukan, verifikasi melalui EYD V."
+        "topic": "Penalaran dan analisis",
+        "stimulus": "Seorang siswa pindah ke Kabupaten Tapanuli Utara untuk mengikuti program penelitian sekolah.\n\nIa tinggal bersama keluarga tuan rumah selama satu bulan.\n\nKegiatan lapangan dilakukan di beberapa desa.\n\nGuru mengingatkan peserta menulis nama wilayah secara tepat.\n\nPeta lokasi disertakan dalam laporan akhir.\n\nKeterangan tempat membantu pembaca memahami cakupan penelitian.\n\nLaporan disimpan di perpustakaan sekolah.\n\nPenulisan nama kabupaten mengikuti nama administratif resmi. Peta membantu memastikan pembaca mengenali lokasi dengan tepat. Nama tempat ditulis seragam dalam peta, tabel, dan narasi penelitian. Keterangan wilayah membantu lembaga lain mencocokkan hasil dengan data administratif yang digunakan dalam perencanaan.\n\nSekolah memakai bentuk nama wilayah yang sama pada semua bagian laporan.",
+        "q": "Penulisan huruf kapital yang tepat …",
+        "choices": [
+          "Ia tinggal di kabupaten tapanuli utara.",
+          "Ia tinggal di Kabupaten Tapanuli Utara.",
+          "Ia tinggal di Kabupaten tapanuli Utara.",
+          "Ia tinggal di kabupaten Tapanuli utara.",
+          "Ia tinggal di kabupaten Tapanuli Utara."
         ],
-        "body": "Pahami penulisan gabungan kata, tanda koma, titik dua, titik koma, tanda petik, dan tanda hubung sesuai fungsi. Konjungsi intrakalimat dan antarkalimat memiliki penempatan berbeda. Jangan menggunakan koma hanya berdasarkan jeda saat membaca.",
-        "masteryLabel": "Saya bisa menjelaskan konsep ini dengan kata-kata sendiri dan membedakan kapan konsep ini berlaku.",
-        "subtopics": [
-          {
-            "title": "Kata gabung serangkai dan terpisah",
-            "detail": "Kata gabung dapat ditulis terpisah atau serangkai sesuai bentuk baku dan aturan pembentukannya."
-          },
-          {
-            "title": "Konjungsi intrakalimat dan antarkalimat",
-            "detail": "Konjungsi intrakalimat menghubungkan unsur di dalam satu kalimat; konjungsi antarkalimat mengawali hubungan kalimat baru."
-          },
-          {
-            "title": "Fungsi koma, titik dua, titik koma, tanda petik",
-            "detail": "Koma, titik dua, titik koma, tanda petik, dan tanda hubung memiliki fungsi masing-masing."
-          },
-          {
-            "title": "Tanda baca berdasarkan struktur, bukan jeda",
-            "detail": "Tanda baca harus membantu struktur dan makna, bukan ditempatkan hanya karena terasa perlu berhenti."
-          }
-        ],
-        "masteryCriteria": [
-          "Dapat menjelaskan konsep tanpa menyalin definisi.",
-          "Dapat membedakan konsep ini dari konsep yang mirip dan menyebutkan batas penggunaannya.",
-          "Dapat membaca informasi terkait secara teliti dan menyampaikan alasan yang didukung konsep."
-        ]
+        "answer": 1,
+        "explain": "Nama geografi dan unsur nama administratif ditulis dengan huruf kapital."
       },
       {
-        "letter": "H",
-        "title": "Kehematan, kelogisan, dan perbaikan kalimat",
-        "paragraphs": [
-          "Hilangkan pleonasme, pengulangan tidak perlu, dan kata yang tidak menambah makna. Pastikan hubungan pelaku-tindakan logis, kesejajaran bentuk dalam perincian, dan rujukan tidak ambigu.",
-          "Kehematan berarti menghapus unsur yang tidak menambah informasi, bukan sekadar memendekkan kalimat. Kelogisan menuntut pelaku, tindakan, sebab, dan akibat mempunyai hubungan yang masuk akal. Keparalelan menjaga bentuk gramatikal unsur sejenis agar mudah dibandingkan.",
-          "Sunting secara berurutan: pastikan maksud, periksa susunan inti, benahi pilihan kata, hilangkan pengulangan mubazir, lalu cek ejaan dan tanda baca. Jangan menghapus rincian yang dibutuhkan untuk membatasi klaim atau mempertahankan nuansa. Ukur efektivitas dari ketepatan dan keterbacaan, bukan jumlah kata semata."
+        "topic": "Penalaran dan analisis",
+        "stimulus": "Pada acara kelulusan, kepala sekolah menerima penghargaan dari komite.\n\nPembawa acara membaca susunan kegiatan sebelum sambutan dimulai.\n\nNaskah yang diperiksa panitia memuat nama kepala sekolah sebagai pembicara berikutnya.\n\nKalimat pengantar harus jelas menyebut orang yang dipersilakan.\n\nPanitia menghindari susunan yang membuat benda seolah-olah berbicara.\n\nSetiap pembicara mendapat waktu yang sama.\n\nAcara berakhir setelah sesi tanya jawab.\n\nNaskah acara disunting untuk menghindari ambiguitas mengenai siapa yang akan berbicara. Kata kerja dan subjek harus selaras. Naskah sambutan dibacakan sebelum acara untuk memastikan subjek dan predikat tidak membingungkan. Susunan sambutan menghindari rujukan kabur seperti “beliau” ketika ada beberapa orang di panggung.\n\nPanitia membaca naskah bersama untuk memeriksa kelancaran susunan pembicara.",
+        "q": "Kalimat yang paling logis adalah …",
+        "choices": [
+          "Waktu dan tempat kami persilakan.",
+          "Kepada hadirin dipersilakan berdiri.",
+          "Bapak kepala sekolah kami persilakan menyampaikan sambutan.",
+          "Untuk mempersingkat waktu, waktu dipersingkat.",
+          "Para peserta-peserta dimohon masuk."
         ],
-        "body": "Hilangkan pleonasme, pengulangan tidak perlu, dan kata yang tidak menambah makna. Pastikan hubungan pelaku-tindakan logis, kesejajaran bentuk dalam perincian, dan rujukan tidak ambigu.",
-        "masteryLabel": "Saya bisa menjelaskan konsep ini dengan kata-kata sendiri dan membedakan kapan konsep ini berlaku.",
-        "subtopics": [
-          {
-            "title": "Pleonasme dan pengulangan mubazir",
-            "detail": "Pleonasme mengulang makna yang sudah terkandung pada kata lain; hapus bagian yang tidak menambah informasi."
-          },
-          {
-            "title": "Kelogisan pelaku dan tindakan",
-            "detail": "Kelogisan menuntut pelaku, tindakan, sebab, dan akibat memiliki hubungan yang masuk akal."
-          },
-          {
-            "title": "Keparalelan unsur perincian",
-            "detail": "Paralelisme membuat unsur setara memakai bentuk gramatikal yang sejalan."
-          },
-          {
-            "title": "Penyuntingan makna, struktur, diksi, dan ejaan",
-            "detail": "Sunting berurutan: pertahankan maksud, rapikan struktur, pilih diksi tepat, hemat kata, lalu cek ejaan."
-          }
+        "answer": 2,
+        "explain": "Yang dipersilakan adalah orangnya, bukan waktu atau tempat."
+      },
+      {
+        "topic": "Penalaran dan analisis",
+        "stimulus": "Hujan deras menyebabkan air di halaman sekolah menggenang.\n\nPetugas memindahkan kegiatan olahraga ke aula.\n\nGuru menjelaskan hubungan antara hujan dan keputusan pemindahan.\n\nSiswa menyusun ulang jadwal kelas.\n\nInformasi perubahan disampaikan melalui papan pengumuman.\n\nKegiatan tetap berlangsung sesuai rencana baru.\n\nSekolah mencatat kondisi cuaca untuk evaluasi fasilitas.\n\nPenghubung sebab menjelaskan alasan keputusan, bukan hanya urutan kejadian. Pembaca dapat mengikuti hubungan hujan dengan perubahan jadwal. Perpindahan lokasi diberitahukan sebelum peserta berangkat menuju lapangan. Panitia menyampaikan alasan perubahan sejak awal agar peserta tidak datang ke lokasi yang salah.\n\nPeserta menerima pemberitahuan sebelum berangkat agar perubahan tidak mengganggu keselamatan.",
+        "q": "Kata penghubung yang menyatakan sebab adalah …",
+        "choices": [
+          "Meskipun",
+          "Agar",
+          "Karena",
+          "Kemudian",
+          "Sedangkan"
         ],
-        "masteryCriteria": [
-          "Dapat menjelaskan konsep tanpa menyalin definisi.",
-          "Dapat membedakan konsep ini dari konsep yang mirip dan menyebutkan batas penggunaannya.",
-          "Dapat membaca informasi terkait secara teliti dan menyampaikan alasan yang didukung konsep."
-        ]
+        "answer": 2,
+        "explain": "Karena menyatakan hubungan sebab."
+      },
+      {
+        "topic": "Penalaran dan analisis",
+        "stimulus": "Perpustakaan sekolah mengadakan kelas literasi digital.\n\nPeserta belajar mengenali sumber dan memeriksa klaim sebelum membagikan informasi.\n\nMereka membandingkan laporan dari beberapa media.\n\nGuru meminta siswa menelusuri siapa yang menerbitkan informasi.\n\nPeserta juga mendiskusikan konteks dan tanggal publikasi.\n\nLatihan dilakukan menggunakan berita tentang perubahan iklim.\n\nKegiatan menekankan sikap kritis, bukan sekadar kecepatan membaca.\n\nMateri mengajak siswa memeriksa asal informasi, konteks, serta tanggal sebelum menyebarkannya kepada orang lain. Siswa diminta menjelaskan alasan mereka mempercayai sumber tertentu. Peserta memeriksa penulis, penerbit, tanggal, dan sumber data sebelum menarik kesimpulan tentang sebuah berita.\n\nGuru meminta siswa menuliskan alasan mereka memilih satu sumber dibanding sumber lain.",
+        "q": "Kalimat utama paling tepat untuk paragraf tentang literasi digital …",
+        "choices": [
+          "Aplikasi tertentu memiliki warna menarik.",
+          "Literasi digital mencakup kemampuan menilai informasi secara kritis.",
+          "Telepon pintar memiliki beragam ukuran.",
+          "Sebagian orang membeli perangkat baru.",
+          "Jaringan internet memakai kabel."
+        ],
+        "answer": 1,
+        "explain": "Kalimat tersebut memuat gagasan umum yang dapat dijelaskan oleh rincian lain."
+      },
+      {
+        "topic": "Penalaran dan analisis",
+        "stimulus": "Laboratorium sekolah melakukan praktik pengujian air sederhana.\n\nSiswa mengikuti instruksi keselamatan sebelum memulai percobaan.\n\nSetiap kelompok mengukur sampel dan mencatat hasilnya.\n\nGuru membandingkan hasil antarkelompok.\n\nLaporan ditulis dengan istilah yang telah disepakati.\n\nBeberapa kata teknis dijelaskan dalam glosarium.\n\nHasil praktik dibahas pada pertemuan berikutnya.\n\nEjaan baku dipakai secara konsisten dalam laporan ilmiah. Penyunting memeriksa kamus dan pedoman sebelum publikasi. Glosarium menjaga agar istilah memiliki arti yang sama pada seluruh bagian laporan. Penyunting mempertahankan istilah yang diperlukan sambil memastikan pembaca baru dapat mengikuti penjelasan.\n\nDaftar istilah mencegah perubahan makna ketika laporan dibaca lintas bidang.",
+        "q": "Pilih penulisan kata serapan yang baku …",
+        "choices": [
+          "Aktifitas",
+          "Analisa",
+          "Praktik",
+          "Resiko",
+          "Ijin"
+        ],
+        "answer": 2,
+        "explain": "Bentuk baku adalah praktik; bentuk lainnya aktivitas, analisis, risiko, izin."
+      },
+      {
+        "topic": "Penalaran dan analisis",
+        "stimulus": "Peneliti mengukur kualitas air setiap pekan di tiga titik sungai.\n\nSampel diambil pada waktu yang sama untuk mengurangi perbedaan kondisi.\n\nSetiap hasil diberi identitas lokasi.\n\nData yang terkumpul dimasukkan ke tabel.\n\nTim membandingkan perubahan dari minggu ke minggu.\n\nCatatan lapangan menjelaskan kondisi cuaca saat pengambilan.\n\nLaporan akhir menyertakan metode pengukuran.\n\nKalimat aktif yang jelas menunjukkan pihak yang melakukan pengukuran. Informasi itu berguna saat metode hendak diulang. Catatan asli disimpan sehingga pembaca dapat menelusuri perubahan kualitas air. Laporan menyertakan kode sampel agar setiap angka dapat ditelusuri ke lokasi pengambilan.\n\nData dapat ditelusuri kembali karena kode sampel dan lokasi dicatat bersama.",
+        "q": "Kalimat yang memiliki subjek jelas adalah …",
+        "choices": [
+          "Bagi peserta yang terlambat harap melapor.",
+          "Dalam penelitian ini membahas polusi udara.",
+          "Peneliti mengukur kualitas air setiap pekan.",
+          "Kepada warga diminta menjaga kebersihan.",
+          "Untuk mengatasi masalah membutuhkan biaya."
+        ],
+        "answer": 2,
+        "explain": "Subjeknya Peneliti dan predikatnya mengukur."
+      },
+      {
+        "topic": "Penalaran dan analisis",
+        "stimulus": "Jika hujan turun pada hari kegiatan luar ruang, sekolah memindahkan acara ke aula.\n\nKeputusan itu disampaikan melalui pesan kepada peserta.\n\nPanitia memastikan aula dapat menampung semua kelompok.\n\nGuru mengubah urutan kegiatan agar tetap berjalan.\n\nPeserta diminta mengikuti informasi terbaru.\n\nPerubahan lokasi tidak membatalkan tujuan acara.\n\nJadwal baru ditempel di pintu masuk.\n\nTanda koma membantu pembaca mengenali batas anak kalimat sebelum gagasan utama. Tanda baca tidak dipakai secara acak. Panitia menyertakan koma setelah anak kalimat yang ditempatkan di awal. Ketepatan tanda baca membantu pembaca mengenali hubungan syarat dan akibat di dalam kalimat.\n\nTanda baca membantu memisahkan keterangan kondisi dari tindakan yang dilakukan.",
+        "q": "Kalimat yang tepat memakai tanda koma …",
+        "choices": [
+          "Jika hujan turun kegiatan dipindahkan.",
+          "Jika hujan turun, kegiatan dipindahkan.",
+          "Jika, hujan turun kegiatan dipindahkan.",
+          "Jika hujan, turun kegiatan dipindahkan.",
+          "Jika hujan turun kegiatan, dipindahkan."
+        ],
+        "answer": 1,
+        "explain": "Anak kalimat yang mendahului induk kalimat dipisahkan dengan koma."
+      },
+      {
+        "topic": "Penalaran dan analisis",
+        "stimulus": "Tim survei mengumpulkan tanggapan warga tentang layanan bus.\n\nLaporan awal menyebut halte tertentu jarang digunakan.\n\nHal tersebut kemudian dibandingkan dengan jadwal dan kondisi akses.\n\nPetugas menemukan bahwa halte itu berada di seberang jalan tanpa penyeberangan.\n\nKonteks sebelumnya membantu pembaca mengetahui rujukan frasa tersebut.\n\nTim tidak menafsirkan satu kalimat secara terpisah.\n\nRekomendasi disusun setelah data diverifikasi.\n\nRujukan harus dekat dengan gagasan yang dirujuk agar tidak menimbulkan tafsir ganda. Penyunting memeriksa kalimat sebelumnya. Penyunting mengganti rujukan yang kabur dengan kata benda yang lebih spesifik. Rujukan diperiksa pada paragraf sebelumnya dan disesuaikan bila dapat menunjuk lebih dari satu gagasan.\n\nPenyunting mengganti kata rujukan dengan nomina jika konteks belum cukup jelas.",
+        "q": "Kata rujukan 'hal tersebut' sebaiknya merujuk pada …",
+        "choices": [
+          "Gagasan atau peristiwa yang telah disebut sebelumnya",
+          "Informasi yang belum muncul",
+          "Judul teks saja",
+          "Pembaca",
+          "Penulis secara pribadi"
+        ],
+        "answer": 0,
+        "explain": "Kata rujukan harus memiliki acuan yang jelas pada bagian sebelumnya."
+      },
+      {
+        "topic": "Penalaran dan analisis",
+        "stimulus": "Sampel air diambil dari waduk dan dibawa ke laboratorium.\n\nPetugas mengukur kandungan zat terlarut menggunakan prosedur baku.\n\nHasilnya dibandingkan dengan standar kualitas air.\n\nPerbandingan dilakukan setelah semua pengukuran selesai.\n\nPeneliti mencatat variasi antarsampel.\n\nKesimpulan mempertimbangkan batas metode.\n\nLaporan menjelaskan langkah pengujian agar dapat diulang.\n\nPenggabungan kalimat mempertahankan urutan metode dan hasil. Kata hubung dipilih agar hubungan kedua tindakan jelas. Dua kalimat dipadukan tanpa menghilangkan siapa yang menguji dan membandingkan hasil. Kalimat gabungan menjaga informasi metode dan temuan tetap berurutan tanpa membuat pelaku tindakan hilang.\n\nPenggabungan tidak mengubah urutan sebab dan hasil dalam laporan.",
+        "q": "Kalimat yang paling tepat untuk menggabungkan 'Sampel diuji di laboratorium. Hasilnya dibandingkan dengan standar.' adalah …",
+        "choices": [
+          "Sampel diuji di laboratorium, dan hasilnya dibandingkan dengan standar.",
+          "Sampel diuji di laboratorium hasilnya dibandingkan standar.",
+          "Sampel diuji laboratorium yang hasil dibanding standar.",
+          "Hasil sampel laboratorium dibandingkan dan diuji standar.",
+          "Sampel diuji, di laboratorium dan hasil dibandingkan."
+        ],
+        "answer": 0,
+        "explain": "Konjungsi dan menghubungkan dua klausa setara secara jelas."
+      },
+      {
+        "topic": "Penalaran dan analisis",
+        "stimulus": "Kelompok warga mengusulkan taman baca di lahan kosong.\n\nPemerintah kelurahan menilai kebutuhan dan keselamatan lokasi.\n\nWarga lalu menyepakati jadwal pemeliharaan.\n\nRelawan mengelola peminjaman buku.\n\nAnak-anak menggunakan ruang itu setelah jam sekolah.\n\nHubungan antar gagasan menunjukkan bagaimana usulan menjadi kegiatan.\n\nProgram dievaluasi setiap enam bulan.\n\nSetiap kalimat mendukung gagasan utama dan tidak memperkenalkan rincian yang tidak berkaitan. Penyunting menghapus rincian yang tidak mendukung gagasan utama paragraf. Setiap paragraf dibatasi pada satu pokok sehingga rincian tidak mengalihkan perhatian dari tujuan laporan.\n\nRincian yang tidak mendukung topik dipindahkan ke catatan tambahan.",
+        "q": "Paragraf padu ditandai oleh …",
+        "choices": [
+          "Setiap kalimat membahas topik berbeda",
+          "Hubungan gagasan logis dan saling mendukung",
+          "Semua kalimat harus sama panjang",
+          "Tidak menggunakan konjungsi",
+          "Mengulang satu kalimat terus-menerus"
+        ],
+        "answer": 1,
+        "explain": "Kepaduan dibangun melalui kesinambungan makna dan hubungan logis."
+      },
+      {
+        "topic": "Penalaran dan analisis",
+        "stimulus": "Tim evaluasi memeriksa program daur ulang yang dijalankan sekolah.\n\nSelama tiga bulan pertama, guru mengumpulkan catatan berat sampah.\n\nPengelola membandingkan data dengan jumlah kelas yang berpartisipasi.\n\nSiswa kemudian diminta menjelaskan perubahan kebiasaan mereka.\n\nHasil menunjukkan bahwa pemilahan meningkat.\n\nProgram itu dievaluasi oleh tim pada akhir semester.\n\nRekomendasi perbaikan disampaikan kepada kepala sekolah.\n\nBentuk pasif menempatkan program sebagai fokus laporan, sementara pelaku dapat disebut bila relevan. Pelaku dicantumkan ketika tanggung jawab tim perlu diketahui oleh pembaca. Bentuk pasif dipilih karena laporan menekankan objek evaluasi, bukan identitas pelaksana.\n\nBentuk kalimat dipilih agar tanggung jawab pelaksana tetap dapat dikenali.",
+        "q": "Bentuk pasif yang tepat dari 'Tim mengevaluasi program itu' adalah …",
+        "choices": [
+          "Program itu mengevaluasi tim.",
+          "Program itu dievaluasi oleh tim.",
+          "Tim dievaluasi program itu.",
+          "Program dievaluasikan tim oleh.",
+          "Dievaluasi tim program itu."
+        ],
+        "answer": 1,
+        "explain": "Objek kalimat aktif menjadi subjek dalam bentuk pasif."
+      },
+      {
+        "topic": "Penalaran dan analisis",
+        "stimulus": "Saluran air di belakang pasar tersumbat oleh plastik dan daun.\n\nPetugas turun ke bawah untuk memeriksa bagian yang tertutup.\n\nSetelah menemukan sumbatan, mereka membersihkan saluran dan mengangkut sampah.\n\nKegiatan dicatat dalam laporan pemeliharaan.\n\nWarga diminta tidak membuang sampah ke selokan.\n\nPemeriksaan berikutnya dijadwalkan sebelum musim hujan.\n\nPengelola mencatat lokasi yang sering bermasalah.\n\nKata yang maknanya berulang dihapus agar laporan lebih hemat tanpa kehilangan informasi. Kalimat ringkas tetap mempertahankan lokasi dan tujuan pemeriksaan saluran. Penyunting membuang pengulangan makna tanpa menghapus informasi tentang lokasi dan tujuan kegiatan.\n\nKeterangan lokasi dipertahankan meskipun kata berulang dihapus.",
+        "q": "Kalimat tidak efektif karena pleonasme adalah …",
+        "choices": [
+          "Ia turun ke bawah untuk memeriksa saluran.",
+          "Ia memeriksa saluran air.",
+          "Petugas mencatat hasil pengukuran.",
+          "Warga mengikuti rapat.",
+          "Data disimpan secara berkala."
+        ],
+        "answer": 0,
+        "explain": "Turun sudah bermakna bergerak ke bawah; ke bawah menjadi pengulangan makna."
+      },
+      {
+        "topic": "Penalaran dan analisis",
+        "stimulus": "Sebuah laporan menjelaskan manfaat jalur sepeda di pusat kota.\n\nParagraf pembuka menyatakan bahwa jalur aman dapat mengurangi konflik dengan kendaraan.\n\nKalimat berikutnya memberi contoh dari survei pengguna.\n\nParagraf selanjutnya membahas biaya pembangunan.\n\nPenjelas yang baik diletakkan setelah gagasan utama yang diterangkannya.\n\nRangkaian alasan dan bukti menjaga alur tetap logis.\n\nPenutup merangkum rekomendasi untuk pemerintah kota.\n\nKalimat penjelas menyusul gagasan utama, lalu memberikan bukti atau rincian yang relevan. Bukti survei menjelaskan alasan jalur sepeda dinilai bermanfaat bagi warga. Contoh survei memperjelas alasan jalur sepeda dibangun dan siapa yang menggunakannya.\n\nSurvei memberi contoh penggunaan jalur pada jam sibuk dan waktu sekolah.",
+        "q": "Penempatan kalimat penjelas yang baik adalah …",
+        "choices": [
+          "Sebelum gagasan utama tanpa hubungan",
+          "Setelah gagasan utama dan memberi rincian relevan",
+          "Di luar topik paragraf",
+          "Mengulang judul",
+          "Mengganti semua simpulan"
+        ],
+        "answer": 1,
+        "explain": "Kalimat penjelas mendukung atau menguraikan gagasan utama."
+      },
+      {
+        "topic": "Penalaran dan analisis",
+        "stimulus": "Pemerintah desa memasang panel surya di atap balai warga.\n\nSistem tersebut menghasilkan listrik pada siang hari dan mengurangi penggunaan genset.\n\nNamun, biaya baterai serta perawatan masih menjadi pertimbangan.\n\nPengelola sedang menguji lama pakai perangkat.\n\nWarga juga dilibatkan dalam pemantauan.\n\nLaporan menimbang manfaat, risiko, dan tata kelola.\n\nHasil uji akan menentukan perluasan program.\n\nLaporan berikutnya akan menambahkan data biaya baterai dan umur perangkat sebelum menyarankan perluasan. Perawatan baterai dan pengelolaan limbah panel masuk ke rencana jangka panjang. Keputusan perluasan menunggu data umur baterai, biaya penggantian, dan dampak limbah yang terkumpul.\n\nRencana mencakup pemeriksaan komponen setelah masa uji coba berakhir.",
+        "q": "Judul paling sesuai untuk paragraf yang membahas manfaat, risiko, dan tata kelola energi surya adalah …",
+        "choices": [
+          "Matahari Terbit Setiap Hari",
+          "Energi Surya: Peluang dan Tantangan Pengelolaannya",
+          "Sejarah Semua Pembangkit",
+          "Cuaca dan Pakaian",
+          "Cara Membeli Panel Termurah"
+        ],
+        "answer": 1,
+        "explain": "Judul merangkum cakupan utama secara spesifik dan seimbang."
       }
-    ],
-    "checklist": "Checklist penguasaan\nMampu menentukan judul/gagasan utama; memilih diksi; memperbaiki kalimat; mengurutkan paragraf; menggunakan konjungsi dan tanda baca; membedakan kata depan dan imbuhan; menyunting kalimat mubazir.",
-    "pitfalls": "Kesalahan yang perlu dihindari\nMengurutkan kalimat hanya dari kata penghubung; memilih kalimat paling panjang karena dianggap lengkap; mengubah makna saat menyunting; memakai koma berdasarkan jeda lisan.",
-    "scopeNote": "Subtopik ini adalah uraian belajar yang dikembangkan dari framework resmi dan bahan ajar, bukan daftar bocoran atau jaminan soal.",
-    "learningPath": [
-      "Kuasai gagasan utama, tujuan paragraf, dan pilihan kata.",
-      "Susun kalimat serta paragraf dengan hubungan yang runtut dan padu.",
-      "Sunting struktur, kehematan, kebakuan, ejaan, tanda baca, dan kelogisan."
     ]
   },
   "pk": {
-    "name": "4. PENGETAHUAN KUANTITATIF (PK)",
-    "format": "FORMAT RESMI 2026: 20 soal, 20 menit. Materi resmi mencakup bilangan, aljabar, geometri dan pengukuran, analisis data, serta peluang; kedalaman selaras dengan bahan ajar SMA/sederajat.",
-    "intro": "PK mengukur penalaran matematika dalam bentuk yang relatif langsung: memahami konsep, memilih operasi/rumus, dan menyelesaikan masalah secara teliti dalam waktu terbatas. Tidak cukup menghafal rumus; peserta perlu mengenali kapan rumus digunakan dan bagaimana memeriksa hasil.",
-    "topics": [
+    "name": "Pengetahuan Kuantitatif",
+    "count": 20,
+    "minutes": 20,
+    "note": "Aritmetika, rasio, aljabar, geometri, data, dan kuantifikasi.",
+    "questions": [
       {
-        "letter": "A",
-        "title": "Bilangan, operasi, dan sifat bilangan",
-        "paragraphs": [
-          "Kuasai bilangan bulat, rasional, desimal, persen, pecahan, bilangan prima, faktor, kelipatan, FPB, KPK, pangkat, akar, nilai mutlak, pembulatan, dan notasi ilmiah. Pahami urutan operasi dan sifat komutatif, asosiatif, serta distributif.",
-          "Bilangan meliputi bilangan bulat, pecahan, desimal, rasional, persen, pangkat, akar, nilai mutlak, faktor, dan kelipatan. Kuasai nilai tempat, tanda positif-negatif, urutan operasi, serta sifat komutatif, asosiatif, dan distributif. Memahami sifat membantu menyederhanakan hitungan dan mendeteksi langkah yang tidak sah.",
-          "Pecahan menyatakan bagian terhadap keseluruhan atau hasil pembagian; penyebut harus diperhatikan saat membandingkan dan mengoperasikan. Persen adalah per seratus, sedangkan rasio membandingkan besaran. Pembulatan dan notasi ilmiah berguna untuk estimasi. Selalu periksa tanda, satuan, dan besaran hasil agar kesalahan aritmetika tidak tersembunyi."
+        "topic": "Laju dan waktu",
+        "stimulus": "Sekolah memesan 1.200 buku panduan dari percetakan. Mesin A menghasilkan 240 buku per jam, tetapi teknisi memerlukan 20 menit untuk menyiapkan mesin. Pesanan dapat dibagi, namun soal ini menguji skenario ketika seluruh pesanan dikerjakan A saja.\n\nPencatat waktu harus memasukkan masa persiapan sebelum produksi. Menghitung hanya waktu mesin berjalan akan meremehkan durasi aktual yang dijanjikan kepada sekolah.\n\nJadwal produksi mencakup waktu persiapan dan pengoperasian. Perubahan kecil pada tahap awal dapat menggeser waktu selesai seluruh pesanan. Jadwal pengiriman mempertimbangkan waktu istirahat operator serta antrean pemeriksaan.\n\nTeknisi menguji mesin tanpa pesanan sebelum menghitung kapasitas produksi harian.",
+        "q": "Waktu total mesin A untuk mencetak sendiri 1.200 buku, termasuk persiapan, adalah …",
+        "choices": [
+          "4 jam 20 menit",
+          "5 jam",
+          "5 jam 20 menit",
+          "5 jam 40 menit",
+          "6 jam"
         ],
-        "body": "Kuasai bilangan bulat, rasional, desimal, persen, pecahan, bilangan prima, faktor, kelipatan, FPB, KPK, pangkat, akar, nilai mutlak, pembulatan, dan notasi ilmiah. Pahami urutan operasi dan sifat komutatif, asosiatif, serta distributif.",
-        "masteryLabel": "Saya bisa menjelaskan konsep ini dengan kata-kata sendiri dan membedakan kapan konsep ini berlaku.",
-        "subtopics": [
-          {
-            "title": "Bilangan bulat dan rasional",
-            "detail": "Bilangan bulat mencakup bilangan positif, negatif, dan nol; urutan operasinya tetap mengikuti tanda kurung, pangkat, kali/bagi, lalu tambah/kurang."
-          },
-          {
-            "title": "Pecahan, desimal, persen",
-            "detail": "Pecahan dan desimal menyatakan bagian. Untuk membandingkan pecahan, samakan penyebut atau ubah ke bentuk setara."
-          },
-          {
-            "title": "Faktor, kelipatan, FPB, dan KPK",
-            "detail": "Faktor membagi suatu bilangan tanpa sisa; kelipatan merupakan hasil pengalian berulang. FPB dan KPK membantu menyederhanakan pembagian atau menyamakan periode."
-          },
-          {
-            "title": "Pangkat, akar, nilai mutlak, dan estimasi",
-            "detail": "Pangkat adalah perkalian berulang; akar mencari bilangan yang bila dikalikan dengan dirinya menghasilkan nilai tertentu. Estimasi memeriksa kewajaran."
-          }
-        ],
-        "masteryCriteria": [
-          "Dapat menjelaskan konsep tanpa menyalin definisi.",
-          "Dapat membedakan konsep ini dari konsep yang mirip dan menyebutkan batas penggunaannya.",
-          "Dapat membaca informasi terkait secara teliti dan menyampaikan alasan yang didukung konsep."
-        ]
+        "answer": 2,
+        "explain": "Waktu cetak 1.200/240=5 jam. Ditambah persiapan 20 menit menjadi 5 jam 20 menit."
       },
       {
-        "letter": "B",
-        "title": "Rasio, proporsi, skala, dan persen",
-        "paragraphs": [
-          "Rasio membandingkan dua besaran; proporsi menyatakan kesetaraan rasio. Pahami perbandingan senilai dan berbalik nilai, skala peta, persentase bagian terhadap keseluruhan, diskon, kenaikan, dan penurunan.",
-          "Rasio membandingkan dua besaran, sedangkan proporsi menyatakan kesetaraan dua rasio. Perbandingan senilai berubah searah; perbandingan berbalik nilai berubah berlawanan arah dengan hasil kali tetap pada kondisi yang sesuai. Skala menghubungkan ukuran gambar dengan ukuran sebenarnya.",
-          "Persentase perubahan memakai nilai awal sebagai acuan; kenaikan dan penurunan dengan persentase sama tidak saling meniadakan karena basis hitung berubah. Bedakan persentase bagian, persentase perubahan, dan poin persentase. Untuk laju, tulis satuan sebagai besaran per satuan waktu atau jarak agar hubungan dapat ditafsirkan dengan benar."
+        "topic": "Perbandingan biaya",
+        "stimulus": "Percetakan membandingkan biaya operasi mesin A dan B selama satu jam penuh. Biaya A Rp90.000 per jam dan biaya B Rp70.000 per jam. Mesin A lebih cepat, sedangkan B memakai energi lebih rendah; untuk perbandingan ini keduanya diasumsikan beroperasi bersamaan selama tepat satu jam.\n\nPengelola menjumlahkan biaya waktu operasi masing-masing mesin, bukan membandingkan biaya per buku atau total biaya pesanan.\n\nPengelola memisahkan biaya tetap mesin dari konsumsi bahan. Angka pada soal hanya menjumlahkan biaya operasi satu jam untuk dua mesin. Perhitungan tidak memasukkan biaya energi per buku karena informasi itu tidak tersedia.\n\nPengelola membandingkan biaya satuan hanya setelah durasi operasi ditetapkan.",
+        "q": "Jika A dan B masing-masing beroperasi satu jam penuh, biaya gabungannya adalah …",
+        "choices": [
+          "Rp140.000",
+          "Rp150.000",
+          "Rp160.000",
+          "Rp170.000",
+          "Rp180.000"
         ],
-        "body": "Rasio membandingkan dua besaran; proporsi menyatakan kesetaraan rasio. Pahami perbandingan senilai dan berbalik nilai, skala peta, persentase bagian terhadap keseluruhan, diskon, kenaikan, dan penurunan.",
-        "masteryLabel": "Saya bisa menjelaskan konsep ini dengan kata-kata sendiri dan membedakan kapan konsep ini berlaku.",
-        "subtopics": [
-          {
-            "title": "Rasio dan proporsi",
-            "detail": "Rasio menyatakan perbandingan dua besaran, sedangkan proporsi menyatakan dua rasio bernilai sebanding."
-          },
-          {
-            "title": "Perbandingan senilai dan berbalik nilai",
-            "detail": "Perbandingan senilai meningkat bersama; berbalik nilai berubah berlawanan dengan hasil kali tetap pada kondisi yang sesuai."
-          },
-          {
-            "title": "Skala dan laju",
-            "detail": "Skala membandingkan jarak gambar dengan jarak sebenarnya. Laju menghubungkan dua besaran berbeda, seperti kilometer untuk setiap jam."
-          },
-          {
-            "title": "Persentase bagian serta perubahan bertahap",
-            "detail": "Persentase bagian memakai keseluruhan sebagai dasar; persentase perubahan memakai nilai awal, yang perlu disebut jelas."
-          }
-        ],
-        "masteryCriteria": [
-          "Dapat menjelaskan konsep tanpa menyalin definisi.",
-          "Dapat membedakan konsep ini dari konsep yang mirip dan menyebutkan batas penggunaannya.",
-          "Dapat membaca informasi terkait secara teliti dan menyampaikan alasan yang didukung konsep."
-        ]
+        "answer": 2,
+        "explain": "Rp90.000+Rp70.000=Rp160.000 untuk satu jam operasi masing-masing."
       },
       {
-        "letter": "C",
-        "title": "Aljabar dan persamaan",
-        "paragraphs": [
-          "Kuasai variabel, koefisien, konstanta, operasi bentuk aljabar, faktorisasi, substitusi, persamaan linear, pertidaksamaan, sistem persamaan linear, persamaan kuadrat, dan fungsi dasar. Perhatikan domain serta makna solusi.",
-          "Aljabar mengganti besaran yang belum diketahui dengan simbol agar hubungan dapat ditulis dan diolah. Pahami variabel, koefisien, konstanta, suku sejenis, distributif, substitusi, pemfaktoran, serta operasi bentuk aljabar. Setiap transformasi persamaan harus mempertahankan kesetaraan kedua ruas.",
-          "Persamaan linear, kuadrat, sistem persamaan, dan pertidaksamaan digunakan untuk menemukan nilai yang memenuhi syarat. Perhatikan domain, akar yang tidak memenuhi konteks, serta pembalikan tanda pertidaksamaan ketika dikalikan atau dibagi bilangan negatif. Verifikasi solusi dengan substitusi kembali ke pernyataan awal."
+        "topic": "Kapasitas pemeriksaan",
+        "stimulus": "Setelah dicetak, 1.200 buku harus diperiksa satu per satu oleh tim yang mampu memeriksa 300 buku per jam. Pemeriksaan baru dimulai setelah proses pencetakan selesai, sehingga tahap itu tidak berlangsung paralel dengan produksi.\n\nKepala percetakan memisahkan waktu pencetakan dan waktu pemeriksaan untuk menghindari perkiraan terlalu singkat. Pertanyaan pada tahap ini hanya meminta durasi pemeriksaan, bukan total waktu sejak persiapan.\n\nSetiap buku melewati pemeriksaan satu kali. Kapasitas pemeriksa menentukan durasi setelah percetakan selesai. Tim dapat menambah jalur pemeriksaan paralel jika tenggat menjadi lebih ketat.\n\nAntrian pemeriksaan dapat menjadi hambatan meskipun mesin cetak bekerja cepat.",
+        "q": "Jika 1.200 buku harus diperiksa satu per satu setelah pencetakan, waktu pemeriksaan minimumnya adalah …",
+        "choices": [
+          "3 jam",
+          "4 jam",
+          "5 jam",
+          "6 jam",
+          "7 jam"
         ],
-        "body": "Kuasai variabel, koefisien, konstanta, operasi bentuk aljabar, faktorisasi, substitusi, persamaan linear, pertidaksamaan, sistem persamaan linear, persamaan kuadrat, dan fungsi dasar. Perhatikan domain serta makna solusi.",
-        "masteryLabel": "Saya bisa menjelaskan konsep ini dengan kata-kata sendiri dan membedakan kapan konsep ini berlaku.",
-        "subtopics": [
-          {
-            "title": "Variabel, koefisien, dan suku sejenis",
-            "detail": "Variabel mewakili nilai yang belum diketahui; koefisien mengalikan variabel; konstanta tidak bergantung pada variabel."
-          },
-          {
-            "title": "Operasi aljabar dan pemfaktoran",
-            "detail": "Suku sejenis memiliki bagian variabel yang sama. Sifat distributif membantu mengalikan faktor ke seluruh suku dalam kurung."
-          },
-          {
-            "title": "Persamaan dan sistem persamaan",
-            "detail": "Persamaan menyatakan dua bentuk bernilai sama. Lakukan operasi yang sama pada kedua ruas agar keseimbangan terjaga."
-          },
-          {
-            "title": "Pertidaksamaan, domain, dan verifikasi solusi",
-            "detail": "Pada pertidaksamaan, mengalikan atau membagi kedua ruas dengan bilangan negatif membalik arah tanda; periksa solusi pada syarat awal."
-          }
-        ],
-        "masteryCriteria": [
-          "Dapat menjelaskan konsep tanpa menyalin definisi.",
-          "Dapat membedakan konsep ini dari konsep yang mirip dan menyebutkan batas penggunaannya.",
-          "Dapat membaca informasi terkait secara teliti dan menyampaikan alasan yang didukung konsep."
-        ]
+        "answer": 1,
+        "explain": "Kapasitas 300 buku per jam, sehingga 1.200/300=4 jam pemeriksaan."
       },
       {
-        "letter": "D",
-        "title": "Fungsi, grafik, dan pola",
-        "paragraphs": [
-          "Pahami cara memasukkan nilai masukan ke aturan fungsi untuk memperoleh keluarannya, domain dan range sederhana, gradien, titik potong, hubungan linear, serta cara membaca grafik. Barisan aritmetika memiliki beda tetap; barisan geometri memiliki rasio tetap.",
-          "Fungsi memasangkan setiap masukan pada tepat satu keluaran. Notasi fungsi, domain, range, nilai fungsi, gradien, titik potong, dan bentuk grafik menjelaskan perilaku hubungan. Kenali hubungan linear, kuadrat, eksponensial dasar, serta fungsi potongan sederhana sesuai stimulus.",
-          "Barisan dapat dipahami melalui beda tetap, rasio tetap, atau pola yang berubah teratur. Grafik membantu membaca kecenderungan, titik perpotongan, dan perubahan nilai. Bedakan perubahan nilai keluaran dari perubahan masukan. Jangan menyimpulkan sifat global dari potongan grafik yang tidak ditampilkan."
+        "topic": "Menguji kelayakan jadwal",
+        "stimulus": "Sekolah memberi batas empat jam sejak teknisi mulai menyiapkan mesin. Mesin A memerlukan 20 menit persiapan dan berproduksi 240 buku per jam. Pesanan berjumlah 1.200 buku, belum termasuk pemeriksaan akhir.\n\nManajer harus menentukan apakah batas waktu sudah mungkin dipenuhi sebelum menambahkan durasi pemeriksaan. Jika satu tahap saja melewati batas, rencana satu mesin tidak memenuhi tenggat.\n\nMenambah pemeriksa atau menjalankan tahap secara paralel dapat mengubah jadwal, tetapi tidak termasuk skenario satu mesin yang ditanyakan. Pihak sekolah perlu menyetujui perubahan metode sebelum jadwal disesuaikan.\n\nSekolah diberi tahu jika jadwal tidak dapat dipenuhi tanpa menambah sumber daya.",
+        "q": "Kesimpulan yang benar untuk batas empat jam adalah …",
+        "choices": [
+          "A sendiri pasti menyelesaikan cetak dan pemeriksaan",
+          "waktu cetak A sendiri sudah melampaui batas sebelum pemeriksaan",
+          "B sendiri selalu lebih cepat dari A",
+          "pemeriksaan tidak membutuhkan waktu",
+          "pesanan dapat selesai dalam empat jam dengan A tanpa pemeriksaan"
         ],
-        "body": "Pahami cara memasukkan nilai masukan ke aturan fungsi untuk memperoleh keluaran, domain dan range sederhana, gradien, titik potong, hubungan linear, serta cara membaca grafik. Barisan aritmetika memiliki beda tetap; barisan geometri memiliki rasio tetap.",
-        "masteryLabel": "Saya bisa menjelaskan konsep ini dengan kata-kata sendiri dan membedakan kapan konsep ini berlaku.",
-        "subtopics": [
-          {
-            "title": "Notasi fungsi dan nilai fungsi",
-            "detail": "Fungsi memasangkan tiap masukan dengan tepat satu keluaran; domain adalah masukan yang dibolehkan dan range adalah keluaran yang mungkin."
-          },
-          {
-            "title": "Domain, range, serta grafik",
-            "detail": "Nilai fungsi diperoleh dengan memasukkan nilai masukan ke aturan lalu menghitung keluaran. Hindari mencampur nama fungsi dengan hasilnya."
-          },
-          {
-            "title": "Gradien dan titik potong",
-            "detail": "Gradien menunjukkan perubahan keluaran untuk perubahan masukan; titik potong menunjukkan posisi grafik memotong sumbu."
-          },
-          {
-            "title": "Barisan aritmetika, geometri, dan pola",
-            "detail": "Barisan aritmetika bertambah dengan beda tetap; barisan geometri dikalikan dengan rasio tetap. Uji pola pada lebih dari dua langkah."
-          }
-        ],
-        "masteryCriteria": [
-          "Dapat menjelaskan konsep tanpa menyalin definisi.",
-          "Dapat membedakan konsep ini dari konsep yang mirip dan menyebutkan batas penggunaannya.",
-          "Dapat membaca informasi terkait secara teliti dan menyampaikan alasan yang didukung konsep."
-        ]
+        "answer": 1,
+        "explain": "A sendiri perlu 5 jam 20 menit termasuk persiapan hanya untuk mencetak. Pemeriksaan menambah waktu, jadi batas empat jam tidak mungkin terpenuhi."
       },
       {
-        "letter": "E",
-        "title": "Geometri datar dan bangun ruang",
-        "paragraphs": [
-          "Kuasai garis dan sudut, segitiga, segiempat, poligon, lingkaran, kesebangunan, kekongruenan, Pythagoras, koordinat, keliling, luas, volume, dan luas permukaan. Buat sketsa serta samakan satuan sebelum menghitung.",
-          "Geometri datar membahas titik, garis, sudut, segitiga, segiempat, poligon, dan lingkaran; geometri ruang membahas bangun tiga dimensi. Pahami sifat, hubungan sudut, kesebangunan, kekongruenan, simetri, koordinat, serta Teorema Pythagoras. Rumus bermakna ketika bentuk dan ukuran yang diketahui cocok dengan syarat penggunaannya.",
-          "Keliling mengukur batas, luas mengukur daerah, dan volume mengukur ruang. Luas permukaan menjumlahkan sisi luar bangun ruang. Sketsa membantu menandai panjang, sudut, dan bagian yang ditanyakan. Samakan satuan sebelum menghitung; jangan menganggap gambar berskala jika informasi itu tidak dinyatakan."
+        "topic": "Sistem persamaan",
+        "stimulus": "Panitia konser menjual dua kelas tiket dengan harga tetap. Hari pertama, 80 tiket reguler dan 120 tiket pelajar menghasilkan Rp13.200.000. Hari kedua, 110 tiket reguler dan 90 tiket pelajar menghasilkan Rp15.300.000. Semua tiket terjual dan tidak ada biaya tambahan.\n\nSeorang bendahara menyatakan pendapatan tiap hari berasal dari penjumlahan harga satuan dikalikan jumlah tiket. Dua catatan penjualan itu membentuk sistem persamaan untuk memperoleh harga reguler dan pelajar.\n\nDua catatan transaksi menjadi informasi cukup untuk menentukan dua harga satuan. Satuan ribuan rupiah memudahkan eliminasi. Panitia membulatkan harga sesuai aturan pembayaran, bukan mengubah persentase diskon.\n\nPanitia menyimpan harga awal dan harga setelah potongan di lembar berbeda.",
+        "q": "Harga tiket reguler adalah …",
+        "choices": [
+          "Rp60.000",
+          "Rp75.000",
+          "Rp90.000",
+          "Rp108.000",
+          "Rp120.000"
         ],
-        "body": "Kuasai garis dan sudut, segitiga, segiempat, poligon, lingkaran, kesebangunan, kekongruenan, Pythagoras, koordinat, keliling, luas, volume, dan luas permukaan. Buat sketsa serta samakan satuan sebelum menghitung.",
-        "masteryLabel": "Saya bisa menjelaskan konsep ini dengan kata-kata sendiri dan membedakan kapan konsep ini berlaku.",
-        "subtopics": [
-          {
-            "title": "Garis, sudut, dan bangun datar",
-            "detail": "Garis dan sudut menggambarkan posisi serta besar bukaan; jumlah sudut dalam bangun mengikuti sifat bangunnya."
-          },
-          {
-            "title": "Kesebangunan, kekongruenan, dan Pythagoras",
-            "detail": "Kesebangunan berarti bentuk sama dengan ukuran sebanding; kekongruenan berarti bentuk dan ukurannya sama."
-          },
-          {
-            "title": "Lingkaran dan koordinat",
-            "detail": "Teorema Pythagoras berlaku pada segitiga siku-siku: kuadrat sisi miring sama dengan jumlah kuadrat kedua sisi siku-sikunya."
-          },
-          {
-            "title": "Luas, keliling, volume, dan luas permukaan",
-            "detail": "Luas mengukur daerah, keliling mengukur batas, dan volume mengukur isi. Pilih rumus setelah mengenali bentuk dan besaran yang ditanyakan."
-          }
-        ],
-        "masteryCriteria": [
-          "Dapat menjelaskan konsep tanpa menyalin definisi.",
-          "Dapat membedakan konsep ini dari konsep yang mirip dan menyebutkan batas penggunaannya.",
-          "Dapat membaca informasi terkait secara teliti dan menyampaikan alasan yang didukung konsep."
-        ]
+        "answer": 3,
+        "explain": "Misalkan R dan P dalam ribuan rupiah. 80R+120P=13.200 dan 110R+90P=15.300. Persamaan pertama disederhanakan menjadi 2R+3P=330; eliminasi memberi R=108 dan P=38."
       },
       {
-        "letter": "F",
-        "title": "Pengukuran dan satuan",
-        "paragraphs": [
-          "Konversi panjang, luas, volume, waktu, massa, dan kecepatan. Ingat bahwa konversi luas dan volume mengikuti pangkat satuan: satu meter persegi sama dengan sepuluh ribu sentimeter persegi, sedangkan satu meter kubik sama dengan satu juta sentimeter kubik.",
-          "Pengukuran menghubungkan bilangan dengan satuan panjang, luas, volume, massa, waktu, dan laju. Konversi satuan mengikuti hubungan dasar; satuan luas dan volume berubah menurut pangkat dimensinya. Memeriksa dimensi dapat mengungkap rumus atau hasil yang tidak masuk akal.",
-          "Kecepatan adalah jarak per waktu, kepadatan menghubungkan massa dan volume, dan laju lain mengikuti pola besaran per satuan. Tulis satuan pada setiap langkah, terutama saat menggabungkan kilometer dengan meter atau jam dengan menit. Pembulatan akhir mengikuti konteks, batas ketelitian, dan instruksi yang tersedia."
+        "topic": "Diskon persentase",
+        "stimulus": "Setelah harga tiket pelajar ditetapkan melalui catatan penjualan, panitia memberi potongan 10% untuk acara tambahan. Potongan hanya berlaku pada tiket pelajar; tiket reguler tetap pada harga awal. Harga pelajar sebelum potongan adalah Rp38.000.\n\nPanitia menghitung harga setelah diskon sebagai 90% dari harga awal. Pengurangan sepuluh ribu rupiah bukanlah diskon sepuluh persen dan akan menghasilkan angka yang berbeda.\n\nDiskon dihitung dari harga awal tiket pelajar saja. Tiket reguler tidak berubah dan tidak ikut dipotong. Informasi harga awal dan besaran potongan dicantumkan pada tiket.\n\nTiket pelajar tetap dihitung sebagai satu tempat duduk setelah diskon diberikan.",
+        "q": "Harga tiket pelajar setelah potongan 10% adalah …",
+        "choices": [
+          "Rp30.000",
+          "Rp34.200",
+          "Rp38.000",
+          "Rp42.000",
+          "Rp45.000"
         ],
-        "body": "Konversi panjang, luas, volume, waktu, massa, dan kecepatan. Ingat bahwa konversi luas dan volume mengikuti pangkat satuan: satu meter persegi sama dengan sepuluh ribu sentimeter persegi, sedangkan satu meter kubik sama dengan satu juta sentimeter kubik.",
-        "masteryLabel": "Saya bisa menjelaskan konsep ini dengan kata-kata sendiri dan membedakan kapan konsep ini berlaku.",
-        "subtopics": [
-          {
-            "title": "Konversi panjang, luas, dan volume",
-            "detail": "Panjang berubah menurut satuan dasar; satu kilometer sama dengan seribu meter dan satu meter sama dengan seratus sentimeter."
-          },
-          {
-            "title": "Massa, waktu, dan kecepatan",
-            "detail": "Satuan luas dikuadratkan: satu meter persegi sama dengan sepuluh ribu sentimeter persegi. Satuan volume dipangkatkan tiga."
-          },
-          {
-            "title": "Dimensi dan konsistensi satuan",
-            "detail": "Kecepatan menghubungkan jarak dengan waktu; gunakan satuan yang konsisten sebelum menghitung atau membandingkan."
-          },
-          {
-            "title": "Pembulatan serta ketelitian hasil",
-            "detail": "Periksa dimensi hasil. Jika yang dicari luas, hasil harus memakai satuan luas, bukan satuan panjang. Bulatkan di tahap akhir."
-          }
-        ],
-        "masteryCriteria": [
-          "Dapat menjelaskan konsep tanpa menyalin definisi.",
-          "Dapat membedakan konsep ini dari konsep yang mirip dan menyebutkan batas penggunaannya.",
-          "Dapat membaca informasi terkait secara teliti dan menyampaikan alasan yang didukung konsep."
-        ]
+        "answer": 1,
+        "explain": "Harga pelajar Rp38.000. Setelah potongan 10%, harganya 90%×38.000=Rp34.200."
       },
       {
-        "letter": "G",
-        "title": "Analisis data dan statistika",
-        "paragraphs": [
-          "Baca tabel, diagram batang/garis/lingkaran; hitung mean, median, modus, jangkauan, dan bandingkan sebaran. Mean sensitif terhadap nilai ekstrem; median lebih tahan terhadap pencilan. Pastikan sumbu grafik dan satuan dibaca benar.",
-          "Statistika deskriptif merangkum data melalui tabel, diagram, ukuran pemusatan, dan ukuran penyebaran. Mean menggunakan seluruh nilai dan sensitif terhadap pencilan; median menunjukkan posisi tengah setelah data diurutkan; modus adalah nilai yang paling sering muncul. Rentang menggambarkan jarak nilai terbesar dan terkecil.",
-          "Saat membaca diagram, periksa judul, skala sumbu, satuan, periode, sumber, dan ukuran sampel. Rata-rata kelompok dapat digabung dengan bobot jumlah anggotanya, bukan sekadar merata-ratakan rata-rata. Ringkasan angka tidak selalu menceritakan sebaran; bandingkan bentuk distribusi dan pencilan sebelum menarik kesimpulan."
+        "topic": "Penerimaan dan biaya",
+        "stimulus": "Acara tambahan menawarkan 100 tiket reguler dengan harga Rp108.000 dan 120 tiket pelajar yang sudah didiskon menjadi Rp34.200. Seluruh tiket dalam rencana ini terjual, tetapi biaya tetap dan biaya operasional belum dikurangkan.\n\nBendahara diminta menghitung penerimaan kotor, sehingga setiap jumlah tiket dikalikan harga jualnya lalu kedua hasil dijumlahkan. Kapasitas tempat duduk tidak mengubah penerimaan dari tiket yang telah terjual.\n\nJumlah tiket dalam rencana tidak melebihi kapasitas gedung. Penerimaan kotor dihitung sebelum pajak atau biaya acara. Pendapatan bersih baru dihitung setelah biaya tetap dan variabel dikurangkan.\n\nBiaya variabel bergantung pada jumlah tiket, sedangkan biaya tetap tidak.",
+        "q": "Penerimaan acara tambahan sebelum biaya adalah …",
+        "choices": [
+          "Rp14.100.000",
+          "Rp14.400.000",
+          "Rp14.700.000",
+          "Rp14.904.000",
+          "Rp15.200.000"
         ],
-        "body": "Baca tabel, diagram batang/garis/lingkaran; hitung mean, median, modus, jangkauan, dan bandingkan sebaran. Mean sensitif terhadap nilai ekstrem; median lebih tahan terhadap pencilan. Pastikan sumbu grafik dan satuan dibaca benar.",
-        "masteryLabel": "Saya bisa menjelaskan konsep ini dengan kata-kata sendiri dan membedakan kapan konsep ini berlaku.",
-        "subtopics": [
-          {
-            "title": "Tabel dan diagram",
-            "detail": "Tabel dan diagram menyajikan frekuensi, perbandingan, atau perubahan; baca judul, label, satuan, serta skala sumbu."
-          },
-          {
-            "title": "Mean, median, modus",
-            "detail": "Mean adalah jumlah seluruh nilai dibagi banyak data; median adalah nilai tengah setelah data diurutkan; modus paling sering muncul."
-          },
-          {
-            "title": "Rentang, sebaran, pencilan",
-            "detail": "Rentang membandingkan nilai terbesar dan terkecil. Pencilan dapat menggeser mean, sehingga median kadang lebih mewakili pusat data."
-          },
-          {
-            "title": "Rata-rata tertimbang dan interpretasi sampel",
-            "detail": "Rata-rata gabungan harus menimbang jumlah anggota tiap kelompok. Jangan merata-ratakan dua mean tanpa memperhitungkan ukuran kelompok."
-          }
-        ],
-        "masteryCriteria": [
-          "Dapat menjelaskan konsep tanpa menyalin definisi.",
-          "Dapat membedakan konsep ini dari konsep yang mirip dan menyebutkan batas penggunaannya.",
-          "Dapat membaca informasi terkait secara teliti dan menyampaikan alasan yang didukung konsep."
-        ]
+        "answer": 3,
+        "explain": "100×Rp108.000 + 120×Rp34.200 = Rp10.800.000+Rp4.104.000=Rp14.904.000."
       },
       {
-        "letter": "H",
-        "title": "Peluang dan pencacahan dasar",
-        "paragraphs": [
-          "Pahami ruang sampel, kejadian, peluang sederhana, komplemen, gabungan/irisan, frekuensi relatif, serta prinsip pencacahan. Jika seluruh hasil sama mungkin, peluang suatu kejadian dihitung dengan membagi jumlah hasil yang mendukung kejadian dengan jumlah seluruh hasil yang mungkin.",
-          "Peluang menyatakan ukuran kemungkinan kejadian pada ruang sampel. Untuk hasil yang sama mungkin, peluang kejadian adalah banyak hasil yang mendukung dibagi banyak seluruh hasil. Komplemen menyatakan kejadian tidak terjadi. Gabungan dan irisan menjelaskan kejadian A atau B serta A dan B.",
-          "Prinsip pencacahan membantu menghitung kemungkinan tanpa mendaftar satu per satu. Perkalian dipakai untuk tahapan pilihan yang berurutan; aturan penjumlahan dipakai untuk pilihan saling terpisah, dengan perhatian pada tumpang tindih. Bedakan peluang teoretis dari frekuensi pengamatan dan jangan menafsirkan peluang sebagai kepastian hasil tunggal."
+        "topic": "Kendala kapasitas",
+        "stimulus": "Gedung acara mampu menampung 250 orang. Panitia merencanakan 100 pemegang tiket reguler dan 120 pemegang tiket pelajar. Sebelum membuka penjualan, petugas menguji apakah jumlah tersebut masih dalam batas ruangan.\n\nPerhitungan kapasitas memakai jumlah orang, bukan pendapatan. Kategori tiket mengubah harga, tetapi setiap tiket yang digunakan tetap mewakili satu orang yang hadir.\n\nMasih ada kursi kosong setelah rencana penjualan ini. Kapasitas yang tersisa dapat dipertimbangkan untuk penjualan tambahan. Pengelola dapat membuka penjualan tambahan hingga kapasitas tercapai.\n\nPetugas menghentikan penjualan saat jumlah kursi tersisa mencapai nol.",
+        "q": "Rencana 100 reguler dan 120 pelajar memenuhi kapasitas karena …",
+        "choices": [
+          "jumlahnya 220, kurang dari batas 250",
+          "jumlahnya tepat 250",
+          "jumlahnya 270",
+          "jumlahnya 300",
+          "harga pelajar turun"
         ],
-        "body": "Pahami ruang sampel, kejadian, peluang sederhana, komplemen, gabungan/irisan, frekuensi relatif, serta prinsip pencacahan. Jika seluruh hasil sama mungkin, peluang suatu kejadian dihitung dengan membagi jumlah hasil yang mendukung kejadian dengan jumlah seluruh hasil yang mungkin.",
-        "masteryLabel": "Saya bisa menjelaskan konsep ini dengan kata-kata sendiri dan membedakan kapan konsep ini berlaku.",
-        "subtopics": [
-          {
-            "title": "Ruang sampel dan kejadian",
-            "detail": "Ruang sampel memuat seluruh hasil yang mungkin; kejadian adalah satu atau lebih hasil yang memenuhi kondisi."
-          },
-          {
-            "title": "Peluang, komplemen, irisan, gabungan",
-            "detail": "Jika semua hasil sama mungkin, peluang didapat dari banyak hasil yang mendukung kejadian dibagi banyak seluruh hasil."
-          },
-          {
-            "title": "Aturan pencacahan dasar",
-            "detail": "Aturan pencacahan menghitung pilihan bertahap dengan perkalian, dan pilihan yang saling lepas dengan penjumlahan. Periksa tumpang tindih."
-          },
-          {
-            "title": "Peluang teoretis versus frekuensi relatif",
-            "detail": "Frekuensi relatif adalah proporsi dari pengamatan. Peluang teoretis menggambarkan kecenderungan jangka panjang, bukan kepastian satu percobaan."
-          }
+        "answer": 0,
+        "explain": "Total pengunjung 100+120=220 orang, sehingga masih 30 kursi di bawah kapasitas."
+      },
+      {
+        "topic": "Konsumsi energi",
+        "stimulus": "Laboratorium memiliki dua perangkat X. Setiap sampel yang diproses X menghabiskan 0,4 kilowatt-jam. Sebanyak 72 sampel tersedia, dan teknisi ingin mengetahui konsumsi jika semuanya diproses dengan metode X.\n\nAngka energi per sampel bersifat tetap dalam soal ini. Total konsumsi diperoleh dengan mengalikan energi tiap sampel dengan jumlah sampel, lalu dibandingkan dengan batas 40 kilowatt-jam.\n\nPerangkat berjalan pada kapasitas yang sama untuk setiap sampel. Nilai energi total dibandingkan dengan ambang laboratorium. Penggunaan energi aktual dapat berbeda jika perangkat berhenti atau membutuhkan pengulangan.\n\nAngka energi per sampel diuji menggunakan kondisi operasi normal.",
+        "q": "Jika semua 72 sampel diproses dengan X, energi yang digunakan adalah …",
+        "choices": [
+          "24,8 kWh",
+          "26,8 kWh",
+          "28,8 kWh",
+          "30,8 kWh",
+          "32,8 kWh"
         ],
-        "masteryCriteria": [
-          "Dapat menjelaskan konsep tanpa menyalin definisi.",
-          "Dapat membedakan konsep ini dari konsep yang mirip dan menyebutkan batas penggunaannya.",
-          "Dapat membaca informasi terkait secara teliti dan menyampaikan alasan yang didukung konsep."
-        ]
+        "answer": 2,
+        "explain": "72×0,4=28,8 kWh, masih di bawah batas 40 kWh."
+      },
+      {
+        "topic": "Waktu minimum sederhana",
+        "stimulus": "Metode Y membutuhkan 12 menit untuk satu sampel dan hanya tersedia satu perangkat. Sebelum pemrosesan, perangkat memerlukan kalibrasi selama 15 menit. Laboratorium memiliki 72 sampel yang harus diproses satu per satu.\n\nKalibrasi merupakan waktu tambahan di luar waktu pemrosesan. Pengelola mengubah total menit menjadi jam dan menit setelah menjumlahkan kedua bagian.\n\nKalibrasi dilakukan sekali sebelum sampel pertama. Waktu tersebut tidak perlu dikalikan dengan jumlah sampel. Laboratorium memulai proses setelah semua sampel dan bahan siap.\n\nKalibrasi ulang tidak dilakukan pada setiap sampel dalam skenario yang diberikan.",
+        "q": "Jika semua sampel diproses dengan Y pada satu perangkat, waktu termasuk kalibrasi adalah …",
+        "choices": [
+          "14 jam 24 menit",
+          "14 jam 39 menit",
+          "15 jam",
+          "15 jam 15 menit",
+          "16 jam"
+        ],
+        "answer": 1,
+        "explain": "72×12=864 menit atau 14 jam 24 menit. Tambahkan kalibrasi 15 menit menjadi 14 jam 39 menit."
+      },
+      {
+        "topic": "Batas energi",
+        "stimulus": "Laboratorium dapat membagi 72 sampel antara metode X dan Y. Jika x sampel memakai X, sisanya diproses menggunakan Y. Energi tiap sampel X 0,4 kilowatt-jam dan tiap sampel Y 0,7 kilowatt-jam.\n\nBatas energi total adalah 40 kilowatt-jam. Tim perlu menuliskan jumlah energi kedua metode sebagai satu pertidaksamaan, bukan hanya menghitung konsumsi salah satu kelompok.\n\nBentuk pertidaksamaan menunjukkan batas maksimum, sebab penggunaan energi tidak boleh melewati anggaran. Pertidaksamaan membantu menguji berbagai pembagian jumlah sampel dengan cepat.\n\nBatas anggaran dapat dipakai untuk menguji nilai x yang layak.",
+        "q": "Jika x sampel memakai X dan sisanya Y, syarat energi dapat ditulis …",
+        "choices": [
+          "0,4x+0,7(72−x)≤40",
+          "0,4x+0,7x≤40",
+          "0,7x+0,4(72+x)≤40",
+          "x+72≤40",
+          "0,4(72−x)≤40"
+        ],
+        "answer": 0,
+        "explain": "Energi X adalah 0,4x dan energi Y untuk 72−x sampel adalah 0,7(72−x); jumlahnya tidak boleh lebih dari 40."
+      },
+      {
+        "topic": "Menilai pilihan",
+        "stimulus": "Metode Y menyelesaikan satu sampel dalam 12 menit, lebih singkat daripada X yang memerlukan 18 menit. Namun, hanya tersedia satu perangkat Y, sedangkan X mempunyai dua perangkat yang dapat bekerja paralel.\n\nKepala laboratorium membandingkan waktu penyelesaian seluruh pekerjaan, bukan kecepatan satu sampel saja. Kapasitas paralel dapat mengubah urutan metode yang tampak paling cepat jika hanya dilihat dari durasi per sampel.\n\nDua unit X dapat bekerja bersamaan. Analisis jadwal memperhitungkan antrean dan jumlah perangkat yang tersedia. Penggunaan dua perangkat X dapat mengurangi antrean meski waktu per sampelnya lebih lama.\n\nKapasitas paralel dihitung berdasarkan perangkat yang benar-benar tersedia.",
+        "q": "Alasan memakai Y untuk semua sampel tidak otomatis menjadi pilihan tercepat adalah …",
+        "choices": [
+          "Y hanya memiliki satu perangkat, sementara X dapat berjalan pada dua perangkat",
+          "Y menghabiskan energi lebih sedikit",
+          "kalibrasi X berlangsung lebih lama dari seluruh proses",
+          "jumlah sampel berubah",
+          "mutu X dinyatakan tidak setara"
+        ],
+        "answer": 0,
+        "explain": "Waktu total dipengaruhi kapasitas paralel, bukan hanya durasi per sampel. Dua perangkat X dapat memproses beberapa sampel bersamaan."
+      },
+      {
+        "topic": "Memodelkan stok",
+        "stimulus": "Toko membuat paket A berisi tiga buku tulis dan dua pena, serta paket B berisi dua buku tulis dan lima pena. Persediaan toko 240 buku tulis, tetapi 30 harus disisakan untuk pelanggan yang membeli satuan.\n\nJika a menyatakan jumlah paket A dan b jumlah paket B, pemakaian buku tulis berasal dari isi setiap jenis paket. Batas produksi hanya memperhitungkan 210 buku yang boleh dipakai.\n\nStok buku yang dipakai untuk paket tidak termasuk 30 buku yang disisakan. Model harus mencerminkan batas penggunaan itu. Paket dapat dibuat hanya jika kedua jenis bahan tersedia dalam jumlah cukup.\n\nStok yang disisihkan tidak boleh dipakai untuk memenuhi pesanan paket.",
+        "q": "Jika dibuat a paket A dan b paket B, batas buku tulis yang benar adalah …",
+        "choices": [
+          "3a+2b≤210",
+          "3a+2b≤240",
+          "2a+5b≤270",
+          "a+b≤210",
+          "3a+2b≥210"
+        ],
+        "answer": 0,
+        "explain": "Dari 240 buku, minimal 30 harus disisakan untuk penjualan satuan. Jadi maksimal dipakai 210 buku: 3a+2b≤210."
+      },
+      {
+        "topic": "Memodelkan pena",
+        "stimulus": "Paket A menggunakan dua pena dan paket B menggunakan lima pena. Toko mempunyai 300 pena untuk produksi paket. Pengelola mencatat jumlah paket sebagai a untuk A dan b untuk B.\n\nSetiap paket menghabiskan pena sesuai komposisinya. Total pena yang dipakai tidak boleh melebihi persediaan, sehingga model kendala harus menjumlahkan kedua kebutuhan.\n\nSetiap jenis paket mempunyai komposisi pena yang berbeda. Persediaan tersisa menjadi batas bagi jumlah produksi. Rencana produksi juga dibatasi oleh permintaan maksimum pelanggan.\n\nKendala pena dan buku tulis perlu dipenuhi bersamaan.",
+        "q": "Batas penggunaan pena yang benar adalah …",
+        "choices": [
+          "2a+5b≤300",
+          "5a+2b≤300",
+          "3a+2b≤300",
+          "a+b≤300",
+          "2a+5b≥300"
+        ],
+        "answer": 0,
+        "explain": "Setiap A memakai 2 pena dan setiap B memakai 5 pena, dengan stok 300."
+      },
+      {
+        "topic": "Menghitung keuntungan",
+        "stimulus": "Keuntungan kotor paket A Rp7.000 dan paket B Rp8.000. Toko membuat 40 paket A serta 30 paket B. Jumlah tersebut membutuhkan 180 buku tulis dan 230 pena, masih dalam batas stok yang tersedia.\n\nPengelola menghitung kontribusi keuntungan dari masing-masing jenis paket secara terpisah, kemudian menjumlahkan keduanya. Biaya tetap toko tidak dimasukkan dalam keuntungan kotor yang diminta.\n\nKombinasi tersebut menggunakan stok yang masih tersedia dan memenuhi batas permintaan. Keuntungan dihitung dari jumlah setiap paket. Keuntungan merupakan jumlah unit tiap paket dikalikan kontribusi per unit.\n\nPengelola membedakan keuntungan kotor dari keuntungan bersih setelah biaya tetap.",
+        "q": "Keuntungan jika toko membuat 40 paket A dan 30 paket B adalah …",
+        "choices": [
+          "Rp440.000",
+          "Rp480.000",
+          "Rp520.000",
+          "Rp560.000",
+          "Rp600.000"
+        ],
+        "answer": 2,
+        "explain": "40×Rp7.000 + 30×Rp8.000 = Rp280.000+Rp240.000=Rp520.000. Stok buku 180 dan pena 230, sehingga kombinasi layak."
+      },
+      {
+        "topic": "Memeriksa kelayakan",
+        "stimulus": "Toko mempertimbangkan membuat 50 paket A dan 40 paket B. Paket A memakai tiga buku dan dua pena; paket B memakai dua buku dan lima pena. Buku yang tersedia untuk paket hanya 210 karena sebagian harus dijual satuan, sedangkan stok pena 300.\n\nSebelum memproduksi, pengelola memeriksa kedua kendala. Kombinasi yang memenuhi stok pena tetap dapat gagal jika penggunaan buku melewati batas yang ditetapkan.\n\nSatu kendala yang dilanggar cukup membuat rencana tidak layak, sekalipun kendala lain masih terpenuhi. Stok pena yang cukup tidak memperbaiki kekurangan buku tulis.\n\nSebelum produksi, kedua batas persediaan dimasukkan ke lembar perencanaan.",
+        "q": "Kombinasi 50 paket A dan 40 paket B tidak dapat diproduksi karena …",
+        "choices": [
+          "memerlukan 230 pena, lebih dari stok",
+          "memerlukan 230 buku, lebih dari batas 210",
+          "permintaan paket A terlampaui",
+          "keuntungan bernilai negatif",
+          "jumlah paket kurang dari 30"
+        ],
+        "answer": 1,
+        "explain": "Kebutuhan buku 3×50+2×40=230, sedangkan batas penggunaan hanya 210. Kebutuhan pena 300 tepat sesuai stok."
+      },
+      {
+        "topic": "Persentase dan jumlah",
+        "stimulus": "Klinik menerima 180 pasien. Sekitar 25% di antaranya diperkirakan membutuhkan konsultasi lanjutan setelah pemeriksaan umum. Persentase itu dipakai untuk menyusun jadwal dokter, bukan sebagai kepastian mengenai pasien tertentu.\n\nPengelola menghitung bagian pasien yang membutuhkan tahap kedua dengan mengalikan jumlah seluruh pasien dengan proporsi 25%. Hasilnya harus berupa jumlah orang.\n\nPerkiraan pasien lanjutan digunakan untuk menyusun tenaga medis, bukan untuk menentukan siapa yang akan dirujuk. Rujukan lanjutan disusun setelah pemeriksaan awal dilakukan.\n\nData proporsi dipakai untuk merencanakan jumlah dokter dan ruang.",
+        "q": "Jumlah pasien yang diperkirakan memerlukan konsultasi lanjutan adalah …",
+        "choices": [
+          "36",
+          "40",
+          "45",
+          "48",
+          "54"
+        ],
+        "answer": 2,
+        "explain": "25%×180=45 pasien, yaitu pilihan C."
+      },
+      {
+        "topic": "Laju layanan",
+        "stimulus": "Ruang pemeriksaan umum mampu melayani 12 pasien per jam. Semua 180 pasien harus melewati tahap itu sebelum dapat menuju layanan lanjutan. Kapasitas ruang konsultasi tidak mengubah laju ruang pemeriksaan umum.\n\nManajer klinik menghitung waktu bila satu ruang umum bekerja pada kapasitas penuh dan tidak ada jeda. Pembagian jumlah pasien dengan laju per jam memberikan durasi tahap tersebut.\n\nKapasitas satu ruang dihitung tanpa jeda. Durasi layanan aktual dapat lebih panjang ketika ada pergantian pasien. Waktu antrean dan administrasi tidak termasuk dalam hitungan dasar ini.\n\nWaktu layanan per pasien dapat bervariasi dalam praktik nyata.",
+        "q": "Waktu minimum untuk menyelesaikan tahap umum bagi 180 pasien adalah …",
+        "choices": [
+          "12 jam",
+          "15 jam",
+          "18 jam",
+          "20 jam",
+          "24 jam"
+        ],
+        "answer": 1,
+        "explain": "180÷12=15 jam. Dengan kapasitas satu ruang tersebut, tiga jam tidak cukup untuk seluruh pasien."
+      },
+      {
+        "topic": "Kapasitas dan kelayakan",
+        "stimulus": "Klinik menjalankan satu ruang pemeriksaan umum selama tiga jam. Ruang itu mampu melayani 12 pasien per jam, dan waktu perpindahan tidak dimasukkan ke perhitungan.\n\nUntuk memperkirakan berapa orang yang dapat melewati tahap pertama, pengelola mengalikan kapasitas per jam dengan lama operasi. Angka ini adalah batas maksimum teoritis jika layanan terus berjalan penuh.\n\nHasil tersebut adalah batas teoritis maksimum; waktu administrasi atau istirahat akan mengurangi keluaran aktual. Kapasitas layanan aktual dapat dipengaruhi variasi durasi tiap pasien.\n\nPerhitungan kapasitas maksimum mengasumsikan tidak ada jeda antar pasien.",
+        "q": "Berapa pasien maksimum yang dapat menyelesaikan pemeriksaan umum dalam tiga jam?",
+        "choices": [
+          "24",
+          "30",
+          "36",
+          "40",
+          "48"
+        ],
+        "answer": 2,
+        "explain": "12 pasien per jam×3 jam=36 pasien, yaitu pilihan C."
+      },
+      {
+        "topic": "Membaca ketergantungan",
+        "stimulus": "Setiap pasien yang memerlukan konsultasi lanjutan harus lebih dahulu menjalani pemeriksaan umum. Ruang umum melayani 12 pasien per jam, sementara ruang lanjutan mampu melayani 8 pasien per jam. Keduanya dapat bekerja bersamaan, tetapi pasien tidak dapat melompati tahap pertama.\n\nKarena aliran pasien menuju ruang kedua bergantung pada keluaran ruang pertama, kapasitas ruang lanjutan saja tidak menggambarkan jumlah pasien yang dapat menyelesaikan seluruh proses.\n\nAlur pasien membuat ruang lanjutan bergantung pada keluaran ruang umum. Kedua kapasitas harus dianalisis sebagai rangkaian. Model antrean harus memasukkan urutan pelayanan, bukan menjumlahkan kapasitas ruang.\n\nModel alur menunjukkan bahwa pasien harus melewati pemeriksaan awal terlebih dahulu.",
+        "q": "Mengapa kapasitas konsultasi lanjutan tidak dapat langsung dianggap sebagai kapasitas seluruh layanan?",
+        "choices": [
+          "karena pasien lanjutan harus menunggu tahap umum terlebih dahulu",
+          "karena ruang umum hanya melayani pasien lanjutan",
+          "karena persentase pasien tidak diketahui",
+          "karena pendaftaran berlangsung setelah klinik tutup",
+          "karena kedua ruang tidak dapat beroperasi bersamaan"
+        ],
+        "answer": 0,
+        "explain": "Tahap lanjutan bergantung pada selesainya pemeriksaan umum. Kapasitas kedua ruang tidak menggantikan kendala tahap pertama."
       }
-    ],
-    "checklist": "Checklist penguasaan\nMampu menghitung pecahan/persen/rasio; menyelesaikan persamaan; membaca fungsi dan grafik; menerapkan geometri; mengonversi satuan; menafsirkan statistik; menghitung peluang dasar.",
-    "pitfalls": "Kesalahan yang perlu dihindari\nSalah urutan operasi; tidak mengubah satuan; tertukar luas dan keliling; membalik perbandingan; membaca grafik tanpa melihat skala; menggunakan mean saat median yang diminta.",
-    "scopeNote": "Subtopik ini adalah uraian belajar yang dikembangkan dari framework resmi dan bahan ajar, bukan daftar bocoran atau jaminan soal.",
-    "learningPath": [
-      "Pastikan operasi bilangan, pecahan, persen, rasio, dan satuan kuat.",
-      "Gunakan aljabar, fungsi, geometri, statistika, serta peluang pada representasi yang sesuai.",
-      "Pilih strategi efisien, periksa solusi, dan tafsirkan hasil sesuai batasan."
     ]
   },
   "lbi": {
-    "name": "5. LITERASI DALAM BAHASA INDONESIA (LBI)",
-    "format": "FORMAT RESMI 2026: 30 soal, 42,5 menit. Mengukur aktivitas menemukan, memahami, menilai, dan merefleksi informasi dalam teks berbahasa Indonesia. Konteks resmi: saintek (kimia, fisika, biologi), sosial-humaniora (ekonomi, sejarah, sosiogeografi), dan personal (apresiasi sastra).",
-    "intro": "LBI adalah literasi ilmu pengetahuan melalui teks, bukan sekadar tes tata bahasa. Peserta perlu memahami isi, menghubungkan bagian teks, menarik inferensi, menilai bukti, dan merefleksikan informasi. Pengetahuan bidang membantu memahami istilah, tetapi jawaban harus bertumpu pada teks.",
-    "topics": [
+    "name": "Literasi Bahasa Indonesia",
+    "count": 30,
+    "minutes": 42.5,
+    "note": "Menafsirkan, menyimpulkan, mengevaluasi, dan merefleksikan bacaan Indonesia.",
+    "questions": [
       {
-        "letter": "A",
-        "title": "Menemukan informasi tersurat",
-        "paragraphs": [
-          "Informasi tersurat dinyatakan secara langsung. Temukan nama, waktu, tempat, angka, definisi, tahapan, atau alasan yang disebutkan. Perhatikan kata pembatas seperti 'sebagian', 'umumnya', 'paling', dan 'kecuali'.",
-          "Informasi tersurat dinyatakan langsung melalui kalimat, tabel, keterangan, atau data. Temukan bagian yang tepat dengan memperhatikan kata kunci pertanyaan dan padanan katanya dalam teks. Pertanyaan dapat meminta nama, urutan, alasan, jumlah, definisi, atau kondisi yang secara eksplisit disebutkan.",
-          "Baca cakupan kata secara teliti: “sebagian”, “umumnya”, “paling”, “hanya”, “kecuali”, dan penanda waktu membatasi jawaban. Cocokkan setiap unsur opsi dengan bukti di teks. Opsi yang menambah detail masuk akal tetapi tidak tertulis tetap tidak didukung."
+        "topic": "Penalaran dan analisis",
+        "stimulus": "Kota Sagara menanam pohon di koridor jalan yang panas. Programnya tidak berhenti saat bibit masuk ke tanah.\n\nPetugas memilih spesies yang sesuai dengan tanah dan ruang akar.\n\nWarga membantu menyiram serta melaporkan pohon yang rusak.\n\nKarena itu, keberhasilan dinilai dari manfaat ekologis dan pemerataan ruang teduh. Perencana menguji rancangan bersama warga sebelum menentukan jadwal penyiraman dan pemeliharaan. Pengamatan setelah program dimulai membantu memeriksa apakah hasil sesuai sasaran awal. Pengunjung lansia dan anak-anak juga diminta menilai kenyamanan jalur. Hasilnya dibandingkan dengan ukuran tutupan tajuk agar perubahan ruang dapat dirasakan oleh kelompok yang berbeda.\n\nPemerintah mencatat kondisi awal tiap lokasi sebelum pekerjaan dimulai. Catatan itu mencakup jenis permukaan, akses warga, dan kelompok yang paling sering terpapar panas.",
+        "q": "Gagasan utama bacaan tersebut adalah …",
+        "choices": [
+          "Penghijauan kota cukup dinilai dari jumlah bibit",
+          "Koridor hijau memerlukan pendekatan ekologis sekaligus keadilan sosial",
+          "Peta satelit selalu lebih akurat daripada warga",
+          "Kenaikan harga lahan tidak berkaitan dengan taman",
+          "Semua kota memiliki suhu yang sama"
         ],
-        "body": "Informasi tersurat dinyatakan secara langsung. Temukan nama, waktu, tempat, angka, definisi, tahapan, atau alasan yang disebutkan. Perhatikan kata pembatas seperti 'sebagian', 'umumnya', 'paling', dan 'kecuali'.",
-        "masteryLabel": "Saya bisa menjelaskan konsep ini dengan kata-kata sendiri dan membedakan kapan konsep ini berlaku.",
-        "subtopics": [
-          {
-            "title": "Nama, waktu, tempat, dan angka",
-            "detail": "Detail tersurat mencakup nama, waktu, tempat, angka, definisi, tahapan, alasan, dan kondisi yang disebut langsung."
-          },
-          {
-            "title": "Definisi, alasan, tahapan, dan kondisi",
-            "detail": "Gunakan kata kunci pertanyaan untuk mencari bagian bacaan, lalu baca kalimat di sekitarnya."
-          },
-          {
-            "title": "Kata pembatas dan negasi",
-            "detail": "Kata seperti “sebagian”, “umumnya”, “hanya”, dan “kecuali” membatasi cakupan informasi."
-          },
-          {
-            "title": "Pencocokan opsi dengan bukti tekstual",
-            "detail": "Opsi harus cocok dengan bukti teks; tambahan yang terasa masuk akal tetapi tidak tertulis tetap tidak didukung."
-          }
-        ],
-        "masteryCriteria": [
-          "Dapat menjelaskan konsep tanpa menyalin definisi.",
-          "Dapat membedakan konsep ini dari konsep yang mirip dan menyebutkan batas penggunaannya.",
-          "Dapat membaca informasi terkait secara teliti dan menyampaikan alasan yang didukung konsep."
-        ]
+        "answer": 1,
+        "explain": "Keseluruhan teks menekankan bahwa koridor hijau harus dikelola secara ekologis, partisipatif, dan adil."
       },
       {
-        "letter": "B",
-        "title": "Ide pokok, tujuan, dan struktur teks",
-        "paragraphs": [
-          "Ide pokok merangkum gagasan utama paragraf/teks. Tujuan penulis dapat berupa menjelaskan, membandingkan, mengkritik, mengajak, melaporkan, atau merefleksikan. Struktur membantu melihat fungsi tiap paragraf.",
-          "Ide pokok adalah gagasan yang mengikat rincian paragraf; topik hanya menyebut pokok bahasan. Tujuan penulis dapat menjelaskan, melaporkan, membandingkan, mengkritik, mengajak, atau merefleksikan. Judul harus mewakili keseluruhan cakupan dan tidak membesar-besarkan satu rincian.",
-          "Struktur teks dapat bergerak dari masalah ke solusi, klaim ke bukti, sebab ke akibat, urutan proses, perbandingan, atau narasi. Perhatikan fungsi tiap paragraf dan bagaimana paragraf berikutnya mengembangkan ide sebelumnya. Memetakan struktur membantu membedakan informasi utama dari contoh, detail, dan simpulan."
+        "topic": "Penalaran dan analisis",
+        "stimulus": "Di kecamatan padat, pohon baru kerap mati karena tanah tertutup beton dan akar tidak memperoleh ruang.\n\nPemerintah mengubah jenis tanaman dan menambah jadwal perawatan.\n\nBibit yang ditanam hanya menunjukkan kegiatan awal, bukan manfaat yang bertahan.\n\nPohon hidup dan tumbuh memberi naungan yang dapat dirasakan warga. Catatan perawatan memisahkan bibit yang ditanam dari pohon yang benar-benar bertahan. Pengelola mencatat penyiraman, pertumbuhan, dan kematian pohon secara berkala. Petugas menyimpan catatan perawatan per pohon. Ketika tanaman mati, penyebabnya diperiksa sebelum pengadaan bibit baru dilakukan.\n\nPengukuran berulang membantu membedakan perubahan akibat cuaca harian dari dampak yang bertahan setelah ruang hijau tumbuh.",
+        "q": "Mengapa jumlah bibit yang ditanam belum cukup menjadi ukuran keberhasilan?",
+        "choices": [
+          "Bibit selalu mahal",
+          "Pohon dapat mati tanpa pemilihan dan perawatan yang tepat",
+          "Warga tidak menyukai pohon",
+          "Peta kota tidak dapat digunakan",
+          "Semua tanaman tumbuh dengan kecepatan sama"
         ],
-        "body": "Ide pokok merangkum gagasan utama paragraf/teks. Tujuan penulis dapat berupa menjelaskan, membandingkan, mengkritik, mengajak, melaporkan, atau merefleksikan. Struktur membantu melihat fungsi tiap paragraf.",
-        "masteryLabel": "Saya bisa menjelaskan konsep ini dengan kata-kata sendiri dan membedakan kapan konsep ini berlaku.",
-        "subtopics": [
-          {
-            "title": "Topik dan ide pokok paragraf",
-            "detail": "Topik adalah pokok bahasan, sedangkan ide pokok merangkum hal yang dinyatakan tentang pokok itu."
-          },
-          {
-            "title": "Tujuan penulis",
-            "detail": "Tujuan penulis dapat menjelaskan, membandingkan, melaporkan, mengkritik, mengajak, atau merefleksikan."
-          },
-          {
-            "title": "Struktur dan fungsi paragraf",
-            "detail": "Struktur teks menunjukkan fungsi paragraf: masalah, klaim, bukti, penjelasan, solusi, atau simpulan."
-          },
-          {
-            "title": "Judul dan simpulan yang proporsional",
-            "detail": "Judul terbaik mewakili keseluruhan isi tanpa terlalu sempit atau menambah klaim yang tidak dibahas."
-          }
-        ],
-        "masteryCriteria": [
-          "Dapat menjelaskan konsep tanpa menyalin definisi.",
-          "Dapat membedakan konsep ini dari konsep yang mirip dan menyebutkan batas penggunaannya.",
-          "Dapat membaca informasi terkait secara teliti dan menyampaikan alasan yang didukung konsep."
-        ]
+        "answer": 1,
+        "explain": "Paragraf pertama menyebut kecocokan spesies, kondisi tanah, perawatan, dan utilitas sebagai faktor kelangsungan hidup."
       },
       {
-        "letter": "C",
-        "title": "Inferensi dan simpulan",
-        "paragraphs": [
-          "Inferensi adalah kesimpulan yang tidak ditulis langsung tetapi didukung petunjuk teks. Simpulan yang baik tidak lebih luas daripada bukti. Bedakan 'mungkin terjadi' dengan 'pasti terjadi'.",
-          "Inferensi menghubungkan petunjuk yang tersedia menjadi simpulan yang tidak dinyatakan secara langsung. Simpulan yang kuat tetap berada di dalam batas bukti, mempertahankan tingkat kepastian teks, dan tidak menambahkan sebab atau akibat yang belum didukung. Bedakan apa yang pasti, mungkin, dan sekadar dapat dibayangkan.",
-          "Gunakan gabungan kalimat, urutan kejadian, data, dan kata pembatas untuk menarik inferensi. Uji setiap opsi dengan bertanya: bagian mana yang mendukungnya, dan apakah ada kata yang membuat klaimnya terlalu luas? Inferensi yang baik mengisi celah kecil secara logis; ia tidak mengganti bacaan dengan pendapat pribadi."
+        "topic": "Penalaran dan analisis",
+        "stimulus": "Pengukuran suhu di Kota Lembayung menunjukkan perbedaan antarkawasan.\n\nLingkungan dengan parkir luas dan sedikit pohon lebih panas saat siang.\n\nTajuk pohon memutus sebagian paparan matahari, sementara beton menyimpan panas.\n\nPemetaan membantu pemerintah memilih lokasi yang perlu diperbaiki lebih dulu. Pengukuran dilakukan pada jam yang sama supaya perbandingan suhu antarlokasi lebih adil. Warga juga melaporkan suhu pada waktu dan lokasi yang sama. Pengukuran suhu permukaan tidak menggantikan suhu yang dirasakan pejalan kaki. Tim mencatat waktu, naungan, dan kondisi angin.\n\nWarga meminta agar laporan menyebut siapa yang memperoleh manfaat dan siapa yang menanggung gangguan selama pembangunan.",
+        "q": "Kawasan yang cenderung mengalami suhu permukaan lebih tinggi adalah kawasan dengan …",
+        "choices": [
+          "Tutupan kanopi rapat",
+          "Permukaan beton luas dan sedikit pepohonan",
+          "Taman yang tersebar",
+          "Kepadatan rendah dan banyak vegetasi",
+          "Akses taman yang merata"
         ],
-        "body": "Inferensi adalah kesimpulan yang tidak ditulis langsung tetapi didukung petunjuk teks. Simpulan yang baik tidak lebih luas daripada bukti. Bedakan 'mungkin terjadi' dengan 'pasti terjadi'.",
-        "masteryLabel": "Saya bisa menjelaskan konsep ini dengan kata-kata sendiri dan membedakan kapan konsep ini berlaku.",
-        "subtopics": [
-          {
-            "title": "Petunjuk eksplisit dan implisit",
-            "detail": "Inferensi menghubungkan petunjuk teks untuk memperoleh simpulan yang tidak dinyatakan secara langsung."
-          },
-          {
-            "title": "Hubungan beberapa informasi",
-            "detail": "Gabungkan informasi yang relevan dan pertahankan tingkat kepastian yang sama dengan teks."
-          },
-          {
-            "title": "Tingkat kepastian simpulan",
-            "detail": "Simpulan tidak boleh lebih luas dari populasi, waktu, atau kondisi yang didukung data."
-          },
-          {
-            "title": "Batas inferensi agar tidak berlebihan",
-            "detail": "Uji pilihan dengan menunjukkan bagian bacaan yang menjadi bukti dan mencari kata yang membuat klaim terlalu mutlak."
-          }
-        ],
-        "masteryCriteria": [
-          "Dapat menjelaskan konsep tanpa menyalin definisi.",
-          "Dapat membedakan konsep ini dari konsep yang mirip dan menyebutkan batas penggunaannya.",
-          "Dapat membaca informasi terkait secara teliti dan menyampaikan alasan yang didukung konsep."
-        ]
+        "answer": 1,
+        "explain": "Paragraf kedua mengaitkan permukaan beton luas dan minim pohon dengan suhu permukaan lebih tinggi."
       },
       {
-        "letter": "D",
-        "title": "Makna istilah dan rujukan",
-        "paragraphs": [
-          "Tentukan arti istilah melalui definisi, contoh, kontras, atau penjelasan di sekitarnya. Rujukan pronomina harus cocok secara makna dan tata bahasa. Istilah sains/sosial dapat memiliki arti khusus.",
-          "Istilah dapat memiliki arti khusus dalam sains, ekonomi, sejarah, geografi, budaya, atau sastra. Cari petunjuk berupa definisi, contoh, kontras, penjelasan sebab, atau penggunaan ulang di bagian lain. Arti sehari-hari tidak selalu sama dengan arti teknis yang digunakan penulis.",
-          "Rujukan pronomina dan frasa demonstratif harus cocok dengan anteseden dalam jumlah dan makna. Untuk istilah baru, baca kalimat sebelum dan sesudahnya serta identifikasi peran istilah tersebut dalam argumen. Jangan memilih arti yang hanya cocok secara kamus tetapi membuat kalimat atau paragraf tidak logis."
+        "topic": "Penalaran dan analisis",
+        "stimulus": "Pemerintah menggabungkan peta kanopi, suhu permukaan, kepadatan penduduk, dan kerentanan sosial.\n\nKawasan dengan paparan panas tinggi dan banyak warga rentan memperoleh perhatian lebih.\n\nAngka tersebut membantu memperkirakan kebutuhan, bukan menggantikan dialog.\n\nPrioritas diarahkan kepada kelompok dan wilayah yang paling membutuhkan perlindungan. Data demografi dibaca bersama tingkat paparan panas, bukan sebagai angka yang berdiri sendiri. Peta diperiksa kembali setelah data sosial dan suhu digabungkan. Kecamatan yang dipilih sebagai prioritas memperoleh pemeriksaan akses taman dan layanan kesehatan secara bersamaan.\n\nTim lapangan menggabungkan angka pengukuran dengan pengalaman warga, tetapi tetap menjelaskan batas dari masing-masing jenis bukti.",
+        "q": "Fungsi data kerentanan sosial dalam pemetaan prioritas adalah …",
+        "choices": [
+          "Menggantikan seluruh survei warga",
+          "Membantu mengenali kelompok dan kawasan yang lebih membutuhkan",
+          "Menentukan harga bibit",
+          "Menghitung usia pohon",
+          "Menghapus kebutuhan pemeliharaan"
         ],
-        "body": "Tentukan arti istilah melalui definisi, contoh, kontras, atau penjelasan di sekitarnya. Rujukan pronomina harus cocok secara makna dan tata bahasa. Istilah sains/sosial dapat memiliki arti khusus.",
-        "masteryLabel": "Saya bisa menjelaskan konsep ini dengan kata-kata sendiri dan membedakan kapan konsep ini berlaku.",
-        "subtopics": [
-          {
-            "title": "Makna istilah dari konteks",
-            "detail": "Istilah teknis dapat berbeda dari arti sehari-hari; gunakan definisi dan bidang bahasan sebagai petunjuk."
-          },
-          {
-            "title": "Istilah khusus saintek dan sosial-humaniora",
-            "detail": "Baca kalimat sebelum dan sesudah kata untuk melihat contoh, kontras, atau penjelasan penulis."
-          },
-          {
-            "title": "Anteseden pronomina",
-            "detail": "Rujukan pronomina harus cocok dengan anteseden dalam jumlah, jenis, dan peran dalam bacaan."
-          },
-          {
-            "title": "Rujukan frasa demonstratif",
-            "detail": "Jangan memilih arti kamus yang membuat hubungan paragraf menjadi tidak logis."
-          }
-        ],
-        "masteryCriteria": [
-          "Dapat menjelaskan konsep tanpa menyalin definisi.",
-          "Dapat membedakan konsep ini dari konsep yang mirip dan menyebutkan batas penggunaannya.",
-          "Dapat membaca informasi terkait secara teliti dan menyampaikan alasan yang didukung konsep."
-        ]
+        "answer": 1,
+        "explain": "Data kerentanan sosial membantu menetapkan prioritas berdasarkan kebutuhan, bukan sekadar pembagian merata."
       },
       {
-        "letter": "E",
-        "title": "Hubungan gagasan dan integrasi informasi",
-        "paragraphs": [
-          "Hubungkan sebab-akibat, perbandingan, pertentangan, urutan, masalah-solusi, klaim-bukti, serta informasi dari tabel/grafik. Jika dua paragraf berbeda sudut pandang, petakan posisi masing-masing.",
-          "Hubungan gagasan dapat berupa sebab-akibat, urutan, pertentangan, perbandingan, masalah-solusi, klaim-bukti, atau penjelasan. Kata penghubung memberi sinyal, namun hubungan harus diverifikasi dari isi. Paragraf dapat menambahkan sudut pandang baru, memperinci, membatasi, atau mengoreksi informasi sebelumnya.",
-          "Informasi dari teks, tabel, dan grafik perlu dibaca bersama dengan menyamakan satuan, kategori, dan periode. Pisahkan data yang dinyatakan dari simpulan yang ditarik. Bila dua sumber berbeda, periksa apakah keduanya membahas populasi, waktu, dan ukuran yang sama sebelum menyebutnya bertentangan."
+        "topic": "Penalaran dan analisis",
+        "stimulus": "Warga kampung mengenali titik genangan dan kabel bawah tanah yang tidak muncul pada peta kota.\n\nAhli tanaman menilai jenis tanah dan kebutuhan air sebelum menentukan spesies.\n\nPengalaman setempat dan kajian teknis menjawab pertanyaan yang berbeda.\n\nKetika keduanya digabungkan, keputusan penanaman lebih sesuai kondisi lapangan. Warga dapat menunjukkan perubahan musiman yang tidak tertangkap dalam satu kali survei. Perwakilan warga ikut menentukan lokasi yang akan diamati. Warga memberi tahu lokasi yang aman untuk akar dan tempat yang harus tetap dapat dilalui kendaraan darurat.\n\nKeputusan lokasi ditinjau kembali ketika peta baru menunjukkan wilayah padat yang sebelumnya luput dari survei.",
+        "q": "Mengapa pengetahuan warga perlu digabungkan dengan kajian teknis?",
+        "choices": [
+          "Karena warga selalu benar",
+          "Karena data teknis tidak berguna",
+          "Karena pengalaman lokal melengkapi data dan kondisi lapangan",
+          "Agar evaluasi tidak dilakukan",
+          "Untuk menghindari transparansi"
         ],
-        "body": "Hubungkan sebab-akibat, perbandingan, pertentangan, urutan, masalah-solusi, klaim-bukti, serta informasi dari tabel/grafik. Jika dua paragraf berbeda sudut pandang, petakan posisi masing-masing.",
-        "masteryLabel": "Saya bisa menjelaskan konsep ini dengan kata-kata sendiri dan membedakan kapan konsep ini berlaku.",
-        "subtopics": [
-          {
-            "title": "Sebab-akibat dan perbandingan",
-            "detail": "Hubungan sebab-akibat, perbandingan, kontras, urutan, dan masalah-solusi perlu dibedakan."
-          },
-          {
-            "title": "Klaim, alasan, dan bukti",
-            "detail": "Klaim adalah pernyataan yang diajukan; alasan dan bukti menjelaskan mengapa klaim layak dipercaya."
-          },
-          {
-            "title": "Integrasi tabel, grafik, dan bacaan",
-            "detail": "Saat membaca tabel atau grafik bersama teks, samakan kategori, satuan, periode, dan populasi."
-          },
-          {
-            "title": "Hubungan antarparagraf dan perubahan sudut pandang",
-            "detail": "Paragraf yang berbeda dapat menambah, membatasi, mengoreksi, atau memberi bukti bagi gagasan sebelumnya."
-          }
-        ],
-        "masteryCriteria": [
-          "Dapat menjelaskan konsep tanpa menyalin definisi.",
-          "Dapat membedakan konsep ini dari konsep yang mirip dan menyebutkan batas penggunaannya.",
-          "Dapat membaca informasi terkait secara teliti dan menyampaikan alasan yang didukung konsep."
-        ]
+        "answer": 2,
+        "explain": "Teks menyatakan pengetahuan lokal melengkapi, bukan menggantikan, kajian teknis."
       },
       {
-        "letter": "F",
-        "title": "Evaluasi argumen dan kualitas bukti",
-        "paragraphs": [
-          "Identifikasi klaim, alasan, bukti, sumber data, cakupan sampel, dan asumsi. Bukti kuat relevan, cukup, dan dapat dipercaya. Waspadai generalisasi dari sampel kecil, data tanpa pembanding, dan korelasi yang dianggap sebab-akibat.",
-          "Argumen terdiri atas klaim, alasan, bukti, asumsi, dan simpulan. Nilai bukti dari relevansi, kecukupan, keterlacakan sumber, serta kesesuaian metode dengan klaim. Sampel yang tidak mewakili, ukuran yang tidak jelas, dan data tanpa pembanding mengurangi kekuatan generalisasi.",
-          "Pernyataan pendukung harus benar-benar menguatkan klaim, bukan hanya berdekatan topiknya. Bedakan data observasi, hasil eksperimen, pendapat ahli, dan anekdot. Untuk menguji argumen, cari informasi yang menguatkan atau melemahkan hubungan kunci tanpa menambahkan standar yang tidak diminta."
+        "topic": "Penalaran dan analisis",
+        "stimulus": "Setelah taman kota dibangun, kafe dan hunian baru menarik lebih banyak pengunjung.\n\nNilai sewa meningkat dan sejumlah keluarga lama pindah karena tidak mampu membayar.\n\nPerbaikan lingkungan memberi manfaat, tetapi kenaikan biaya dapat mengusir warga yang tinggal di sana.\n\nPeneliti menyebut risiko perpindahan akibat penghijauan itu sebagai gentrifikasi hijau. Perlindungan hunian dibahas bersamaan dengan perbaikan lingkungan agar manfaat tidak memicu pemindahan. Kebijakan perumahan menjadi pelengkap bagi program lingkungan. Pemerintah memeriksa perubahan sewa sebelum dan sesudah taman dibuka, lalu merancang perlindungan bagi penyewa lama.\n\nPerubahan harga sewa dipantau bersama akses taman agar keberhasilan lingkungan tidak menutupi tekanan terhadap penghuni lama.",
+        "q": "Istilah 'gentrifikasi hijau' merujuk pada …",
+        "choices": [
+          "Penanaman pohon di taman kota",
+          "Perpindahan pohon akibat banjir",
+          "Kenaikan daya tarik kawasan hijau yang dapat mendorong kenaikan biaya dan pengusiran warga lama",
+          "Perubahan spesies tanaman",
+          "Pembuatan peta suhu"
         ],
-        "body": "Identifikasi klaim, alasan, bukti, sumber data, cakupan sampel, dan asumsi. Bukti kuat relevan, cukup, dan dapat dipercaya. Waspadai generalisasi dari sampel kecil, data tanpa pembanding, dan korelasi yang dianggap sebab-akibat.",
-        "masteryLabel": "Saya bisa menjelaskan konsep ini dengan kata-kata sendiri dan membedakan kapan konsep ini berlaku.",
-        "subtopics": [
-          {
-            "title": "Relevansi dan kecukupan bukti",
-            "detail": "Bukti dinilai dari relevansi, kecukupan, sumber, metode, dan kesesuaian dengan cakupan klaim."
-          },
-          {
-            "title": "Sumber, sampel, dan metode",
-            "detail": "Sampel kecil atau tidak mewakili tidak cukup untuk menyimpulkan sifat seluruh populasi."
-          },
-          {
-            "title": "Generalisasi dan korelasi",
-            "detail": "Korelasi tidak membuktikan sebab; cari urutan waktu, mekanisme, dan faktor lain yang mungkin menjelaskan data."
-          },
-          {
-            "title": "Asumsi yang menopang klaim",
-            "detail": "Asumsi adalah penghubung yang tidak selalu dinyatakan antara bukti dan klaim; uji apakah asumsi itu wajar."
-          }
-        ],
-        "masteryCriteria": [
-          "Dapat menjelaskan konsep tanpa menyalin definisi.",
-          "Dapat membedakan konsep ini dari konsep yang mirip dan menyebutkan batas penggunaannya.",
-          "Dapat membaca informasi terkait secara teliti dan menyampaikan alasan yang didukung konsep."
-        ]
+        "answer": 2,
+        "explain": "Perbaikan lingkungan berpotensi menaikkan sewa dan mendorong kelompok berpenghasilan rendah menjauh."
       },
       {
-        "letter": "G",
-        "title": "Fakta, opini, bias, dan sudut pandang",
-        "paragraphs": [
-          "Fakta dapat diperiksa; opini berisi penilaian. Bias muncul ketika informasi dipilih/ditampilkan secara tidak seimbang. Perhatikan kata emosional, sumber pendanaan, kepentingan penulis, dan hal yang tidak dibahas.",
-          "Fakta adalah pernyataan yang dapat diperiksa melalui bukti; opini mengandung penilaian, preferensi, atau tafsiran. Bahasa emosional, pemilihan data, penghilangan konteks, dan kepentingan penulis dapat membentuk bias. Sebuah teks bisa memuat fakta sekaligus opini, jadi nilai klaim satu per satu.",
-          "Identifikasi siapa yang berbicara, kepada siapa, untuk tujuan apa, dan perspektif mana yang hadir atau tidak hadir. Kritik terhadap bias harus ditopang ciri dalam teks, bukan dugaan tentang karakter penulis. Bedakan bias dari kesalahan data: keduanya dapat berhubungan tetapi membutuhkan pemeriksaan berbeda."
+        "topic": "Penalaran dan analisis",
+        "stimulus": "Penulis mendukung penanaman pohon, tetapi mengingatkan bahwa bibit perlu dirawat dan manfaatnya harus dibagi adil.\n\nIa membahas penurunan suhu, akses taman, kenaikan sewa, dan keterlibatan warga.\n\nTeks tidak menolak proyek penghijauan maupun memujinya tanpa syarat.\n\nNada dukungannya disertai perhatian terhadap dampak sosial. Penulis menimbang bukti manfaat dan dampak samping sebelum menyampaikan rekomendasi. Kesimpulan dibatasi oleh data yang berhasil dikumpulkan. Argumen penulis disertai contoh kebijakan dan keterbatasan data, sehingga dukungannya tidak bersifat mutlak.\n\nPerawatan setelah penanaman menjadi bagian dari anggaran tahunan, bukan kegiatan tambahan yang hanya dilakukan saat bibit mulai layu.",
+        "q": "Sikap penulis terhadap program penghijauan dapat digambarkan sebagai …",
+        "choices": [
+          "Menolak seluruh penghijauan",
+          "Mendukung dengan menekankan perencanaan dan keadilan",
+          "Tidak peduli",
+          "Menganggap program hanya kosmetik",
+          "Mengutamakan kenaikan harga lahan"
         ],
-        "body": "Fakta dapat diperiksa; opini berisi penilaian. Bias muncul ketika informasi dipilih/ditampilkan secara tidak seimbang. Perhatikan kata emosional, sumber pendanaan, kepentingan penulis, dan hal yang tidak dibahas.",
-        "masteryLabel": "Saya bisa menjelaskan konsep ini dengan kata-kata sendiri dan membedakan kapan konsep ini berlaku.",
-        "subtopics": [
-          {
-            "title": "Fakta dan opini",
-            "detail": "Fakta dapat diperiksa; opini berisi penilaian atau tafsiran. Satu paragraf bisa memuat keduanya."
-          },
-          {
-            "title": "Bias seleksi informasi",
-            "detail": "Bias dapat tampak dari pemilihan data, bahasa emosional, pihak yang dikutip, atau konteks yang dihilangkan."
-          },
-          {
-            "title": "Sudut pandang dan kepentingan",
-            "detail": "Sudut pandang menentukan informasi yang ditekankan; identifikasi siapa berbicara dan kepentingannya."
-          },
-          {
-            "title": "Informasi yang dihilangkan atau dibatasi",
-            "detail": "Simpulan tentang bias harus menunjuk ciri teks, bukan sekadar menebak niat penulis."
-          }
-        ],
-        "masteryCriteria": [
-          "Dapat menjelaskan konsep tanpa menyalin definisi.",
-          "Dapat membedakan konsep ini dari konsep yang mirip dan menyebutkan batas penggunaannya.",
-          "Dapat membaca informasi terkait secara teliti dan menyampaikan alasan yang didukung konsep."
-        ]
+        "answer": 1,
+        "explain": "Penulis mengakui manfaat penghijauan tetapi menuntut tata kelola, pemeliharaan, dan perlindungan sosial."
       },
       {
-        "letter": "H",
-        "title": "Konteks saintek, sosial-humaniora, dan personal",
-        "paragraphs": [
-          "Saintek dapat membahas konsep dasar biologi, fisika, kimia, lingkungan, dan teknologi. Sosial-humaniora dapat memuat ekonomi, sejarah, geografi, masyarakat, dan budaya. Konteks personal dapat berupa narasi dan apresiasi sastra: tema, tokoh, suasana, sudut pandang, citraan, dan konflik.",
-          "Teks saintek memuat pengetahuan melalui konteks kimia, fisika, biologi, lingkungan, dan teknologi; teks sosial-humaniora dapat membahas ekonomi, sejarah, masyarakat, budaya, serta sosiogeografi; konteks personal mencakup pengalaman dan apresiasi sastra. Fokus tes adalah literasi teks dalam domain tersebut.",
-          "Gunakan konteks bidang untuk memahami istilah dan hubungan, tetapi jangan mengubah soal membaca menjadi tes hafalan. Pada sastra, perhatikan tema, tokoh, konflik, suasana, sudut pandang, citraan, dan pilihan bahasa sejauh didukung teks. Pada teks informatif, utamakan klaim, data, dan cara informasi disusun."
+        "topic": "Penalaran dan analisis",
+        "stimulus": "Kota Meranti menanam 2.000 bibit dalam satu tahun, tetapi belum mengetahui berapa yang bertahan.\n\nTim survei memeriksa lokasi yang sama setelah satu dan tiga tahun.\n\nMereka mencatat pohon hidup, pertumbuhan tajuk, serta kebutuhan perawatan.\n\nTingkat keberlangsungan dari waktu ke waktu memberi bukti langsung tentang keberlanjutan program. Pohon yang bertahan tetap memerlukan evaluasi tajuk dan kebutuhan air. Catatan tahunan membantu membedakan pohon baru dari tajuk yang telah matang. Penilai membandingkan jumlah pohon yang bertahan dengan biaya perawatan dan ketersediaan air.\n\nJumlah bibit yang dibeli tidak menjelaskan apakah pohon bertahan, tumbuh cukup besar, atau memberi naungan kepada pejalan kaki.",
+        "q": "Indikator yang paling langsung mengukur keberlanjutan pohon adalah …",
+        "choices": [
+          "Jumlah unggahan media sosial",
+          "Tingkat hidup pohon setelah satu dan tiga tahun",
+          "Jumlah rapat pemerintah",
+          "Harga tanah di pusat kota",
+          "Jumlah kendaraan"
         ],
-        "body": "Saintek dapat membahas konsep dasar biologi, fisika, kimia, lingkungan, dan teknologi. Sosial-humaniora dapat memuat ekonomi, sejarah, geografi, masyarakat, dan budaya. Konteks personal dapat berupa narasi dan apresiasi sastra: tema, tokoh, suasana, sudut pandang, citraan, dan konflik.",
-        "masteryLabel": "Saya bisa menjelaskan konsep ini dengan kata-kata sendiri dan membedakan kapan konsep ini berlaku.",
-        "subtopics": [
-          {
-            "title": "Konteks biologi, fisika, kimia",
-            "detail": "Teks saintek dapat membawa konsep kimia, fisika, biologi, lingkungan, dan teknologi melalui bacaan."
-          },
-          {
-            "title": "Konteks ekonomi, sejarah, sosiogeografi",
-            "detail": "Teks sosial-humaniora dapat berisi ekonomi, sejarah, masyarakat, budaya, dan sosiogeografi."
-          },
-          {
-            "title": "Teks personal dan apresiasi sastra",
-            "detail": "Teks personal atau sastra dapat menuntut pemahaman tema, tokoh, konflik, suasana, dan sudut pandang."
-          },
-          {
-            "title": "Pemahaman konteks tanpa mengandalkan hafalan",
-            "detail": "Pengetahuan bidang membantu memahami istilah, tetapi jawaban harus bertumpu pada informasi yang disajikan."
-          }
+        "answer": 1,
+        "explain": "Tingkat hidup pohon mengukur apakah penanaman bertahan dalam jangka waktu tertentu."
+      },
+      {
+        "topic": "Penalaran dan analisis",
+        "stimulus": "Laporan pemerintah menggabungkan suhu, jumlah penduduk, dan luas ruang hijau menjadi satu nilai kawasan.\n\nNilai gabungan memudahkan perbandingan, tetapi dapat menyembunyikan variasi antarjalan.\n\nWarga diminta memeriksa hasil peta karena gang kecil mungkin tidak tercatat.\n\nDalam konteks itu, “agregat” berarti data yang dirangkum dari beberapa unsur. Peta agregat merangkum data tetapi tidak menggantikan pemeriksaan jalan demi jalan. Pembaca melihat bahwa ringkasan tidak menunjukkan rincian tiap jalan. Angka agregat dapat menyembunyikan perbedaan kondisi antara jalan utama dan gang permukiman.\n\nLaporan memisahkan data yang benar-benar diukur dari perkiraan yang dipakai untuk menyusun rencana kerja.",
+        "q": "Kata 'agregat' pada paragraf ketiga paling dekat bermakna …",
+        "choices": [
+          "Terperinci per individu",
+          "Gabungan atau rangkuman sejumlah data",
+          "Tidak sah",
+          "Rahasia",
+          "Bersifat sementara"
         ],
-        "masteryCriteria": [
-          "Dapat menjelaskan konsep tanpa menyalin definisi.",
-          "Dapat membedakan konsep ini dari konsep yang mirip dan menyebutkan batas penggunaannya.",
-          "Dapat membaca informasi terkait secara teliti dan menyampaikan alasan yang didukung konsep."
-        ]
+        "answer": 1,
+        "explain": "Data agregat merupakan data yang diringkas atau digabungkan pada tingkat kelompok."
+      },
+      {
+        "topic": "Penalaran dan analisis",
+        "stimulus": "Peta kota menandai kawasan yang kekurangan pohon, tetapi satu gang sempit tidak terlihat karena ukurannya kecil.\n\nWarga menunjukkan lokasi yang sering tergenang dan tempat kabel bawah tanah berada.\n\nInformasi itu membantu petugas menghindari kerusakan utilitas.\n\nPengalaman warga melengkapi peta dan kajian teknis. Laporan warga diverifikasi bersama petugas sebelum diubah menjadi prioritas anggaran. Temuan diuji kembali melalui kunjungan dan percakapan lapangan. Warga membantu memeriksa data administratif yang kedaluwarsa sebelum lokasi dimasukkan dalam rencana.\n\nJarak pada peta tidak selalu sama dengan kemudahan berjalan, terutama ketika trotoar terputus atau harus menyeberangi jalan ramai.",
+        "q": "Pernyataan yang sesuai dengan bacaan adalah …",
+        "choices": [
+          "Pembagian bibit merata selalu paling adil",
+          "Warga dapat membantu mengidentifikasi kendala lokasi",
+          "Penghijauan tidak memerlukan anggaran pemeliharaan",
+          "Kenaikan harga sewa selalu menguntungkan warga lama",
+          "Peta tidak pernah mengandung kekurangan"
+        ],
+        "answer": 1,
+        "explain": "Paragraf keempat memaparkan pengetahuan warga tentang genangan, utilitas, dan tanaman lokal."
+      },
+      {
+        "topic": "Penalaran dan analisis",
+        "stimulus": "Program penghijauan dihitung dari banyaknya bibit yang dibagikan.\n\nNamun, anggaran perawatan belum disediakan untuk tahun berikutnya.\n\nTanaman yang tidak disiram dapat mati sebelum memberi keteduhan.\n\nJika hanya mengejar angka bibit, pemeliharaan dan mutu pertumbuhan mudah diabaikan. Perawatan jangka panjang perlu memiliki anggaran dan penanggung jawab yang jelas. Sumber daya perawatan dialokasikan setelah lokasi prioritas ditetapkan. Anggaran pemeliharaan disusun untuk beberapa tahun, bukan hanya untuk upacara penanaman.\n\nPencatatan pengadaan, tenaga perawat, dan pohon hidup memungkinkan warga menilai hasil program dari tahun ke tahun.",
+        "q": "Apa implikasi jika program hanya mengejar target jumlah pohon?",
+        "choices": [
+          "Kualitas pemeliharaan dapat terabaikan",
+          "Semua pohon pasti hidup",
+          "Biaya perawatan otomatis turun",
+          "Ketimpangan akses pasti hilang",
+          "Warga tidak perlu dilibatkan"
+        ],
+        "answer": 0,
+        "explain": "Fokus pada input dapat mengabaikan hasil, kelangsungan hidup, dan pemerataan manfaat."
+      },
+      {
+        "topic": "Penalaran dan analisis",
+        "stimulus": "Laporan awal membahas ketimpangan panas dan akses taman di beberapa kelurahan.\n\nBagian berikutnya menunjukkan bahwa taman baru dapat menaikkan nilai sewa.\n\nRisiko itu menambah dimensi sosial pada persoalan ruang hijau.\n\nParagraf tentang sewa memperluas pembahasan dari manfaat lingkungan menuju kemungkinan perpindahan warga. Perubahan biaya hidup dapat berlangsung bersamaan dengan peningkatan fasilitas lingkungan. Kebijakan perlu mencegah penghuni lama kehilangan tempat tinggal. Dampak sosial dipantau bersama kualitas lingkungan agar perbaikan tidak memindahkan beban ke kelompok rentan.\n\nKesimpulan perlu mempertimbangkan musim pengukuran karena suhu dan kebutuhan air berubah sepanjang tahun.",
+        "q": "Hubungan bagian tentang kenaikan biaya sewa dengan pembahasan sebelumnya adalah …",
+        "choices": [
+          "Memberi contoh manfaat ekonomi",
+          "Menambahkan risiko sosial dari program yang dibahas",
+          "Mengulang definisi suhu",
+          "Menyanggah keberadaan pohon",
+          "Berpindah ke topik transportasi"
+        ],
+        "answer": 1,
+        "explain": "Setelah membahas pemetaan dan partisipasi, teks memperluas analisis pada risiko kenaikan biaya hidup."
+      },
+      {
+        "topic": "Penalaran dan analisis",
+        "stimulus": "Peta tutupan pohon berguna untuk mengenali kawasan yang minim naungan.\n\nMeski demikian, beberapa alamat tidak tercatat dan skala peta terlalu lebar untuk menunjukkan gang kecil.\n\nWarga diminta memeriksa lokasi prioritas secara langsung.\n\nUngkapan “meski demikian” membatasi klaim sebelumnya dengan menunjukkan pertentangan atau pengecualian. Kalimat pembatas itu mencegah peta diperlakukan sebagai gambaran lengkap. Pengecualian lokal dapat mengubah prioritas yang dibuat dari data kota. Peta membantu menentukan pola umum, sementara kunjungan langsung menguji kondisi setiap lokasi.\n\nWawancara dilakukan pada waktu berbeda supaya pengalaman pekerja luar ruang dan penghuni rumah tidak terwakili oleh satu kelompok saja.",
+        "q": "Kata 'meski demikian' menandai hubungan …",
+        "choices": [
+          "Penambahan",
+          "Pertentangan atau pembatasan",
+          "Tujuan",
+          "Urutan waktu",
+          "Sebab langsung"
+        ],
+        "answer": 1,
+        "explain": "Ungkapan tersebut memperkenalkan batasan terhadap manfaat peta."
+      },
+      {
+        "topic": "Penalaran dan analisis",
+        "stimulus": "Sebuah koridor hijau mengurangi panas dan memberi ruang berkumpul.\n\nKeberhasilan juga bergantung pada siapa yang dapat menikmati manfaat dan apakah warga lama tetap tinggal.\n\nPohon harus sesuai lokasi serta dipelihara.\n\nSimpulan yang utuh menggabungkan dampak ekologis dengan pemerataan manfaat. Kebijakan akhir menyeimbangkan tujuan lingkungan, akses, dan dampak sosial. Penilaian menggabungkan hasil ekologi dengan akses masyarakat. Pohon dan jalur teduh dipilih berdasarkan hubungan antara suhu, akses berjalan kaki, dan kebutuhan warga.\n\nKawasan dengan tutupan rendah diprioritaskan, lalu daftar lokasi diperiksa bersama warga sebelum anggaran ditetapkan.",
+        "q": "Simpulan paling tepat adalah …",
+        "choices": [
+          "Keberhasilan koridor hijau harus dinilai dari manfaat ekologis dan distribusi manfaatnya",
+          "Semua kota harus menanam satu spesies",
+          "Peta harus menggantikan musyawarah",
+          "Penghijauan hanya urusan estetika",
+          "Biaya sewa tidak perlu diperhatikan"
+        ],
+        "answer": 0,
+        "explain": "Simpulan menggabungkan dimensi ekologis, partisipasi, tata kelola, dan keadilan."
+      },
+      {
+        "topic": "Penalaran dan analisis",
+        "stimulus": "Pemerintah mengukur akses taman menggunakan jarak berjalan kaki dari rumah.\n\nPetugas juga memeriksa apakah jalur aman dan taman dapat digunakan oleh kelompok berbeda.\n\nJumlah pohon tidak selalu menunjukkan bahwa warga dapat menikmati ruang hijau.\n\nJarak tempuh nyata menuju ruang yang layak menjadi bukti akses yang lebih langsung. Akses diukur dengan rute yang benar-benar dapat ditempuh warga. Jalur pedestrian dan keselamatan digunakan untuk menguji ukuran akses. Pengukuran akses mencakup keamanan jalan, waktu berjalan, dan kenyamanan ruang tujuan.\n\nAkses taman dihitung melalui rute yang benar-benar dapat ditempuh, bukan hanya lingkaran jarak lurus pada peta.",
+        "q": "Bukti yang paling kuat untuk menilai akses ruang hijau adalah …",
+        "choices": [
+          "Jumlah toko di kota",
+          "Jarak berjalan kaki warga menuju ruang hijau yang layak",
+          "Jumlah lampu jalan",
+          "Jumlah gedung bertingkat",
+          "Harga kendaraan"
+        ],
+        "answer": 1,
+        "explain": "Akses berjalan kaki secara langsung menggambarkan kemudahan warga mencapai ruang hijau."
+      },
+      {
+        "topic": "Penalaran dan analisis",
+        "stimulus": "Kota menerbitkan laporan pohon hidup, tutupan tajuk, dan biaya perawatan setiap tahun.\n\nData disajikan dalam istilah yang dapat dipahami warga.\n\nOrganisasi masyarakat membandingkan janji program dengan hasil lapangan.\n\nIndikator yang terbuka mendukung transparansi dan evaluasi publik. Laporan terbuka memungkinkan kelompok masyarakat menilai capaian pemerintah. Data terbuka memudahkan masyarakat membandingkan klaim dengan capaian. Laporan publik dilengkapi metode pengumpulan data agar indikator dapat diperiksa secara kritis.\n\nPemerintah menerbitkan indikator dan metode pengumpulan data agar masyarakat dapat memeriksa dasar klaim keberhasilan.",
+        "q": "Tujuan penulis menyebut indikator yang mudah dipahami adalah …",
+        "choices": [
+          "Membatasi informasi bagi warga",
+          "Mendorong transparansi dan evaluasi publik",
+          "Mengganti seluruh ahli",
+          "Meningkatkan harga lahan",
+          "Mengurangi data"
+        ],
+        "answer": 1,
+        "explain": "Indikator publik memungkinkan warga membandingkan janji, prioritas, dan hasil."
+      },
+      {
+        "topic": "Penalaran dan analisis",
+        "stimulus": "Di kawasan padat, pepohonan menahan panas dan menyediakan ruang bertemu.\n\nNamun, jika biaya sewa naik tanpa perlindungan, penghuni lama dapat kehilangan akses terhadap lingkungan yang diperbaiki.\n\nProgram memerlukan perawatan dan pengambilan keputusan yang terbuka.\n\nGagasan akhirnya menempatkan koridor hijau sebagai infrastruktur sosial-ekologis yang membutuhkan tata kelola. Tata kelola menghubungkan keputusan penanaman dengan keterlibatan dan pertanggungjawaban publik. Keputusan ruang hijau membutuhkan pembagian peran antarinstansi. Instansi lingkungan, perumahan, dan transportasi menyepakati tanggung jawab dalam rencana yang sama.\n\nPemilihan spesies mempertimbangkan lebar trotoar, jaringan bawah tanah, ketersediaan air, serta kebutuhan perawatan jangka panjang.",
+        "q": "Kalimat yang paling mencerminkan gagasan paragraf terakhir adalah …",
+        "choices": [
+          "Koridor hijau adalah infrastruktur sosial-ekologis yang membutuhkan tata kelola",
+          "Koridor hijau hanya ornamen kota",
+          "Jumlah pohon adalah satu-satunya tolok ukur",
+          "Perawatan dapat dihentikan setelah penanaman",
+          "Warga tidak berperan dalam kebijakan"
+        ],
+        "answer": 0,
+        "explain": "Paragraf akhir menegaskan gabungan bukti ilmiah, pengalaman warga, transparansi, dan kebijakan adil."
+      },
+      {
+        "topic": "Penalaran dan analisis",
+        "stimulus": "Peta pemerintah menunjukkan tutupan pohon rendah di sebuah permukiman.\n\nDalam diskusi, warga menyebut gang yang tidak tercatat serta halaman yang tergenang.\n\nJika pemerintah hanya mengandalkan peta, kebutuhan kecil tetapi penting tidak terlihat.\n\nDialog lapangan mencegah kebutuhan lokal yang hilang dari data terlewat. Pemeriksaan lapangan memberi suara kepada warga yang tidak terwakili dalam pangkalan data. Masukan lokal dicatat dalam rencana tindak lanjut. Forum lingkungan menjadi tempat warga menyampaikan koreksi dan menerima penjelasan keputusan.\n\nSatu lokasi yang tampak hijau dari citra udara belum tentu menyediakan ruang teduh yang aman dan terbuka bagi warga.",
+        "q": "Apa kelemahan jika pemerintah hanya memakai data peta tanpa dialog warga?",
+        "choices": [
+          "Peta tidak bisa memuat angka",
+          "Kebutuhan lokal yang tidak tercatat dapat terlewat",
+          "Biaya bibit selalu meningkat",
+          "Pohon tidak dapat tumbuh",
+          "Semua data menjadi rahasia"
+        ],
+        "answer": 1,
+        "explain": "Data agregat dapat menyembunyikan gang atau permukiman yang tidak tercatat."
+      },
+      {
+        "topic": "Penalaran dan analisis",
+        "stimulus": "Daun pada pohon jalan membentuk lapisan di atas trotoar.\n\nLapisan itu memberi bayangan dan mengurangi paparan matahari langsung.\n\nAhli kota mengukur luas tutupan daun dari citra udara.\n\nDalam pembahasan vegetasi, “kanopi” merujuk pada tajuk atau lapisan daun pohon. Tajuk yang rapat dapat memberi naungan, tetapi ukuran kanopi perlu dikaitkan dengan akses warga. Ukuran tajuk membantu menjelaskan manfaat naungan. Penutup daun memengaruhi bayangan, tetapi akses ruang juga bergantung pada jalur dan jam penggunaan.\n\nPengamatan tajuk dilakukan setelah beberapa musim, sebab pohon muda belum memberi manfaat yang sama dengan pohon dewasa.",
+        "q": "Makna 'kanopi' dalam konteks bacaan adalah …",
+        "choices": [
+          "Lapisan tajuk atau tutupan daun pohon",
+          "Saluran air bawah tanah",
+          "Jenis pupuk",
+          "Permukaan jalan",
+          "Tempat parkir"
+        ],
+        "answer": 0,
+        "explain": "Kanopi merujuk pada tutupan tajuk pohon yang memberi naungan."
+      },
+      {
+        "topic": "Penalaran dan analisis",
+        "stimulus": "Penulis menyebut koridor hijau bukan sekadar proyek estetika.\n\nIa menilai bahwa keberhasilan harus mencakup siapa yang menerima manfaat dan siapa yang menanggung biaya.\n\nPernyataan itu bukan angka hasil pengukuran, melainkan penilaian tentang arti kebijakan.\n\nKalimat tersebut merupakan opini evaluatif penulis. Pernyataan itu menilai prioritas kebijakan, bukan melaporkan hasil pengukuran. Penilaian tersebut mencerminkan sudut pandang penulis. Pernyataan evaluatif tersebut merangkum posisi penulis setelah bukti dan risiko dibahas.\n\nRencana yang baik juga menjelaskan mekanisme pengaduan ketika pembangunan mengganggu akses rumah atau tempat usaha.",
+        "q": "Pernyataan yang merupakan opini evaluatif penulis adalah …",
+        "choices": [
+          "Kawasan beton luas cenderung lebih panas",
+          "Warga mengetahui lokasi yang kerap tergenang",
+          "Koridor hijau bukan sekadar proyek estetika",
+          "Pemerintah menggunakan pemetaan suhu",
+          "Pohon dapat mati jika tidak dirawat"
+        ],
+        "answer": 2,
+        "explain": "Pernyataan tersebut merupakan penilaian/tesis penulis tentang makna program."
+      },
+      {
+        "topic": "Penalaran dan analisis",
+        "stimulus": "Setelah tiga tahun, banyak pohon di kawasan pesisir mati meski penyiraman rutin dilakukan.\n\nPetugas mendapati spesies yang dipilih tidak tahan terhadap tanah asin dan angin kencang.\n\nTim memeriksa ulang ruang akar, ketersediaan air, dan teknik perawatan.\n\nLangkah paling masuk akal ialah mengevaluasi spesies, lokasi, perawatan, serta pasokan air. Spesies dan lokasi yang salah dapat menyebabkan biaya perawatan berulang tanpa manfaat naungan. Kesesuaian tanaman dinilai sebelum penanaman ulang dilakukan. Penanaman ulang mempertimbangkan kesesuaian spesies, kondisi tanah, serta jadwal penyiraman yang realistis.\n\nHasil evaluasi dibandingkan dengan kondisi awal dan kawasan sejenis sebelum pengelola menyatakan bahwa program menjadi penyebab perubahan.",
+        "q": "Jika tingkat hidup pohon rendah setelah tiga tahun, tindakan paling masuk akal adalah …",
+        "choices": [
+          "Menghentikan semua ruang hijau",
+          "Mengevaluasi spesies, lokasi, perawatan, dan ketersediaan air",
+          "Menambah target penanaman tanpa analisis",
+          "Menghapus data",
+          "Memindahkan seluruh warga"
+        ],
+        "answer": 1,
+        "explain": "Faktor-faktor tersebut disebut sebagai komponen program yang kuat."
+      },
+      {
+        "topic": "Penalaran dan analisis",
+        "stimulus": "Warga di kawasan industri memiliki akses taman lebih rendah daripada warga pusat kota.\n\nPermukaan keras dan bangunan rapat membuat suhu siang lebih tinggi.\n\nData ini menunjukkan bahwa paparan panas tidak terbagi rata.\n\nParagraf kedua memperkenalkan persoalan ketimpangan panas dan akses ruang hijau. Paragraf tersebut menggeser perhatian dari pohon ke siapa yang terpapar panas. Letak paragraf itu menggeser pembahasan dari kondisi fisik ke kelompok terdampak. Data ketimpangan digunakan untuk mengarahkan perlindungan, bukan hanya untuk membuat peta.\n\nPenduduk yang tinggal dekat taman dilibatkan dalam pemantauan agar perubahan pemakaian ruang tidak hanya dinilai dari jumlah pengunjung.",
+        "q": "Apa peran paragraf kedua dalam struktur teks?",
+        "choices": [
+          "Memperkenalkan masalah ketimpangan paparan panas",
+          "Memberi petunjuk menanam",
+          "Menyajikan simpulan akhir",
+          "Menceritakan pengalaman pribadi",
+          "Mendefinisikan gentrifikasi"
+        ],
+        "answer": 0,
+        "explain": "Paragraf kedua menjelaskan ketidakmerataan panas dan akses ruang hijau."
+      },
+      {
+        "topic": "Penalaran dan analisis",
+        "stimulus": "Program membagikan bibit kepada setiap kelurahan, tetapi beberapa bibit tidak bertahan.\n\nPeneliti menyebut pohon yang hidup dan tumbuh sebagai hasil yang “berarti” bagi warga.\n\nKata itu merujuk pada manfaat yang dapat dirasakan, bukan sekadar angka penanaman.\n\nPerawatan menjadi bagian dari manfaat yang signifikan. Penulis memakai istilah itu untuk menekankan hasil yang dirasakan, bukan aktivitas administratif. Kata tersebut menandai manfaat yang signifikan dalam konteks bacaan. Kata “berarti” dibaca menurut akibat yang dapat dirasakan, bukan sebagai ukuran jumlah bibit.\n\nBibit pengganti disediakan untuk lokasi yang gagal tumbuh, tetapi penyebab kematian tetap dicatat agar kesalahan tidak berulang.",
+        "q": "Frasa 'manfaat berarti' pada paragraf pertama bermakna …",
+        "choices": [
+          "Manfaat yang dapat dirasakan atau signifikan",
+          "Manfaat berupa uang tunai",
+          "Manfaat yang tidak terukur",
+          "Manfaat sementara saja",
+          "Manfaat bagi pemerintah saja"
+        ],
+        "answer": 0,
+        "explain": "Dalam konteks tersebut berarti manfaat yang nyata atau bermakna."
+      },
+      {
+        "topic": "Penalaran dan analisis",
+        "stimulus": "Pemerintah membeli bibit, menyiapkan petugas, lalu menanam pohon di tepi jalan.\n\nJumlah bibit dan kegiatan penanaman adalah masukan program.\n\nSetelah beberapa tahun, pohon yang bertahan memberi naungan dan memperluas kanopi.\n\nPohon yang hidup dan manfaat yang muncul merupakan hasil atau outcome program. Angka pembelian dan kondisi setelah beberapa tahun menjawab tahap program yang berbeda. Input dan hasil dibedakan saat laporan kinerja disusun. Hasil program dinilai setelah beberapa tahun, sedangkan input dicatat saat pelaksanaan.\n\nPemeriksaan akar dan saluran utilitas dilakukan sebelum menggali, sehingga penambahan pohon tidak memindahkan risiko kepada layanan lain.",
+        "q": "Pernyataan yang paling tepat membedakan input dan outcome program adalah …",
+        "choices": [
+          "Bibit ditanam merupakan input; pohon bertahan dan memberi naungan merupakan outcome",
+          "Jumlah pohon hidup adalah input; anggaran adalah outcome",
+          "Rapat warga adalah outcome ekologis",
+          "Peta adalah outcome sosial",
+          "Anggaran dan manfaat selalu sama"
+        ],
+        "answer": 0,
+        "explain": "Penanaman merupakan kegiatan/masukan, sedangkan kelangsungan hidup dan manfaat adalah hasil."
+      },
+      {
+        "topic": "Penalaran dan analisis",
+        "stimulus": "Pemerintah kota menyusun panduan tentang penentuan lokasi pohon, perawatan, akses taman, dan kenaikan sewa.\n\nPanduan itu ditujukan bagi petugas perencana, pengelola kota, organisasi warga, dan pembaca yang mengikuti kebijakan lingkungan.\n\nBahasanya menjelaskan data dan tanggung jawab lintas pihak.\n\nPembaca sasaran paling mungkin ialah pengelola kota, perencana, dan masyarakat yang tertarik pada ruang hijau. Panduan ini ditujukan pada pelaksana keputusan dan pihak yang terdampak oleh kebijakan. Pembaca yang berkepentingan mencakup pihak pelaksana dan warga terdampak. Panduan membantu pembuat kebijakan dan kelompok warga memahami pilihan serta konsekuensinya.\n\nPanduan membedakan indikator proses, seperti jumlah bibit, dari hasil, seperti keteduhan dan keselamatan berjalan.",
+        "q": "Bacaan paling mungkin ditujukan kepada …",
+        "choices": [
+          "Pengelola kota, perencana, dan masyarakat yang tertarik pada ruang hijau",
+          "Pemain profesional",
+          "Penggemar fiksi fantasi",
+          "Pedagang kendaraan",
+          "Ahli bahasa kuno saja"
+        ],
+        "answer": 0,
+        "explain": "Topik dan rekomendasi kebijakan menyasar pemangku kepentingan perkotaan dan publik."
+      },
+      {
+        "topic": "Penalaran dan analisis",
+        "stimulus": "Di daerah kering, bibit yang membutuhkan banyak air mati sebelum musim hujan berikutnya.\n\nSpesies lokal lebih mampu bertahan pada pola cuaca dan jenis tanah setempat.\n\nPemilihan tanaman juga mempertimbangkan ruang akar serta jaringan utilitas.\n\nKesesuaian spesies dengan kondisi lokal meningkatkan peluang tumbuh dan bertahan. Akar, kebutuhan air, serta ketahanan musim menjadi pertimbangan sebelum spesies dipilih. Kondisi mikroklimat lokal menentukan keberhasilan penanaman. Spesies yang tahan terhadap musim kering mengurangi kebutuhan penggantian dan pemakaian air.\n\nJenis pohon dipilih menurut daya tahan setempat; spesies yang memerlukan air berlebih dapat gagal meskipun jumlah bibitnya banyak.",
+        "q": "Apa alasan spesies tanaman harus dipilih sesuai kondisi setempat?",
+        "choices": [
+          "Agar semua pohon berukuran sama",
+          "Agar peluang tumbuh dan bertahan lebih baik",
+          "Agar harga tanah meningkat",
+          "Agar data tidak diperlukan",
+          "Agar ruang akar dihilangkan"
+        ],
+        "answer": 1,
+        "explain": "Kecocokan spesies dengan tanah dan iklim mendukung kelangsungan hidup."
+      },
+      {
+        "topic": "Penalaran dan analisis",
+        "stimulus": "Setelah taman dibuka, harga sewa rumah di sekitarnya berubah.\n\nPeneliti mencatat keluarga yang pindah dan membandingkannya dengan kondisi sebelum proyek.\n\nJumlah pohon saja tidak menunjukkan apakah penghuni lama masih dapat tinggal.\n\nPerubahan biaya sewa dan perpindahan penduduk dari waktu ke waktu membantu menguji risiko gentrifikasi hijau. Survei perlu membandingkan perubahan sebelum dan sesudah taman dibangun. Data tempat tinggal dilindungi dan dibandingkan secara agregat. Kenaikan sewa dan perpindahan penduduk dipetakan per periode supaya perubahan dapat dibandingkan.\n\nPeneliti membandingkan lingkungan yang berubah dengan lingkungan pembanding sambil mencatat kebijakan lain yang berlangsung bersamaan.",
+        "q": "Bukti yang diperlukan untuk menguji risiko gentrifikasi hijau adalah …",
+        "choices": [
+          "Perubahan biaya sewa dan perpindahan penduduk dari waktu ke waktu",
+          "Jumlah warna bangku taman",
+          "Jumlah bibit di persemaian",
+          "Banyaknya unggahan foto",
+          "Lebar daun"
+        ],
+        "answer": 0,
+        "explain": "Risiko tersebut terkait keterjangkauan hunian dan perpindahan warga."
+      },
+      {
+        "topic": "Penalaran dan analisis",
+        "stimulus": "Penulis menggabungkan data suhu, pengalaman warga, dan risiko kenaikan sewa.\n\nIa tidak memakai ejekan atau kisah pribadi, tetapi juga tidak menyatakan proyek selalu berhasil.\n\nArgumen dibangun dengan bukti dan catatan kehati-hatian.\n\nNada bacaan bersifat analitis dan argumentatif. Pilihan kata dan bukti memperlihatkan sikap yang berhati-hati namun tetap mendorong tindakan. Penulis menyatakan posisi dengan bukti dan batasan yang terukur. Penulis mengakui manfaat penanaman sekaligus risiko sosial yang belum selesai ditangani.\n\nPartisipasi warga mencakup penentuan lokasi, perawatan, dan evaluasi, bukan hanya konsultasi setelah desain selesai.",
+        "q": "Nada bacaan secara umum adalah …",
+        "choices": [
+          "Sensational dan menghakimi",
+          "Analitis dan argumentatif",
+          "Humoris",
+          "Nostalgis",
+          "Promosional tanpa kritik"
+        ],
+        "answer": 1,
+        "explain": "Teks menyusun penjelasan dan alasan kebijakan secara analitis."
+      },
+      {
+        "topic": "Penalaran dan analisis",
+        "stimulus": "Di banyak kelurahan, warga meminta pohon yang sesuai iklim, dirawat, dan tidak mendorong biaya hidup naik.\n\nPemerintah menggunakan peta, mendengar pengalaman warga, dan menyediakan perlindungan bagi penghuni rentan.\n\nEvaluasi memeriksa pohon hidup, naungan, akses, serta perubahan sewa.\n\nRingkasnya, penghijauan efektif bila berbasis bukti, dirawat, melibatkan warga, dan melindungi kelompok rentan. Ringkasan mempertahankan gagasan tentang bukti, perawatan, partisipasi, dan pemerataan. Ringkasan tidak menghilangkan kebutuhan pemeliharaan jangka panjang. Kebijakan memeriksa kondisi awal, pelaksanaan, dan hasil untuk menghindari simpulan berdasarkan satu angka.\n\nPerencanaan memasukkan kebutuhan penyandang disabilitas dan anak-anak ketika menentukan jalur, tempat duduk, serta akses ke ruang teduh.",
+        "q": "Kalimat yang paling tepat menjadi ringkasan bacaan adalah …",
+        "choices": [
+          "Penghijauan kota efektif bila berbasis bukti, dirawat, melibatkan warga, dan melindungi kelompok rentan",
+          "Penanaman pohon harus dilakukan tanpa perencanaan",
+          "Peta suhu adalah satu-satunya dasar kebijakan",
+          "Kota perlu mengutamakan estetika",
+          "Kenaikan sewa selalu merupakan tanda keberhasilan"
+        ],
+        "answer": 0,
+        "explain": "Ringkasan mencakup inti ekologis, partisipatif, dan keadilan sosial."
+      },
+      {
+        "topic": "Penalaran dan analisis",
+        "stimulus": "Sebuah kelurahan memiliki tutupan tajuk rendah dan banyak penghuni rentan terhadap panas.\n\nPemerintah meninjau ketersediaan air, lokasi akar, dan jalur pejalan kaki sebelum memprioritaskan penanaman.\n\nPerlindungan terhadap kenaikan biaya sewa disiapkan sejak awal.\n\nKombinasi kondisi tersebut mendukung prioritas penghijauan disertai perlindungan warga. Prioritas mempertimbangkan risiko iklim serta dampaknya terhadap kemampuan warga untuk tetap tinggal. Kawasan diprioritaskan setelah data lingkungan dan kondisi warga ditinjau bersama. Lokasi yang rentan dipilih melalui data suhu dan dialog dengan warga yang tinggal di sana.\n\nPengelola menyampaikan ketidakpastian data secara terbuka supaya pembaca tidak mengira hubungan waktu sebagai bukti sebab-akibat.",
+        "q": "Jika sebuah kawasan memiliki kanopi rendah sekaligus kerentanan sosial tinggi, prioritas kebijakan yang sesuai adalah …",
+        "choices": [
+          "Menunda intervensi sampai harga tanah naik",
+          "Mempertimbangkan kawasan sebagai prioritas penghijauan dengan perlindungan warga",
+          "Mengalihkan seluruh anggaran ke pusat kota",
+          "Menghapus ruang publik",
+          "Menggunakan satu jenis pohon di semua lokasi"
+        ],
+        "answer": 1,
+        "explain": "Gabungan rendahnya tutupan kanopi dan tingginya kerentanan menjadi dasar prioritas yang adil."
       }
-    ],
-    "checklist": "Checklist penguasaan\nMampu menemukan detail; menentukan ide pokok/tujuan; menarik inferensi; memahami istilah; mengintegrasikan paragraf/data; menilai bukti, bias, dan simpulan.",
-    "pitfalls": "Kesalahan yang perlu dihindari\nMenjawab berdasarkan opini pribadi; memilih simpulan terlalu luas; menyamakan opini dengan fakta; melewatkan kata pembatas; menganggap semua hubungan sebagai sebab-akibat.",
-    "scopeNote": "Subtopik ini adalah uraian belajar yang dikembangkan dari framework resmi dan bahan ajar, bukan daftar bocoran atau jaminan soal.",
-    "learningPath": [
-      "Temukan gagasan utama, detail, dan struktur informasi secara akurat.",
-      "Hubungkan informasi antarkalimat, istilah, data, dan inferensi.",
-      "Nilai bukti, cakupan klaim, bias, sudut pandang, serta konteks teks."
     ]
   },
   "lbe": {
-    "name": "6. LITERASI DALAM BAHASA INGGRIS (LBE)",
-    "format": "FORMAT RESMI 2026: 20 soal, 20 menit. Mengukur kemampuan menemukan, memahami, menilai, dan merefleksi informasi dalam teks bahasa Inggris. Konteks: sains, sosial-humaniora, dan personal.",
-    "intro": "LBE menguji pemahaman teks dan literasi ilmu pengetahuan dalam bahasa Inggris, bukan semata-mata hafalan grammar. Grammar dan kosakata penting karena membantu memahami hubungan makna. Biasakan membaca untuk gagasan, bukti, dan tujuan penulis, bukan menerjemahkan setiap kata.",
-    "topics": [
+    "name": "Literasi Bahasa Inggris",
+    "count": 20,
+    "minutes": 20,
+    "note": "Reading comprehension, inference, vocabulary, purpose, and textual evidence.",
+    "questions": [
       {
-        "letter": "A",
-        "title": "Main idea, topic, dan best title",
-        "paragraphs": [
-          "Main idea adalah pesan utama paragraf/teks; topic adalah pokok bahasan; best title merangkum isi secara proporsional. Judul yang baik tidak terlalu sempit dan tidak menambahkan informasi yang tidak dibahas.",
-          "Topic menyebut pokok bahasan, sedangkan main idea menyatakan hal utama yang dikatakan penulis tentang pokok itu. Best title harus mencakup isi secara proporsional. Bedakan gagasan utama seluruh bacaan dari gagasan satu paragraf, karena cakupan pertanyaannya bisa berbeda.",
-          "Ringkas tiap paragraf dengan kalimat sendiri, lalu cari gagasan yang menghubungkan ringkasan tersebut. Opsi terlalu sempit biasanya hanya mengambil detail; opsi terlalu luas memasukkan hal yang tak dibahas. Waspadai judul yang memakai kata absolut atau menilai sesuatu padahal teks bersikap netral."
+        "topic": "Penalaran dan analisis",
+        "stimulus": "A coastal city planted trees along roads exposed to strong afternoon sun.\n\nOfficials selected species able to survive salty air and limited soil.\n\nYoung trees were watered during their first dry season.\n\nThe project also mapped streets where shade was scarce.\n\nResidents helped identify places missing from municipal records.\n\nThe city reported survival and canopy growth after several years.\n\nRent changes were monitored near improved public spaces.\n\nThe programme linked environmental care with fair access for residents. Maintenance plans were funded before the first tree entered the ground. Local crews reported which trees needed replacement after the first summer. The city also asked children and older residents whether the new shade made walking safer.\n\nThe baseline survey recorded pavement, access routes, tree cover, and the groups most exposed to afternoon heat.",
+        "q": "What is the central argument of the passage?",
+        "choices": [
+          "Tree planting targets alone guarantee success",
+          "Urban greening requires long-term care and equitable planning",
+          "Satellite maps should replace residents",
+          "Trees are mainly decorative",
+          "Housing costs are unrelated to parks"
         ],
-        "body": "Main idea adalah pesan utama paragraf/teks; topic adalah pokok bahasan; best title merangkum isi secara proporsional. Judul yang baik tidak terlalu sempit dan tidak menambahkan informasi yang tidak dibahas.",
-        "masteryLabel": "Saya bisa menjelaskan konsep ini dengan kata-kata sendiri dan membedakan kapan konsep ini berlaku.",
-        "subtopics": [
-          {
-            "title": "Topic dan main idea",
-            "detail": "Topic menyebut pokok bahasan; main idea menyatakan pesan utama yang disampaikan tentang topik."
-          },
-          {
-            "title": "Main idea per paragraf dan seluruh teks",
-            "detail": "Ringkas tiap paragraf lalu cari gagasan yang mengikat rincian dan arah bacaan."
-          },
-          {
-            "title": "Best title dan cakupan isi",
-            "detail": "Best title harus meliputi gagasan utama tanpa menonjolkan detail kecil sebagai keseluruhan."
-          },
-          {
-            "title": "Paraphrase gagasan utama",
-            "detail": "Hati-hati terhadap pilihan terlalu luas atau terlalu sempit dibanding cakupan teks."
-          }
-        ],
-        "masteryCriteria": [
-          "Dapat menjelaskan konsep tanpa menyalin definisi.",
-          "Dapat membedakan konsep ini dari konsep yang mirip dan menyebutkan batas penggunaannya.",
-          "Dapat membaca informasi terkait secara teliti dan menyampaikan alasan yang didukung konsep."
-        ]
+        "answer": 1,
+        "explain": "The passage argues that outcomes, participation, maintenance, and equity matter more than planting counts."
       },
       {
-        "letter": "B",
-        "title": "Stated detail dan scanning",
-        "paragraphs": [
-          "Cari informasi yang dinyatakan langsung: angka, nama, alasan, urutan, definisi, atau contoh. Kata dalam pertanyaan dapat diparafrasekan di teks, jadi cari makna yang sama, bukan hanya kata identik.",
-          "Scanning membantu menemukan detail tertentu seperti nama, angka, tempat, definisi, alasan, atau urutan. Pertanyaan dan teks sering memakai parafrasa sehingga pencarian harus berfokus pada makna, bukan kata identik. Setelah menemukan bagian relevan, baca kalimat sekitarnya untuk memahami batas dan rujukannya.",
-          "Periksa negasi, perbandingan, waktu, jumlah, serta kata pembatas sebelum memilih jawaban. Detail yang benar di teks bisa tetap tidak menjawab pertanyaan jika kategorinya berbeda. Jangan mengandalkan ingatan umum setelah membaca cepat; cocokkan opsi dengan lokasi bukti secara langsung."
+        "topic": "Penalaran dan analisis",
+        "stimulus": "A district distributed thousands of seedlings before the rainy season.\n\nSome were planted in narrow pavement openings with little room for roots.\n\nOthers received no water after the launch event.\n\nMany young trees died before they could provide shade.\n\nThe next plan matched species to soil and available space.\n\nMaintenance teams were assigned for the first three years.\n\nThe city tracked surviving trees, not just seedlings delivered.\n\nPlanting numbers alone therefore overstated the programme's lasting result. The city compared survival across soil conditions and watering schedules. The maintenance schedule was reviewed when rainfall differed from forecasts. Each tree received a maintenance record so failures could be examined before replacement.\n\nRepeated measurements helped planners separate seasonal weather from changes that persisted after the trees matured.",
+        "q": "According to paragraph 1, why may a planting campaign achieve little?",
+        "choices": [
+          "Trees never absorb water",
+          "Seedlings may be unsuitable or poorly maintained",
+          "Cities have no paved areas",
+          "Residents oppose every project",
+          "Maps are too expensive"
         ],
-        "body": "Cari informasi yang dinyatakan langsung: angka, nama, alasan, urutan, definisi, atau contoh. Kata dalam pertanyaan dapat diparafrasekan di teks, jadi cari makna yang sama, bukan hanya kata identik.",
-        "masteryLabel": "Saya bisa menjelaskan konsep ini dengan kata-kata sendiri dan membedakan kapan konsep ini berlaku.",
-        "subtopics": [
-          {
-            "title": "Scanning untuk detail",
-            "detail": "Scanning mencari detail tertentu seperti nama, angka, lokasi, alasan, definisi, atau urutan."
-          },
-          {
-            "title": "Paraphrase kata kunci",
-            "detail": "Pertanyaan dapat memakai parafrasa, jadi cari makna sepadan bukan hanya kata yang sama."
-          },
-          {
-            "title": "Angka, waktu, sebab, dan urutan",
-            "detail": "Setelah menemukan lokasi detail, baca kalimat di sekitarnya untuk memastikan rujukan dan syaratnya."
-          },
-          {
-            "title": "Negasi dan batas detail",
-            "detail": "Perhatikan negasi, waktu, perbandingan, serta kata pembatas sebelum memilih pernyataan."
-          }
-        ],
-        "masteryCriteria": [
-          "Dapat menjelaskan konsep tanpa menyalin definisi.",
-          "Dapat membedakan konsep ini dari konsep yang mirip dan menyebutkan batas penggunaannya.",
-          "Dapat membaca informasi terkait secara teliti dan menyampaikan alasan yang didukung konsep."
-        ]
+        "answer": 1,
+        "explain": "The first paragraph explains that unsuitable species, poor watering, and limited root space undermine results."
       },
       {
-        "letter": "C",
-        "title": "Inference dan implication",
-        "paragraphs": [
-          "Inference adalah kesimpulan logis dari petunjuk; implication adalah hal yang tersirat. Opsi harus didukung teks. Hindari jawaban yang terlalu absolut seperti always/never jika teks hanya menunjukkan kecenderungan.",
-          "Inference adalah kesimpulan yang didukung petunjuk teks; implication adalah konsekuensi yang tersirat dari pernyataan. Keduanya menuntut jembatan logis yang wajar. Kata seperti may, might, likely, must, dan prove menyatakan tingkat kepastian berbeda dan tidak boleh dipertukarkan.",
-          "Pilih simpulan terkuat yang masih dapat dipertahankan, bukan yang paling dramatis. Waspadai opsi dengan always, never, all, atau only jika teks menyatakan kecenderungan terbatas. Tanyakan bukti mana yang membuat inferensi valid serta informasi apa yang masih belum diketahui."
+        "topic": "Penalaran dan analisis",
+        "stimulus": "A council report separated programme inputs from outcomes.\n\nInputs included seedlings, staff hours, and public funding.\n\nOutcomes included living trees and measurable shade.\n\nThe word “outcome” referred to the result of an action.\n\nResidents used the figures to compare promises with later conditions.\n\nThe report also described gaps in the survey map.\n\nOfficials invited neighbourhood groups to comment on missing streets.\n\nThe final evaluation included both ecological and social measures. The report distinguished completed work from lasting public benefit. Researchers explained how each measure was collected and interpreted. Surface temperature was compared with observations from people using the streets.\n\nResidents asked the council to report who benefited from the project and who experienced disruption during construction.",
+        "q": "The word 'outcome' is closest in meaning to …",
+        "choices": [
+          "Input",
+          "Result",
+          "Schedule",
+          "Opinion",
+          "Resource"
         ],
-        "body": "Inference adalah kesimpulan logis dari petunjuk; implication adalah hal yang tersirat. Opsi harus didukung teks. Hindari jawaban yang terlalu absolut seperti always/never jika teks hanya menunjukkan kecenderungan.",
-        "masteryLabel": "Saya bisa menjelaskan konsep ini dengan kata-kata sendiri dan membedakan kapan konsep ini berlaku.",
-        "subtopics": [
-          {
-            "title": "Inference dari petunjuk",
-            "detail": "Inference adalah simpulan logis dari petunjuk; implication adalah akibat yang tersirat."
-          },
-          {
-            "title": "Implication dan konsekuensi",
-            "detail": "Modal seperti may, might, likely, dan must menyatakan tingkat kepastian yang berbeda."
-          },
-          {
-            "title": "Modalitas dan tingkat kepastian",
-            "detail": "Jangan mengubah kemungkinan menjadi kepastian atau satu kecenderungan menjadi aturan universal."
-          },
-          {
-            "title": "Menguji cakupan opsi",
-            "detail": "Pilih simpulan terkuat yang tetap didukung teks dan tidak memasukkan asumsi luar."
-          }
-        ],
-        "masteryCriteria": [
-          "Dapat menjelaskan konsep tanpa menyalin definisi.",
-          "Dapat membedakan konsep ini dari konsep yang mirip dan menyebutkan batas penggunaannya.",
-          "Dapat membaca informasi terkait secara teliti dan menyampaikan alasan yang didukung konsep."
-        ]
+        "answer": 1,
+        "explain": "An outcome is a result or consequence of an activity."
       },
       {
-        "letter": "D",
-        "title": "Vocabulary in context",
-        "paragraphs": [
-          "Tentukan arti kata dari kalimat, contoh, definisi, kontras, sinonim, atau akar kata. Perhatikan prefix/suffix dan perubahan kelas kata. Satu kata dapat memiliki arti berbeda sesuai konteks.",
-          "Vocabulary in context berarti menentukan arti kata berdasarkan penggunaan pada kalimat atau teks, termasuk arti teknis, kiasan, dan perubahan kelas kata. Petunjuk dapat berupa definisi, sinonim, kontras, sebab-akibat, contoh, atau nada. Satu kata bahasa Inggris dapat memiliki beberapa makna yang sangat berbeda.",
-          "Gunakan bentuk kata dan imbuhan untuk mempersempit kemungkinan: prefix, suffix, bentuk noun, verb, adjective, atau adverb. Setelah memilih arti, ganti kata itu secara mental dan periksa apakah hubungan kalimat tetap masuk akal. Hindari menerjemahkan kata secara terpisah tanpa membaca klausa lengkap."
+        "topic": "Penalaran dan analisis",
+        "stimulus": "Satellite images showed that paved blocks were hotter than nearby leafy streets.\n\nThe municipality combined heat maps with population data.\n\nYet some addresses were missing from the digital register.\n\nSmall lanes were grouped into broad map units.\n\nResidents pointed out shaded alleys and unrecorded settlements.\n\nThose observations revealed local needs hidden by incomplete records.\n\nOfficials revised the priority map after field visits.\n\nThe updated plan did not treat the first map as complete. Field interviews helped test whether missing addresses changed the priority map. Residents checked the map before officials approved the next planting sites. Priority areas were reviewed alongside access to parks and local health services.\n\nField notes combined measured temperatures with residents’ accounts while keeping the limits of each source visible.",
+        "q": "What can urban heat maps fail to show?",
+        "choices": [
+          "Any temperature pattern",
+          "Local needs hidden by missing or outdated records",
+          "The location of every city",
+          "The existence of trees",
+          "All population data"
         ],
-        "body": "Tentukan arti kata dari kalimat, contoh, definisi, kontras, sinonim, atau akar kata. Perhatikan prefix/suffix dan perubahan kelas kata. Satu kata dapat memiliki arti berbeda sesuai konteks.",
-        "masteryLabel": "Saya bisa menjelaskan konsep ini dengan kata-kata sendiri dan membedakan kapan konsep ini berlaku.",
-        "subtopics": [
-          {
-            "title": "Makna kata berdasarkan konteks",
-            "detail": "Gunakan definisi, contoh, kontras, sinonim, dan hubungan kalimat untuk menafsirkan kosakata."
-          },
-          {
-            "title": "Petunjuk definisi, kontras, dan contoh",
-            "detail": "Prefix dan suffix dapat mengubah makna atau kelas kata; identifikasi bentuk katanya."
-          },
-          {
-            "title": "Prefix, suffix, dan word class",
-            "detail": "Satu kata dapat memiliki makna berbeda sesuai tata bahasa dan bidang bacaan."
-          },
-          {
-            "title": "Makna ganda serta kolokasi",
-            "detail": "Ganti kata dengan arti yang dipilih dan cek apakah hubungan kalimat tetap masuk akal."
-          }
-        ],
-        "masteryCriteria": [
-          "Dapat menjelaskan konsep tanpa menyalin definisi.",
-          "Dapat membedakan konsep ini dari konsep yang mirip dan menyebutkan batas penggunaannya.",
-          "Dapat membaca informasi terkait secara teliti dan menyampaikan alasan yang didukung konsep."
-        ]
+        "answer": 1,
+        "explain": "The passage notes that missing addresses and coarse spatial units may hide local needs."
       },
       {
-        "letter": "E",
-        "title": "Reference words dan cohesion",
-        "paragraphs": [
-          "Tentukan acuan it, they, this, these, such, former, latter, which, dan who. Pahami transition signals: however (kontras), therefore (akibat), moreover (tambahan), although (konsesi), for example (contoh).",
-          "Reference words seperti it, they, this, these, such, former, latter, which, dan who merujuk pada orang, benda, gagasan, atau bagian teks. Acuan harus cocok secara jumlah dan makna. Uji kandidat dengan mengganti kata rujukan dan memastikan struktur kalimat serta logikanya tetap wajar.",
-          "Cohesion dibangun oleh pronoun, pengulangan, penggantian, dan transition signals. However menandai kontras, therefore akibat, moreover tambahan, although konsesi, sedangkan for example pengantar ilustrasi. Kenali hubungan antarkalimat, bukan hanya menghafal arti satu kata transisi."
+        "topic": "Penalaran dan analisis",
+        "stimulus": "A new park improved walking routes and reduced heat in one neighbourhood.\n\nAs the area became more attractive, rents rose quickly.\n\nSeveral long-term tenants moved when leases were renewed.\n\nResearchers called this risk green gentrification.\n\nEnvironmental improvement can contribute to rising costs and displacement.\n\nThe city considered rent protections alongside planting plans.\n\nIt also followed resident turnover over time.\n\nThe evaluation asked who remained able to enjoy the park. Housing data showed whether environmental upgrades remained accessible to existing tenants. Tenant groups discussed protections with the city before construction began. Residents identified locations that could support roots without blocking emergency routes.\n\nOfficials revised the location list after a new map revealed dense blocks missing from the first survey.",
+        "q": "The phrase 'green gentrification' refers to …",
+        "choices": [
+          "A tree disease",
+          "Environmental improvements contributing to rising costs and displacement",
+          "A method of watering plants",
+          "A type of satellite",
+          "A public transport policy"
         ],
-        "body": "Tentukan acuan it, they, this, these, such, former, latter, which, dan who. Pahami transition signals: however (kontras), therefore (akibat), moreover (tambahan), although (konsesi), for example (contoh).",
-        "masteryLabel": "Saya bisa menjelaskan konsep ini dengan kata-kata sendiri dan membedakan kapan konsep ini berlaku.",
-        "subtopics": [
-          {
-            "title": "Pronoun dan antecedent",
-            "detail": "Temukan antecedent kata ganti dengan mencocokkan jumlah dan maknanya dengan kandidat."
-          },
-          {
-            "title": "This, these, such, former, latter",
-            "detail": "This dan these dapat merujuk pada gagasan sebelumnya, bukan hanya benda terdekat."
-          },
-          {
-            "title": "Transition signals",
-            "detail": "However menandai kontras; therefore akibat; moreover tambahan; although konsesi."
-          },
-          {
-            "title": "Cohesion dan alur antar kalimat",
-            "detail": "Transition signal membantu menemukan hubungan, tetapi isi kalimat tetap perlu diperiksa."
-          }
-        ],
-        "masteryCriteria": [
-          "Dapat menjelaskan konsep tanpa menyalin definisi.",
-          "Dapat membedakan konsep ini dari konsep yang mirip dan menyebutkan batas penggunaannya.",
-          "Dapat membaca informasi terkait secara teliti dan menyampaikan alasan yang didukung konsep."
-        ]
+        "answer": 1,
+        "explain": "The passage links improved neighbourhood attractiveness to higher rents and displacement."
       },
       {
-        "letter": "F",
-        "title": "Author's purpose, tone, dan attitude",
-        "paragraphs": [
-          "Purpose menjelaskan alasan penulis menulis: inform, explain, argue, persuade, compare, criticize, atau entertain. Tone/attitude menunjukkan sikap: neutral, cautious, optimistic, skeptical, critical, concerned, dan sebagainya.",
-          "Author's purpose menjelaskan fungsi tulisan: inform, explain, compare, argue, persuade, criticize, atau entertain. Tone dan attitude menunjukkan sikap, misalnya cautious, neutral, skeptical, concerned, atau optimistic. Keduanya ditentukan oleh keseluruhan pilihan bahasa, struktur, bukti, dan simpulan.",
-          "Jangan menyimpulkan sikap dari satu kata yang emosional. Cari konsistensi antara klaim, modal verbs, pemilihan bukti, dan cara penulis menggambarkan pihak lain. Bedakan tujuan tulisan dengan efek yang mungkin dirasakan pembaca; sebuah teks informatif dapat membahas isu serius tanpa bermaksud mengajak."
+        "topic": "Penalaran dan analisis",
+        "stimulus": "Residents knew which streets flooded after heavy rain.\n\nEngineers knew where buried pipes restricted root growth.\n\nNeither source of knowledge answered every planning question alone.\n\nThe team compared local reports with technical surveys.\n\nResident knowledge helped interpret conditions on the ground.\n\nTechnical assessments tested whether proposed sites were safe.\n\nTogether, the two forms of evidence improved the planting plan.\n\nThe city kept a public record of decisions and revisions. Technical teams checked local reports instead of dismissing them as anecdotes. The final plan documented both technical findings and community feedback. Rent records were compared over time before the city chose housing protections.\n\nRent changes were monitored alongside park access so environmental gains would not conceal pressure on existing tenants.",
+        "q": "Which statement is supported by the passage?",
+        "choices": [
+          "Resident observations should replace technical studies",
+          "Resident knowledge can complement technical assessments",
+          "Maps are always neutral",
+          "Tree survival is irrelevant",
+          "Housing safeguards are unnecessary"
         ],
-        "body": "Purpose menjelaskan alasan penulis menulis: inform, explain, argue, persuade, compare, criticize, atau entertain. Tone/attitude menunjukkan sikap: neutral, cautious, optimistic, skeptical, critical, concerned, dan sebagainya.",
-        "masteryLabel": "Saya bisa menjelaskan konsep ini dengan kata-kata sendiri dan membedakan kapan konsep ini berlaku.",
-        "subtopics": [
-          {
-            "title": "Purpose: inform, explain, argue, persuade",
-            "detail": "Purpose menjelaskan fungsi tulisan, misalnya memberi informasi, menjelaskan, membandingkan, atau meyakinkan."
-          },
-          {
-            "title": "Tone dan attitude",
-            "detail": "Tone menunjukkan sikap, seperti netral, berhati-hati, skeptis, optimistis, atau kritis."
-          },
-          {
-            "title": "Pilihan kata serta modal verbs",
-            "detail": "Nilai sikap dari keseluruhan pilihan kata, bukti, dan simpulan; jangan hanya terpaku pada satu kata."
-          },
-          {
-            "title": "Sikap keseluruhan teks",
-            "detail": "Bedakan tujuan penulis dari dampak yang mungkin dirasakan pembaca."
-          }
-        ],
-        "masteryCriteria": [
-          "Dapat menjelaskan konsep tanpa menyalin definisi.",
-          "Dapat membedakan konsep ini dari konsep yang mirip dan menyebutkan batas penggunaannya.",
-          "Dapat membaca informasi terkait secara teliti dan menyampaikan alasan yang didukung konsep."
-        ]
+        "answer": 1,
+        "explain": "The text explicitly recommends combining local knowledge with technical assessment."
       },
       {
-        "letter": "G",
-        "title": "Claim, evidence, dan argument structure",
-        "paragraphs": [
-          "Kenali klaim, alasan, data, contoh, counterargument, dan simpulan. Nilai apakah bukti benar-benar mendukung klaim. Bedakan fakta, opini, asumsi, dan generalisasi.",
-          "Struktur argumen mencakup claim, reasons, evidence, counterargument, qualification, dan conclusion. Periksa apakah bukti langsung relevan dengan klaim serta apakah sumber dan cakupannya cukup. Testimoni individual, korelasi, dan contoh tunggal perlu dibatasi sesuai kekuatan datanya.",
-          "Kata transisi membantu mengenali fungsi tiap kalimat, tetapi tidak otomatis membuat argumen kuat. Identifikasi asumsi yang menghubungkan bukti dengan klaim; lalu nilai apakah asumsi itu didukung. Perhatikan apakah penulis mengakui keterbatasan atau menyajikan pandangan lawan secara adil."
+        "topic": "Penalaran dan analisis",
+        "stimulus": "The report described tree survival, rent changes, and public access.\n\nIt praised improvements where shade increased.\n\nIt also warned that benefits could be unevenly distributed.\n\nThe authors did not claim that every planting effort succeeds.\n\nThey supported action while emphasizing maintenance and safeguards.\n\nTheir discussion used evidence and acknowledged uncertainty.\n\nIt neither celebrated without qualification nor rejected urban greening.\n\nThe tone was analytical and cautionary. The writers stated limits alongside the programme's potential benefits. The authors separated measured results from predictions about future effects. The report supported planting while acknowledging evidence gaps and possible harms.\n\nMaintenance received a recurring budget; it was not treated as an optional task after seedlings began to fail.",
+        "q": "The author's tone is best described as …",
+        "choices": [
+          "Analytical and cautionary",
+          "Sarcastic",
+          "Celebratory without qualification",
+          "Angry and personal",
+          "Entirely fictional"
         ],
-        "body": "Kenali klaim, alasan, data, contoh, counterargument, dan simpulan. Nilai apakah bukti benar-benar mendukung klaim. Bedakan fakta, opini, asumsi, dan generalisasi.",
-        "masteryLabel": "Saya bisa menjelaskan konsep ini dengan kata-kata sendiri dan membedakan kapan konsep ini berlaku.",
-        "subtopics": [
-          {
-            "title": "Claim, reason, dan evidence",
-            "detail": "Claim adalah gagasan yang ingin didukung; reason dan evidence memberi dasar pendukung."
-          },
-          {
-            "title": "Counterargument dan qualification",
-            "detail": "Periksa apakah bukti langsung relevan dan berasal dari sumber yang sesuai."
-          },
-          {
-            "title": "Relevansi sumber dan kecukupan bukti",
-            "detail": "Counterargument menunjukkan pandangan tandingan; perhatikan apakah penulis menjawabnya secara memadai."
-          },
-          {
-            "title": "Asumsi serta generalisasi",
-            "detail": "Testimoni tunggal atau korelasi terbatas tidak mendukung klaim universal tanpa bukti tambahan."
-          }
-        ],
-        "masteryCriteria": [
-          "Dapat menjelaskan konsep tanpa menyalin definisi.",
-          "Dapat membedakan konsep ini dari konsep yang mirip dan menyebutkan batas penggunaannya.",
-          "Dapat membaca informasi terkait secara teliti dan menyampaikan alasan yang didukung konsep."
-        ]
+        "answer": 0,
+        "explain": "The author recognizes benefits while warning about limitations and unintended effects."
       },
       {
-        "letter": "H",
-        "title": "Grammar pendukung pemahaman",
-        "paragraphs": [
-          "Pelajari subject-verb agreement; tenses sebagai penanda waktu; active/passive voice; pronouns; conjunctions; relative clauses; modals; conditionals; comparison; parallel structure. Fokus pada fungsi grammar dalam memahami siapa melakukan apa, kapan, dan dengan hubungan apa.",
-          "Grammar dipelajari sebagai petunjuk makna. Subject-verb agreement membantu mengenali subjek utama; tense memberi konteks waktu; active/passive voice menunjukkan fokus dan pelaku; pronouns melacak rujukan; conjunctions serta relative clauses menjelaskan hubungan gagasan.",
-          "Modal verbs dan conditionals menunjukkan kemungkinan, kewajiban, syarat, atau tingkat kepastian. Parallel structure menandai unsur yang setara. Saat kalimat kompleks terasa sulit, temukan subject dan main verb terlebih dahulu, kemudian kelompokkan klausa tambahan. Tujuannya memahami isi teks, bukan mengubah latihan menjadi hafalan label tata bahasa."
+        "topic": "Penalaran dan analisis",
+        "stimulus": "A planting campaign recorded the number of trees bought in its first month.\n\nTwo years later, inspectors returned to each site.\n\nThey counted surviving trees and measured canopy growth.\n\nMaintenance records explained some differences among locations.\n\nThe long-term data showed whether shade was actually established.\n\nThe city compared survival across species and soil types.\n\nIt revised watering schedules for vulnerable sites.\n\nTree survival and canopy growth over time best indicated sustainability. Long-term canopy measurements were compared with the initial planting target. Canopy measurements were compared with pedestrian shade access. Evaluators considered survival, maintenance costs, and reliable water supplies together.\n\nThe number of purchased seedlings could not show whether trees survived, grew, or shaded people walking along the street.",
+        "q": "Which measure would best indicate whether a planting programme is sustainable?",
+        "choices": [
+          "Number of launch ceremonies",
+          "Tree survival and canopy growth over time",
+          "Number of posters printed",
+          "Social media likes",
+          "Initial seedling purchase only"
         ],
-        "body": "Pelajari subject-verb agreement; tenses sebagai penanda waktu; active/passive voice; pronouns; conjunctions; relative clauses; modals; conditionals; comparison; parallel structure. Fokus pada fungsi grammar dalam memahami siapa melakukan apa, kapan, dan dengan hubungan apa.",
-        "masteryLabel": "Saya bisa menjelaskan konsep ini dengan kata-kata sendiri dan membedakan kapan konsep ini berlaku.",
-        "subtopics": [
-          {
-            "title": "Subject-verb agreement dan tense",
-            "detail": "Subject-verb agreement membantu mengenali subjek dan predikat pada kalimat panjang."
-          },
-          {
-            "title": "Active/passive serta fokus pelaku",
-            "detail": "Tense memberi konteks waktu; active dan passive mengubah fokus pelaku atau penerima tindakan."
-          },
-          {
-            "title": "Pronoun, conjunction, relative clause",
-            "detail": "Pronoun, conjunction, dan relative clause menjelaskan rujukan serta hubungan antargagasan."
-          },
-          {
-            "title": "Modals, conditional, comparison, parallelism",
-            "detail": "Modal dan conditional menandai kemungkinan atau syarat; pahami fungsi kalimat sebelum menilai grammar."
-          }
-        ],
-        "masteryCriteria": [
-          "Dapat menjelaskan konsep tanpa menyalin definisi.",
-          "Dapat membedakan konsep ini dari konsep yang mirip dan menyebutkan batas penggunaannya.",
-          "Dapat membaca informasi terkait secara teliti dan menyampaikan alasan yang didukung konsep."
-        ]
+        "answer": 1,
+        "explain": "Long-term survival and canopy growth measure lasting ecological outcomes."
       },
       {
-        "letter": "I",
-        "title": "Ragam teks dan konteks",
-        "paragraphs": [
-          "Latih teks sains/teknologi, lingkungan, ekonomi, sejarah, masyarakat, budaya, serta narasi personal/sastra. Kenali struktur deskriptif, eksplanasi, argumentatif, perbandingan, dan problem-solution.",
-          "Teks dapat bersifat descriptive, explanatory, argumentative, comparative, problem-solution, procedural, atau narrative. Struktur memberi dugaan tentang fungsi informasi berikutnya, tetapi isi tetap menjadi penentu. Konteks dapat berupa sains, teknologi, ekonomi, sejarah, masyarakat, budaya, atau pengalaman personal.",
-          "Membaca efektif dilakukan dengan memahami gagasan dan hubungan, bukan menerjemahkan setiap kata. Tandai paragraf yang menyatakan klaim, alasan, perubahan sudut pandang, atau simpulan. Gunakan pengetahuan topik sebagai bantuan memahami, bukan sebagai pengganti bukti yang ada di teks."
+        "topic": "Penalaran dan analisis",
+        "stimulus": "Residents marked streets where afternoon heat made walking difficult.\n\nThey also showed researchers which lanes flooded during storms.\n\nThe planning team asked residents to explain the observations.\n\nEngineers then checked the locations against drainage maps.\n\nIn the sentence “They may know which streets flood,” the pronoun referred to residents.\n\nTheir accounts complemented, rather than replaced, technical evidence.\n\nThe city updated its field notes after each meeting.\n\nLocal participation made the survey more complete. The interview notes identified residents as the people describing local streets. The quote clarified the referent in its surrounding sentences. A citywide average can hide differences between main roads and narrow residential lanes.\n\nThe report separated observed measurements from estimates used to plan future work.",
+        "q": "The word 'they' in 'They may know which streets flood' refers to …",
+        "choices": [
+          "Municipal maps",
+          "Residents",
+          "Tree species",
+          "Researchers only",
+          "Buildings"
         ],
-        "body": "Latih teks sains/teknologi, lingkungan, ekonomi, sejarah, masyarakat, budaya, serta narasi personal/sastra. Kenali struktur deskriptif, eksplanasi, argumentatif, perbandingan, dan problem-solution.",
-        "masteryLabel": "Saya bisa menjelaskan konsep ini dengan kata-kata sendiri dan membedakan kapan konsep ini berlaku.",
-        "subtopics": [
-          {
-            "title": "Teks sains, sosial, dan personal",
-            "detail": "Teks deskriptif menggambarkan, eksplanatori menerangkan, argumentatif mendukung klaim, dan naratif menyusun peristiwa."
-          },
-          {
-            "title": "Descriptive, explanatory, argumentative",
-            "detail": "Struktur perbandingan menyoroti persamaan atau perbedaan; problem-solution menghubungkan masalah dengan tindakan."
-          },
-          {
-            "title": "Comparison dan problem-solution",
-            "detail": "Konteks sains, sosial, dan personal memengaruhi istilah tetapi tidak mengubah tuntutan bukti teks."
-          },
-          {
-            "title": "Narrative serta struktur informasi",
-            "detail": "Pahami fungsi paragraf dan hubungan informasinya; tidak perlu menerjemahkan setiap kata secara kaku."
-          }
+        "answer": 1,
+        "explain": "The preceding sentence identifies residents as the subject."
+      },
+      {
+        "topic": "Penalaran dan analisis",
+        "stimulus": "A city published a plan for a fair urban forest.\n\nIt discussed shade, tree survival, maintenance, and housing affordability.\n\nThe plan asked whether residents could keep using improved public spaces.\n\nIt treated planting as a long-term responsibility.\n\nOfficials compared outcomes across neighbourhoods.\n\nThey also explained where the evidence remained incomplete.\n\nPublic feedback could change later priorities.\n\n“Planting More, Measuring Better: Fair Urban Forests” captures this combined focus. Its title joins planting activity with measurement and fairness. Readers can judge the argument from the evidence presented across sections. Residents helped update administrative records before sites were selected.\n\nA straight-line distance did not capture a broken pavement, an unsafe crossing, or a locked park entrance.",
+        "q": "Which is the best title for the passage?",
+        "choices": [
+          "Planting More, Measuring Better: Fair Urban Forests",
+          "The History of All Forests",
+          "Why Cities Should Remove Parks",
+          "A Guide to Buying Property",
+          "The Fastest Growing Tree"
         ],
-        "masteryCriteria": [
-          "Dapat menjelaskan konsep tanpa menyalin definisi.",
-          "Dapat membedakan konsep ini dari konsep yang mirip dan menyebutkan batas penggunaannya.",
-          "Dapat membaca informasi terkait secara teliti dan menyampaikan alasan yang didukung konsep."
-        ]
+        "answer": 0,
+        "explain": "The title captures both evaluation and equitable urban greening."
+      },
+      {
+        "topic": "Penalaran dan analisis",
+        "stimulus": "A planning report introduced satellite maps and population data.\n\nIts third paragraph explained how maps identify priority areas.\n\nIt also described missing addresses and coarse spatial units.\n\nThe map could reveal broad patterns across the city.\n\nHowever, local observations were still needed to interpret them.\n\nOfficials compared the map with field reports.\n\nThey published revisions after consultation.\n\nThat paragraph's function was to introduce both the value and limits of mapping. The paragraph warned that broad spatial units may hide local conditions. The paragraph follows a description of the mapping method and its blind spots. The budget included several years of care instead of only the planting event.\n\nProcurement, maintenance staffing, and surviving trees were recorded so residents could compare results across years.",
+        "q": "What is the function of paragraph 3?",
+        "choices": [
+          "It introduces the role and limitations of mapping data",
+          "It gives a fictional story",
+          "It rejects all technology",
+          "It describes tree anatomy",
+          "It explains housing law in detail"
+        ],
+        "answer": 0,
+        "explain": "Paragraph 3 discusses mapping tools and their potential blind spots."
+      },
+      {
+        "topic": "Penalaran dan analisis",
+        "stimulus": "A neighbourhood improvement project added trees and a shaded walkway.\n\nResearchers collected rent levels before construction.\n\nThey checked them again each year after the project.\n\nThey also tracked which long-term residents moved away.\n\nLeaf colour and the number of watering cans did not measure displacement.\n\nChanges in rent and resident turnover could show whether housing pressure increased.\n\nThe city used the findings to discuss protections.\n\nThe evidence linked environmental change with residents' ability to remain. Researchers compared rent and household movement before and after construction. Household movement was compared with rental costs over several years. Social effects were monitored alongside environmental changes.\n\nThe season of measurement mattered because temperature and water demand changed throughout the year.",
+        "q": "Which evidence would help assess displacement risk?",
+        "choices": [
+          "Changes in rent levels and resident turnover",
+          "The colour of tree leaves",
+          "The number of watering cans",
+          "The age of a map legend",
+          "The length of a press release"
+        ],
+        "answer": 0,
+        "explain": "Displacement is related to housing affordability and residents moving away."
+      },
+      {
+        "topic": "Penalaran dan analisis",
+        "stimulus": "The council promised safeguards while improving public space.\n\nIt funded legal advice for tenants and monitored rent increases.\n\nLocal groups could report displacement concerns.\n\nIn this context, “safeguards” means protections against harm.\n\nThe measures were intended to preserve access for current residents.\n\nOfficials reviewed the policy each year.\n\nThey compared outcomes across districts.\n\nThe term did not mean decoration or prediction. The policy was intended to protect residents from displacement. The council budgeted protections before the park opened. Field visits tested patterns suggested by satellite maps.\n\nInterviews took place at different times so outdoor workers and residents were not represented by a single group.",
+        "q": "In context, 'safeguards' most nearly means …",
+        "choices": [
+          "Protections",
+          "Decorations",
+          "Predictions",
+          "Obstacles",
+          "Measurements"
+        ],
+        "answer": 0,
+        "explain": "Safeguards are measures designed to protect people from harm or risk."
+      },
+      {
+        "topic": "Penalaran dan analisis",
+        "stimulus": "One district gained more shade after a tree programme.\n\nAnother district saw rents rise after a new park opened.\n\nThe city therefore reviewed both environmental benefits and housing effects.\n\nPlanting totals could not show who benefited.\n\nResidents asked for transparent indicators.\n\nResearchers tracked tree survival and access to shade.\n\nThe evidence supported assessing who gains from environmental improvements.\n\nThe conclusion followed from the programme's emphasis on fair outcomes. The conclusion asks whether benefits remain available to people who need them. The report asks whether benefits are fairly distributed. Shade routes were selected using heat exposure and residents’ walking needs.\n\nAreas with little canopy were prioritised, then the proposed locations were reviewed with residents before funding was assigned.",
+        "q": "Which conclusion follows from the passage?",
+        "choices": [
+          "A city should assess who benefits from environmental improvements",
+          "Planting numbers are the only reliable indicator",
+          "Public participation slows every project",
+          "All neighbourhoods have identical needs",
+          "Maintenance can end after planting"
+        ],
+        "answer": 0,
+        "explain": "The passage repeatedly emphasizes equitable access and distribution of benefits."
+      },
+      {
+        "topic": "Penalaran dan analisis",
+        "stimulus": "The city publishes annual indicators about tree planting and survival.\n\nThe report explains that trees provide shade and habitat.\n\nOne sentence in the report states: “The data show that trees survive.”\n\nThe plural noun “data” takes the plural verb “show” in formal usage.\n\nThe subject “trees” also takes the plural verb “survive.”\n\nThe report avoids claiming that every tree survives.\n\nIts figures refer to the measured sample.\n\nThe sentence is grammatically correct. Formal English grammar distinguishes plural “data” from the singular “datum.” The example is presented as a general statement about recorded data. Access measures included safety, walking time, and the quality of the destination.\n\nPark access was measured along routes people could actually use rather than circles drawn from a point on a map.",
+        "q": "Choose the grammatically correct sentence.",
+        "choices": [
+          "The data shows that trees survives.",
+          "The data show that trees survive.",
+          "The data showing trees survives.",
+          "The data are shows trees survive.",
+          "The data show trees survives."
+        ],
+        "answer": 1,
+        "explain": "In formal usage, data can take a plural verb; trees is plural, so survive is correct."
+      },
+      {
+        "topic": "Penalaran dan analisis",
+        "stimulus": "The maintenance team watered each young tree adequately during the dry months.\n\nInspectors recorded the schedule and soil condition.\n\nSome sites still required additional care.\n\nIn this context, “adequately” means sufficiently or properly.\n\nThe report compared actual care with the programme's standard.\n\nIt did not mean care was rare or careless.\n\nThe team revised the schedule where water access was limited.\n\nThe word describes whether the level of care was suitable. The adverb describes whether care met an adequate standard. The maintenance team applied the prescribed standard at each site. The public report described its method so readers could assess the indicators.\n\nThe council published its indicators and methods so readers could inspect the basis of its claims.",
+        "q": "The closest meaning of 'adequately' is …",
+        "choices": [
+          "Properly",
+          "Rarely",
+          "Suddenly",
+          "Carelessly",
+          "Briefly"
+        ],
+        "answer": 0,
+        "explain": "Adequately means sufficiently or properly."
+      },
+      {
+        "topic": "Penalaran dan analisis",
+        "stimulus": "The heat map is useful for identifying broad patterns across neighbourhoods.\n\nSome addresses, however, are missing from the municipal database.\n\nResidents helped the city locate unrecorded lanes.\n\nThe connector must mark a contrast between usefulness and limitation.\n\nThe map remains a helpful tool, but it may omit local details.\n\nOfficials checked the omissions before setting priorities.\n\nThe revised map included field observations.\n\nThe sentence uses “however” appropriately to introduce the contrast. The connector signals a limitation that follows a useful observation. The sentence contrasts a useful map with information it may omit. Several departments agreed on their responsibilities for the shared programme.\n\nSpecies selection considered pavement width, underground pipes, water availability, and long-term maintenance needs.",
+        "q": "Which sentence uses a suitable contrast connector?",
+        "choices": [
+          "The map is useful; however, it may omit local details.",
+          "The map is useful because however local details.",
+          "The map useful although, it may omit details.",
+          "However the map useful it omits.",
+          "The map is useful, therefore it may omit details."
+        ],
+        "answer": 0,
+        "explain": "However introduces a contrasting limitation and is correctly punctuated."
+      },
+      {
+        "topic": "Penalaran dan analisis",
+        "stimulus": "The municipality publishes the indicators every year.\n\nResidents can download the report and compare results.\n\nThe council uses the information when planning maintenance.\n\nThe original sentence is active: the city performs the action of publishing.\n\nTo make it passive, the indicators become the subject.\n\nThe present simple passive uses “are” plus the past participle “published.”\n\nThe agent may be added with “by the city.”\n\nThus, the indicators are published by the city. The passive construction foregrounds the indicators rather than the publishing agency. The agent is optional when the focus is on the indicators themselves. Community meetings gave residents a way to question decisions and correct local data.\n\nA block that looked green in an aerial image did not necessarily provide safe, public shade at street level.",
+        "q": "Choose the correct passive form: 'The city publishes the indicators.'",
+        "choices": [
+          "The indicators published the city.",
+          "The indicators are published by the city.",
+          "The city is published by indicators.",
+          "The indicators were publish by city.",
+          "The indicators are publishing by the city."
+        ],
+        "answer": 1,
+        "explain": "Present simple passive: object + am/is/are + past participle."
+      },
+      {
+        "topic": "Penalaran dan analisis",
+        "stimulus": "A city programme planted trees, measured shade, and examined rent changes.\n\nOfficials explained why maintenance mattered.\n\nResearchers noted that mapping data could miss small streets.\n\nThe report proposed protections for long-term residents.\n\nIt recommended publishing indicators for public review.\n\nThe authors wanted a broader and fairer way to evaluate urban greening.\n\nThey did not advertise a nursery or oppose parks.\n\nTheir main purpose was to argue for equitable, outcome-based evaluation. The article recommends evaluation based on outcomes and equitable access. The article's recommendations extend beyond counting seedlings. Canopy affects shade, while paths and opening hours affect who can use public space.\n\nCanopy observations continued across several seasons because young trees did not yet provide the benefits of mature ones.",
+        "q": "What is the author's main purpose?",
+        "choices": [
+          "To argue for a broader and fairer evaluation of urban greening",
+          "To advertise a tree nursery",
+          "To provide a fictional travel diary",
+          "To explain how to build satellites",
+          "To claim cities should stop planting trees"
+        ],
+        "answer": 0,
+        "explain": "The passage is an explanatory argument for outcome-based, equitable planning."
+      },
+      {
+        "topic": "Penalaran dan analisis",
+        "stimulus": "Residents can compare the city's promises with published survival rates.\n\nOpen indicators let them question where resources go.\n\nOfficials explain how measurements were collected.\n\nPublic review is possible because the information is accessible.\n\nThe recommendation assumes that people can use public information to support accountability.\n\nIt does not assume that indicators are unchanging or perfect.\n\nThe city responds to questions at annual meetings.\n\nTransparency allows residents to compare commitments with results. Residents can use published measures to question commitments and request explanations. Publishing methods helps residents question and verify reported results. The conclusion reflects the author’s evaluation after discussing evidence and risks.\n\nThe plan included a complaint process for residents whose homes or businesses were affected by construction.",
+        "q": "Which assumption underlies the recommendation to publish indicators?",
+        "choices": [
+          "Public information can support accountability",
+          "Residents cannot understand data",
+          "All programmes are identical",
+          "Indicators never change",
+          "Only experts should evaluate projects"
+        ],
+        "answer": 0,
+        "explain": "Transparency allows residents to compare commitments with outcomes."
       }
-    ],
-    "checklist": "Checklist penguasaan\nMampu menemukan gagasan utama/detail; menarik inferensi; menafsirkan kosakata; menentukan rujukan; mengenali tujuan/tone; mengevaluasi argumen; menggunakan grammar sebagai petunjuk makna.",
-    "pitfalls": "Kesalahan yang perlu dihindari\nMenerjemahkan terlalu literal; memilih jawaban yang benar secara umum tetapi tidak didukung teks; mengabaikan kata negasi; menyamakan may dengan must; salah menentukan rujukan.",
-    "scopeNote": "Subtopik ini adalah uraian belajar yang dikembangkan dari framework resmi dan bahan ajar, bukan daftar bocoran atau jaminan soal.",
-    "learningPath": [
-      "Bangun pemahaman gagasan, detail, kosakata, dan struktur kalimat bahasa Inggris.",
-      "Telusuri inferensi, rujukan, cohesion, tujuan, tone, serta argumen.",
-      "Tafsirkan klaim dan bukti tanpa menerjemahkan secara kaku atau melampaui teks."
     ]
   },
   "pm": {
-    "name": "7. PENALARAN MATEMATIKA (PM)",
-    "format": "FORMAT RESMI 2026: 20 soal, 42,5 menit. Mengukur evaluasi situasi, penarikan kesimpulan, dan argumen logis melalui matematika. Proses resmi: merumuskan (formulating), menggunakan (employing), menafsirkan dan mengevaluasi (interpreting & evaluating). Konteks: pribadi, pekerjaan, sosial, dan ilmiah.",
-    "intro": "PM menempatkan matematika dalam situasi nyata. Peserta harus membaca konteks, memilah informasi, membuat model, menyelesaikan model, lalu menilai apakah hasilnya masuk akal. Angka yang benar belum tentu menjawab pertanyaan jika model atau interpretasinya keliru.",
-    "topics": [
+    "name": "Penalaran Matematika",
+    "count": 20,
+    "minutes": 42.5,
+    "note": "Pemodelan masalah, interpretasi data, strategi hitung, dan evaluasi hasil.",
+    "questions": [
       {
-        "letter": "A",
-        "title": "Merumuskan masalah (formulating)",
-        "paragraphs": [
-          "Ubah situasi verbal menjadi bentuk matematika: tentukan variabel, besaran, satuan, batasan, dan informasi relevan. Pilih representasi berupa persamaan, pertidaksamaan, tabel, diagram, grafik, atau sketsa. Jangan memasukkan data yang tidak diperlukan.",
-          "Formulating dimulai dengan memahami tujuan pertanyaan, memilih informasi yang relevan, menetapkan variabel, dan menyatakan asumsi. Situasi dapat diterjemahkan menjadi tabel, diagram, persamaan, pertidaksamaan, fungsi, sketsa, atau model peluang. Pilih representasi yang paling memperjelas hubungan dan batasan.",
-          "Pisahkan data diketahui, data yang dicari, satuan, dan syarat. Jangan memasukkan angka hanya karena tersedia; tentukan apakah angka tersebut berpengaruh pada hasil. Model yang baik menyederhanakan situasi tanpa membuang kondisi yang menentukan jawaban."
+        "topic": "Membangun kebutuhan",
+        "stimulus": "Panitia kegiatan dua hari memperkirakan 420 peserta hadir pada hari pertama dan 560 pada hari kedua. Setiap peserta mendapat 0,75 liter air setiap hari. Titik pengisian ulang berjarak jauh, sehingga jumlah yang dibawa harus cukup dan tidak dibulatkan turun.\n\nKoordinator menghitung jumlah orang-hari lebih dahulu, lalu mengalikan dengan jatah per orang per hari. Pada tahap ini, petugas belum dimasukkan ke kebutuhan peserta.\n\nPanitia memisahkan kebutuhan setiap hari agar hari dengan jumlah peserta berbeda tidak dihitung seolah-olah sama.\n\nJumlah orang-hari adalah gabungan seluruh peserta yang hadir pada dua tanggal itu. Panitia juga memeriksa apakah setiap titik kegiatan memiliki akses air bersih. Perkiraan berdasarkan jumlah peserta membantu mencegah kekurangan selama acara. Air dibagi merata pada dua hari meskipun jumlah peserta berbeda. Pengawas mencatat sisa untuk memperbaiki perkiraan.\n\nPanitia memeriksa konsumsi nyata setelah hari pertama untuk memperbarui cadangan hari berikutnya.",
+        "q": "Kebutuhan air dasar peserta untuk dua hari adalah …",
+        "choices": [
+          "630 liter",
+          "705 liter",
+          "735 liter",
+          "750 liter",
+          "780 liter"
         ],
-        "body": "Ubah situasi verbal menjadi bentuk matematika: tentukan variabel, besaran, satuan, batasan, dan informasi relevan. Pilih representasi berupa persamaan, pertidaksamaan, tabel, diagram, grafik, atau sketsa. Jangan memasukkan data yang tidak diperlukan.",
-        "masteryLabel": "Saya bisa menjelaskan konsep ini dengan kata-kata sendiri dan membedakan kapan konsep ini berlaku.",
-        "subtopics": [
-          {
-            "title": "Tujuan dan besaran yang dicari",
-            "detail": "Tentukan apa yang harus dicari dan informasi apa yang tersedia sebelum memilih perhitungan."
-          },
-          {
-            "title": "Variabel dan satuan",
-            "detail": "Tetapkan besaran yang berubah sebagai variabel dan tulis satuannya agar hubungan tidak tertukar."
-          },
-          {
-            "title": "Data relevan dan asumsi",
-            "detail": "Pisahkan informasi penting dari angka tambahan. Asumsi model harus sesuai konteks dan tidak bertentangan dengan syarat."
-          },
-          {
-            "title": "Representasi: tabel, diagram, persamaan, grafik",
-            "detail": "Pilih tabel, diagram, persamaan, grafik, atau sketsa yang paling jelas menunjukkan hubungan antarbesaran."
-          }
-        ],
-        "masteryCriteria": [
-          "Dapat menjelaskan konsep tanpa menyalin definisi.",
-          "Dapat membedakan konsep ini dari konsep yang mirip dan menyebutkan batas penggunaannya.",
-          "Dapat membaca informasi terkait secara teliti dan menyampaikan alasan yang didukung konsep."
-        ]
+        "answer": 2,
+        "explain": "Jumlah orang-hari 420+560=980. Kebutuhan 980×0,75=735 liter, belum termasuk petugas."
       },
       {
-        "letter": "B",
-        "title": "Menggunakan matematika (employing)",
-        "paragraphs": [
-          "Terapkan operasi bilangan, persen, rasio, aljabar, persamaan, fungsi, geometri, pengukuran, statistika, dan peluang. Pilih prosedur yang efisien dan jaga konsistensi satuan.",
-          "Employing adalah tahap menggunakan konsep, fakta, prosedur, dan penalaran matematika untuk menyelesaikan model. Pilih operasi atau strategi yang sesuai: aritmetika, rasio, persen, aljabar, fungsi, geometri, pengukuran, statistik, atau peluang. Catat satuan dan jaga konsistensi transformasi.",
-          "Perhitungan perlu disertai pemeriksaan antara: apakah nilai memenuhi persamaan, apakah pembulatan sesuai, dan apakah cara yang dipilih efisien. Strategi tabel, diagram, persamaan, atau estimasi dapat saling memeriksa. Jangan meneruskan model yang salah hanya karena operasi hitungnya dilakukan dengan benar."
+        "topic": "Tambahan petugas",
+        "stimulus": "Dua belas petugas juga bekerja sepanjang dua hari dan menerima jatah air 0,75 liter per orang per hari. Kebutuhan peserta sudah dihitung terpisah sebanyak 735 liter.\n\nPanitia menggabungkan konsumsi petugas dengan kebutuhan peserta sebelum menambahkan cadangan. Menghitung petugas hanya sekali akan mengabaikan satu hari kerja mereka.\n\nJatah petugas berlaku pada kedua hari kerja.\n\nPengelola memasukkan konsumsi petugas setelah kebutuhan peserta diketahui. Kebutuhan petugas ditambahkan untuk seluruh hari, meskipun jumlah peserta harian berubah. Setiap orang-hari dihitung satu kali. Panitia menyiapkan wadah terpisah untuk petugas agar jatah peserta tidak terpakai lebih dulu.\n\nDistribusi air dibuat merata agar peserta pada hari kedua tetap mendapat jatah.",
+        "q": "Jika 12 petugas juga mengonsumsi 0,75 liter per hari selama dua hari, kebutuhan total sebelum cadangan adalah …",
+        "choices": [
+          "741 liter",
+          "747 liter",
+          "753 liter",
+          "765 liter",
+          "780 liter"
         ],
-        "body": "Terapkan operasi bilangan, persen, rasio, aljabar, persamaan, fungsi, geometri, pengukuran, statistika, dan peluang. Pilih prosedur yang efisien dan jaga konsistensi satuan.",
-        "masteryLabel": "Saya bisa menjelaskan konsep ini dengan kata-kata sendiri dan membedakan kapan konsep ini berlaku.",
-        "subtopics": [
-          {
-            "title": "Pemilihan konsep dan prosedur",
-            "detail": "Pilih konsep berdasarkan struktur masalah, bukan karena angka tertentu mengingatkan pada rumus."
-          },
-          {
-            "title": "Operasi bilangan dan aljabar",
-            "detail": "Operasi hitung, rasio, persen, atau aljabar menyelesaikan hubungan numerik; tulis satuan pada tiap besaran."
-          },
-          {
-            "title": "Geometri, statistik, peluang",
-            "detail": "Gunakan geometri, statistika, atau peluang bila konteksnya berhubungan dengan bentuk, data, atau ketidakpastian."
-          },
-          {
-            "title": "Estimasi dan pemeriksaan hitung",
-            "detail": "Periksa hitungan melalui estimasi atau cara kedua. Kesalahan model tidak dapat diperbaiki dengan aritmetika yang teliti."
-          }
-        ],
-        "masteryCriteria": [
-          "Dapat menjelaskan konsep tanpa menyalin definisi.",
-          "Dapat membedakan konsep ini dari konsep yang mirip dan menyebutkan batas penggunaannya.",
-          "Dapat membaca informasi terkait secara teliti dan menyampaikan alasan yang didukung konsep."
-        ]
+        "answer": 2,
+        "explain": "Petugas memerlukan 12×2×0,75=18 liter. Total 735+18=753 liter."
       },
       {
-        "letter": "C",
-        "title": "Menafsirkan dan mengevaluasi (interpreting/evaluating)",
-        "paragraphs": [
-          "Kembalikan hasil hitung ke konteks. Periksa apakah nilainya mungkin, apakah satuan tepat, apakah memenuhi batasan, dan apakah model sesuai asumsi. Jelaskan arti hasil, bukan hanya menulis angka.",
-          "Interpreting and evaluating mengembalikan hasil matematika ke situasi awal. Jelaskan apa arti nilai dan satuannya, lalu periksa apakah hasil mungkin, memenuhi batasan, dan menjawab pertanyaan. Hasil numerik tidak otomatis menjadi keputusan yang tepat sebelum ditafsirkan.",
-          "Tinjau asumsi model, pembulatan, ukuran sampel, kondisi batas, dan konsekuensi praktis. Bila hasil berupa jumlah objek yang tidak dapat dipecah, aturan konteks dapat mengharuskan pembulatan tertentu. Bedakan nilai model dari keadaan nyata yang mungkin memiliki faktor tambahan."
+        "topic": "Cadangan dan pembulatan",
+        "stimulus": "Kebutuhan dasar seluruh peserta dan petugas untuk acara dua hari adalah 753 liter. Karena lokasi jauh dari sumber air, panitia menambahkan cadangan sebesar 5% dari kebutuhan dasar.\n\nCadangan dihitung setelah kebutuhan dasar lengkap diperoleh, bukan hanya dari kebutuhan peserta. Nilai perencanaan dapat berupa pecahan liter sebelum pemilihan wadah dilakukan.\n\nCadangan melindungi kegiatan ketika konsumsi sedikit lebih tinggi dari perkiraan.\n\nPanitia menyimpan angka pecahan sampai langkah pembelian wadah. Persentase cadangan menjaga pasokan ketika konsumsi aktual menyimpang dari rencana. Persediaan ekstra harus tetap dapat diangkut. Persediaan tambahan dibawa sebagai perlindungan, bukan sasaran konsumsi.\n\nCadangan dihitung dari seluruh kebutuhan dasar dan dicatat secara terpisah.",
+        "q": "Jumlah minimum air yang harus direncanakan setelah menambahkan cadangan 5% adalah …",
+        "choices": [
+          "780,65 liter",
+          "790,65 liter",
+          "795,00 liter",
+          "800,65 liter",
+          "815,00 liter"
         ],
-        "body": "Kembalikan hasil hitung ke konteks. Periksa apakah nilainya mungkin, apakah satuan tepat, apakah memenuhi batasan, dan apakah model sesuai asumsi. Jelaskan arti hasil, bukan hanya menulis angka.",
-        "masteryLabel": "Saya bisa menjelaskan konsep ini dengan kata-kata sendiri dan membedakan kapan konsep ini berlaku.",
-        "subtopics": [
-          {
-            "title": "Makna hasil dalam konteks",
-            "detail": "Nyatakan arti hasil dengan satuan dan kaitkan kembali ke pertanyaan awal."
-          },
-          {
-            "title": "Kesesuaian satuan dan batasan",
-            "detail": "Periksa apakah hasil memenuhi batas, jumlah objek, atau kondisi yang diberikan."
-          },
-          {
-            "title": "Kewajaran model dan asumsi",
-            "detail": "Model bergantung pada asumsi; bila faktor penting diabaikan, hasilnya hanya perkiraan dalam lingkup asumsi itu."
-          },
-          {
-            "title": "Pembulatan dan keputusan praktis",
-            "detail": "Tentukan pembulatan berdasarkan konteks, misalnya jumlah kendaraan tidak dapat berupa pecahan dan mungkin harus dibulatkan ke atas."
-          }
-        ],
-        "masteryCriteria": [
-          "Dapat menjelaskan konsep tanpa menyalin definisi.",
-          "Dapat membedakan konsep ini dari konsep yang mirip dan menyebutkan batas penggunaannya.",
-          "Dapat membaca informasi terkait secara teliti dan menyampaikan alasan yang didukung konsep."
-        ]
+        "answer": 1,
+        "explain": "Cadangan 5% dari 753 adalah 37,65 liter. Kebutuhan rencana 790,65 liter."
       },
       {
-        "letter": "D",
-        "title": "Persentase, rasio, laju, dan perubahan",
-        "paragraphs": [
-          "Gunakan persentase untuk diskon, pajak, pertumbuhan, dan perubahan. Laju menghubungkan dua besaran berbeda satuan, misalnya kilometer untuk setiap jam atau jumlah barang untuk setiap jam. Kenaikan dua puluh persen lalu penurunan dua puluh persen tidak mengembalikan nilai awal, karena penurunan dihitung dari nilai yang sudah naik.",
-          "Persentase membandingkan bagian atau perubahan terhadap nilai acuan; rasio membandingkan dua besaran; laju membandingkan besaran dengan satuan berbeda. Tentukan penyebut dan nilai awal sebelum menghitung. Perubahan berulang harus memakai basis terbaru pada setiap tahap.",
-          "Dalam konteks, periksa apakah laju tetap, apakah besaran berubah sebanding, serta interval waktu yang digunakan. Kenaikan dan penurunan berpersentase sama tidak kembali ke nilai awal bila basisnya berubah. Gunakan satuan per satuan dan tafsirkan angka akhir sebagai jumlah, bagian, laju, atau perubahan sesuai pertanyaan."
+        "topic": "Kendala logistik",
+        "stimulus": "Air dibeli dalam jeriken berkapasitas 19 liter. Kebutuhan perencanaan kegiatan mencapai 790,65 liter setelah cadangan ditambahkan. Jeriken tidak dapat dibeli sebagai pecahan dan panitia tidak boleh kekurangan air.\n\nJumlah wadah harus dibulatkan ke bilangan utuh berikutnya. Pembulatan ke bawah akan meninggalkan sebagian kebutuhan tanpa pasokan.\n\nJeriken harus utuh dan setiap wadah membawa volume yang sama.\n\nMembeli satu wadah lebih sedikit berarti persediaan jatuh di bawah kebutuhan. Kendaraan memiliki batas ruang dan berat. Jumlah jeriken dipilih setelah volume minimum ditentukan. Kendaraan mengangkut jeriken dalam susunan aman dengan pengikat yang sesuai.\n\nKendaraan mengangkut wadah sesuai batas muatan dan ruang penyimpanan.",
+        "q": "Jika seluruh kebutuhan rencana hanya dipenuhi dengan jeriken 19 liter, minimum jeriken yang diperlukan adalah …",
+        "choices": [
+          "40",
+          "41",
+          "42",
+          "43",
+          "44"
         ],
-        "body": "Gunakan persentase untuk diskon, pajak, pertumbuhan, dan perubahan. Laju menghubungkan dua besaran berbeda satuan, misalnya kilometer untuk setiap jam atau jumlah barang untuk setiap jam. Kenaikan dua puluh persen lalu penurunan dua puluh persen tidak mengembalikan nilai awal, karena penurunan dihitung dari nilai yang sudah naik.",
-        "masteryLabel": "Saya bisa menjelaskan konsep ini dengan kata-kata sendiri dan membedakan kapan konsep ini berlaku.",
-        "subtopics": [
-          {
-            "title": "Nilai acuan persentase",
-            "detail": "Persentase perubahan membandingkan perubahan terhadap nilai awal; sebutkan nilai dasar yang digunakan."
-          },
-          {
-            "title": "Rasio, proporsi, dan perbandingan",
-            "detail": "Rasio membandingkan besaran dengan satuan atau kategori yang jelas; proporsi menyatakan rasio yang setara."
-          },
-          {
-            "title": "Laju dan satuan gabungan",
-            "detail": "Laju menyatakan banyaknya satu besaran untuk setiap unit besaran lain, seperti kilometer per jam."
-          },
-          {
-            "title": "Perubahan berurutan dan basis perhitungan",
-            "detail": "Perubahan berulang memakai dasar yang baru pada setiap tahap; naik lalu turun dengan persentase sama tidak mengembalikan nilai awal."
-          }
-        ],
-        "masteryCriteria": [
-          "Dapat menjelaskan konsep tanpa menyalin definisi.",
-          "Dapat membedakan konsep ini dari konsep yang mirip dan menyebutkan batas penggunaannya.",
-          "Dapat membaca informasi terkait secara teliti dan menyampaikan alasan yang didukung konsep."
-        ]
+        "answer": 2,
+        "explain": "790,65÷19≈41,61. Karena jeriken harus utuh, dibulatkan ke atas menjadi 42 jeriken."
       },
       {
-        "letter": "E",
-        "title": "Aljabar, fungsi, dan titik impas",
-        "paragraphs": [
-          "Modelkan hubungan antarbesaran menggunakan variabel dan fungsi. Bandingkan dua skema biaya dengan menyamakan fungsi untuk mencari titik impas. Tafsirkan daerah ketika satu pilihan lebih murah/lebih besar.",
-          "Fungsi memodelkan hubungan antarbesaran. Variabel bebas mewakili masukan dan keluaran bergantung pada aturan fungsi. Model linear sering mewakili biaya tetap ditambah biaya per unit; dua pilihan dapat dibandingkan dengan mencari saat nilainya sama dan menilai kondisi di kedua sisi titik itu.",
-          "Titik impas adalah kondisi kesetaraan, bukan otomatis pilihan terbaik untuk seluruh situasi. Periksa domain, biaya yang dihitung, unit yang mungkin, dan batas penggunaan. Grafik membantu melihat kapan satu skema lebih menguntungkan, sedangkan persamaan memberi nilai perpotongan yang tepat."
+        "topic": "Persamaan dimensi",
+        "stimulus": "Kebun warga berbentuk persegi panjang dengan keliling 84 meter. Panjangnya enam meter lebih besar daripada lebarnya. Pengurus menandai kedua dimensi dari hasil pengukuran batas lahan.\n\nMisalkan lebar dinyatakan dengan w dan panjang dengan w+6. Keliling persegi panjang adalah dua kali jumlah panjang dan lebar, sehingga persamaan tersebut dapat dipakai untuk mencari w.\n\nKeliling membatasi jumlah seluruh sisi, bukan selisih kedua sisi.\n\nHubungan panjang dan lebar dinyatakan sebelum persamaan diselesaikan. Pengukuran sisi diulang untuk memastikan selisih enam meter tetap berlaku. Kesalahan ukur dapat mengubah seluruh pembagian lahan. Persamaan keliling digunakan untuk memperoleh sisi sebelum menghitung luas.\n\nLebar dan panjang diuji kembali setelah patok lahan dipasang.",
+        "q": "Lebar kebun adalah …",
+        "choices": [
+          "15 m",
+          "18 m",
+          "21 m",
+          "24 m",
+          "27 m"
         ],
-        "body": "Modelkan hubungan antarbesaran menggunakan variabel dan fungsi. Bandingkan dua skema biaya dengan menyamakan fungsi untuk mencari titik impas. Tafsirkan daerah ketika satu pilihan lebih murah/lebih besar.",
-        "masteryLabel": "Saya bisa menjelaskan konsep ini dengan kata-kata sendiri dan membedakan kapan konsep ini berlaku.",
-        "subtopics": [
-          {
-            "title": "Variabel dan fungsi hubungan",
-            "detail": "Fungsi menyatakan keluaran berdasarkan masukan. Kenali biaya tetap dan biaya per unit sebelum membentuk hubungan."
-          },
-          {
-            "title": "Biaya tetap dan biaya per unit",
-            "detail": "Pada model biaya, jumlah total dapat terdiri dari biaya awal dan biaya tambahan untuk setiap unit penggunaan."
-          },
-          {
-            "title": "Kesetaraan fungsi dan titik impas",
-            "detail": "Titik impas terjadi ketika dua pilihan memberi total yang sama; selesaikan kesetaraannya lalu bandingkan di sisi lain."
-          },
-          {
-            "title": "Domain serta interpretasi grafik",
-            "detail": "Periksa domain dan batas pemakaian. Hasil matematis di luar kondisi nyata tidak menjadi pilihan yang layak."
-          }
-        ],
-        "masteryCriteria": [
-          "Dapat menjelaskan konsep tanpa menyalin definisi.",
-          "Dapat membedakan konsep ini dari konsep yang mirip dan menyebutkan batas penggunaannya.",
-          "Dapat membaca informasi terkait secara teliti dan menyampaikan alasan yang didukung konsep."
-        ]
+        "answer": 1,
+        "explain": "Misalkan lebar w dan panjang w+6. Keliling 2(2w+6)=84, sehingga 4w+12=84 dan w=18 meter."
       },
       {
-        "letter": "F",
-        "title": "Geometri dan pengukuran dalam konteks",
-        "paragraphs": [
-          "Gunakan luas, keliling, volume, skala, Pythagoras, dan konversi satuan untuk konteks desain, kapasitas, jarak, atau kebutuhan bahan. Perhatikan apakah yang ditanya panjang, luas, atau volume.",
-          "Geometri kontekstual menggunakan panjang, luas, keliling, volume, sudut, skala, dan hubungan ruang untuk menjawab kebutuhan nyata. Tentukan besaran yang ditanyakan terlebih dahulu; kebutuhan bahan untuk permukaan berbeda dari kebutuhan pagar di keliling. Sketsa membantu mengubah narasi menjadi informasi geometris.",
-          "Samakan satuan sebelum menerapkan rumus. Periksa apakah bentuknya benar-benar sesuai asumsi rumus dan apakah ada ruang yang tidak terpakai, bagian yang berulang, atau batas yang perlu dikecualikan. Interpretasi hasil harus menjelaskan kebutuhan praktis, bukan hanya menampilkan hitungan."
+        "topic": "Luas bersih",
+        "stimulus": "Pengurus kebun mencatat ukuran lahan sebagai persegi panjang. Lebarnya 18 meter dan panjangnya enam meter lebih besar. Sebelum membagi lahan menjadi rumah bibit serta petak sayur, mereka menghitung luas keseluruhan.\n\nLuas menjadi dasar pembagian penggunaan lahan. Jalur kerja dan rumah bibit baru dikurangkan setelah luas awal diketahui.\n\nPengurus belum memasukkan jalur dan rumah bibit ke luas awal.\n\nNilai ini menggambarkan seluruh bidang sebelum pembagian fungsi. Perhitungan luas memakai dimensi dalam meter sehingga hasilnya meter persegi. Satuan harus konsisten. Satuan luas membantu pengurus membandingkan pembagian lahan secara proporsional.\n\nLuas total menjadi dasar pembagian sebelum fungsi setiap bagian ditentukan.",
+        "q": "Luas kebun sebelum dikurangi rumah bibit dan jalur adalah …",
+        "choices": [
+          "360 m²",
+          "396 m²",
+          "420 m²",
+          "432 m²",
+          "450 m²"
         ],
-        "body": "Gunakan luas, keliling, volume, skala, Pythagoras, dan konversi satuan untuk konteks desain, kapasitas, jarak, atau kebutuhan bahan. Perhatikan apakah yang ditanya panjang, luas, atau volume.",
-        "masteryLabel": "Saya bisa menjelaskan konsep ini dengan kata-kata sendiri dan membedakan kapan konsep ini berlaku.",
-        "subtopics": [
-          {
-            "title": "Panjang, luas, keliling, volume",
-            "detail": "Pilih antara panjang, keliling, luas, atau volume sesuai kebutuhan ruang dan bahan yang ditanya."
-          },
-          {
-            "title": "Skala, sudut, dan Pythagoras",
-            "detail": "Skala mengubah ukuran gambar menjadi ukuran sebenarnya; Pythagoras hanya digunakan pada segitiga siku-siku."
-          },
-          {
-            "title": "Kebutuhan bahan dan kapasitas",
-            "detail": "Bahan untuk menutup permukaan dihitung dari luas; bahan untuk membuat batas dihitung dari keliling. Tambahkan cadangan hanya jika konteks meminta."
-          },
-          {
-            "title": "Konversi satuan dan pembulatan praktis",
-            "detail": "Samakan satuan dan periksa bentuk bangun sebelum menghitung. Terangkan hasil sebagai jumlah bahan, jarak, atau kapasitas yang bermakna."
-          }
-        ],
-        "masteryCriteria": [
-          "Dapat menjelaskan konsep tanpa menyalin definisi.",
-          "Dapat membedakan konsep ini dari konsep yang mirip dan menyebutkan batas penggunaannya.",
-          "Dapat membaca informasi terkait secara teliti dan menyampaikan alasan yang didukung konsep."
-        ]
+        "answer": 3,
+        "explain": "Panjang 24 m dan lebar 18 m. Luasnya 24×18=432 meter persegi."
       },
       {
-        "letter": "G",
-        "title": "Statistika dan interpretasi data",
-        "paragraphs": [
-          "Baca tabel/grafik, bandingkan rata-rata/median, persentase, tren, serta variasi. Periksa ukuran sampel, periode, sumber, dan skala grafik. Jangan menyimpulkan sebab dari tren bersamaan tanpa bukti.",
-          "Statistika kontekstual menuntut pembacaan sumber, populasi, sampel, periode, satuan, dan skala. Mean, median, modus, persentase, tren, serta variasi menjawab pertanyaan yang berbeda. Pilih ringkasan yang sesuai tujuan dan perhatikan apakah pencilan mengubah makna nilai rata-rata.",
-          "Perubahan dua variabel bersama tidak membuktikan hubungan sebab-akibat. Grafik yang sumbu atau rentangnya dipotong dapat memberi kesan berbeda. Bandingkan kelompok dengan dasar yang setara dan periksa apakah ukuran sampel serta cara pengumpulan data mendukung simpulan."
+        "topic": "Penggunaan area",
+        "stimulus": "Seperempat lahan kebun dialokasikan untuk rumah bibit. Luas seluruh lahan 432 meter persegi. Pengurus ingin memastikan rumah bibit tidak mengambil lebih dari bagian yang disepakati warga.\n\nBagian seperempat diperoleh dengan membagi luas keseluruhan menjadi empat bagian sama besar. Sisa lahan digunakan untuk petak sayur dan jalur perawatan.\n\nPengurus menandai batas rumah bibit agar tidak tertukar dengan petak sayur.\n\nBagian seperempat tidak berarti mengurangi luas dengan 25 meter persegi. Area rumah bibit dipisahkan agar bibit tidak mengganggu jalur pemeliharaan. Pembagian fungsi lahan disepakati warga. Rumah bibit menjadi bagian tetap dari rancangan, bukan ruang yang dapat dipakai untuk sayuran.\n\nRumah bibit membutuhkan akses air dan jalur pemeriksaan tersendiri.",
+        "q": "Luas rumah bibit adalah …",
+        "choices": [
+          "96 m²",
+          "102 m²",
+          "108 m²",
+          "112 m²",
+          "120 m²"
         ],
-        "body": "Baca tabel/grafik, bandingkan rata-rata/median, persentase, tren, serta variasi. Periksa ukuran sampel, periode, sumber, dan skala grafik. Jangan menyimpulkan sebab dari tren bersamaan tanpa bukti.",
-        "masteryLabel": "Saya bisa menjelaskan konsep ini dengan kata-kata sendiri dan membedakan kapan konsep ini berlaku.",
-        "subtopics": [
-          {
-            "title": "Sumber, sampel, dan periode",
-            "detail": "Periksa asal data, ukuran sampel, periode, kategori, dan satuan sebelum membandingkan nilai."
-          },
-          {
-            "title": "Pemusatan dan pencilan",
-            "detail": "Mean dan median merangkum pusat dengan cara berbeda; gunakan median bila pencilan membuat mean menyesatkan."
-          },
-          {
-            "title": "Skala serta tren grafik",
-            "detail": "Tren grafik dipengaruhi skala dan rentang sumbu; pertumbuhan kecil dapat tampak besar bila sumbu dipotong."
-          },
-          {
-            "title": "Korelasi dan batas simpulan kausal",
-            "detail": "Dua variabel yang bergerak bersama belum membuktikan sebab-akibat. Periksa faktor lain dan batas data."
-          }
-        ],
-        "masteryCriteria": [
-          "Dapat menjelaskan konsep tanpa menyalin definisi.",
-          "Dapat membedakan konsep ini dari konsep yang mirip dan menyebutkan batas penggunaannya.",
-          "Dapat membaca informasi terkait secara teliti dan menyampaikan alasan yang didukung konsep."
-        ]
+        "answer": 2,
+        "explain": "Seperempat dari 432 m² adalah 108 m²."
       },
       {
-        "letter": "H",
-        "title": "Peluang dan ketidakpastian",
-        "paragraphs": [
-          "Gunakan ruang sampel dan peluang untuk menilai kemungkinan, risiko sederhana, dan frekuensi harapan. Bedakan peluang teoretis dari frekuensi hasil pengamatan.",
-          "Peluang mengukur ketidakpastian melalui ruang sampel dan kejadian. Bedakan peluang teoretis, peluang bersyarat, kejadian saling lepas, dan kejadian bebas. Komplemen sering menyederhanakan perhitungan, tetapi syarat independensi tidak boleh diasumsikan tanpa dasar.",
-          "Frekuensi relatif adalah hasil pengamatan dan dapat berubah pada sampel kecil; peluang teoretis menggambarkan model jangka panjang. Nilai harapan merangkum hasil rata-rata yang diperkirakan dalam banyak pengulangan, bukan hasil yang dijamin pada satu percobaan. Tafsirkan risiko dan kemungkinan sesuai konteks."
+        "topic": "Kebutuhan material",
+        "stimulus": "Kebun warga merancang 17 petak sayur. Setiap petak memerlukan 18 meter selang tetes. Selang dijual dalam gulungan sepanjang 25 meter, dan sisa potongan tidak dapat disambungkan kembali ke gulungan baru.\n\nPengurus menjumlahkan kebutuhan semua petak lalu membaginya dengan panjang per gulungan. Bila hasilnya bukan bilangan bulat, pembelian harus dibulatkan ke atas agar semua petak memperoleh selang.\n\nGulungan sisa tidak dapat disambung, sehingga panjang yang kurang harus dipenuhi oleh gulungan baru.\n\nTaksiran jumlah gulungan tidak boleh dibulatkan ke bawah. Panjang potongan ditentukan setelah petak ditata. Pembelian gulungan memperhitungkan sisa yang tidak dapat dipakai kembali. Sisa selang yang terlalu pendek dicatat sebagai limbah pemotongan.\n\nPembelian selang mempertimbangkan potongan yang hilang saat penyambungan.",
+        "q": "Untuk membuat 17 petak, jumlah minimum gulungan selang yang harus dibeli adalah …",
+        "choices": [
+          "10",
+          "11",
+          "12",
+          "13",
+          "14"
         ],
-        "body": "Gunakan ruang sampel dan peluang untuk menilai kemungkinan, risiko sederhana, dan frekuensi harapan. Bedakan peluang teoretis dari frekuensi hasil pengamatan.",
-        "masteryLabel": "Saya bisa menjelaskan konsep ini dengan kata-kata sendiri dan membedakan kapan konsep ini berlaku.",
-        "subtopics": [
-          {
-            "title": "Ruang sampel dan peluang teoretis",
-            "detail": "Peluang teoretis berasal dari model hasil yang mungkin; frekuensi relatif berasal dari hasil pengamatan berulang."
-          },
-          {
-            "title": "Komplemen dan kejadian majemuk",
-            "detail": "Komplemen adalah kejadian kebalikan. Menghitung peluang “tidak terjadi” dapat lebih mudah daripada menghitung kejadian itu langsung."
-          },
-          {
-            "title": "Bebas dan bersyarat",
-            "detail": "Kejadian bebas tidak mengubah peluang kejadian lain; peluang bersyarat menghitung setelah informasi tambahan diketahui."
-          },
-          {
-            "title": "Frekuensi relatif serta nilai harapan",
-            "detail": "Nilai harapan adalah rata-rata jangka panjang yang diperkirakan, bukan hasil yang dijamin pada satu percobaan."
-          }
-        ],
-        "masteryCriteria": [
-          "Dapat menjelaskan konsep tanpa menyalin definisi.",
-          "Dapat membedakan konsep ini dari konsep yang mirip dan menyebutkan batas penggunaannya.",
-          "Dapat membaca informasi terkait secara teliti dan menyampaikan alasan yang didukung konsep."
-        ]
+        "answer": 3,
+        "explain": "Kebutuhan 17×18=306 meter. 306/25=12,24, sehingga harus membeli 13 gulungan utuh."
       },
       {
-        "letter": "I",
-        "title": "Optimasi sederhana dan pengambilan keputusan",
-        "paragraphs": [
-          "Bandingkan alternatif berdasarkan fungsi biaya, kapasitas, waktu, atau batasan. Cari nilai maksimum/minimum sederhana melalui tabel, grafik, atau persamaan. Pastikan pilihan memenuhi semua syarat.",
-          "Optimasi memilih alternatif terbaik menurut tujuan dan batasan yang dinyatakan, seperti biaya minimum, waktu minimum, kapasitas maksimum, atau kombinasi sumber daya. Daftar syarat menjadi daerah pilihan yang diperbolehkan. Setiap alternatif harus diperiksa terhadap seluruh batasan, bukan hanya satu keunggulan.",
-          "Gunakan tabel, grafik, atau fungsi untuk membandingkan pilihan. Bedakan nilai terbaik menurut model dari pilihan yang paling cocok bila ada faktor kualitatif lain yang tidak dihitung. Nyatakan asumsi dan satuan; bila ada pembulatan atau keterbatasan kapasitas, masukkan sebelum mengambil keputusan."
+        "topic": "Kapasitas perjalanan",
+        "stimulus": "Layanan antar harus mengirim 91 paket sebelum pukul empat sore. Sepeda listrik dapat membawa maksimal 18 paket per perjalanan. Setiap perjalanan dihitung penuh dalam kapasitas meskipun paket terakhir tidak mengisi seluruh ruang angkut.\n\nKoordinator menentukan jumlah perjalanan minimum dengan membagi jumlah paket oleh kapasitas sepeda. Sisa paket tetap memerlukan satu perjalanan tambahan.\n\nPerjalanan terakhir mungkin tidak penuh, tetapi tetap diperlukan untuk sisa paket.\n\nJumlah perjalanan adalah bilangan bulat karena satu perjalanan tidak dapat dibagi. Sisa muatan dijadwalkan pada perjalanan terakhir. Tenggat tetap diuji terhadap jumlah kendaraan yang tersedia. Pengelola membagi pengiriman ke beberapa kendaraan jika jadwal armada memungkinkan.\n\nPaket yang belum terangkut pada perjalanan penuh masuk ke jadwal berikutnya.",
+        "q": "Jumlah perjalanan sepeda listrik minimum untuk mengangkut 91 paket adalah …",
+        "choices": [
+          "4",
+          "5",
+          "6",
+          "7",
+          "8"
         ],
-        "body": "Bandingkan alternatif berdasarkan fungsi biaya, kapasitas, waktu, atau batasan. Cari nilai maksimum/minimum sederhana melalui tabel, grafik, atau persamaan. Pastikan pilihan memenuhi semua syarat.",
-        "masteryLabel": "Saya bisa menjelaskan konsep ini dengan kata-kata sendiri dan membedakan kapan konsep ini berlaku.",
-        "subtopics": [
-          {
-            "title": "Tujuan optimasi dan fungsi sasaran",
-            "detail": "Tentukan ukuran yang ingin dimaksimalkan atau diminimalkan, seperti biaya, waktu, jarak, atau kapasitas."
-          },
-          {
-            "title": "Batasan dan alternatif layak",
-            "detail": "Batasan menjelaskan pilihan yang layak. Alternatif yang melanggar satu syarat harus dikeluarkan."
-          },
-          {
-            "title": "Perbandingan biaya, waktu, kapasitas",
-            "detail": "Bandingkan pilihan dengan satuan dan horizon waktu yang sama; biaya awal kecil belum tentu totalnya paling murah."
-          },
-          {
-            "title": "Keputusan terbaik dan keterbatasan model",
-            "detail": "Keputusan terbaik menurut model hanya berlaku untuk tujuan dan batasan yang dimasukkan. Jelaskan faktor yang belum dihitung."
-          }
+        "answer": 2,
+        "explain": "91/18≈5,06 sehingga harus dibulatkan ke atas menjadi 6 perjalanan."
+      },
+      {
+        "topic": "Biaya total",
+        "stimulus": "Satu kendaraan kecil memiliki biaya tetap Rp45.000 per perjalanan serta biaya operasional Rp500 untuk setiap paket. Pada perjalanan yang dibahas, kendaraan membawa tepat 35 paket, sesuai kapasitas maksimumnya.\n\nBiaya total perjalanan terdiri atas biaya tetap kendaraan ditambah biaya variabel sesuai jumlah paket. Pengelola membedakan biaya itu dari biaya perjalanan sepeda listrik.\n\nBiaya tetap dibayar walau muatan tidak penuh.\n\nBiaya per paket ditambahkan setelah biaya perjalanan tetap dihitung. Biaya perjalanan dibayar satu kali untuk satu perjalanan. Jumlah paket menentukan komponen biaya variabel. Tarif tetap dan tarif per paket dicatat terpisah dalam pembukuan.\n\nPembukuan membedakan tarif per perjalanan dari biaya berdasarkan jumlah paket.",
+        "q": "Biaya mengangkut 35 paket dengan satu perjalanan kendaraan kecil adalah …",
+        "choices": [
+          "Rp57.500",
+          "Rp62.500",
+          "Rp65.000",
+          "Rp67.500",
+          "Rp72.500"
         ],
-        "masteryCriteria": [
-          "Dapat menjelaskan konsep tanpa menyalin definisi.",
-          "Dapat membedakan konsep ini dari konsep yang mirip dan menyebutkan batas penggunaannya.",
-          "Dapat membaca informasi terkait secara teliti dan menyampaikan alasan yang didukung konsep."
-        ]
+        "answer": 1,
+        "explain": "Biaya Rp45.000 + 35×Rp500 = Rp62.500, yaitu pilihan B."
+      },
+      {
+        "topic": "Perbandingan model biaya",
+        "stimulus": "Sepeda listrik membawa kapasitas penuh 18 paket. Biaya tetap satu perjalanan Rp24.000, sedangkan energi membutuhkan Rp1.000 per paket. Manajer ingin membandingkan biaya rata-rata untuk setiap paket ketika kendaraan penuh.\n\nBiaya perjalanan penuh diperoleh dengan menambahkan biaya tetap dan biaya energi seluruh paket. Nilai tersebut kemudian dibagi 18 untuk mendapatkan biaya per paket.\n\nBiaya rata-rata berubah ketika kendaraan berangkat dengan muatan berbeda.\n\nPengelola menggunakan kapasitas penuh pada perbandingan ini agar ukuran per paket konsisten. Perbandingan per paket membantu menilai skala, tetapi tidak menjamin total biaya terkecil untuk seluruh jadwal. Biaya rata-rata tidak menunjukkan apakah seluruh paket selesai tepat waktu.\n\nPengiriman tepat waktu menjadi syarat selain biaya rendah.",
+        "q": "Untuk satu perjalanan penuh, biaya per paket sepeda listrik adalah …",
+        "choices": [
+          "Rp1.833,33",
+          "Rp2.000",
+          "Rp2.333,33",
+          "Rp2.500",
+          "Rp3.000"
+        ],
+        "answer": 2,
+        "explain": "Biaya satu perjalanan penuh 24.000+18.000=42.000. Dibagi 18 paket = Rp2.333,33 per paket."
+      },
+      {
+        "topic": "Menilai batas jadwal",
+        "stimulus": "Armada terdiri atas dua sepeda listrik dan satu kendaraan kecil. Sepeda mengangkut paling banyak 18 paket dalam 50 menit, sedangkan kendaraan kecil mengangkut 35 paket dalam 80 menit. Sebanyak 91 paket harus tiba sebelum tenggat.\n\nPerencanaan tidak cukup membandingkan biaya per paket. Kapasitas tiap perjalanan, jumlah kendaraan, perjalanan yang dapat berjalan paralel, dan waktu selesai perlu dipertimbangkan bersama.\n\nKecepatan satu unit kendaraan tidak menjamin semua paket tiba sebelum tenggat.\n\nRencana harus mencakup jumlah armada dan kemungkinan perjalanan paralel. Koordinator harus memeriksa apakah perjalanan pulang dan bongkar muat termasuk dalam tenggat. Kapasitas nominal saja tidak cukup. Tenggat kedatangan berlaku untuk seluruh pesanan, termasuk perjalanan terakhir.\n\nKoordinator memeriksa ketersediaan armada untuk setiap gelombang keberangkatan.",
+        "q": "Mengapa memilih biaya per paket terendah saja belum cukup menentukan rencana?",
+        "choices": [
+          "karena tenggat, jumlah kendaraan yang tersedia, kapasitas perjalanan, dan paralelisme ikut membatasi kelayakan",
+          "karena biaya tidak dapat dihitung",
+          "karena semua paket memiliki tujuan sama",
+          "karena waktu perjalanan tidak disebutkan",
+          "karena sepeda tidak dapat mengangkut paket"
+        ],
+        "answer": 0,
+        "explain": "Rencana harus memenuhi kapasitas armada dan selesai sebelum tenggat. Perbandingan biaya satuan saja tidak menguji jadwal keseluruhan."
+      },
+      {
+        "topic": "Kapasitas efektif",
+        "stimulus": "Pusat belajar memiliki enam ruang yang masing-masing dapat menampung 20 siswa setelah aturan jarak diterapkan. Kapasitas furnitur awalnya 24 orang per ruang, tetapi batas operasional menurunkan angka efektif.\n\nPengelola menghitung kapasitas satu sesi menggunakan kapasitas efektif, bukan jumlah kursi sebelum penyesuaian. Ruang dapat digunakan kembali pada sesi lain.\n\nAturan keselamatan mengurangi kapasitas furnitur yang tertulis pada spesifikasi awal.\n\nBatas efektif dipakai untuk mencegah kepadatan berlebih. Kapasitas efektif berlaku untuk setiap sesi. Pemakaian ulang ruang pada sesi berbeda tidak menambah tempat pada sesi yang sama. Penggunaan ruang bergantian dapat menambah kapasitas harian tanpa menambah ruang fisik.\n\nKapasitas efektif diterapkan untuk setiap ruang yang dibuka pada satu sesi.",
+        "q": "Kapasitas efektif seluruh ruang dalam satu sesi adalah …",
+        "choices": [
+          "100 siswa",
+          "110 siswa",
+          "120 siswa",
+          "130 siswa",
+          "144 siswa"
+        ],
+        "answer": 2,
+        "explain": "Enam ruang×20 siswa efektif=120 siswa per sesi."
+      },
+      {
+        "topic": "Jumlah sesi",
+        "stimulus": "Sebanyak 103 siswa mendaftar. Enam ruang tersedia dan masing-masing menampung 20 siswa secara efektif. Pertanyaan ini hanya mempertimbangkan kapasitas ruang, belum jumlah pengajar atau jadwal transportasi siswa.\n\nSatu sesi dapat menampung semua siswa bila total kapasitasnya tidak kurang dari 103. Pengelola menentukan jumlah sesi minimum dengan membandingkan jumlah siswa dan kapasitas per sesi.\n\nKapasitas satu sesi adalah kapasitas semua ruang yang dapat dibuka serentak.\n\nJumlah sesi kapasitas saja diperoleh dengan membagi siswa dengan total tempat yang tersedia. Perhitungan kapasitas satu sesi tidak mempertimbangkan pengajar dan batas jadwal siswa. Kendala tersebut dibahas terpisah. Pembulatan jumlah sesi memperhitungkan siswa yang tidak dapat berpindah jam.\n\nSiswa yang hanya tersedia pagi ditempatkan sebelum kelompok fleksibel dijadwalkan.",
+        "q": "Secara kapasitas ruang saja, jumlah sesi minimum untuk 103 siswa adalah …",
+        "choices": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        "answer": 0,
+        "explain": "Kapasitas enam ruang adalah 6×20=120 tempat. Karena 103≤120, berdasarkan kapasitas ruang saja semua siswa dapat masuk dalam satu sesi. Kendala pengajar dinilai pada soal berikutnya."
+      },
+      {
+        "topic": "Kendala pengajar",
+        "stimulus": "Setiap kelas matematika menampung paling banyak 20 siswa dan membutuhkan satu pengajar. Sebanyak 103 siswa akan dibagi ke kelas-kelas yang berlangsung serentak. Pusat belajar memiliki lima pengajar matematika.\n\nJumlah kelas ditentukan dengan membagi peserta menjadi kelompok berkapasitas maksimal 20, lalu membulatkan ke atas. Kebutuhan pengajar serentak sama dengan jumlah kelas.\n\nSatu kelompok matematika tidak boleh melebihi dua puluh siswa.\n\nJika ada sisa siswa setelah kelompok penuh, kelompok tambahan tetap dibutuhkan. Jumlah kelompok dibulatkan ke atas agar tidak ada siswa di luar kapasitas kelas. Setiap kelompok memerlukan tenaga pengajar. Penjadwalan pengajar menjadi batas tambahan selain ruang dan waktu.\n\nPengajar, ruang, dan sesi diperiksa sebagai kendala yang berbeda.",
+        "q": "Jika seluruh 103 siswa mengikuti satu kelas matematika per kelompok maksimal 20, jumlah pengajar matematika minimum yang dibutuhkan serentak adalah …",
+        "choices": [
+          "4",
+          "5",
+          "6",
+          "7",
+          "8"
+        ],
+        "answer": 2,
+        "explain": "103 siswa memerlukan ceil(103/20)=6 kelas, sehingga dibutuhkan 6 pengajar serentak. Tersedia hanya 5, jadi kendala pengajar membuat satu sesi tidak cukup."
+      },
+      {
+        "topic": "Menggabungkan kendala",
+        "stimulus": "Rencana satu sesi memiliki 120 kursi efektif, cukup untuk menampung 103 siswa. Namun, pembagian kelas matematika berkapasitas paling banyak 20 orang memerlukan beberapa kelompok dan setiap kelompok membutuhkan pengajar.\n\nPusat belajar hanya memiliki lima pengajar matematika. Kelayakan rencana harus memeriksa kapasitas ruang sekaligus ketersediaan pengajar, bukan berhenti setelah menghitung kursi.\n\nKursi yang tersedia tidak mengatasi kekurangan pengajar.\n\nKelayakan jadwal perlu memeriksa kedua jenis sumber daya. Jadwal sore tidak bisa dipakai oleh siswa yang hanya tersedia pagi. Pengaturan sesi perlu memasukkan batas transportasi. Pengelola dapat membagi siswa ke dua sesi, tetapi tetap harus mengakomodasi peserta pagi.\n\nRencana pembagian sesi harus mempertahankan akses pagi bagi siswa yang membutuhkannya.",
+        "q": "Kesimpulan paling tepat tentang rencana satu sesi adalah …",
+        "choices": [
+          "pasti layak karena kursi cukup",
+          "tidak layak untuk satu mata pelajaran sekaligus bila semua perlu kelas berbeda dan pengajar matematika terbatas lima",
+          "tidak layak karena jumlah ruang kurang dari 103",
+          "pasti membutuhkan enam sesi",
+          "siswa yang hanya dapat pagi harus dipindah ke sore"
+        ],
+        "answer": 1,
+        "explain": "Kapasitas ruang cukup, tetapi untuk pembagian kelas matematika berisi maksimal 20, diperlukan enam kelas sementara hanya lima pengajar tersedia. Kelayakan harus memeriksa semua kendala, bukan kursi saja."
+      },
+      {
+        "topic": "Volume awal",
+        "stimulus": "Kolam berbentuk balok berukuran bagian dalam 4 meter, 3 meter, dan 2,5 meter. Pada awal pekan, air mengisi 60% kapasitas. Pengelola mengubah meter kubik ke liter dengan memakai hubungan 1 meter kubik sama dengan 1.000 liter.\n\nKapasitas penuh dihitung dari hasil kali tiga dimensi. Volume awal merupakan persentase dari kapasitas tersebut, bukan persentase dari luas dasar.\n\nVolume balok diperoleh dari panjang, lebar, dan tinggi bagian dalam.\n\nPersentase pengisian diterapkan pada kapasitas penuh kolam. Perubahan satuan dari meter kubik ke liter dilakukan setelah volume balok diketahui. Faktor konversi dicantumkan agar hitungan dapat diperiksa. Pengukuran sensor diverifikasi menggunakan tanda volume manual secara berkala.\n\nPetugas memeriksa tinggi air menggunakan sensor dan tanda ukur manual.",
+        "q": "Volume air pada awal pekan adalah …",
+        "choices": [
+          "12.000 liter",
+          "15.000 liter",
+          "18.000 liter",
+          "20.000 liter",
+          "24.000 liter"
+        ],
+        "answer": 2,
+        "explain": "Kapasitas kolam 4×3×2,5=30 m³=30.000 liter. Enam puluh persennya 18.000 liter."
+      },
+      {
+        "topic": "Laju bersih",
+        "stimulus": "Pompa memasukkan air 1.200 liter per jam, sedangkan kebocoran mengurangi volume 80 liter per jam. Selama pompa bekerja normal, kedua aliran berlangsung bersamaan.\n\nPengelola menggunakan laju bersih, yaitu jumlah yang masuk dikurangi jumlah yang keluar. Perhitungan ini berlaku sebelum jeda pemeriksaan yang mematikan pompa.\n\nKebocoran berlangsung selama pompa beroperasi.\n\nAliran masuk dan keluar bekerja pada saat yang sama. Laju bersih hanya berlaku selama pompa hidup. Ketika pompa mati, kebocoran tetap mengurangi volume. Jeda pompa mengubah kenaikan bersih, sedangkan kebocoran tetap berjalan.\n\nJeda pemompaan dicatat supaya perubahan volume tidak dihitung dengan laju yang keliru.",
+        "q": "Saat pompa berjalan normal, volume bertambah bersih sebesar …",
+        "choices": [
+          "80 liter/jam",
+          "1.120 liter/jam",
+          "1.200 liter/jam",
+          "1.280 liter/jam",
+          "1.360 liter/jam"
+        ],
+        "answer": 1,
+        "explain": "Aliran masuk 1.200 dikurangi kebocoran 80, sehingga kenaikan bersih 1.120 liter per jam."
+      },
+      {
+        "topic": "Target aman",
+        "stimulus": "Kolam memiliki kapasitas 30.000 liter. Untuk menampung kemungkinan hujan, pengelola menghentikan pengisian ketika air mencapai 90% kapasitas. Batas operasional ditentukan dari volume maksimum, bukan dari volume saat ini.\n\nTeknisi menghitung 90% dari kapasitas penuh dan menandai angka tersebut pada sensor. Pembacaan mendekati ambang tetap perlu mempertimbangkan toleransi alat.\n\nPersentase ambang merujuk pada volume penuh, bukan pada volume awal.\n\nPengelola menyisakan ruang kosong untuk menampung hujan. Ruang kosong merupakan bagian dari kebijakan keselamatan, bukan kapasitas yang boleh diabaikan. Pengisian dihentikan pada ambang. Ambang ditetapkan di bawah kapasitas penuh untuk mengurangi risiko luapan.\n\nAmbang penghentian memberi ruang aman sebelum kolam penuh.",
+        "q": "Batas 90% kapasitas kolam adalah …",
+        "choices": [
+          "24.000 liter",
+          "25.000 liter",
+          "26.000 liter",
+          "27.000 liter",
+          "28.000 liter"
+        ],
+        "answer": 3,
+        "explain": "90%×30.000=27.000 liter."
+      },
+      {
+        "topic": "Menilai ketidakpastian",
+        "stimulus": "Sensor volume memiliki toleransi kesalahan plus atau minus 100 liter. Pengisian dihentikan ketika pembacaan mencapai batas aman 27.000 liter. Jika volume sebenarnya berbeda dari tampilan sensor, keputusan dapat terjadi terlalu awal atau terlambat.\n\nTeknisi mempertimbangkan rentang kesalahan sebelum memutuskan apakah alat perlu diperiksa ulang. Ketelitian sensor penting terutama ketika nilai pengukuran dekat dengan ambang keselamatan.\n\nToleransi mengukur rentang kemungkinan selisih pembacaan dari kondisi sebenarnya.\n\nPetugas memeriksa alat ketika keputusan berada dekat ambang aman. Kalibrasi sensor dan pemeriksaan manual dapat mengurangi risiko keputusan berdasarkan pembacaan yang menyimpang. Operator menghentikan pompa dengan mempertimbangkan rentang ketelitian alat.\n\nPemeriksaan sensor dilakukan lebih sering ketika volume mendekati batas operasional.",
+        "q": "Mengapa toleransi sensor perlu dipertimbangkan dekat batas penghentian?",
+        "choices": [
+          "karena kesalahan ±100 liter dapat membuat pembacaan berbeda dari volume sebenarnya dan memicu penghentian terlalu cepat atau terlambat",
+          "karena sensor mengubah kapasitas kolam",
+          "karena kebocoran berhenti saat sensor aktif",
+          "karena satu meter kubik sama dengan 100 liter",
+          "karena pompa selalu mengalirkan tepat 100 liter"
+        ],
+        "answer": 0,
+        "explain": "Pembacaan sensor adalah estimasi dengan rentang ketidakpastian. Keputusan keselamatan dekat ambang harus memperhitungkan rentang tersebut."
       }
-    ],
-    "checklist": "Checklist penguasaan\nMampu menerjemahkan cerita menjadi model; memilih rumus; menghitung dengan satuan benar; menafsirkan hasil; mengevaluasi asumsi; membandingkan alternatif dan batasan.",
-    "pitfalls": "Kesalahan yang perlu dihindari\nLangsung menghitung tanpa membuat model; salah memilih variabel; lupa satuan; mengabaikan batasan; memberi angka tanpa interpretasi; membulatkan ke arah yang salah.",
-    "scopeNote": "Subtopik ini adalah uraian belajar yang dikembangkan dari framework resmi dan bahan ajar, bukan daftar bocoran atau jaminan soal.",
-    "learningPath": [
-      "Uraikan situasi, variabel, data, satuan, asumsi, dan tujuan.",
-      "Bangun model lalu gunakan konsep matematika yang sesuai untuk menyelesaikannya.",
-      "Kembalikan hasil ke konteks dan evaluasi kewajaran, batasan, serta keputusan."
     ]
   }
 };
-export const SNBT_SOURCES=[
-  {
-    "name": "Framework UTBK-SNBT 2026 — SNPMB",
-    "url": "https://snpmb.id/fr/",
-    "scope": "Deskripsi resmi subtes, tujuan, format, dan cakupan."
-  },
-  {
-    "name": "Informasi Umum UTBK-SNBT 2026 — SNPMB",
-    "url": "https://snpmb.id/utbk-snbt/informasi-umum",
-    "scope": "Struktur tes dan kebijakan resmi."
-  },
-  {
-    "name": "Panduan Mata Pelajaran Matematika Fase A–F — Kemendikdasmen",
-    "url": "https://repositori.kemendikdasmen.go.id/33608/",
-    "scope": "Pengayaan konsep matematika SMA; bukan kisi-kisi SNBT."
-  },
-  {
-    "name": "EYD V — Badan Bahasa",
-    "url": "https://ejaan.kemendikdasmen.go.id/",
-    "scope": "Rujukan resmi ejaan, kata, huruf, tanda baca, dan serapan."
-  },
-  {
-    "name": "KBBI VI Daring — Badan Bahasa",
-    "url": "https://kbbi.kemendikdasmen.go.id/Beranda",
-    "scope": "Rujukan resmi makna dan kebakuan kosakata."
-  },
-  {
-    "name": "Framework Asesmen Kompetensi Minimum — Pusmendik",
-    "url": "https://pusmendik.kemdikbud.go.id/an/Framework_AKM_31032022.pdf",
-    "scope": "Rujukan pengayaan strategi literasi membaca dan numerasi; bukan kisi-kisi UTBK."
-  },
-  {
-    "name": "Asesmen Kompetensi Minimum — Pusmendik",
-    "url": "https://pusmendik.kemdikbud.go.id/an/page/news_detail/asesmen-kompetensi-minimum",
-    "scope": "Konteks pengembangan kemampuan membaca dan numerasi lintas bidang."
-  }
-];
-
-// Dua soal orisinal per rincian submateri. Soal dibuat khusus untuk latihan FJIS,
-// bukan soal resmi, bocoran, ataupun reproduksi soal penerbit/bimbel.
-function snbtChoices(answer, distractors){
-  const values=[answer,...distractors].slice(0,5);
-  return {choices:values.map(String),answer:0};
-}
-function snbtExample(key, topicIndex, partIndex, variant, part){
-  const n=topicIndex*4+partIndex+variant+1;
-  const context=part.title;
-  if(key==='pk'||key==='pm'){
-    let q,answer,why,wrong;
-    if(key==='pk'){
-      const type=topicIndex;
-      if(type===0){const a=17+n,b=5+(n%4),r=(a*3+b)%b;q=`Dalam menyelesaikan soal ${context.toLowerCase()}, bilangan ${a} dikalikan 3 lalu ditambah ${b}. Berapa sisa hasilnya ketika dibagi ${b}?`;answer=r;why=`Hitung berurutan: ${a} dikali 3 = ${a*3}. Tambahkan ${b}, lalu bagi dengan ${b}. Karena ${a*3}+${b} = ${Math.floor((a*3+b)/b)} kali ${b} ditambah sisa ${r}, jawabannya ${r}.`}
-      else if(type===1){const p=20+(n%5)*5,base=240+20*n;const afterFirst=base*(100-p)/100;answer=afterFirst*0.9;wrong=[base*(1-(p+10)/100),afterFirst+10,base-answer];q=`Sebuah alat berharga Rp${base}. Toko memberi potongan ${p}%, lalu potongan tambahan 10% dari harga setelah potongan pertama. Berapa harga akhirnya?`;why=`Potongan berurutan tidak dijumlahkan langsung. Setelah potongan ${p}%, harga menjadi Rp${afterFirst}. Potongan kedua sebesar 10% × Rp${afterFirst} = Rp${afterFirst*0.1}; harga akhir Rp${afterFirst} − Rp${afterFirst*0.1} = Rp${answer}.`}
-      else if(type===2){const x=3+(n%6),a=2+(n%3),b=4+n%7,target=a*x+b;answer=2*x+b;wrong=[a*x-b,a*(x+b),x+a+b];q=`Nilai x memenuhi ${a}x + ${b} = ${target}. Berapa nilai 2x + ${b}?`;why=`Kurangi kedua ruas dengan ${b}: ${a}x = ${target-b}. Bagi dengan ${a}, diperoleh x = ${x}. Maka 2x + ${b} = 2 × ${x} + ${b} = ${answer}.`}
-      else if(type===3){const x=2+n%8,m=3+n%4,c=5+n%9;answer=m*x+c;wrong=[m*(x+c),m*x-c,x+m+c];q=`Sebuah aturan menghitung keluaran dengan cara mengalikan masukan dengan ${m}, lalu menambahkan ${c}. Jika masukannya ${x}, berapa keluarannya?`;why=`Ikuti urutan aturan: ${m} × ${x} = ${m*x}, lalu tambahkan ${c}. Hasil akhirnya ${m*x} + ${c} = ${answer}. Jangan mengalikan konstanta dengan seluruh penjumlahan.`}
-      else if(type===4){const l=5+n%8,w=4+n%6;answer=l*w;wrong=[2*l+2*w,l+w,l*w*2];q=`Sebuah bidang berbentuk persegi panjang memiliki panjang ${l} cm dan lebar ${w} cm. Berapa luasnya?`;why=`Luas persegi panjang diperoleh dari panjang dikali lebar, yaitu ${l} × ${w} = ${answer} sentimeter persegi. Keliling memakai penjumlahan sisi, sehingga tidak sesuai yang ditanyakan.`}
-      else if(type===5){const km=2+n%8;answer=km*1000;wrong=[km*100,km*10,km*10000];q=`Jarak pada peta dan konversi satuan sering muncul dalam ${context.toLowerCase()}. Berapa meter dalam ${km} kilometer?`;why=`Satu kilometer sama dengan 1.000 meter. Maka ${km} × 1.000 = ${answer} meter. Tulis satuan pada setiap langkah agar faktor 10 tidak tertukar.`}
-      else if(type===6){const a=60+n,b=70+n%9,c=80+n%7;answer=(a+b+c)/3;wrong=[a+b+c,(a+b)/2,(a+c)/2];q=`Tiga hasil pengukuran adalah ${a}, ${b}, dan ${c}. Jika yang diminta rata-rata aritmetika, berapa nilainya?`;why=`Rata-rata adalah jumlah seluruh nilai dibagi banyak data. Jumlahnya ${a+b+c}; dibagi 3 menghasilkan ${answer}. Jangan membagi hanya dengan dua pasangan data.`}
-      else {const total=8+n%6,chosen=2+n%3;answer=`${chosen}/${total}`;wrong=[`${chosen+1}/${total}`,`${chosen}/${total+1}`,`${total-chosen}/${total}`];q=`Dari ${total} kartu yang sama peluangnya, tepat ${chosen} kartu memenuhi syarat. Berapa peluang memilih satu kartu yang memenuhi syarat?`;why=`Peluang kejadian = banyak hasil yang memenuhi dibagi seluruh hasil yang mungkin, yaitu ${chosen} dari ${total}. Pecahan tidak perlu disederhanakan untuk menyatakan peluang.`}
-    } else {
-      const type=topicIndex;
-      if(type===0||type===1){const rate=12+n%9,hours=3+n%5;answer=rate*hours;wrong=[rate+hours,rate*(hours+1),rate*hours*2];q=`Sebuah layanan memproses ${rate} berkas per jam. Dengan laju tetap, berapa berkas selesai dalam ${hours} jam? Jelaskan hubungan laju dan waktu dalam ${context.toLowerCase()}.`;why=`Laju per jam dikalikan lama waktu: ${rate} × ${hours} = ${answer} berkas. Perkalian ini berlaku karena lajunya tetap sepanjang interval.`}
-      else if(type===2||type===6){const a=32+n%17,b=48+n%19;answer=b-a;wrong=[b,a+b,a];q=`Sebuah tabel menunjukkan nilai awal ${a} dan nilai akhir ${b}. Berapa perubahan absolutnya, dan apa maknanya?`;why=`Perubahan absolut = nilai akhir dikurangi nilai awal, ${b} − ${a} = ${answer}. Hasil positif berarti kenaikan; besar perubahan ini berbeda dari persentase perubahan.`}
-      else if(type===3){const base=180+10*n,p=10+(n%5)*5;answer=base*(100+p)/100;wrong=[base+p,base*(100-p)/100,base*p/100];q=`Biaya Rp${base} naik ${p}%. Berapa biaya baru?`;why=`Kenaikan ${p}% berarti nilai awal ditambah ${p}% dari nilai awal. Tambahannya Rp${base*p/100}; nilai baru Rp${answer}.`}
-      else if(type===4||type===8){const fixed=40+5*n,unit=8+n%7;answer=fixed+unit*6;wrong=[(fixed+unit)*6,fixed*6+unit,fixed+unit];q=`Sebuah kegiatan menanggung biaya tetap Rp${fixed} ribu dan biaya Rp${unit} ribu per peserta. Jika ada 6 peserta, berapa total biayanya?`;why=`Pisahkan biaya tetap dan variabel. Biaya variabelnya ${unit} × 6 = ${unit*6} ribu; tambahkan biaya tetap ${fixed} ribu, total ${answer} ribu.`}
-      else if(type===5){const l=6+n%8,w=4+n%7;answer=l*w;wrong=[2*l+2*w,l+w,l*w/2];q=`Denah ruang menunjukkan panjang ${l} meter dan lebar ${w} meter. Berapa luas lantai yang harus ditutup?`;why=`Luas persegi panjang = panjang × lebar = ${l} × ${w} = ${answer} meter persegi. Pastikan satuannya luas, bukan meter.`}
-      else if(type===7){const total=10+n%8,good=2+n%5;answer=`${good}/${total}`;wrong=[`${total}/${good}`,`${good}/${total-good}`,`${total-good}/${total}`];q=`Dari ${total} kemungkinan yang setara, ${good} menghasilkan kejadian yang dicari. Berapa peluangnya?`;why=`Peluang = kejadian yang diinginkan dibagi seluruh kemungkinan = ${good}/${total}. Komplemen adalah kemungkinan yang tidak diinginkan, bukan jawaban untuk pertanyaan ini.`}
-    }
-    const candidates=[answer,...(wrong||[answer+1,answer-1,answer+2,answer+3])].map(String);while(candidates.length<5)candidates.push(String(Number(candidates.at(-1))+1));return {q,choices:candidates.slice(0,5),answer:0,explain:why};
-  }
-  if(key==='lbi'||key==='lbe'){
-    const english=key==='lbe';
-    const passage=english
-      ? `A public library extended its evening hours for three months. Visits after 6 p.m. increased, but total monthly visits stayed nearly unchanged. Staff interviews suggested that many visitors simply changed their arrival time. The library has not yet compared the cost of longer hours with borrowing outcomes.`
-      : `Sebuah perpustakaan memperpanjang jam layanan sore selama tiga bulan. Kunjungan setelah pukul 18.00 meningkat, tetapi jumlah kunjungan bulanan hampir tidak berubah. Wawancara petugas menunjukkan sebagian pengunjung hanya mengubah waktu kedatangannya. Perpustakaan belum membandingkan biaya tambahan dengan jumlah buku yang dipinjam.`;
-    const q=variant===0?(english?`Read the passage in the context of “${context}”. Which conclusion is best supported?`:`Bacalah stimulus berikut untuk menerapkan konsep “${context}”. Simpulan mana yang paling didukung?`):(english?`Which additional information would best help evaluate whether the policy improved the library's outcomes?`:`Informasi tambahan mana yang paling membantu menilai apakah kebijakan itu memperbaiki hasil layanan perpustakaan?`);
-    const choices=variant===0?(english
-      ? [`The change shifted some visits to later hours, but its effect on total visits is unclear.`,`The policy definitely increased the number of people using the library.`,`Longer hours caused visitors to borrow more books.`,`The library should close earlier because costs are unknown.`,`Every visitor prefers evening service.`]
-      : [`Perubahan itu menggeser sebagian waktu kunjungan, tetapi dampaknya pada total kunjungan belum jelas.`,`Kebijakan itu terbukti menambah jumlah pengguna perpustakaan.`,`Jam layanan lebih panjang menyebabkan peminjaman buku meningkat.`,`Perpustakaan sebaiknya tutup lebih awal karena biaya belum diketahui.`,`Semua pengunjung lebih menyukai layanan malam.`]):(english
-      ? [`Borrowing and visit data before and after the change, compared with a similar library whose hours did not change.`,`A list of the library's opening hours only.`,`The number of staff members who prefer evening shifts.`,`One visitor's opinion about the new schedule.`,`The library's logo and building age.`]
-      : [`Data jumlah kunjungan dan peminjaman sebelum serta sesudah perubahan, dibandingkan dengan perpustakaan serupa yang jamnya tidak berubah.`,`Daftar jam buka perpustakaan saja.`,`Jumlah petugas yang menyukai jadwal malam.`,`Pendapat satu pengunjung tentang jadwal baru.`,`Logo dan usia gedung perpustakaan.`]);
-    const explain=variant===0?(english?`The passage reports more visits after 6 p.m. but nearly unchanged monthly totals, and says some users shifted their time. It gives no borrowing comparison. Therefore only the first option stays within the evidence; the others add an unsupported cause, outcome, recommendation, or universal claim.`:`Teks menyebut kunjungan malam bertambah, tetapi total bulanan hampir tetap dan sebagian orang menggeser waktu datang. Data peminjaman tidak dibandingkan. Karena itu opsi pertama paling sesuai bukti. Opsi lain menambah sebab, hasil, saran, atau klaim universal yang tidak diberikan.`):(english?`A comparable library helps estimate what might have happened without the policy, while before-and-after visit and borrowing outcomes show whether use changed. The other choices do not establish an outcome or comparison.`:`Perbandingan sebelum-sesudah menunjukkan perubahan hasil, sedangkan perpustakaan serupa yang tidak mengubah jam membantu memperkirakan apa yang mungkin terjadi tanpa kebijakan. Opsi lain tidak mengukur hasil atau menyediakan pembanding yang memadai.`);
-    return {q:passage+'\n\n'+q,choices,answer:0,explain};
-  }
-  if(key==='pu'){
-    const a=3+n%9,d=2+n%5;const seq=[a,a+d,a+2*d,a+3*d];const answer=a+4*d;
-    return {q:`Dalam latihan ${context.toLowerCase()}, seorang peserta mengamati urutan ${seq.join(', ')}, lalu mengusulkan bahwa setiap suku bertambah dengan selisih tetap. Jika aturan itu paling sederhana dan cocok dengan semua data, suku berikutnya adalah ...`,choices:[String(answer),String(answer+d),String(answer-1),String(answer+2*d),String(seq[3]*2)],answer:0,explain:`Hitung selisih berurutan: ${d}, ${d}, dan ${d}. Dengan aturan selisih tetap, suku selanjutnya adalah ${seq[3]} + ${d} = ${answer}. Ini kesimpulan induktif yang didukung data, bukan kepastian untuk semua urutan yang mungkin; soal mengunci aturan paling sederhana yang cocok.`};
-  }
-  if(key==='ppu'||key==='pbm'){
-    const terms=[['menelaah','mengkaji secara cermat','Peneliti menelaah dokumen sebelum menyusun simpulan.'],['mengimbau','mengajak atau menyerukan','Dinas mengimbau warga agar menghemat air selama musim kering.'],['berimbang','memuat sisi-sisi secara proporsional','Laporan itu menyajikan keterangan kedua pihak secara berimbang.'],['kendala','hal yang membatasi kelancaran','Hujan deras menjadi kendala bagi perjalanan menuju lokasi.'],['signifikan','cukup berarti dalam konteks tertentu','Perbedaan hasil kedua kelompok cukup signifikan menurut ukuran penelitian.']];
-    const [word,meaning,sentence]=terms[n%terms.length];
-    const q=key==='ppu'?`Dalam kalimat “${sentence}”, makna kata “${word}” yang paling tepat adalah ...`:`Perhatikan kalimat tidak efektif: “Para peserta-peserta diminta agar untuk membaca petunjuk terlebih dahulu.” Perbaikan yang paling hemat dan tetap baku adalah ...`;
-    const correct=key==='ppu'?meaning:`Peserta diminta membaca petunjuk terlebih dahulu.`;
-    const choices=key==='ppu'?[meaning,'melakukan sesuatu dengan tergesa-gesa','menyampaikan pendapat tanpa data','mengubah data agar sesuai dugaan','menghentikan pembahasan sebelum selesai']:[correct,`Para peserta diminta agar untuk membaca petunjuk terlebih dahulu.`,`Peserta-peserta diminta membaca petunjuk terlebih dahulu.`,`Petunjuk dibaca peserta meminta terlebih dahulu.`,`Peserta diminta membaca terlebih dahulu petunjuk-petunjuknya semua.`];
-    return {q,choices,answer:0,explain:key==='ppu'?`Makna dipilih dari hubungan kata dengan konteks kalimat, bukan kemiripan bunyi. “${word}” pada konteks ini sepadan dengan “${meaning}”; opsi lain bertentangan atau tidak didukung.`:`Kata “para” sudah menandai jamak sehingga “peserta-peserta” berlebihan; “diminta” tidak perlu diikuti “agar untuk”. Opsi pertama menghapus pengulangan itu dan tetap mempertahankan makna kalimat.`};
-  }
-  const passage=`“Program membaca diadakan selama enam pekan. Catatan fasilitator menunjukkan peserta yang hadir rutin lebih sering menyelesaikan bacaan. Namun, peserta memilih sendiri jadwal kehadirannya dan tidak ada kelompok pembanding.”`;
-  return {q:`${passage}\n\nGunakan konsep “${context}”. Pernyataan mana yang paling cermat?`,choices:['Kehadiran rutin berkaitan dengan penyelesaian bacaan, tetapi data ini belum membuktikan bahwa kehadiran adalah satu-satunya penyebab.','Program pasti menjadi satu-satunya penyebab seluruh peserta menyelesaikan bacaan.','Tidak ada peserta yang menyelesaikan bacaan.','Kelompok pembanding tidak diperlukan untuk menilai sebab-akibat.','Semua peserta memiliki kebiasaan membaca yang sama.'],answer:0,explain:'Data menunjukkan keterkaitan, tetapi peserta memilih sendiri jadwal dan penelitian tidak memakai kelompok pembanding. Perbedaan motivasi atau kebiasaan awal dapat ikut berpengaruh. Karena itu simpulan hati-hati adalah asosiasi, bukan sebab tunggal yang pasti.'};
-}
-for(const [key,subject] of Object.entries(SNBT_MATERIALS)){
-  subject.topics.forEach((topic,topicIndex)=>{
-    topic.subtopics.forEach((part,partIndex)=>{
-      const original=part.detail||'';
-      part.detail=original+`\n\nCara belajar: tetapkan dulu apa yang diminta pada submateri “${part.title}”. Tandai informasi yang benar-benar diberikan, lalu hubungkan setiap langkah dengan konsep yang sedang dipelajari. Setelah memperoleh hasil, periksa kembali apakah alasanmu mengikuti data dan apakah jawaban menjawab pertanyaan yang tepat.\n\nKesalahan yang perlu dihindari: menebak dari kata kunci, menambahkan asumsi yang tidak ada pada stimulus, atau memilih opsi yang terdengar masuk akal tetapi tidak didukung informasi. Biasakan menjelaskan mengapa opsi benar dan mengapa pilihan yang paling menggoda tetap keliru.`;
-      part.examples=[0,1].map(function(variant){const example=snbtExample(key,topicIndex,partIndex,variant,part);const correct=example.choices[example.answer];const shift=(topicIndex+partIndex+variant)%example.choices.length;const choices=example.choices.slice(shift).concat(example.choices.slice(0,shift));return {...example,choices,answer:choices.indexOf(correct)};});
-    });
-  });
-}
