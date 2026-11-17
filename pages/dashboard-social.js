@@ -103,7 +103,7 @@ import {
     }
     await setDoc(doc(db, "userDirectory", me.uid), { uid: me.uid, username: myDirectory.username, usernameLower: myDirectory.usernameLower, name: myDirectory.name, nameLower: myDirectory.nameLower, online: true, avatarUrl, status, city, updatedAt: serverTimestamp() }, { merge: true });
     myDirectory = { ...myDirectory, avatarUrl, status, city };
-    const initials = String(myDirectory.name || "Student").split(/\s+/).filter(Boolean).slice(0, 2).map((part) => part[0].toUpperCase()).join("") || "S"; [$("sideAvatar"), $("dashboardAvatar")].forEach((node) => { if (!node) return; if (avatarUrl) { node.textContent = ""; node.style.backgroundImage = `url("${avatarUrl}")`; node.classList.add("has-photo"); } else { node.style.backgroundImage = ""; node.classList.remove("has-photo"); node.textContent = initials; } });
+    const initials = String(myDirectory.name || "Student").split(/\s+/).filter(Boolean).slice(0, 2).map((part) => part[0].toUpperCase()).join("") || "S"; [$("sideAvatar"), $("dashboardAvatar")].forEach((node) => { if (!node) return; node.querySelector(".fjis-header-avatar-photo")?.remove(); if (avatarUrl) { node.textContent = ""; const image = document.createElement("img"); image.className = "fjis-header-avatar-photo"; image.src = avatarUrl; image.alt = ""; image.onerror = () => image.remove(); node.append(image); node.classList.add("has-photo"); } else { node.style.backgroundImage = ""; node.classList.remove("has-photo"); node.textContent = initials; } });
     close(profileModal);
   }
   function openProfileEditor() {
