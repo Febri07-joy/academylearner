@@ -7140,7 +7140,7 @@ body.fjis-dark #fjisSocialWorkspace{background:#171a1d;color:#e8eaed}body.fjis-d
 .fjis-dashboard-clock span{font-size:11px!important;line-height:1.3!important;color:#778078!important}
 /* three primary education routes only; the rest remain in the existing sidebar */
 .fjis-app-shortcuts{width:min(920px,calc(100% - 24px))!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:9px!important;margin:0 auto 14px!important;padding:10px!important;border-radius:16px!important}
-.fjis-app-shortcut:nth-child(n+4){display:none!important}
+
 .fjis-app-shortcut{min-width:0;min-height:64px!important;flex-direction:row!important;justify-content:center;gap:8px!important;padding:8px!important;border:1px solid #e7ebe7!important;border-radius:13px!important;background:#fff!important;font-size:12px!important;font-weight:700!important;white-space:nowrap}
 .fjis-app-icon{width:34px!important;height:34px!important;flex:none;border-radius:11px!important;background:#edf3ee!important;color:#345744!important;box-shadow:none!important;font-size:17px!important}
 .fjis-app-shortcut:nth-child(1) .fjis-app-icon,.fjis-app-shortcut:nth-child(2) .fjis-app-icon,.fjis-app-shortcut:nth-child(3) .fjis-app-icon{background:#edf3ee!important;color:#345744!important}
@@ -7223,7 +7223,27 @@ body:not(.fjis-feature-page-open) #asisten-akademik,body:not(.fjis-feature-page-
 .fjis-title-icon svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .experience-eyebrow::before{content:none!important;display:none!important}
 </style>
-<nav class="fjis-bottom-nav" id="fjisBottomNav" aria-label="Navigasi utama aplikasi">
+<style id="fjis-dashboard-shortcuts-restored">
+/* Pulihkan seluruh tombol fitur bulat di dashboard, tanpa mengubah link atau aksinya */
+.fjis-app-shortcuts{width:min(1040px,calc(100% - 24px))!important;grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:8px!important;margin:0 auto 14px!important;padding:12px 14px!important}
+.fjis-app-shortcut{display:flex!important;min-width:0;min-height:74px!important;flex-direction:column!important;align-items:center;justify-content:center;gap:6px!important;padding:6px 3px!important;border:0!important;border-radius:12px!important;background:transparent!important;color:#39443d!important;font-size:11px!important;white-space:normal!important}
+.fjis-app-shortcut:hover,.fjis-app-shortcut:focus-visible{background:#f5f8f5!important}
+.fjis-app-icon{width:45px!important;height:45px!important;flex:none;border-radius:50%!important;color:#fff!important;font-size:20px!important;box-shadow:inset 0 1px 0 #ffffff55,0 3px 8px #243b2c20!important}
+.fjis-app-shortcut:nth-child(6n+1) .fjis-app-icon{background:#42b96b!important}.fjis-app-shortcut:nth-child(6n+2) .fjis-app-icon{background:#ed983e!important}.fjis-app-shortcut:nth-child(6n+3) .fjis-app-icon{background:#4e70dd!important}.fjis-app-shortcut:nth-child(6n+4) .fjis-app-icon{background:#a747bd!important}.fjis-app-shortcut:nth-child(6n+5) .fjis-app-icon{background:#0da779!important}.fjis-app-shortcut:nth-child(6n) .fjis-app-icon{background:#dfae20!important}
+.site-header.fjis-dashboard-header{padding-bottom:0!important}
+.fjis-ticker{margin-bottom:2px!important}
+.fjis-dashboard-hero{margin:0 8px 8px!important}
+@media(max-width:760px){
+ .fjis-app-shortcuts{width:calc(100% - 18px)!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:5px 3px!important;margin:0 auto 10px!important;padding:8px 6px!important}
+ .fjis-app-shortcut{min-height:62px!important;gap:4px!important;padding:4px 2px!important;font-size:10px!important}
+ .fjis-app-icon{width:42px!important;height:42px!important;font-size:18px!important}
+ .fjis-ticker{margin-top:2px!important;margin-bottom:1px!important}
+ .fjis-dashboard-hero{margin:0 8px 7px!important}
+ .fjis-dashboard-hero-inner{padding:9px 12px!important}
+}
+@media(max-width:380px){.fjis-app-shortcuts{grid-template-columns:repeat(4,minmax(0,1fr))!important}.fjis-app-icon{width:39px!important;height:39px!important}.fjis-app-shortcut{font-size:9px!important}}
+</style>
+<nav class="fjis-bottom-nav" aria-label="Navigasi utama aplikasi">
   <button class="fjis-bottom-tab" type="button" data-fjis-destination="profile" aria-label="Buka profil"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"></circle><path d="M5 20c.7-3.5 3.1-5.3 7-5.3s6.3 1.8 7 5.3"></path></svg><span>Profil</span></button>
   <button class="fjis-bottom-tab" type="button" data-fjis-destination="ai" aria-label="Buka AI Akademik"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h16v11H9l-5 3v-14Z"></path><path d="M8 10h8M8 13h5"></path></svg><span>AI</span></button>
   <button class="fjis-bottom-tab" type="button" data-fjis-destination="friends" aria-label="Buka percakapan Friends"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5a7.5 7.5 0 0 1-7.7 7.5 9 9 0 0 1-3.4-.7L4 20l1.4-4.2A7.2 7.2 0 0 1 4 11.5 7.5 7.5 0 0 1 11.7 4h.6a7.5 7.5 0 0 1 7.7 7.5Z"></path><path d="M8 11h8M8 14h5"></path></svg><span>Friends</span></button>
@@ -7244,6 +7264,7 @@ body:not(.fjis-feature-page-open) #asisten-akademik,body:not(.fjis-feature-page-
 </script>
 </body>
 </html>
+
 
 
 
