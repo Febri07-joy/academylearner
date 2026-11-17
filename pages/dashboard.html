@@ -3010,6 +3010,53 @@ body.fjis-dark{background:#17191c!important;color:#e8eaed!important}body.fjis-da
     </div>
   </section>
 
+  <section class="fjis-app-shortcuts container" aria-label="Fitur utama">
+    <a class="fjis-app-shortcut" href="sma/sma.html"><span class="fjis-app-icon">📚</span><span>SMA</span></a>
+    <a class="fjis-app-shortcut" href="kuliah/kuliah.html"><span class="fjis-app-icon">🎓</span><span>Kuliah</span></a>
+    <a class="fjis-app-shortcut" href="kedinasan/kedinasan.html"><span class="fjis-app-icon">🏛️</span><span>Kedinasan</span></a>
+    <a class="fjis-app-shortcut" href="#progress"><span class="fjis-app-icon">🌱</span><span>Progres</span></a>
+    <button class="fjis-app-shortcut" type="button" data-fjis-click="fjisSchoolOpen"><span class="fjis-app-icon">🏫</span><span>Sekolah</span></button>
+    <a class="fjis-app-shortcut" href="#asisten-akademik"><span class="fjis-app-icon">✦</span><span>AI Akademik</span></a>
+    <a class="fjis-app-shortcut" href="#pengalaman"><span class="fjis-app-icon">☕</span><span>Cerita</span></a>
+    <button class="fjis-app-shortcut" type="button" data-fjis-click="openMessages"><span class="fjis-app-icon">👥</span><span>Friends</span></button>
+    <button class="fjis-app-shortcut" type="button" data-fjis-click="openGroups"><span class="fjis-app-icon">💬</span><span>Grup</span></button>
+    <button class="fjis-app-shortcut" type="button" data-fjis-click="openSharing"><span class="fjis-app-icon">🤝</span><span>Berbagi</span></button>
+    <button class="fjis-app-shortcut" type="button" data-fjis-click="openProfileSettings"><span class="fjis-app-icon">👤</span><span>Profil</span></button>
+    <button class="fjis-app-shortcut" type="button" data-fjis-click="fjisThemeToggle"><span class="fjis-app-icon">🌙</span><span>Tema</span></button>
+  </section>
+
+  <section class="fjis-announcement container" id="fjisDashboardAnnouncement" aria-labelledby="fjisAnnouncementHeading">
+    <header class="fjis-announcement-heading">
+      <div><span class="fjis-announcement-kicker">KABAR FJIS</span><h2 id="fjisAnnouncementHeading">Pengumuman terbaru</h2><p>Video singkat tentang fitur dan pembaruan website.</p></div>
+      <span class="fjis-announcement-mark" aria-hidden="true">▶</span>
+    </header>
+    <div class="fjis-announcement-viewer" id="fjisAnnouncementViewer" aria-live="polite">
+      <p class="fjis-announcement-empty" id="fjisAnnouncementEmpty">Belum ada video pengumuman.</p>
+    </div>
+    <details class="fjis-announcement-manage" id="fjisAnnouncementManage">
+      <summary>Kelola pengumuman</summary>
+      <div class="fjis-announcement-controls">
+        <form id="fjisAnnouncementAccessForm" class="fjis-announcement-access">
+          <label for="fjisAnnouncementCode">Kode akses uploader</label>
+          <div class="fjis-announcement-inline"><input id="fjisAnnouncementCode" type="password" autocomplete="off" maxlength="100" placeholder="Masukkan kode akses" required><button type="submit">Verifikasi</button></div>
+        </form>
+        <p id="fjisAnnouncementStatus" class="fjis-announcement-status" role="status" aria-live="polite">Masukkan kode akses untuk membuka fitur pengelolaan.</p>
+        <form id="fjisAnnouncementUploadForm" class="fjis-announcement-upload" hidden>
+          <label>Judul video<input id="fjisAnnouncementTitle" type="text" maxlength="100" placeholder="Contoh: Kenalan dengan fitur baru" required></label>
+          <label>Deskripsi singkat<textarea id="fjisAnnouncementDescription" maxlength="500" rows="2" placeholder="Jelaskan pembaruan ini secara singkat"></textarea></label>
+          <label>File video<input id="fjisAnnouncementFile" type="file" accept="video/mp4,video/webm,video/quicktime" required></label>
+          <div class="fjis-announcement-actions"><button type="submit" id="fjisAnnouncementUploadButton">Unggah / ganti video</button><button type="button" id="fjisAnnouncementDeleteButton" class="is-delete" hidden>Hapus video</button></div>
+          <small>Video tampil untuk semua pengguna yang masuk. Maksimum ukuran file 100 MB.</small>
+        </form>
+      </div>
+    </details>
+  </section>
+  <script>
+    document.querySelectorAll("[data-fjis-click]").forEach((shortcut) => {
+      shortcut.addEventListener("click", () => document.getElementById(shortcut.dataset.fjisClick)?.click());
+    });
+  </script>
+
   <!-- =====================================================
        FJIS SIGNATURE — TODAY AT FJIS
        Ringan, fun, dan bukan fitur belajar tambahan.
@@ -3111,32 +3158,7 @@ body.fjis-dark{background:#17191c!important;color:#e8eaed!important}body.fjis-da
     </div>
   </section>
 
-  <section class="fjis-announcement container" id="fjisDashboardAnnouncement" aria-labelledby="fjisAnnouncementHeading">
-    <header class="fjis-announcement-heading">
-      <div><span class="fjis-announcement-kicker">KABAR FJIS</span><h2 id="fjisAnnouncementHeading">Pengumuman terbaru</h2><p>Video singkat tentang fitur dan pembaruan website.</p></div>
-      <span class="fjis-announcement-mark" aria-hidden="true">▶</span>
-    </header>
-    <div class="fjis-announcement-viewer" id="fjisAnnouncementViewer" aria-live="polite">
-      <p class="fjis-announcement-empty" id="fjisAnnouncementEmpty">Belum ada video pengumuman.</p>
-    </div>
-    <details class="fjis-announcement-manage" id="fjisAnnouncementManage">
-      <summary>Kelola pengumuman</summary>
-      <div class="fjis-announcement-controls">
-        <form id="fjisAnnouncementAccessForm" class="fjis-announcement-access">
-          <label for="fjisAnnouncementCode">Kode akses uploader</label>
-          <div class="fjis-announcement-inline"><input id="fjisAnnouncementCode" type="password" autocomplete="off" maxlength="100" placeholder="Masukkan kode akses" required><button type="submit">Verifikasi</button></div>
-        </form>
-        <p id="fjisAnnouncementStatus" class="fjis-announcement-status" role="status" aria-live="polite">Masukkan kode akses untuk membuka fitur pengelolaan.</p>
-        <form id="fjisAnnouncementUploadForm" class="fjis-announcement-upload" hidden>
-          <label>Judul video<input id="fjisAnnouncementTitle" type="text" maxlength="100" placeholder="Contoh: Kenalan dengan fitur baru" required></label>
-          <label>Deskripsi singkat<textarea id="fjisAnnouncementDescription" maxlength="500" rows="2" placeholder="Jelaskan pembaruan ini secara singkat"></textarea></label>
-          <label>File video<input id="fjisAnnouncementFile" type="file" accept="video/mp4,video/webm,video/quicktime" required></label>
-          <div class="fjis-announcement-actions"><button type="submit" id="fjisAnnouncementUploadButton">Unggah / ganti video</button><button type="button" id="fjisAnnouncementDeleteButton" class="is-delete" hidden>Hapus video</button></div>
-          <small>Video tampil untuk semua pengguna yang masuk. Maksimum ukuran file 100 MB.</small>
-        </form>
-      </div>
-    </details>
-  </section>
+
   <div class="fjis-school-overlay" id="temukan-sekolah" aria-hidden="true">
     <section class="fjis-school-card fjis-school-dialog" role="dialog" aria-modal="true" aria-labelledby="fjisSchoolTitle" aria-describedby="fjisSchoolIntro">
       <div class="fjis-school-modal-top">
@@ -6932,6 +6954,31 @@ body.fjis-dark #fjisSocialWorkspace{background:#171a1d;color:#e8eaed}body.fjis-d
 .fjis-announcement{box-sizing:border-box;margin:0 auto 24px;padding:18px;border:1px solid #e5e9e6;border-radius:18px;background:#fff;box-shadow:0 8px 24px rgba(22,36,28,.045)}
 .fjis-announcement-heading{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:14px}.fjis-announcement-heading h2{margin:4px 0;font-size:22px;line-height:1.2;color:#2d3731}.fjis-announcement-heading p{margin:0;color:#6f7973;font-size:13px}.fjis-announcement-kicker{font-size:10px;font-weight:800;letter-spacing:.13em;color:#587164}.fjis-announcement-mark{width:38px;height:38px;display:grid;place-items:center;flex:none;border-radius:12px;background:#edf2ee;color:#496353}.fjis-announcement-viewer{min-height:80px;display:grid;place-items:center;overflow:hidden;border:1px solid #edf0ed;border-radius:14px;background:#f8faf8}.fjis-announcement-empty{padding:18px;color:#7c8580;font-size:13px;text-align:center}.fjis-announcement-video-card{width:100%;padding:0 0 13px;background:#fff}.fjis-announcement-video{display:block;width:100%;height:auto;max-height:min(62vh,600px);object-fit:contain;background:#fff}.fjis-announcement-copy{padding:12px 15px 0}.fjis-announcement-copy h3{margin:0 0 5px;font-size:17px;color:#28332d}.fjis-announcement-copy p{margin:0;color:#68736c;font-size:13px;line-height:1.5;white-space:pre-wrap}.fjis-announcement-copy small{display:block;margin-top:8px;color:#8b938e;font-size:10px}.fjis-announcement-manage{margin-top:12px;border-top:1px solid #edf0ed;padding-top:10px}.fjis-announcement-manage>summary{width:max-content;max-width:100%;cursor:pointer;color:#53685b;font-size:12px;font-weight:700}.fjis-announcement-controls{max-width:640px;padding-top:10px}.fjis-announcement-access label,.fjis-announcement-upload label{display:grid;gap:6px;margin:9px 0;color:#4c5850;font-size:12px;font-weight:700}.fjis-announcement-inline,.fjis-announcement-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.fjis-announcement-controls input,.fjis-announcement-controls textarea{width:100%;box-sizing:border-box;min-height:42px;padding:10px 11px;border:1px solid #dfe6e0;border-radius:10px;background:#fff;color:#27332b;font:inherit;font-size:13px}.fjis-announcement-inline input{flex:1;min-width:150px}.fjis-announcement-controls button{min-height:42px;padding:9px 14px;border:0;border-radius:10px;background:#496353;color:#fff;font:inherit;font-size:12px;font-weight:700;cursor:pointer}.fjis-announcement-controls button:disabled{opacity:.6;cursor:wait}.fjis-announcement-controls .is-delete{background:#a84a46}.fjis-announcement-status{margin:8px 0;color:#6f7973;font-size:12px;line-height:1.4}.fjis-announcement-upload[hidden],.fjis-announcement-controls [hidden]{display:none!important}.fjis-announcement-upload small{display:block;margin-top:8px;color:#858d88;font-size:11px}
 @media(max-width:760px){.fjis-announcement{width:auto!important;margin:0 10px 18px!important;padding:13px!important;border-radius:16px}.fjis-announcement-heading{margin-bottom:10px}.fjis-announcement-heading h2{font-size:19px}.fjis-announcement-heading p{font-size:12px}.fjis-announcement-video{max-height:54dvh}.fjis-announcement-copy{padding:10px 11px 0}.fjis-announcement-copy h3{font-size:16px}.fjis-announcement-copy p{font-size:12px}.fjis-announcement-controls{width:100%}}
+</style>
+<style id="fjis-app-shortcuts-responsive">
+.fjis-app-shortcuts{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin:0 auto 16px;padding:12px 16px;border:1px solid #e8ece9;border-radius:18px;background:#fff;box-shadow:0 6px 20px rgba(24,35,28,.035)}
+.fjis-app-shortcut{display:flex;min-width:0;min-height:78px;flex-direction:column;align-items:center;justify-content:center;gap:7px;padding:8px 4px;border:0;border-radius:12px;background:transparent;color:#39443d;text-decoration:none;text-align:center;font:600 12px/1.2 Inter,system-ui,sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.fjis-app-shortcut:hover,.fjis-app-shortcut:focus-visible{background:#f5f8f5;outline:none}
+.fjis-app-icon{width:48px;height:48px;display:grid;place-items:center;border-radius:50%;background:#496353;color:#fff;font-size:21px;box-shadow:inset 0 1px 0 #ffffff55,0 3px 8px #243b2c20}
+.fjis-app-shortcut:nth-child(6n+1) .fjis-app-icon{background:#42b96b}.fjis-app-shortcut:nth-child(6n+2) .fjis-app-icon{background:#ed983e}.fjis-app-shortcut:nth-child(6n+3) .fjis-app-icon{background:#4e70dd}.fjis-app-shortcut:nth-child(6n+4) .fjis-app-icon{background:#a747bd}.fjis-app-shortcut:nth-child(6n+5) .fjis-app-icon{background:#0da779}.fjis-app-shortcut:nth-child(6n) .fjis-app-icon{background:#dfae20}
+@media(max-width:760px){
+ .fjis-app-shortcuts{width:auto!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px 3px;margin:0 10px 12px!important;padding:10px 7px!important;border-radius:16px}
+ .fjis-app-shortcut{min-height:68px;gap:5px;padding:5px 2px;font-size:10px}
+ .fjis-app-icon{width:44px;height:44px;font-size:19px}
+ .fjis-dashboard-hero{margin:7px 10px 10px!important;border-radius:15px!important}
+ .fjis-dashboard-hero-inner{padding:13px!important;gap:9px!important}
+ .fjis-hero-copy h1{font-size:clamp(27px,7vw,34px)!important;line-height:1.08!important;margin:2px 0 5px!important}
+ .fjis-hero-copy p{font-size:12px!important;line-height:1.4!important;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+ .fjis-eyebrow{font-size:8px!important}
+ .fjis-quote-card{padding:10px!important}
+ .fjis-motivation{font-size:12px!important;line-height:1.35!important;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+ .fjis-announcement{margin-top:0!important}
+ .fjis-announcement-heading h2{font-size:17px!important}
+ .fjis-signature{padding-top:4px!important}
+ .fjis-main-section,.fjis-program-section,.fjis-progress-section,.fjis-ai-section{margin-top:12px!important}
+ .fjis-section-heading h2{font-size:22px!important}
+}
+@media(max-width:380px){.fjis-app-icon{width:40px;height:40px}.fjis-app-shortcut{min-height:63px;font-size:9px}}
 </style>
 </body>
 </html>
