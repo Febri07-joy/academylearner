@@ -6901,5 +6901,41 @@ body.fjis-dark #fjisSocialWorkspace{background:#171a1d;color:#e8eaed}body.fjis-d
   .fjis-ticker-track, .fjis-ticker, .fjis-ticker:before, .fjis-ticker:after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
 }
 </style>
+<style id="fjis-dashboard-groups-mobile-polish">
+/* Presentation-only refinements for compact dashboard navigation and group workspace. */
+@media (max-width: 760px) {
+  .fjis-dashboard-actions { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 9px !important; }
+  .fjis-dashboard-action { min-height: 82px !important; align-items: flex-start !important; gap: 7px !important; padding: 11px !important; }
+  .fjis-dashboard-action .action-icon { width: 30px !important; height: 30px !important; flex-basis: 30px !important; font-size: 17px !important; }
+  .fjis-dashboard-action small { display: -webkit-box !important; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .fjis-social-topbar { flex: 0 0 auto; }
+  .fjis-social-layout { min-height: 0; }
+  .fjis-social-stage { min-height: 0; }
+  .fjis-social-workspace .fjis-groups-modal {
+    height: 100% !important; max-height: 100% !important; min-height: 0 !important;
+    grid-template-rows: minmax(0, 43dvh) minmax(0, 1fr) !important;
+    overflow: hidden !important;
+  }
+  .fjis-social-workspace .fjis-social-list {
+    min-height: 0; overflow-y: auto; overscroll-behavior: contain;
+    padding: 11px !important; scrollbar-width: thin;
+  }
+  .fjis-social-workspace .fjis-social-list h2 { margin-bottom: 8px !important; font-size: 19px !important; }
+  .fjis-social-workspace .fjis-social-list h3 { margin: 9px 0 5px !important; font-size: 14px !important; }
+  .fjis-social-workspace .fjis-social-list label { gap: 5px !important; margin: 7px 0 !important; font-size: 11px !important; line-height: 1.35; }
+  .fjis-social-workspace .fjis-social-list input { min-height: 42px; font-size: 14px; }
+  .fjis-social-workspace .fjis-social-primary { min-height: 42px; padding: 9px 13px; }
+  .fjis-social-workspace .fjis-group-chat { min-height: 0; padding: 10px !important; }
+  .fjis-social-workspace .fjis-group-chat > header { padding-bottom: 8px; }
+  .fjis-social-workspace .fjis-group-log { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+  .fjis-social-workspace .fjis-group-chat form { flex: 0 0 auto; gap: 7px; }
+  .fjis-social-workspace .fjis-group-chat textarea { min-height: 46px; max-height: 110px; font-size: 14px; }
+}
+@media (max-width: 380px) {
+  .fjis-dashboard-actions { grid-template-columns: minmax(0, 1fr) !important; }
+  .fjis-dashboard-action { min-height: 66px !important; }
+  .fjis-social-workspace .fjis-groups-modal { grid-template-rows: minmax(0, 45dvh) minmax(0, 1fr) !important; }
+}
+</style>
 </body>
 </html>
