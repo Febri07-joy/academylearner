@@ -7262,7 +7262,7 @@ body:not(.fjis-feature-page-open) #asisten-akademik,body:not(.fjis-feature-page-
  .site-header.fjis-dashboard-header{padding-top:0!important;padding-bottom:0!important}
  .site-header.fjis-dashboard-header .header-inner{padding-top:4px!important;padding-bottom:4px!important}
  .fjis-ticker{margin:0!important}
- .fjis-dashboard-hero{position:relative!important;z-index:1!important;min-height:0!important;height:auto!important;margin:-132px 8px 5px!important;padding:0!important}
+ .fjis-dashboard-hero{position:relative!important;z-index:1!important;min-height:0!important;height:auto!important;margin:0 8px 5px!important;padding:0!important}
  .fjis-dashboard-hero-inner{min-height:0!important;height:auto!important;padding:5px 10px!important;display:flex!important;flex-direction:row!important;align-items:center!important;gap:7px!important}
  .fjis-hero-copy{display:flex!important;flex:1 1 auto!important;min-width:0!important;align-items:center!important;flex-wrap:wrap!important;column-gap:8px!important;row-gap:2px!important}
  .fjis-hero-copy h1{flex:1 1 auto!important;margin:0!important;font-size:clamp(23px,6.6vw,31px)!important;line-height:1.12!important}
@@ -7295,6 +7295,25 @@ body:not(.fjis-feature-page-open) #asisten-akademik,body:not(.fjis-feature-page-
  const sync=()=>{nav.hidden=overlays.some(node=>node.classList.contains("open"))};
  overlays.forEach(node=>new MutationObserver(sync).observe(node,{attributes:true,attributeFilter:["class"]}));
  nav.addEventListener("click",event=>{const tab=event.target.closest("[data-fjis-destination]");if(!tab)return;nav.querySelectorAll("[data-fjis-destination]").forEach(item=>item.setAttribute("aria-current",String(item===tab)));go[tab.dataset.fjisDestination]?.();sync()});sync();
+})();
+</script>
+<script id="fjis-compact-greeting-gap">
+(() => {
+  const header = document.querySelector(".fjis-dashboard-header");
+  const greeting = document.querySelector(".fjis-dashboard-hero");
+  if (!header || !greeting) return;
+  const compact = () => {
+    if (window.innerWidth > 760) {
+      greeting.style.removeProperty("margin-top");
+      return;
+    }
+    greeting.style.removeProperty("margin-top");
+    const gap = greeting.getBoundingClientRect().top - header.getBoundingClientRect().bottom;
+    if (gap > 12) greeting.style.setProperty("margin-top", `${12 - gap}px`, "important");
+  };
+  requestAnimationFrame(compact);
+  window.addEventListener("resize", compact, { passive: true });
+  window.addEventListener("orientationchange", () => setTimeout(compact, 120), { passive: true });
 })();
 </script>
 </body>
