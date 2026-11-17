@@ -7316,6 +7316,101 @@ body:not(.fjis-feature-page-open) #asisten-akademik,body:not(.fjis-feature-page-
   window.addEventListener("orientationchange", () => setTimeout(compact, 120), { passive: true });
 })();
 </script>
+<style id="fjis-profile-ai-friends-stories-polish">
+/* Visual-only refinement for profile, AI, messaging, and stories. */
+.fjis-social-overlay{padding:clamp(12px,3vw,28px)!important;background:rgba(24,31,27,.48)!important;backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px)}
+.fjis-social-modal,.fjis-profile-edit-modal{border:1px solid #e4e9e5!important;border-radius:22px!important;background:linear-gradient(145deg,#fff 0%,#fbfcfa 100%)!important;box-shadow:0 24px 72px rgba(24,39,29,.18)!important;color:#29342d!important}
+.fjis-profile-edit-modal{width:min(620px,100%)!important;max-height:min(88dvh,820px)!important;overflow:auto!important;padding:clamp(18px,4vw,30px)!important}
+.fjis-profile-edit-modal>header{position:sticky;top:calc(-1 * clamp(18px,4vw,30px));z-index:3;align-items:center!important;margin:calc(-1 * clamp(18px,4vw,30px)) calc(-1 * clamp(18px,4vw,30px)) 16px!important;padding:clamp(18px,4vw,24px)!important;background:rgba(251,252,250,.94)!important;border-bottom:1px solid #e9eeea!important;backdrop-filter:blur(12px)}
+.fjis-profile-edit-modal>header h2{margin:0!important;font-size:clamp(21px,4vw,27px)!important;letter-spacing:-.025em;color:#24342a!important}
+.fjis-profile-edit-modal>header p{margin:5px 0 0!important;color:#758078!important;font-size:13px!important;line-height:1.5}
+.fjis-profile-identity{margin:0 0 18px!important;padding:16px!important;border:1px solid #e6ede8;border-radius:17px!important;background:linear-gradient(120deg,#f0f6f1,#fafbf8)!important}
+.fjis-profile-preview{width:76px!important;height:76px!important;border:3px solid #fff;box-shadow:0 4px 16px rgba(40,67,49,.15);flex:none}
+.fjis-profile-identity strong{font-size:16px;color:#28362d}.fjis-profile-identity span{font-size:12px;color:#78847c}
+.fjis-profile-edit-modal form>label,.fjis-profile-fields label{color:#3f4d44!important;font-size:12px!important;font-weight:700;line-height:1.45}
+.fjis-profile-edit-modal input:not([type=file]),.fjis-profile-edit-modal select,.fjis-profile-edit-modal textarea{min-height:44px;padding:11px 12px!important;border:1px solid #dce5de!important;border-radius:11px!important;background:#fff!important;color:#26342b!important;font:inherit;font-size:13px!important;transition:border-color .18s,box-shadow .18s}
+.fjis-profile-edit-modal textarea{min-height:100px;resize:vertical}
+.fjis-profile-edit-modal input[type=file]{padding:11px;border:1px dashed #cbd8ce;border-radius:11px;background:#f8faf8;color:#425248}
+.fjis-profile-edit-modal input:focus,.fjis-profile-edit-modal select:focus,.fjis-profile-edit-modal textarea:focus{outline:none;border-color:#6c9478!important;box-shadow:0 0 0 3px rgba(93,139,105,.14)}
+.fjis-profile-privacy{margin:15px 0!important;padding:11px 13px!important;border:1px solid #e8eee9;border-radius:12px!important;background:#f6f9f6!important;color:#66736a!important;line-height:1.55}
+#fjisProfileSave{min-height:46px;padding:11px 18px!important;border-radius:12px!important;background:#365c45!important;box-shadow:0 5px 14px rgba(54,92,69,.16);font-size:13px}
+.fjis-profile-edit-modal #fjisProfileSaveStatus{min-height:1.2em;margin:8px 0 0!important}
+
+#asisten-akademik{max-width:1050px!important;margin:18px auto 26px!important}
+.fjis-ai-card{padding:clamp(16px,3vw,28px)!important;border:1px solid #e4eae5!important;border-radius:22px!important;background:linear-gradient(150deg,#fff 0%,#f7faf7 100%)!important;box-shadow:0 12px 34px rgba(35,53,41,.07)!important}
+.fjis-ai-heading{align-items:center!important;padding-bottom:16px;border-bottom:1px solid #e8ede9}
+.fjis-ai-title-wrap{align-items:center!important;gap:13px!important}.fjis-ai-icon{display:grid;place-items:center;width:44px!important;height:44px!important;border:1px solid #dce9df;background:#eaf2ec!important;color:#315a42!important;box-shadow:inset 0 1px #fff;border-radius:14px!important}
+.fjis-ai-heading h2{margin:0 0 4px!important;color:#26372d!important;font-size:clamp(19px,3vw,24px)!important;letter-spacing:-.02em}
+.fjis-ai-heading p{max-width:62ch;margin:0!important;color:#748078!important;font-size:12px!important;line-height:1.55}
+.fjis-ai-new-chat{min-height:38px;padding:8px 12px!important;border:1px solid #dce6de!important;border-radius:10px!important;background:#fff!important;color:#3d5d48!important;font-weight:700;cursor:pointer}
+.fjis-ai-messages{display:flex;flex-direction:column;gap:13px;min-height:150px;max-height:48vh;overflow:auto;margin:16px 0;padding:14px!important;border:1px solid #edf1ed;border-radius:16px!important;background:#fafcfa!important;scrollbar-color:#c8d3ca transparent}
+.fjis-ai-message{max-width:min(86%,680px)}.fjis-ai-message.user{align-self:flex-end}.fjis-ai-message-label{display:block;margin:0 0 5px!important;color:#768279!important;font-size:10px!important;font-weight:750;letter-spacing:.04em}
+.fjis-ai-bubble{padding:11px 14px!important;border:1px solid #e4eae5;border-radius:5px 15px 15px 15px!important;background:#fff!important;color:#354139!important;box-shadow:0 3px 10px rgba(34,51,39,.035);font-size:13px;line-height:1.65}
+.fjis-ai-message.user .fjis-ai-bubble{border-color:#d9e8dd;background:#eaf3ec!important;border-radius:15px 5px 15px 15px!important}
+.fjis-ai-form{gap:9px!important}.fjis-ai-form>label{color:#47564b;font-size:12px}
+.fjis-ai-input{min-height:100px!important;padding:13px 14px!important;border:1px solid #dce5de!important;border-radius:13px!important;background:#fff!important;color:#26342b!important;font:inherit;font-size:14px!important;line-height:1.55;resize:vertical}
+.fjis-ai-input:focus{outline:none;border-color:#6c9478!important;box-shadow:0 0 0 3px rgba(93,139,105,.13)}
+.fjis-ai-controls .fjis-ai-button{min-height:40px!important;border:1px solid #dce6de!important;border-radius:10px!important;background:#fff!important;color:#43574a!important;font-weight:650;cursor:pointer}
+.fjis-ai-controls .fjis-ai-button.primary{border-color:#365c45!important;background:#365c45!important;color:#fff!important}
+.fjis-ai-privacy,.fjis-ai-status{color:#748078!important;font-size:11px!important;line-height:1.55}
+
+#messageOverlay{padding:clamp(10px,2.5vw,26px)!important;background:rgba(21,29,24,.48)!important;backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px)}
+.fjis-message-box{width:min(1000px,100%)!important;height:min(760px,88dvh)!important;border:1px solid #e1e8e3!important;border-radius:22px!important;background:#fff!important;box-shadow:0 24px 72px rgba(18,31,22,.2)!important}
+.fjis-message-list{padding:18px!important;border-right:1px solid #e9eeea!important;background:#f8faf8!important}
+.fjis-message-list h2{display:flex;align-items:center;gap:9px;margin:0 0 14px!important;color:#29372e;font-size:20px!important}
+.fjis-message-list input{min-height:43px;border:1px solid #dce5de!important;border-radius:12px!important;background:#fff;color:#28352d;font:inherit}
+.fjis-conversation,.fjis-user-result{margin:3px 0;border-radius:12px!important;transition:background .15s,transform .15s}
+.fjis-conversation:hover,.fjis-conversation.active,.fjis-user-result:hover{background:#edf4ef!important}
+.fjis-chat-pane{background:#fff!important}.fjis-chat-head{min-height:62px;padding:12px 16px!important;border-bottom:1px solid #e9eeea!important;background:rgba(255,255,255,.94)}
+.fjis-chat-head-copy strong{color:#29372e!important;font-size:14px}.fjis-chat-log{gap:11px!important;padding:18px!important;background:linear-gradient(180deg,#fff,#fbfcfb)}
+.fjis-bubble{padding:10px 13px!important;border:1px solid #e6ebe7;border-radius:5px 15px 15px 15px!important;background:#f1f5f2!important;color:#354139!important;font-size:13px;line-height:1.55}
+.fjis-bubble.mine{border-color:#d5e5d9!important;border-radius:15px 5px 15px 15px!important;background:#e7f1e9!important;color:#2d4434!important}
+.fjis-compose{padding:12px 14px!important;border-top:1px solid #e9eeea!important;background:#fff}
+.fjis-compose textarea{min-height:44px!important;max-height:120px;padding:11px 13px!important;border:1px solid #dce5de!important;border-radius:13px!important;background:#fff;color:#26342b;font:inherit;resize:vertical}
+.fjis-compose textarea:focus{outline:none;border-color:#6c9478;box-shadow:0 0 0 3px rgba(93,139,105,.12)}
+.fjis-send{min-width:72px;border-radius:12px!important;background:#365c45!important;box-shadow:0 4px 12px rgba(54,92,69,.13)}
+
+#pengalaman{max-width:1100px!important;margin:0 auto!important;padding-bottom:32px!important}
+#pengalaman .experience-hero{margin:0 0 16px!important;padding:clamp(18px,4vw,34px)!important;border:1px solid #e5ebe6;border-radius:22px!important;background:linear-gradient(135deg,#f7faf7,#fff)!important}
+#pengalaman .experience-hero h1{font-size:clamp(27px,4vw,40px)!important;line-height:1.12!important;letter-spacing:-.035em;color:#28372e}
+#pengalaman .experience-hero p{max-width:60ch;color:#68766d;line-height:1.65}
+#pengalaman #experienceFilters{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 16px!important;padding:10px!important;border:1px solid #e8ede9;border-radius:14px;background:#fff}
+#pengalaman #experienceForm{margin:0 0 16px!important;padding:clamp(14px,2.5vw,22px)!important;border:1px solid #e4eae5;border-radius:18px!important;background:#fff!important;box-shadow:0 8px 24px rgba(35,53,41,.045)}
+#pengalaman #experienceForm input,#pengalaman #experienceForm textarea,#pengalaman #experienceForm select{max-width:100%;box-sizing:border-box;border:1px solid #dce5de!important;border-radius:11px!important;background:#fff;color:#28352d;font:inherit}
+#pengalaman #experienceForm input:focus,#pengalaman #experienceForm textarea:focus,#pengalaman #experienceForm select:focus{outline:none;border-color:#6c9478!important;box-shadow:0 0 0 3px rgba(93,139,105,.12)}
+#pengalaman #experienceFeed{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:14px!important}
+#pengalaman .experience-card{width:100%;box-sizing:border-box;margin:0!important;padding:clamp(14px,2vw,20px)!important;border:1px solid #e4eae5!important;border-radius:17px!important;background:#fff!important;box-shadow:0 7px 22px rgba(35,53,41,.045)!important}
+#pengalaman .experience-card .story-text{max-height:none!important;overflow:visible!important;line-height:1.7}
+#pengalaman .experience-card .card-header{gap:10px;padding-bottom:12px;border-bottom:1px solid #edf1ed}
+@media(max-width:760px){
+ .fjis-profile-edit-modal{width:100%!important;max-height:calc(100dvh - 20px)!important;border-radius:19px!important}
+ .fjis-profile-edit-modal>header{top:-18px;margin:-18px -18px 14px!important;padding:16px 18px!important}
+ .fjis-profile-fields{grid-template-columns:1fr!important;gap:0 12px!important}
+ .fjis-profile-wide{grid-column:auto!important}
+ .fjis-profile-edit-modal #fjisProfileSave{width:100%}
+ .fjis-ai-card{border-radius:17px!important}.fjis-ai-heading{align-items:flex-start!important}.fjis-ai-title-wrap{min-width:0}.fjis-ai-new-chat{white-space:nowrap}
+ .fjis-ai-messages{max-height:42dvh;min-height:120px;margin:12px 0;padding:10px!important}.fjis-ai-message{max-width:95%}.fjis-ai-input{min-height:86px!important}
+ #messageOverlay{padding:0!important}.fjis-message-box{width:100%!important;height:100dvh!important;max-height:100dvh!important;border:0!important;border-radius:0!important}
+ .fjis-message-list{padding:14px!important}.fjis-chat-head{padding:10px 12px!important}.fjis-chat-log{padding:13px!important}.fjis-compose{padding:9px!important;gap:7px!important}.fjis-compose textarea{font-size:16px!important}
+ #pengalaman .experience-hero{padding:18px!important;border-radius:17px!important}#pengalaman .experience-hero h1{font-size:29px!important}
+ #pengalaman #experienceFeed{grid-template-columns:minmax(0,1fr)!important;gap:11px!important}
+ #pengalaman .experience-card{padding:14px!important;border-radius:15px!important}
+}
+body.fjis-dark .fjis-profile-edit-modal,body.fjis-dark .fjis-social-modal{background:#202722!important;color:#eff4f0!important;border-color:#3c4940!important}
+body.fjis-dark .fjis-profile-edit-modal>header{background:rgba(32,39,34,.96)!important;border-color:#3c4940!important}
+body.fjis-dark .fjis-profile-edit-modal>header h2,body.fjis-dark .fjis-profile-identity strong,body.fjis-dark .fjis-ai-heading h2,body.fjis-dark .fjis-message-list h2,body.fjis-dark .fjis-chat-head-copy strong,body.fjis-dark #pengalaman .experience-hero h1{color:#f2f6f3!important}
+body.fjis-dark .fjis-profile-edit-modal>header p,body.fjis-dark .fjis-profile-identity span,body.fjis-dark .fjis-ai-heading p,body.fjis-dark .fjis-ai-message-label,body.fjis-dark .fjis-ai-privacy,body.fjis-dark .fjis-ai-status,body.fjis-dark #pengalaman .experience-hero p{color:#c0cbc3!important}
+body.fjis-dark .fjis-profile-identity,body.fjis-dark .fjis-profile-privacy{background:#29332c!important;border-color:#3b4a3f!important;color:#d9e2dc!important}
+body.fjis-dark .fjis-profile-edit-modal input,body.fjis-dark .fjis-profile-edit-modal select,body.fjis-dark .fjis-profile-edit-modal textarea,body.fjis-dark .fjis-ai-input,body.fjis-dark .fjis-compose textarea,body.fjis-dark .fjis-message-list input,body.fjis-dark #pengalaman #experienceForm input,body.fjis-dark #pengalaman #experienceForm textarea,body.fjis-dark #pengalaman #experienceForm select{background:#151a17!important;color:#f1f5f2!important;border-color:#4a5a4e!important}
+body.fjis-dark .fjis-ai-card,body.fjis-dark .fjis-ai-messages,body.fjis-dark .fjis-chat-log,body.fjis-dark .fjis-compose,body.fjis-dark .fjis-message-list,body.fjis-dark .fjis-chat-pane,body.fjis-dark #pengalaman .experience-hero,body.fjis-dark #pengalaman #experienceForm,body.fjis-dark #pengalaman .experience-card,body.fjis-dark #pengalaman #experienceFilters{background:#202722!important;color:#edf3ef!important;border-color:#3a463e!important}
+body.fjis-dark .fjis-ai-bubble,body.fjis-dark .fjis-bubble{background:#2b342e!important;color:#f0f4f1!important;border-color:#455349!important}
+body.fjis-dark .fjis-ai-message.user .fjis-ai-bubble,body.fjis-dark .fjis-bubble.mine{background:#294234!important;color:#f1f7f3!important;border-color:#42634d!important}
+body.fjis-dark .fjis-conversation:hover,body.fjis-dark .fjis-conversation.active,body.fjis-dark .fjis-user-result:hover{background:#303b33!important;color:#f1f5f2!important}
+body.fjis-dark #pengalaman .experience-card .story-text,body.fjis-dark #pengalaman .experience-card .card-header,body.fjis-dark #pengalaman .experience-card p,body.fjis-dark #pengalaman .experience-card h2,body.fjis-dark #pengalaman .experience-card h3,body.fjis-dark #pengalaman .experience-card span{color:#edf3ef!important;border-color:#3a463e!important}
+body.fjis-dark .fjis-ai-new-chat,body.fjis-dark .fjis-ai-controls .fjis-ai-button{background:#29332c!important;color:#eaf1ec!important;border-color:#46564b!important}
+body.fjis-dark .fjis-ai-controls .fjis-ai-button.primary,body.fjis-dark #fjisProfileSave,body.fjis-dark .fjis-send{background:#477253!important;color:#fff!important}
+body.fjis-dark .fjis-announcement-upload[hidden],body.fjis-dark #fjisAnnouncementDeleteButton[hidden],#fjisAnnouncementUploadForm[hidden],#fjisAnnouncementDeleteButton[hidden]{display:none!important}
+</style>
 </body>
 </html>
 
