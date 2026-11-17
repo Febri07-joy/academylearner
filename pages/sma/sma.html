@@ -154,6 +154,11 @@ main{min-width:0;padding:0 0 max(30px,env(safe-area-inset-bottom))}
 <script id="fjis-sma-menu">
 (()=>{const button=document.getElementById('mobileMenuButton');const nav=document.getElementById('mainNavigation');if(!button||!nav)return;const close=()=>{nav.classList.remove('is-open','active','open','show');button.setAttribute('aria-expanded','false');button.setAttribute('aria-label','Buka menu kelas')};button.addEventListener('click',()=>{const open=!nav.classList.contains('is-open');nav.classList.toggle('is-open',open);button.setAttribute('aria-expanded',String(open));button.setAttribute('aria-label',open?'Tutup menu kelas':'Buka menu kelas')});nav.addEventListener('click',event=>{if(event.target.closest('a'))close()});document.addEventListener('keydown',event=>{if(event.key==='Escape')close()});})();
 </script>
+<style id="sma-dashboard-polish">
+.header-inner{position:relative}.brand-text strong{font-size:16px;letter-spacing:-.02em;color:#25372d}.brand-text small{display:block;margin-top:3px;color:#718076;font-weight:700}.header-profile{order:2;flex:none;width:42px;height:42px;display:grid;place-items:center;overflow:hidden;border:1px solid #e1e7e2;border-radius:50%;background:#edf3ee;color:#315844;text-decoration:none;font-size:20px}.header-profile img{width:100%;height:100%;object-fit:cover}.main-navigation{inset:64px 0 0 auto;left:0;padding-top:16px}.main-navigation::before{content:"MENU FJIS ACADEMY";padding:3px 12px 8px;color:#718076;font-size:10px;font-weight:800;letter-spacing:.14em}.main-navigation .nav-link{flex:none;min-height:46px;gap:8px;border:1px solid transparent;text-align:left}.main-navigation .theme-toggle{width:100%;cursor:pointer;font-family:inherit}
+@media(max-width:700px){.header-inner{min-height:62px;padding:7px 12px;gap:9px}.brand{max-width:none;flex:1}.brand-icon{width:36px;height:36px}.brand-text strong{font-size:14px}.header-profile{order:2;width:38px;height:38px}.mobile-menu-button{order:3;margin-left:0}.main-navigation{top:62px;inset-inline-start:0;width:min(320px,88vw);height:calc(100dvh - 62px)}}
+body.fjis-dark{background:#151a18!important;color:#edf2ee!important;color-scheme:dark}body.fjis-dark .site-header{background:#1d2421;border-color:#343d38;box-shadow:0 3px 18px #0005}body.fjis-dark .brand-text strong{color:#f4f6f3}body.fjis-dark .brand-text small{color:#bac7bf}body.fjis-dark .mobile-menu-button,body.fjis-dark .header-profile{background:#28332d;border-color:#46554b;color:#e8f1ea}body.fjis-dark .mobile-menu-button span{background:#e8f1ea}body.fjis-dark .main-navigation{background:#1d2421;border-color:#3a453e;box-shadow:12px 0 34px #0008}body.fjis-dark .main-navigation::before{color:#b8c5bc}body.fjis-dark .main-navigation .nav-link{background:#29332d;color:#f0f5f1;border-color:#35423a}body.fjis-dark .main-navigation .nav-link:hover,body.fjis-dark .main-navigation .nav-link:focus,body.fjis-dark .main-navigation .nav-link.active{background:#35483b;color:#fff}body.fjis-dark .program-section .section-heading h1,body.fjis-dark .program-section .section-heading h2,body.fjis-dark .program-card h3{color:#f1f4f0}body.fjis-dark .program-section .section-heading p,body.fjis-dark .program-card p{color:#c0cbc3}body.fjis-dark .program-card{background:#202824;border-color:#39443d;box-shadow:0 5px 18px #0003}body.fjis-dark .program-icon{background:#33443a!important;color:#e6f0e8!important}body.fjis-dark .program-card .text-link{background:#4e8063;color:#fff}body.fjis-dark .program-tag,body.fjis-dark .program-index,body.fjis-dark .section-label{color:#c6d5ca}
+</style>
 </head>
 
 
@@ -208,25 +213,29 @@ main{min-width:0;padding:0 0 max(30px,env(safe-area-inset-bottom))}
 
                 <div class="brand-text">
 
-                    <strong>
-                        FJIS Academy
-                    </strong>
-
-                    <small>
-                        STUDENT LEARNER
-                    </small>
+                    <strong>Academy Learner</strong><small>FJIS ACADEMY</small>
 
                 </div>
 
             </a>
 
 
+            <a class="header-profile" href="../dashboard.html" aria-label="Buka profil saya" title="Profil saya"><img id="smaHeaderAvatar" alt="Foto profil" hidden><span id="smaHeaderAvatarFallback" aria-hidden="true">👤</span></a>
+
             <!-- NAVIGATION -->
 
-            <nav class="main-navigation" id="mainNavigation" aria-label="Pilih kelas">
-  <a href="kelas-10.html" class="nav-link">Kelas 10</a>
-  <a href="kelas-11.html" class="nav-link">Kelas 11</a>
-  <a href="kelas-12.html" class="nav-link">Kelas 12</a>
+            <nav class="main-navigation" id="mainNavigation" aria-label="Menu utama">
+  <a href="../dashboard.html" class="nav-link">⌂ &nbsp; Dashboard</a>
+  <a href="kelas-10.html" class="nav-link">📚 &nbsp; Kelas 10</a>
+  <a href="kelas-11.html" class="nav-link">🎓 &nbsp; Kelas 11</a>
+  <a href="kelas-12.html" class="nav-link">✦ &nbsp; Kelas 12</a>
+  <a href="../kuliah/kuliah.html" class="nav-link">🏛️ &nbsp; Kuliah</a>
+  <a href="../kedinasan/kedinasan.html" class="nav-link">🗂️ &nbsp; Kedinasan</a>
+  <a href="../dashboard.html#asisten-akademik" class="nav-link">AI Akademik</a>
+  <a href="../dashboard.html#pengalaman" class="nav-link">Cerita &amp; berbagi</a>
+  <a href="../dashboard.html#progress" class="nav-link">Perkembangan</a>
+  <a href="../dashboard.html" class="nav-link">Profil saya</a>
+  <button class="nav-link theme-toggle" id="smaThemeToggle" type="button" aria-pressed="false">☾ &nbsp; Aktifkan mode gelap</button>
 </nav>
 
 
@@ -539,9 +548,9 @@ main{min-width:0;padding:0 0 max(30px,env(safe-area-inset-bottom))}
     <script src="../../js/content-engine.js"></script>
 
 
+<script type="module" id="sma-profile-theme">
+const body=document.body,themeButton=document.getElementById('smaThemeToggle'),avatar=document.getElementById('smaHeaderAvatar'),fallback=document.getElementById('smaHeaderAvatarFallback'),themeKey='fjis-theme-preference';function setTheme(dark,persist=true){body.classList.toggle('fjis-dark',dark);if(themeButton){themeButton.setAttribute('aria-pressed',String(dark));themeButton.innerHTML=dark?'☀ &nbsp; Aktifkan mode terang':'☾ &nbsp; Aktifkan mode gelap'}if(persist){try{localStorage.setItem(themeKey,dark?'dark':'light')}catch{}}}try{const saved=localStorage.getItem(themeKey);setTheme(saved?saved==='dark':localStorage.getItem('fjis-dark-mode')==='true',false)}catch{setTheme(false,false)}themeButton?.addEventListener('click',()=>setTheme(!body.classList.contains('fjis-dark')));function showAvatar(value){if(typeof value!=='string')return;const url=value.trim();if(!url||!(url.startsWith('https://')||url.startsWith('data:image/')))return;avatar.src=url;avatar.hidden=false;fallback.hidden=true}try{for(const key of ['fjis_current_user','fjisUser','currentUser','userProfile']){const raw=localStorage.getItem(key);if(!raw)continue;try{const p=JSON.parse(raw);showAvatar(p.photoURL||p.photoUrl||p.avatarUrl||p.imageUrl||p.profilePhoto||p.avatar)}catch{}}}catch{}try{const [{initializeApp,getApps},{getAuth,onAuthStateChanged},{getFirestore,doc,getDoc}]=await Promise.all([import('https://www.gstatic.com/firebasejs/13.0.0/firebase-app.js'),import('https://www.gstatic.com/firebasejs/13.0.0/firebase-auth.js'),import('https://www.gstatic.com/firebasejs/13.0.0/firebase-firestore.js')]);const config={apiKey:'AIzaSyDH4Gdhb1ICZ-vne842Gn5Xp-m0ZHOMkgw',authDomain:'academy-fjis.firebaseapp.com',projectId:'academy-fjis',storageBucket:'academy-fjis.firebasestorage.app',messagingSenderId:'176549388983',appId:'1:176549388983:web:e4145fe81c0d1d01b7a332'};const app=getApps().length?getApps()[0]:initializeApp(config),auth=getAuth(app),db=getFirestore(app);onAuthStateChanged(auth,async user=>{if(!user)return;showAvatar(user.photoURL);for(const name of ['userDirectory','users']){try{const snap=await getDoc(doc(db,name,user.uid));if(snap.exists()){const d=snap.data();showAvatar(d.photoURL||d.photoUrl||d.avatarUrl||d.imageUrl||d.profilePhoto||d.avatar);if(!avatar.hidden)break}}catch(e){console.info('[SMA] Foto profil tidak tersedia dari',name,e?.code||'')}}})}catch(e){console.info('[SMA] Sinkronisasi foto profil akun tidak aktif:',e?.message||e)}
+</script>
 </body>
 
 </html>
-
-
-
