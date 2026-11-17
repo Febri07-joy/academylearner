@@ -1,10 +1,11 @@
 import {SNBT_TRYOUT_DATA} from "./snbt-tryout-data.js";
+import {SNBT_TRYOUT_DATA_PAKET2} from "./snbt-tryout-paket2-data.js";
 
 const SESSION_KEY = 'fjs-snbt-tryout-v4';
 const HISTORY_KEY = 'fjs-snbt-tryout-history-v4';
 const PACKAGE_DEFS = [
   { id: 'paket-1', title: 'Paket 1', available: true, data: SNBT_TRYOUT_DATA },
-  { id: 'paket-2', title: 'Paket 2', available: false, data: null },
+  { id: 'paket-2', title: 'Paket 2', available: true, data: SNBT_TRYOUT_DATA_PAKET2 },
   { id: 'paket-3', title: 'Paket 3', available: false, data: null }
 ];
 const loadHistory=()=>{try{return JSON.parse(localStorage.getItem(HISTORY_KEY)||'[]')}catch{return []}};
