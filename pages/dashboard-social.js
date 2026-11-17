@@ -62,7 +62,7 @@ import {
         if (inputId === "fjisShareSearch") { showShareResults(users); return; }
         results.innerHTML = users.map((u) => `<button type="button" class="fjis-social-pick" data-pick="${esc(u.uid)}">${avatarMarkup(u)}<span><strong>${esc(u.name || u.username)}</strong><small>@${esc(u.username || "")}</small></span><b>Tambah</b></button>`).join("");
         results.querySelectorAll("[data-pick]").forEach((b) => b.onclick = () => onSelect(users.find((u) => u.uid === b.dataset.pick)));
-      } catch (error) { console.error("directory search", error); status.textContent = "Pencarian gagal. Periksa Firestore Rules userDirectory."; }
+      } catch (error) { console.error("directory search", error); status.textContent = "Pencarian belum berhasil. Coba lagi sebentar lagi."; }
     }, 250);
   }
   function renderGroupList(snapshot) {
@@ -84,7 +84,7 @@ import {
   }
   function listenGroups() {
     stopGroups?.();
-    stopGroups = onSnapshot(query(collection(db, "studyGroups"), where("members", "array-contains", me.uid), limit(50)), renderGroupList, (e) => { console.error("study groups", e); $("fjisGroupList").innerHTML = `<p class="fjis-social-muted">Grup gagal dimuat. Pastikan Firestore Rules studyGroups sudah ditambahkan.</p>`; });
+    stopGroups = onSnapshot(query(collection(db, "studyGroups"), where("members", "array-contains", me.uid), limit(50)), renderGroupList, (e) => { console.error("study groups", e); $("fjisGroupList").innerHTML = `<p class="fjis-social-muted">Grup belum bisa dimuat. Coba lagi sebentar lagi.</p>`; });
   }
   function openGroup(group) {
     activeGroup = group;
@@ -106,7 +106,7 @@ import {
       }));
       log.innerHTML = messages.map(({ message: m, person }) => `<article class="fjis-group-message ${m.senderUid === me.uid ? "mine" : ""}">${avatarMarkup(person, "fjis-group-avatar")}<strong>${esc(m.senderName || "Teman")}</strong><p>${esc(m.text || "")}</p><time>${m.createdAt?.toDate?.().toLocaleString("id-ID", { dateStyle: "short", timeStyle: "short" }) || ""}</time></article>`).join("");
       log.scrollTop = log.scrollHeight;
-    }, (e) => { console.error("group messages", e); log.innerHTML = `<p class="fjis-social-muted">Pesan grup gagal dimuat. Periksa Rules.</p>`; });    document.querySelectorAll("#fjisGroupList [data-group]").forEach((button) => button.classList.toggle("active", button.dataset.group === group.id));
+    }, (e) => { console.error("group messages", e); log.innerHTML = `<p class="fjis-social-muted">Pesan belum bisa dimuat. Coba lagi sebentar lagi.</p>`; });    document.querySelectorAll("#fjisGroupList [data-group]").forEach((button) => button.classList.toggle("active", button.dataset.group === group.id));
   }
   function paintMembers() {
     $("fjisGroupInviteList").innerHTML = groupMembers.map((m, i) => `<span>${esc(m.name || m.username)} <button type="button" data-remove-member="${i}" aria-label="Hapus anggota">×</button></span>`).join("");
@@ -217,15 +217,36 @@ import {
       const name = $("fjisGroupName").value.trim(); if (name.length < 3) return $("fjisGroupCreateStatus").textContent = "Nama grup minimal 3 karakter.";
       const members = [me.uid, ...groupMembers.map((m) => m.uid)]; if (members.length < 2) return $("fjisGroupCreateStatus").textContent = "Tambahkan minimal satu teman ke grup.";
       const memberNames = [myDirectory?.name || me.displayName || "Pemilik", ...groupMembers.map((m) => m.name || m.username)];
-      try { const ref = await addDoc(collection(db, "studyGroups"), { name, ownerUid: me.uid, members, memberNames, createdAt: serverTimestamp(), updatedAt: serverTimestamp(), lastMessage: "" }); $("fjisGroupName").value = ""; groupMembers = []; paintMembers(); $("fjisGroupCreateStatus").textContent = "Grup berhasil dibuat."; const snap = await getDoc(ref); openGroup({ id: ref.id, ...snap.data() }); }
-      catch (error) { console.error("create group", error); $("fjisGroupCreateStatus").textContent = "Grup gagal dibuat. Pastikan Rules studyGroups sudah ditambahkan."; }
+      try { const ref = await addDoc(collection(db, "studyGroups"), { name, ownerUid: me.uid, members, memberNames, createdAt: serverTimestamp(), updatedAt: serverTimestamp(), lastMessage: "" }); $("fjisGroupName").value = ""; groupMembers = []; paintMembers(); $("fjisGroupCreateStatus").textContent = "Grup berhasil dibuat."; openGroup({ id: ref.id, name, ownerUid: me.uid, members, memberNames, lastMessage: "" }); }
+      catch (error) { console.error("create group", error); $("fjisGroupCreateStatus").textContent = "Grup belum berhasil dibuat. Periksa koneksi lalu coba lagi."; }
     });
-    $("fjisGroupChatForm")?.addEventListener("submit", async (e) => { e.preventDefault(); if (!activeGroup || !me) return; const input = $("fjisGroupMessage"), text = input.value.trim(); if (!text) return; try { await addDoc(collection(db, "studyGroups", activeGroup.id, "messages"), { senderUid: me.uid, senderName: myDirectory?.name || me.displayName || "Teman", text, createdAt: serverTimestamp() }); await updateDoc(doc(db, "studyGroups", activeGroup.id), { lastMessage: text.slice(0, 160), updatedAt: serverTimestamp() }); input.value = ""; } catch (error) { console.error("send group message", error); $("fjisGroupChatStatus").textContent = "Pesan gagal dikirim. Pastikan Rules anggota mengizinkan membuat pesan di grup ini."; } });
+    $("fjisGroupChatForm")?.addEventListener("submit", async (e) => {       e.preventDefault();       if (!activeGroup || !me) return;       const input = $("fjisGroupMessage"), text = input.value.trim();       if (!text) return;       const sendButton = e.submitter || $("fjisGroupChatForm").querySelector('button[type="submit"]');       if (sendButton) sendButton.disabled = true;       try {         await addDoc(collection(db, "studyGroups", activeGroup.id, "messages"), {           senderUid: me.uid, senderName: myDirectory?.name || me.displayName || "Teman",           text, createdAt: serverTimestamp()         });         input.value = "";         $("fjisGroupChatStatus").textContent = "Terkirim.";         try {           await updateDoc(doc(db, "studyGroups", activeGroup.id), {             lastMessage: text.slice(0, 160), updatedAt: serverTimestamp()           });         } catch (metadataError) {           console.warn("Pesan terkirim; ringkasan grup belum diperbarui.", metadataError);         }       } catch (error) {         console.error("send group message", error);         $("fjisGroupChatStatus").textContent = "Pesan belum terkirim. Coba lagi sebentar lagi.";       } finally {         if (sendButton) sendButton.disabled = false;       }     });
     $("fjisProfileSettingsForm")?.addEventListener("submit", async (e) => { e.preventDefault(); const button = $("fjisProfileSave"); button.disabled = true; $("fjisProfileSaveStatus").textContent = "Menyimpan profil…"; try { await saveProfile(); } catch (error) { console.error("save profile", error); $("fjisProfileSaveStatus").textContent = error.message || "Profil gagal disimpan."; } finally { button.disabled = false; } });
     onAuthStateChanged(auth, async (user) => {
-      me = user; if (!user) return;
-      try { const snap = await getDoc(doc(db, "userDirectory", user.uid)); myDirectory = snap.exists() ? { uid: user.uid, ...snap.data() } : { uid: user.uid, username: (user.email || "student").split("@")[0], usernameLower: (user.email || "student").split("@")[0].toLowerCase(), name: user.displayName || "Student", nameLower: (user.displayName || "Student").toLowerCase(), online: true, avatarUrl: "" }; directoryCache.set(user.uid, myDirectory); listenGroups(); }
-      catch (error) { console.warn("social profile", error); }
+      me = user;
+      if (!user) return;
+      const fallbackName = user.displayName || (user.email || "student").split("@")[0] || "Student";
+      myDirectory = {
+        uid: user.uid,
+        username: (user.email || "student").split("@")[0],
+        usernameLower: (user.email || "student").split("@")[0].toLowerCase(),
+        name: fallbackName,
+        nameLower: fallbackName.toLowerCase(),
+        online: true,
+        avatarUrl: ""
+      };
+      directoryCache.set(user.uid, myDirectory);
+      // Start group loading independently from optional directory/profile loading.
+      listenGroups();
+      try {
+        const snap = await getDoc(doc(db, "userDirectory", user.uid));
+        if (snap.exists()) {
+          myDirectory = { uid: user.uid, ...snap.data() };
+          directoryCache.set(user.uid, myDirectory);
+        }
+      } catch (error) {
+        console.warn("social profile", error);
+      }
     });
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", setup, { once: true }); else setup();
