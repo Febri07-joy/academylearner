@@ -2176,7 +2176,13 @@ html body .home-intro-video-player[hidden],html body .home-intro-video-empty[hid
 <style id="fjis-home-intro-video-access-style">.home-intro-access{display:none;margin:14px 0 0;padding:16px;border:1px solid #e4e9e4;border-radius:14px;background:#f8faf8}.home-intro-access.is-visible{display:grid;gap:10px}.home-intro-access label{display:grid;gap:6px;color:#46564c;font-size:12px;font-weight:700}.home-intro-access input{width:100%;padding:10px 11px;border:1px solid #dce3dc;border-radius:9px;background:#fff;color:#26372e;font:inherit;font-size:13px}.home-intro-access button{justify-self:start;border:0;border-radius:9px;padding:11px 15px;background:#4f6658;color:#fff;font:inherit;font-size:12px;font-weight:750;cursor:pointer}.home-intro-access button:disabled{opacity:.55;cursor:wait}</style>
     <link rel="manifest" href="/manifest.webmanifest">
 <style id="fjis-push-optin-style">.fjis-push-optin{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin:0 0 16px}.fjis-push-optin button{border:1px solid #dce4dd;border-radius:10px;padding:10px 14px;background:#f5f8f5;color:#304638;font:inherit;font-size:12px;font-weight:750;cursor:pointer}.fjis-push-optin button:disabled{opacity:.55;cursor:not-allowed}.fjis-push-optin p{margin:0;color:#68766d;font-size:12px;line-height:1.5}</style>
-</head>
+<style id="fjis-mobile-menu-install-fix">
+.fjis-install-banner{position:relative;z-index:10;max-width:1180px;margin:94px auto 0;padding:13px 16px;display:flex;align-items:center;gap:14px;border:1px solid #e4e9e4;border-radius:14px;background:#fff;box-shadow:0 7px 24px rgba(35,48,39,.045)}
+.fjis-install-banner>div{display:grid;gap:3px;flex:1;min-width:0}.fjis-install-banner strong{font-size:13px;color:#29332e}.fjis-install-banner span,.fjis-install-banner small{font-size:11px;line-height:1.5;color:#707b73}.fjis-install-banner button{border:0;border-radius:9px;padding:10px 14px;background:#526b5b;color:#fff;font:inherit;font-size:12px;font-weight:700;white-space:nowrap;cursor:pointer}.fjis-install-banner .fjis-install-dismiss{padding:5px 9px;background:transparent;color:#68736c;font-size:19px}.fjis-install-banner[hidden],.fjis-install-banner small[hidden]{display:none!important}
+@media(max-width:900px){.site-header{z-index:1200!important}.header-inner{position:relative!important}.main-nav{display:none!important;position:fixed!important;top:76px!important;left:14px!important;right:14px!important;z-index:1201!important;width:auto!important;max-height:calc(100dvh - 100px)!important;overflow:auto!important;padding:10px!important;flex-direction:column!important;align-items:stretch!important;gap:3px!important;border:1px solid #e5e9e5!important;border-radius:16px!important;background:#fff!important;box-shadow:0 18px 50px rgba(30,42,33,.16)!important}.main-nav.is-open{display:flex!important}.main-nav a{display:flex!important;align-items:center!important;min-height:46px!important;padding:11px 13px!important;border-radius:10px!important;color:#35443a!important;font-size:14px!important;font-weight:650!important}.main-nav a:hover,.main-nav a:focus-visible{background:#f2f5f2!important}.fjis-index-marquee{display:none!important}.fjis-install-banner{width:calc(100% - 28px);margin:78px auto 0;padding:12px;gap:9px;align-items:flex-start}.fjis-install-banner>div{padding-top:2px}.fjis-install-banner strong{font-size:12px}.fjis-install-banner span,.fjis-install-banner small{font-size:10px}.fjis-install-banner button{padding:9px 10px;font-size:11px}.fjis-install-banner .fjis-install-dismiss{padding:2px 5px}.hero{min-height:0!important;padding:52px 16px 58px!important}.hero-inner{grid-template-columns:minmax(0,1fr)!important;gap:22px!important}.hero-copy{min-width:0}.hero h1{max-width:14ch!important;font-size:clamp(37px,10vw,54px)!important;line-height:1.06!important;letter-spacing:-1.4px!important;overflow-wrap:anywhere}.hero-description{font-size:14px!important;line-height:1.7!important}.hero-actions{display:grid!important;grid-template-columns:1fr!important}.hero-actions .btn{width:100%;min-height:48px!important}.hero-visual{min-height:0!important}.section{padding:52px 16px!important}.section-inner{width:100%!important}.section-heading h2{font-size:clamp(27px,8vw,36px)!important}.motivation{padding:36px 16px!important}.motivation-box{padding:20px!important}.experience{grid-template-columns:1fr!important;gap:18px!important}}
+@media(max-width:420px){.header-inner{width:calc(100% - 20px)!important;min-height:62px!important}.brand{gap:8px!important}.brand-logo{width:38px!important;height:38px!important}.brand-copy strong{font-size:13px!important}.brand-copy span{font-size:9px!important}.header-actions{gap:5px!important}.header-actions .btn-primary{min-height:36px!important;padding:0 9px!important;font-size:10px!important}.mobile-menu-btn{width:38px!important;height:38px!important;flex:none}.fjis-install-banner{width:calc(100% - 20px);margin-top:74px}.fjis-install-banner button{white-space:normal;max-width:94px;line-height:1.2}}
+@media(prefers-reduced-motion:reduce){.main-nav,.fjis-install-banner *{scroll-behavior:auto!important;transition:none!important}}
+</style></head>
 
 <body>
 
@@ -2301,6 +2307,11 @@ html body .home-intro-video-player[hidden],html body .home-intro-video-empty[hid
          MAIN
     ====================================================== -->
 
+    <section class="fjis-install-banner" id="fjisInstallBanner" aria-label="Pasang aplikasi FJIS Academy">
+      <div><strong>Pasang FJIS Academy</strong><span>Akses lebih cepat dari layar utama perangkatmu.</span><small id="fjisInstallHelp" hidden></small></div>
+      <button type="button" id="fjisInstallButton">Pasang aplikasi</button>
+      <button type="button" id="fjisInstallDismiss" class="fjis-install-dismiss" aria-label="Tutup">×</button>
+    </section>
     <main id="home">
 
 
@@ -3380,69 +3391,30 @@ html body .home-intro-video-player[hidden],html body .home-intro-video-empty[hid
          * =====================================================
          */
 
-        const mobileMenuBtn =
-            document.getElementById("mobileMenuBtn");
-
-        const mainNav =
-            document.getElementById("mainNav");
-
+        const mobileMenuBtn = document.getElementById("mobileMenuBtn");
+        const mainNav = document.getElementById("mainNav");
         if (mobileMenuBtn && mainNav) {
-
-            mobileMenuBtn.addEventListener(
-                "click",
-                () => {
-
-                    const current =
-                        mainNav.style.display;
-
-                    mainNav.style.display =
-                        current === "flex"
-                            ? ""
-                            : "flex";
-
-                    if (mainNav.style.display === "flex") {
-
-                        mainNav.style.position =
-                            "absolute";
-
-                        mainNav.style.top =
-                            "72px";
-
-                        mainNav.style.left =
-                            "12px";
-
-                        mainNav.style.right =
-                            "12px";
-
-                        mainNav.style.padding =
-                            "10px";
-
-                        mainNav.style.flexDirection =
-                            "column";
-
-                        mainNav.style.alignItems =
-                            "stretch";
-
-                        mainNav.style.background =
-                            "#ffffff";
-
-                        mainNav.style.border =
-                            "1px solid rgba(55,68,61,.12)";
-
-                        mainNav.style.borderRadius =
-                            "14px";
-
-                        mainNav.style.boxShadow =
-                            "0 15px 40px rgba(40,50,45,.08)";
-                    }
-
-                }
-            );
-
+            const closeMobileMenu = () => {
+                mainNav.classList.remove("is-open");
+                mobileMenuBtn.setAttribute("aria-expanded", "false");
+                mobileMenuBtn.setAttribute("aria-label", "Buka menu");
+                mobileMenuBtn.textContent = "☰";
+            };
+            mobileMenuBtn.setAttribute("aria-controls", "mainNav");
+            mobileMenuBtn.setAttribute("aria-expanded", "false");
+            mobileMenuBtn.addEventListener("click", () => {
+                const opening = !mainNav.classList.contains("is-open");
+                mainNav.classList.toggle("is-open", opening);
+                mobileMenuBtn.setAttribute("aria-expanded", String(opening));
+                mobileMenuBtn.setAttribute("aria-label", opening ? "Tutup menu" : "Buka menu");
+                mobileMenuBtn.textContent = opening ? "×" : "☰";
+            });
+            mainNav.querySelectorAll("a").forEach(link => link.addEventListener("click", closeMobileMenu));
+            document.addEventListener("click", event => {
+                if (!mainNav.contains(event.target) && !mobileMenuBtn.contains(event.target)) closeMobileMenu();
+            });
+            document.addEventListener("keydown", event => { if (event.key === "Escape") closeMobileMenu(); });
         }
-
-
-
         /* =====================================================
          * PROGRAM ACCESS — DASHBOARD ONLY
          * ===================================================== */
@@ -3806,18 +3778,41 @@ verifyButton.addEventListener('click',async()=>{if(videoAlreadyPublished&&!manag
 form.addEventListener('submit',async event=>{event.preventDefault();if(!uploadVerified||!uploadGrantId){status.textContent='Masukkan kode upload terlebih dahulu.';return}const videoTitle=titleInput.value.trim(),videoDescription=descriptionInput.value.trim(),file=fileInput.files?.[0];if(!videoTitle||!videoDescription||!file){status.textContent='Isi judul, deskripsi, dan pilih video.';return}if(!file.type.startsWith('video/')){status.textContent='Pilih file video.';return}if(file.size>MAX_SIZE){status.textContent='Ukuran video maksimal 50 MB.';return}uploadButton.disabled=true;status.textContent='Mengunggah video…';try{const payload=new FormData();payload.append('file',file);payload.append('upload_preset',UPLOAD_PRESET);const response=await fetch(`https://api.cloudinary.com/v1_1/${CLOUD_NAME}/video/upload`,{method:'POST',body:payload}),uploaded=await response.json();if(!response.ok)throw new Error(uploaded?.error?.message||'Cloudinary menolak upload');if(!uploaded.secure_url)throw new Error('Cloudinary tidak mengembalikan URL video');const batch=writeBatch(db),grantRef=doc(db,'homepageIntroUploadGrants',uploadGrantId);batch.set(videoRef,{title:videoTitle,description:videoDescription,mediaUrl:uploaded.secure_url,uploadGrantId,createdAt:serverTimestamp()});batch.update(grantRef,{used:true});await batch.commit();uploadVerified=false;managementMode=false;uploadGrantId=null;verifiedCode="";form.reset();refreshUploadUi();status.textContent='Video berhasil diterbitkan. Kode dan kontrol upload disembunyikan.'}catch(error){console.error('Homepage intro video upload',error);status.textContent='Upload gagal: '+(error?.message||'periksa preset Cloudinary, kuota, dan Firestore Rules.')}finally{uploadButton.disabled=false}});
 deleteButton.addEventListener('click',async()=>{if(!uploadVerified||!uploadGrantId||!videoAlreadyPublished){status.textContent='Verifikasi kode terlebih dahulu.';return}if(!window.confirm('Hapus video pengenalan? Setelah terhapus, formulir upload akan terbuka kembali.'))return;deleteButton.disabled=true;status.textContent='Menghapus video…';try{const batch=writeBatch(db),grantRef=doc(db,'homepageIntroUploadGrants',uploadGrantId),commandRef=doc(db,'homepageIntroUploadCommands','deleteCurrent');batch.update(grantRef,{used:true});batch.set(commandRef,{code:verifiedCode,action:'delete',createdAt:serverTimestamp()});batch.delete(videoRef);await batch.commit();uploadVerified=false;managementMode=false;uploadGrantId=null;verifiedCode="";refreshUploadUi();status.textContent='Video dihapus. Masukkan kode lagi untuk mengunggah video baru.'}catch(error){console.error('Homepage intro video delete',error);status.textContent='Gagal menghapus video: '+(error?.message||'periksa Firestore Rules. Verifikasi ulang kode bila perlu.')}finally{deleteButton.disabled=false}});
 </script>
-    <script type="module" src="/pwa-notifications.js"></script>
+<script>
+(() => {
+  const button = document.getElementById("fjisInstallButton");
+  const banner = document.getElementById("fjisInstallBanner");
+  const help = document.getElementById("fjisInstallHelp");
+  const dismiss = document.getElementById("fjisInstallDismiss");
+  if (!button || !banner) return;
+  let installPrompt = null;
+  const isStandalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+  if (isStandalone || sessionStorage.getItem("fjis-install-dismissed") === "1") banner.hidden = true;
+  window.addEventListener("beforeinstallprompt", event => {
+    event.preventDefault();
+    installPrompt = event;
+    button.textContent = "Pasang aplikasi";
+    help.hidden = true;
+  });
+  window.addEventListener("appinstalled", () => { banner.hidden = true; installPrompt = null; });
+  button.addEventListener("click", async () => {
+    if (installPrompt) {
+      installPrompt.prompt();
+      const choice = await installPrompt.userChoice;
+      if (choice.outcome === "accepted") banner.hidden = true;
+      installPrompt = null;
+      return;
+    }
+    const ua = navigator.userAgent;
+    help.hidden = false;
+    help.textContent = /Android/i.test(ua)
+      ? "Di Chrome: buka menu ⋮ lalu pilih ‘Instal aplikasi’ atau ‘Tambahkan ke layar utama’."
+      : /iPhone|iPad|iPod/i.test(ua)
+        ? "Di Safari: tekan Bagikan, lalu pilih ‘Tambahkan ke Layar Utama’."
+        : "Di Edge/Chrome: buka menu browser lalu pilih ‘Instal FJIS Academy’ atau ‘Install app’.";
+  });
+  dismiss.addEventListener("click", () => { banner.hidden = true; sessionStorage.setItem("fjis-install-dismissed", "1"); });
+})();
+</script>    <script type="module" src="/pwa-notifications.js"></script>
 </body>
 </html>
-
-
-
-
-
-
-
-
-
-
-
-
