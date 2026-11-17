@@ -568,52 +568,74 @@ loginForm?.addEventListener("submit", async event => {
 
     const { user } = await signInWithEmailAndPassword(firebaseAuth, email, password);
     const profileRef = doc(firebaseDb, "users", user.uid);
-    const profileSnap = await getDoc(profileRef);
-    let account = profileSnap.exists() ? (profileSnap.data() || {}) : {};
+    let account = {};
 
-    if (!profileSnap.exists()) {
+    // Profil Firestore hanya pelengkap login. Kalau profil lama belum ada atau
+    // rules profil menolak sinkronisasi, akun Auth yang valid tetap bisa masuk.
+    try {
+      const profileSnap = await getDoc(profileRef);
+      account = profileSnap.exists() ? (profileSnap.data() || {}) : {};
+
+      if (!profileSnap.exists()) {
+        account = {
+          id: user.uid,
+          name: name || (user.email || email).split("@")[0],
+          email: user.email || email,
+          level: "Student Learner",
+          avatar: null,
+          avatarSvg: "",
+          createdAt: new Date().toISOString(),
+          progress: 0
+        };
+        await setDoc(profileRef, account, { merge: true });
+      }
+    } catch (profileError) {
+      console.warn("[FJIS] Profil Firestore belum tersinkron; login Auth tetap dilanjutkan.", profileError);
       account = {
         id: user.uid,
-        name: name || (user.email || email).split("@")[0],
+        name: name || (user.displayName || user.email || email).split("@")[0],
         email: user.email || email,
         level: "Student Learner",
         avatar: null,
         avatarSvg: "",
-        createdAt: new Date().toISOString(),
+        createdAt: null,
         progress: 0
       };
-      await setDoc(profileRef, account, { merge: true });
     }
 
     const accountName = String(
-      account.name || name || (user.email || email).split("@")[0]
+      account.name || name || (user.displayName || user.email || email).split("@")[0]
     ).trim() || "Student";
-    const directoryRef = doc(firebaseDb, "userDirectory", user.uid);
-    const directorySnap = await getDoc(directoryRef);
-    const oldDirectory = directorySnap.exists() ? directorySnap.data() : {};
-    const username = String(oldDirectory.username || account.username || (user.email || email).split("@")[0] || user.uid.slice(0, 8))
-      .replace(/^@/, "").replace(/[^a-zA-Z0-9._-]/g, "").trim().slice(0, 40) || user.uid.slice(0, 8);
-    if (directorySnap.exists()) {
-      // Preserve identity and profile fields; refresh presence only.
-      await setDoc(directoryRef, {
-        avatarUrl: oldDirectory.avatarUrl || "",
-        status: oldDirectory.status || "Belajar",
-        city: oldDirectory.city || "",
-        online: true,
-        updatedAt: serverTimestamp()
-      }, { merge: true });
-    } else {
-      // First login: create only the fields accepted by userDirectory/create.
-      await setDoc(directoryRef, {
-        uid: user.uid,
-        username,
-        usernameLower: oldDirectory.usernameLower || username.toLowerCase(),
-        name: accountName,
-        nameLower: accountName.toLowerCase(),
-        avatarUrl: "",
-        online: true,
-        updatedAt: serverTimestamp()
-      }, { merge: true });
+
+    // Directory/presence is a secondary feature. Keep the update within the
+    // existing rules and never block a valid email/password login on it.
+    try {
+      const directoryRef = doc(firebaseDb, "userDirectory", user.uid);
+      const directorySnap = await getDoc(directoryRef);
+      const oldDirectory = directorySnap.exists() ? directorySnap.data() : {};
+      const username = String(oldDirectory.username || account.username || (user.email || email).split("@")[0] || user.uid.slice(0, 8))
+        .replace(/^@/, "").replace(/[^a-zA-Z0-9._-]/g, "").trim().slice(0, 40) || user.uid.slice(0, 8);
+
+      if (directorySnap.exists()) {
+        // Existing rules allow refreshing these two fields on the owner's record.
+        await setDoc(directoryRef, {
+          online: true,
+          updatedAt: serverTimestamp()
+        }, { merge: true });
+      } else {
+        await setDoc(directoryRef, {
+          uid: user.uid,
+          username,
+          usernameLower: username.toLowerCase(),
+          name: accountName,
+          nameLower: accountName.toLowerCase(),
+          avatarUrl: "",
+          online: true,
+          updatedAt: serverTimestamp()
+        }, { merge: true });
+      }
+    } catch (directoryError) {
+      console.warn("[FJIS] Sinkronisasi userDirectory gagal; login tetap dilanjutkan.", directoryError);
     }
     const currentUser = {
       id: user.uid,
