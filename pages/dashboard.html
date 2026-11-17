@@ -2967,6 +2967,7 @@ body.fjis-dark{background:#17191c!important;color:#e8eaed!important}body.fjis-da
 
 <header class="site-header fjis-dashboard-header">
   <div class="container header-inner">
+    <button type="button" class="fjis-mobile-menu-toggle" id="fjisMobileMenuToggle" aria-label="Buka menu" aria-expanded="false"><span></span><span></span><span></span></button>
     <a href="../index.html" class="brand fjis-brand">
       <span class="fjis-logo-book" aria-hidden="true">
         <span class="book book-back"></span>
@@ -6949,6 +6950,10 @@ body.fjis-dark #fjisSocialWorkspace{background:#171a1d;color:#e8eaed}body.fjis-d
   .fjis-ticker-track, .fjis-ticker, .fjis-ticker:before, .fjis-ticker:after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
 }
 </style>
+<div class="fjis-feature-page" id="fjisFeaturePage" aria-hidden="true">
+  <header class="fjis-feature-page-header"><button type="button" id="fjisFeaturePageBack" aria-label="Kembali ke dashboard">←</button><strong id="fjisFeaturePageTitle">FJIS Academy</strong></header>
+  <div class="fjis-feature-page-content" id="fjisFeaturePageContent"></div>
+</div>
   <script type="module" src="./dashboard-announcements.js"></script>
 <style id="fjis-dashboard-announcement-style">
 .fjis-announcement{box-sizing:border-box;margin:0 auto 24px;padding:18px;border:1px solid #e5e9e6;border-radius:18px;background:#fff;box-shadow:0 8px 24px rgba(22,36,28,.045)}
@@ -6979,6 +6984,135 @@ body.fjis-dark #fjisSocialWorkspace{background:#171a1d;color:#e8eaed}body.fjis-d
  .fjis-section-heading h2{font-size:22px!important}
 }
 @media(max-width:380px){.fjis-app-icon{width:40px;height:40px}.fjis-app-shortcut{min-height:63px;font-size:9px}}
+</style>
+<script>
+(() => {
+  const nav = document.querySelector(".fjis-side-nav");
+  const menuButton = document.getElementById("fjisMobileMenuToggle");
+  const screen = document.getElementById("fjisFeaturePage");
+  const screenContent = document.getElementById("fjisFeaturePageContent");
+  const screenTitle = document.getElementById("fjisFeaturePageTitle");
+  let activeFeature = null;
+
+  const backdrop = document.createElement("button");
+  backdrop.type = "button";
+  backdrop.className = "fjis-mobile-nav-backdrop";
+  backdrop.setAttribute("aria-label", "Tutup menu");
+  document.body.append(backdrop);
+
+  function setMenu(open) {
+    nav?.classList.toggle("fjis-mobile-nav-open", open);
+    document.body.classList.toggle("fjis-mobile-nav-active", open);
+    menuButton?.setAttribute("aria-expanded", String(open));
+    menuButton?.setAttribute("aria-label", open ? "Tutup menu" : "Buka menu");
+  }
+
+  function openFeature(id, title) {
+    const node = document.getElementById(id);
+    if (!node || !screenContent || activeFeature) return;
+    const marker = document.createComment("FJIS feature return point");
+    node.parentNode.insertBefore(marker, node);
+    screenContent.append(node);
+    activeFeature = { node, marker, id };
+    history.pushState({ fjisFeaturePage: id }, "", window.location.pathname + window.location.search);
+    screenTitle.textContent = title;
+    screen.classList.add("open");
+    screen.setAttribute("aria-hidden", "false");
+    document.body.classList.add("fjis-feature-page-open");
+    screenContent.scrollTop = 0;
+    document.getElementById("fjisFeaturePageBack")?.focus();
+  }
+
+  function closeFeature() {
+    if (!activeFeature) return;
+    const shouldReturnHistory = history.state?.fjisFeaturePage === activeFeature.id;
+    const { node, marker } = activeFeature;
+    marker.parentNode?.insertBefore(node, marker);
+    marker.remove();
+    activeFeature = null;
+    screen.classList.remove("open");
+    screen.setAttribute("aria-hidden", "true");
+    document.body.classList.remove("fjis-feature-page-open");
+    if (shouldReturnHistory) history.back();
+  }
+
+  menuButton?.addEventListener("click", () => setMenu(!nav?.classList.contains("fjis-mobile-nav-open")));
+  backdrop.addEventListener("click", () => setMenu(false));
+  document.getElementById("fjisFeaturePageBack")?.addEventListener("click", closeFeature);
+  window.addEventListener("popstate", () => { if (activeFeature) closeFeature(); });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") { setMenu(false); closeFeature(); }
+  });
+  nav?.addEventListener("click", (event) => {
+    if (event.target.closest(".fjis-side-link")) setMenu(false);
+  });
+  document.addEventListener("click", (event) => {
+    const link = event.target.closest('a[href^="#"]');
+    if (!link) return;
+    const id = decodeURIComponent(link.getAttribute("href").slice(1));
+    const pages = {
+      "asisten-akademik": "AI Akademik",
+      "progress": "Perkembangan",
+      "pengalaman": "Cerita Student Learner"
+    };
+    if (!pages[id]) return;
+    event.preventDefault();
+    setMenu(false);
+    openFeature(id, pages[id]);
+  }, true);
+})();
+</script>
+<style id="fjis-app-header-page-nav-refinement">
+.fjis-mobile-menu-toggle{display:none}
+.fjis-mobile-nav-backdrop{display:none}
+.fjis-feature-page{position:fixed;inset:0;z-index:700;display:none;flex-direction:column;background:#f5f7f6;color:#2e3731;font-family:Inter,system-ui,sans-serif}
+.fjis-feature-page.open{display:flex}body.fjis-feature-page-open{overflow:hidden!important}
+.fjis-feature-page-header{height:58px;min-height:58px;display:flex;align-items:center;gap:13px;padding:0 16px;border-bottom:1px solid #e5e9e6;background:#fff}
+.fjis-feature-page-header button{width:38px;height:38px;border:1px solid #e3e8e4;border-radius:11px;background:#fff;color:#303a33;font-size:22px;cursor:pointer}
+.fjis-feature-page-header strong{font-size:16px}
+.fjis-feature-page-content{flex:1;min-height:0;overflow:auto;padding:16px;overscroll-behavior:contain}
+.fjis-feature-page-content>#asisten-akademik,.fjis-feature-page-content>#progress,.fjis-feature-page-content>#pengalaman{width:100%!important;max-width:1100px!important;margin:0 auto!important;padding:0!important}
+@media(max-width:760px){
+ .site-header.fjis-dashboard-header{position:relative!important;top:auto!important;padding:7px 10px 3px!important}
+ .site-header.fjis-dashboard-header .header-inner{width:100%;min-height:50px;margin:0!important;display:flex;align-items:center;justify-content:flex-start;gap:10px!important}
+ .fjis-mobile-menu-toggle{width:38px;height:38px;flex:0 0 38px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:0;border:1px solid #e5e9e6;border-radius:11px;background:#fff;color:#29352d;cursor:pointer}
+ .fjis-mobile-menu-toggle span{width:16px;height:2px;border-radius:2px;background:currentColor}
+ .fjis-brand{flex:1;min-width:0;gap:7px!important}
+ .fjis-brand .fjis-logo-book{transform:scale(.78);transform-origin:left center;margin-right:-5px}
+ .fjis-brand .brand-name{font-size:14px!important;line-height:1.15}
+ .fjis-brand .brand-tagline{font-size:8px!important;letter-spacing:.1em}
+ .fjis-user-area{margin-left:auto;gap:6px!important}
+ .fjis-user-copy{max-width:82px}
+ .fjis-user-copy strong{font-size:11px!important}
+ .fjis-user-copy span{display:none!important}
+ .fjis-user-area>.fjis-avatar{width:32px!important;height:32px!important}
+ .fjis-logout{min-height:32px;padding:5px 8px!important;font-size:10px!important}
+ .fjis-ticker{width:calc(100% - 20px)!important;height:30px!important;margin:3px auto 6px!important}
+ .fjis-ticker-item{font-size:10px!important;padding-inline:9px!important}
+ .fjis-dashboard-hero{margin:3px 10px 8px!important;border-radius:13px!important}
+ .fjis-dashboard-hero-inner{padding:10px 12px!important;gap:6px!important}
+ .fjis-hero-copy{transform:none!important}
+ .fjis-hero-copy h1{margin:1px 0 3px!important;font-size:25px!important;line-height:1.08!important;letter-spacing:-.03em}
+ .fjis-hero-copy p{margin:0!important;font-size:11px!important;line-height:1.35!important}
+ .fjis-eyebrow{font-size:8px!important;margin-bottom:2px}
+ .fjis-quote-card{padding:8px 10px!important}
+ .fjis-motivation{font-size:11px!important;line-height:1.3!important}
+ .fjis-app-shortcuts{margin-bottom:8px!important}
+ .fjis-announcement{margin-top:0!important;margin-bottom:12px!important}
+ .fjis-side-nav{position:fixed!important;inset:0 auto 0 0!important;z-index:802!important;width:min(292px,86vw)!important;max-height:100dvh!important;box-sizing:border-box;margin:0!important;padding:18px 14px calc(16px + env(safe-area-inset-bottom))!important;display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:11px!important;overflow-y:auto!important;overflow-x:hidden!important;border:0!important;border-right:1px solid #e3e8e4!important;border-radius:0 20px 20px 0!important;background:#fff!important;box-shadow:10px 0 34px rgba(20,30,24,.12)!important;transform:translateX(-105%);transition:transform .22s ease}
+ .fjis-side-nav.fjis-mobile-nav-open{transform:translateX(0)}
+ .fjis-side-profile{display:flex!important}.fjis-side-clock{display:block!important}.fjis-side-label{display:block!important}.fjis-online-box{display:block!important;margin-top:auto}
+ .fjis-side-links{display:grid!important;gap:3px!important;width:100%;overflow:visible!important;white-space:normal!important}
+ .fjis-side-link{width:100%;min-height:43px!important;box-sizing:border-box;justify-content:flex-start!important;padding:9px 10px!important;border:0!important;border-radius:11px!important;background:transparent!important;font-size:13px!important}
+ .fjis-side-group{display:grid!important}.fjis-side-group>.fjis-side-link{display:flex!important}
+ .fjis-side-subnav{position:static!important;min-width:0!important;margin:0 0 0 12px!important;padding:0 0 0 8px!important;border:0!important;border-left:1px solid #e4e9e5!important;background:transparent!important;box-shadow:none!important}
+ .fjis-mobile-nav-backdrop{position:fixed;inset:0;z-index:801;display:block;border:0;background:rgba(19,27,22,.35);opacity:0;visibility:hidden;transition:opacity .2s ease,visibility .2s ease}
+ body.fjis-mobile-nav-active .fjis-mobile-nav-backdrop{opacity:1;visibility:visible}
+ body.fjis-dark .fjis-mobile-menu-toggle,body.fjis-dark .fjis-feature-page-header{background:#22262a;color:#e8eaed;border-color:#383e44}
+ body.fjis-dark .fjis-mobile-nav-backdrop{background:rgba(0,0,0,.55)}
+ body.fjis-dark .fjis-feature-page{background:#171a1d;color:#e8eaed}
+}
+@media(prefers-reduced-motion:reduce){.fjis-side-nav,.fjis-mobile-nav-backdrop{transition:none!important}}
 </style>
 </body>
 </html>
