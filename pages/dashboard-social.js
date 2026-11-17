@@ -12,8 +12,12 @@ import {
   const esc = (value) => String(value ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
   const CLOUD_NAME = "vt3fv11o";
   const IMAGE_PRESET = "fjis_snbt_media";
-  const groupModal = $("fjisGroupsModal"), shareModal = $("fjisSharingModal"), profileModal = $("fjisProfileSettings");
+  const workspace = $("fjisSocialWorkspace");
+  const groupModal = $("fjisGroupsModal"), shareModal = $("fjisSharingModal"), profileModal = $("fjisProfileSettings"), publicProfile = $("fjisPublicProfile");
+  const messageOverlay = $("messageOverlay"), messageBox = $("messageBox");
+  const socialPanels = [...document.querySelectorAll("[data-social-panel]")];
   let me = null, myDirectory = null, activeGroup = null, stopGroups = null, stopGroupMessages = null, groupMembers = [], shareTimer = null;
+  const directoryCache = new Map();
   const close = (node) => { node?.classList.remove("open"); node?.setAttribute("aria-hidden", "true"); };
   const open = (node) => { node?.classList.add("open"); node?.setAttribute("aria-hidden", "false"); };
   function avatarMarkup(user, cls = "fjis-social-avatar") {
@@ -31,7 +35,7 @@ import {
   }
   function showPublicProfile(user) {
     if (!user) return;
-    $("fjisPublicProfileBody").innerHTML = `<div class="fjis-public-profile">${avatarMarkup(user, "fjis-social-avatar fjis-social-avatar-large")}<h3>${esc(user.name || user.username)}</h3><p>@${esc(user.username || "")}</p><p>${esc(user.status || "Belum mengatur status")}</p><p>${user.city ? `📍 ${esc(user.city)}` : "Lokasi belum dibagikan"}</p><button type="button" data-public-chat="${esc(user.uid)}">Kirim pesan</button></div>`;
+    $("fjisPublicProfileBody").innerHTML = `<div class="fjis-public-profile">${avatarMarkup(user, "fjis-social-avatar fjis-social-avatar-large")}<h3>${esc(user.name || user.username)}</h3><p>@${esc(user.username || "")}</p><p>${esc(user.status || "Belum mengatur status")}</p>${user.grade ? `<p>${esc(user.grade)}</p>` : ""}${user.school ? `<p>${esc(user.school)}</p>` : ""}${user.city ? `<p>📍 ${esc(user.city)}</p>` : ""}${user.bio ? `<p class="fjis-public-bio">${esc(user.bio)}</p>` : ""}${user.interests ? `<p><strong>Minat:</strong> ${esc(user.interests)}</p>` : ""}<button type="button" data-public-chat="${esc(user.uid)}">Kirim pesan</button></div>`;
     open($("fjisPublicProfile"));
     $("fjisPublicProfile").querySelector("[data-public-chat]").onclick = () => { close($("fjisPublicProfile")); openChat(user); };
   }
@@ -66,6 +70,17 @@ import {
     const rows = snapshot.docs.map((d) => ({ id: d.id, ...d.data() }));
     host.innerHTML = rows.length ? rows.map((g) => `<button type="button" class="fjis-group-row ${activeGroup?.id === g.id ? "active" : ""}" data-group="${esc(g.id)}"><strong>${esc(g.name)}</strong><small>${(g.members || []).length} anggota · ${esc(g.lastMessage || "Grup belajar")}</small></button>`).join("") : `<p class="fjis-social-muted">Belum ada grup. Buat grup belajar pertama kamu.</p>`;
     host.querySelectorAll("[data-group]").forEach((b) => b.onclick = () => openGroup(rows.find((g) => g.id === b.dataset.group)));
+    renderGroupShortcuts(rows);
+  }
+  function renderGroupShortcuts(groups) {
+    const host = $("fjisSocialGroupShortcuts");
+    if (!host) return;
+    host.innerHTML = groups.length ? groups.map((g) => `<button type="button" class="fjis-social-group-shortcut ${activeGroup?.id === g.id ? "active" : ""}" data-social-group="${esc(g.id)}"><span class="fjis-social-group-icon">▦</span><strong>${esc(g.name)}</strong></button>`).join("") : `<p>Grup yang kamu ikuti akan tampil di sini.</p>`;
+    host.querySelectorAll("[data-social-group]").forEach((button) => button.onclick = () => {
+      const group = groups.find((item) => item.id === button.dataset.socialGroup);
+      showSocialPage("groups");
+      if (group) openGroup(group);
+    });
   }
   function listenGroups() {
     stopGroups?.();
@@ -78,11 +93,20 @@ import {
     $("fjisGroupChatForm").hidden = false;
     stopGroupMessages?.();
     const log = $("fjisGroupLog"); log.innerHTML = `<p class="fjis-social-muted">Memuat pesan grup…</p>`;
-    stopGroupMessages = onSnapshot(query(collection(db, "studyGroups", group.id, "messages"), orderBy("createdAt", "asc"), limit(150)), (snap) => {
-      log.innerHTML = snap.empty ? `<p class="fjis-social-muted">Mulai obrolan belajar di grup ini.</p>` : snap.docs.map((d) => { const m = d.data(); return `<article class="fjis-group-message ${m.senderUid === me.uid ? "mine" : ""}"><strong>${esc(m.senderName || "Teman")}</strong><p>${esc(m.text || "")}</p><time>${m.createdAt?.toDate?.().toLocaleString("id-ID", { dateStyle: "short", timeStyle: "short" }) || ""}</time></article>`; }).join("");
+    stopGroupMessages = onSnapshot(query(collection(db, "studyGroups", group.id, "messages"), orderBy("createdAt", "asc"), limit(150)), async (snap) => {
+      if (snap.empty) { log.innerHTML = `<p class="fjis-social-muted">Mulai obrolan belajar di grup ini.</p>`; return; }
+      const messages = await Promise.all(snap.docs.map(async (d) => {
+        const message = d.data();
+        let person = message.senderUid === me.uid ? myDirectory : directoryCache.get(message.senderUid);
+        if (!person && message.senderUid) {
+          try { const profileSnap = await getDoc(doc(db, "userDirectory", message.senderUid)); person = profileSnap.exists() ? { uid: message.senderUid, ...profileSnap.data() } : {}; directoryCache.set(message.senderUid, person); }
+          catch { person = {}; }
+        }
+        return { message, person: { ...person, name: message.senderName || person?.name || "Teman" } };
+      }));
+      log.innerHTML = messages.map(({ message: m, person }) => `<article class="fjis-group-message ${m.senderUid === me.uid ? "mine" : ""}">${avatarMarkup(person, "fjis-group-avatar")}<strong>${esc(m.senderName || "Teman")}</strong><p>${esc(m.text || "")}</p><time>${m.createdAt?.toDate?.().toLocaleString("id-ID", { dateStyle: "short", timeStyle: "short" }) || ""}</time></article>`).join("");
       log.scrollTop = log.scrollHeight;
-    }, (e) => { console.error("group messages", e); log.innerHTML = `<p class="fjis-social-muted">Pesan grup gagal dimuat. Periksa Rules.</p>`; });
-    document.querySelectorAll("#fjisGroupList [data-group]").forEach((button) => button.classList.toggle("active", button.dataset.group === group.id));
+    }, (e) => { console.error("group messages", e); log.innerHTML = `<p class="fjis-social-muted">Pesan grup gagal dimuat. Periksa Rules.</p>`; });    document.querySelectorAll("#fjisGroupList [data-group]").forEach((button) => button.classList.toggle("active", button.dataset.group === group.id));
   }
   function paintMembers() {
     $("fjisGroupInviteList").innerHTML = groupMembers.map((m, i) => `<span>${esc(m.name || m.username)} <button type="button" data-remove-member="${i}" aria-label="Hapus anggota">×</button></span>`).join("");
@@ -92,6 +116,10 @@ import {
     if (!me || !myDirectory) return;
     const status = $("fjisProfileStatusSelect").value;
     const city = $("fjisProfileCity").value.trim().slice(0, 80);
+    const grade = $("fjisProfileGrade").value.trim().slice(0, 40);
+    const school = $("fjisProfileSchool").value.trim().slice(0, 120);
+    const bio = $("fjisProfileBio").value.trim().slice(0, 500);
+    const interests = $("fjisProfileInterests").value.trim().slice(0, 200);
     const file = $("fjisProfilePhoto").files?.[0];
     let avatarUrl = myDirectory.avatarUrl || "";
     if (file) {
@@ -101,29 +129,87 @@ import {
       const data = await response.json(); if (!response.ok || !data.secure_url) throw new Error(data?.error?.message || "Upload foto gagal; cek preset Cloudinary.");
       avatarUrl = data.secure_url;
     }
-    await setDoc(doc(db, "userDirectory", me.uid), { uid: me.uid, username: myDirectory.username, usernameLower: myDirectory.usernameLower, name: myDirectory.name, nameLower: myDirectory.nameLower, online: true, avatarUrl, status, city, updatedAt: serverTimestamp() }, { merge: true });
-    myDirectory = { ...myDirectory, avatarUrl, status, city };
+    await setDoc(doc(db, "userDirectory", me.uid), { uid: me.uid, username: myDirectory.username, usernameLower: myDirectory.usernameLower, name: myDirectory.name, nameLower: myDirectory.nameLower, online: true, avatarUrl, status, city, grade, school, bio, interests, updatedAt: serverTimestamp() }, { merge: true });
+    myDirectory = { ...myDirectory, avatarUrl, status, city, grade, school, bio, interests };
+    directoryCache.set(me.uid, myDirectory);
+    window.dispatchEvent(new CustomEvent("fjis:profile-updated", { detail: myDirectory }));
     const side = $("sideAvatar"); if (side && avatarUrl) { side.textContent = ""; side.style.backgroundImage = `url("${avatarUrl}")`; side.classList.add("has-photo"); }
-    close(profileModal);
+    renderProfilePreview();
+    $("fjisProfileSaveStatus").textContent = "Profil tersimpan. Foto dan biodata akan terlihat di Friends dan grup.";
+    $("fjisProfilePhoto").value = "";
   }
   function openProfileEditor() {
     if (!myDirectory) return;
     $("fjisProfileStatusSelect").value = myDirectory.status || "Belajar";
     $("fjisProfileCity").value = myDirectory.city || "";
-    $("fjisProfileSaveStatus").textContent = "Foto profil, status, dan lokasi hanya ditampilkan sebagai informasi profil.";
-    open(profileModal);
+    $("fjisProfileGrade").value = myDirectory.grade || "";
+    $("fjisProfileSchool").value = myDirectory.school || "";
+    $("fjisProfileBio").value = myDirectory.bio || "";
+    $("fjisProfileInterests").value = myDirectory.interests || "";
+    $("fjisProfileSaveStatus").textContent = "Gunakan kota saja; jangan masukkan alamat rumah.";
+    renderProfilePreview();
+  }
+  function renderProfilePreview() {
+    if (!myDirectory) return;
+    const avatar = $("fjisProfileAvatarPreview");
+    avatar.textContent = myDirectory.avatarUrl ? "" : (myDirectory.name || myDirectory.username || "S").slice(0, 1).toUpperCase();
+    avatar.style.backgroundImage = myDirectory.avatarUrl ? `url("${myDirectory.avatarUrl}")` : "none";
+    $("fjisProfileDisplayName").textContent = myDirectory.name || myDirectory.username || "Student";
+    $("fjisProfileUsername").textContent = "@" + (myDirectory.username || "student");
+    if (myDirectory.avatarUrl) {
+      const side = $("sideAvatar");
+      if (side) { side.textContent = ""; side.style.backgroundImage = `url("${myDirectory.avatarUrl}")`; side.classList.add("has-photo"); }
+    }
+  }
+  function showSocialPage(page) {
+    if (page === "dashboard") {
+      workspace.classList.remove("open");
+      workspace.setAttribute("aria-hidden", "true");
+      document.body.classList.remove("fjis-social-open");
+      [messageOverlay, groupModal, shareModal, profileModal, publicProfile].forEach(close);
+      return;
+    }
+    workspace.classList.add("open");
+    workspace.setAttribute("aria-hidden", "false");
+    document.body.classList.add("fjis-social-open");
+    socialPanels.forEach((panel) => panel.classList.toggle("active", panel.dataset.socialPanel === page));
+    document.querySelectorAll("[data-social-view]").forEach((button) => button.classList.toggle("active", button.dataset.socialView === page));
+    $("fjisSocialPageTitle").textContent = ({ friends: "Friends", groups: "Grup belajar", sharing: "Berbagi", profile: "Profil saya" })[page] || "Friends";
+    [messageOverlay, groupModal, shareModal, profileModal, publicProfile].forEach(close);
+    if (page === "friends") {
+      open(messageOverlay);
+      messageBox.classList.add("show-list");
+    }
+    if (page === "groups") open(groupModal);
+    if (page === "sharing") open(shareModal);
+    if (page === "profile") { open(profileModal); openProfileEditor(); }
   }
   function setup() {
-    $("openGroups")?.addEventListener("click", () => open(groupModal));
-    $("openSharing")?.addEventListener("click", () => open(shareModal));
-    $("openProfileSettings")?.addEventListener("click", openProfileEditor);
+    $("fjisFriendsMount").append(messageOverlay);
+    $("fjisGroupsMount").append(groupModal);
+    $("fjisSharingMount").append(shareModal, publicProfile);
+    $("fjisProfileMount").append(profileModal);
+    $("openMessages").onclick = () => showSocialPage("friends");
+    $("openGroups").onclick = () => showSocialPage("groups");
+    $("openSharing").onclick = () => showSocialPage("sharing");
+    $("openProfileSettings").onclick = () => showSocialPage("profile");
+    $("fjisSocialBack").onclick = () => showSocialPage("dashboard");
+    document.querySelectorAll("[data-social-view]").forEach((button) => button.addEventListener("click", () => showSocialPage(button.dataset.socialView)));
+    window.fjisOpenSocialPage = showSocialPage;
+    $("fjisMobileChatBack")?.addEventListener("click", () => messageBox.classList.add("show-list"));
+    $("closeMessages")?.addEventListener("click", () => showSocialPage("dashboard"));
     $("fjisThemeToggle")?.addEventListener("click", () => { const dark = !document.body.classList.contains("fjis-dark"); document.body.classList.toggle("fjis-dark", dark); localStorage.setItem("fjis-theme", dark ? "dark" : "light"); $("fjisThemeToggle").textContent = dark ? "☀️ Mode terang" : "🌙 Mode gelap"; });
     if (localStorage.getItem("fjis-theme") === "dark") { document.body.classList.add("fjis-dark"); $("fjisThemeToggle").textContent = "☀️ Mode terang"; }
-    $("closeGroups")?.addEventListener("click", () => close(groupModal));
-    $("closeSharing")?.addEventListener("click", () => close(shareModal));
-    $("closeProfileSettings")?.addEventListener("click", () => close(profileModal));
+    $("closeGroups")?.addEventListener("click", () => showSocialPage("dashboard"));
+    $("closeSharing")?.addEventListener("click", () => showSocialPage("dashboard"));
+    $("closeProfileSettings")?.addEventListener("click", () => showSocialPage("dashboard"));
     $("fjisPublicProfile")?.querySelector("[data-close-public]")?.addEventListener("click", () => close($("fjisPublicProfile")));
-    [groupModal, shareModal, profileModal, $("fjisPublicProfile")].forEach((m) => m?.addEventListener("click", (e) => { if (e.target === m) close(m); }));
+    [groupModal, shareModal, profileModal].forEach((m) => m?.addEventListener("click", (e) => { if (e.target === m) showSocialPage("dashboard"); }));
+    $("fjisPublicProfile")?.addEventListener("click", (e) => { if (e.target === $("fjisPublicProfile")) close($("fjisPublicProfile")); });
+    $("fjisProfilePhoto")?.addEventListener("change", (event) => {
+      const file = event.target.files?.[0]; if (!file || !file.type.startsWith("image/")) return;
+      const preview = $("fjisProfileAvatarPreview"); preview.textContent = ""; preview.style.backgroundImage = `url("${URL.createObjectURL(file)}")`;
+    });
     $("fjisShareSearch")?.addEventListener("input", () => searchPeople("fjisShareSearch", "fjisShareResults", "fjisShareSearchStatus", () => {}));
     $("fjisGroupUserSearch")?.addEventListener("input", () => searchPeople("fjisGroupUserSearch", "fjisGroupUserResults", "fjisGroupUserStatus", (u) => { if (u && !groupMembers.some((m) => m.uid === u.uid)) groupMembers.push(u); paintMembers(); $("fjisGroupUserSearch").value = ""; $("fjisGroupUserResults").innerHTML = ""; }));
     $("fjisCreateGroupForm")?.addEventListener("submit", async (e) => {
@@ -134,11 +220,11 @@ import {
       try { const ref = await addDoc(collection(db, "studyGroups"), { name, ownerUid: me.uid, members, memberNames, createdAt: serverTimestamp(), updatedAt: serverTimestamp(), lastMessage: "" }); $("fjisGroupName").value = ""; groupMembers = []; paintMembers(); $("fjisGroupCreateStatus").textContent = "Grup berhasil dibuat."; const snap = await getDoc(ref); openGroup({ id: ref.id, ...snap.data() }); }
       catch (error) { console.error("create group", error); $("fjisGroupCreateStatus").textContent = "Grup gagal dibuat. Pastikan Rules studyGroups sudah ditambahkan."; }
     });
-    $("fjisGroupChatForm")?.addEventListener("submit", async (e) => { e.preventDefault(); if (!activeGroup || !me) return; const input = $("fjisGroupMessage"), text = input.value.trim(); if (!text) return; try { await addDoc(collection(db, "studyGroups", activeGroup.id, "messages"), { senderUid: me.uid, senderName: myDirectory?.name || me.displayName || "Teman", text, createdAt: serverTimestamp() }); await updateDoc(doc(db, "studyGroups", activeGroup.id), { lastMessage: text.slice(0, 160), updatedAt: serverTimestamp() }); input.value = ""; } catch (error) { console.error("send group message", error); $("fjisGroupChatStatus").textContent = "Pesan gagal dikirim. Periksa Rules grup."; } });
+    $("fjisGroupChatForm")?.addEventListener("submit", async (e) => { e.preventDefault(); if (!activeGroup || !me) return; const input = $("fjisGroupMessage"), text = input.value.trim(); if (!text) return; try { await addDoc(collection(db, "studyGroups", activeGroup.id, "messages"), { senderUid: me.uid, senderName: myDirectory?.name || me.displayName || "Teman", text, createdAt: serverTimestamp() }); await updateDoc(doc(db, "studyGroups", activeGroup.id), { lastMessage: text.slice(0, 160), updatedAt: serverTimestamp() }); input.value = ""; } catch (error) { console.error("send group message", error); $("fjisGroupChatStatus").textContent = "Pesan gagal dikirim. Pastikan Rules anggota mengizinkan membuat pesan di grup ini."; } });
     $("fjisProfileSettingsForm")?.addEventListener("submit", async (e) => { e.preventDefault(); const button = $("fjisProfileSave"); button.disabled = true; $("fjisProfileSaveStatus").textContent = "Menyimpan profil…"; try { await saveProfile(); } catch (error) { console.error("save profile", error); $("fjisProfileSaveStatus").textContent = error.message || "Profil gagal disimpan."; } finally { button.disabled = false; } });
     onAuthStateChanged(auth, async (user) => {
       me = user; if (!user) return;
-      try { const snap = await getDoc(doc(db, "userDirectory", user.uid)); myDirectory = snap.exists() ? { uid: user.uid, ...snap.data() } : { uid: user.uid, username: (user.email || "student").split("@")[0], usernameLower: (user.email || "student").split("@")[0].toLowerCase(), name: user.displayName || "Student", nameLower: (user.displayName || "Student").toLowerCase(), online: true, avatarUrl: "" }; listenGroups(); }
+      try { const snap = await getDoc(doc(db, "userDirectory", user.uid)); myDirectory = snap.exists() ? { uid: user.uid, ...snap.data() } : { uid: user.uid, username: (user.email || "student").split("@")[0], usernameLower: (user.email || "student").split("@")[0].toLowerCase(), name: user.displayName || "Student", nameLower: (user.displayName || "Student").toLowerCase(), online: true, avatarUrl: "" }; directoryCache.set(user.uid, myDirectory); listenGroups(); }
       catch (error) { console.warn("social profile", error); }
     });
   }
