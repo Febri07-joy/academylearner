@@ -24,7 +24,6 @@ const firebaseConfig = {
   measurementId: "G-Y10GNJ9LNM"
 };
 
-// Public VAPID key terbaru yang kamu kirim
 const VAPID_KEY =
   "BMyAn2S5bgyHqqm2e0x4djFpXJ0WnpHDZmV3E-yAl_eG-FstG7GJyPv1UEeF9aZwIgfUYKGGGxzf2ZZ_kaKME2I";
 
@@ -110,6 +109,7 @@ if (button && status) {
         {
           token,
           userAgent: navigator.userAgent.slice(0, 300),
+          createdAt: serverTimestamp(),
           updatedAt: serverTimestamp()
         },
         { merge: true }
