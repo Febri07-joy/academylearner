@@ -593,17 +593,28 @@ loginForm?.addEventListener("submit", async event => {
     const oldDirectory = directorySnap.exists() ? directorySnap.data() : {};
     const username = String(oldDirectory.username || account.username || (user.email || email).split("@")[0] || user.uid.slice(0, 8))
       .replace(/^@/, "").replace(/[^a-zA-Z0-9._-]/g, "").trim().slice(0, 40) || user.uid.slice(0, 8);
-    await setDoc(directoryRef, {
-      uid: user.uid,
-      username,
-      usernameLower: oldDirectory.usernameLower || username.toLowerCase(),
-      name: accountName,
-      nameLower: accountName.toLowerCase(),
-      avatarUrl: "",
-      online: true,
-      updatedAt: serverTimestamp()
-    }, { merge: true });
-
+    if (directorySnap.exists()) {
+      // Preserve identity and profile fields; refresh presence only.
+      await setDoc(directoryRef, {
+        avatarUrl: oldDirectory.avatarUrl || "",
+        status: oldDirectory.status || "Belajar",
+        city: oldDirectory.city || "",
+        online: true,
+        updatedAt: serverTimestamp()
+      }, { merge: true });
+    } else {
+      // First login: create only the fields accepted by userDirectory/create.
+      await setDoc(directoryRef, {
+        uid: user.uid,
+        username,
+        usernameLower: oldDirectory.usernameLower || username.toLowerCase(),
+        name: accountName,
+        nameLower: accountName.toLowerCase(),
+        avatarUrl: "",
+        online: true,
+        updatedAt: serverTimestamp()
+      }, { merge: true });
+    }
     const currentUser = {
       id: user.uid,
       name: accountName,
