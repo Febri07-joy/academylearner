@@ -118,6 +118,42 @@ img,video,iframe{max-width:100%;height:auto}
   .program-card{overflow:hidden}
 }
 </style>
+<style id="fjis-sma-app-layout">
+html,body{width:100%;max-width:100%;overflow-x:hidden}
+body{margin:0;background:#f5f6f4;color:#202821}
+.site-header{position:sticky;top:0;z-index:1400;background:#fff;border-bottom:1px solid #e8ebe8;box-shadow:0 3px 14px rgba(22,40,30,.05)}
+.header-inner{min-height:64px;display:flex;align-items:center;gap:12px;padding:8px 16px}
+.mobile-menu-button{order:0;display:flex;flex:none;width:42px;height:42px;align-items:center;justify-content:center;flex-direction:column;gap:5px;padding:9px;border:1px solid #e2e7e3;border-radius:13px;background:#fff;cursor:pointer;z-index:1450}
+.mobile-menu-button span{display:block;width:19px;height:2px;background:#294b3d;border-radius:2px}
+.brand{order:1;min-width:0;display:flex;align-items:center;gap:9px;margin-right:auto}
+.brand-text strong{font-size:15px;line-height:1.2}.brand-text small{font-size:9px;letter-spacing:.1em}
+.main-navigation{position:fixed;z-index:1430;inset:64px auto 0 0;width:min(290px,84vw);height:calc(100dvh - 64px);padding:18px 14px max(20px,env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:stretch;gap:7px;background:#fff;border-right:1px solid #e5e9e6;box-shadow:12px 0 34px rgba(20,35,28,.13);overflow-y:auto;transform:translateX(-110%);visibility:hidden;transition:transform .22s ease,visibility .22s ease}
+.main-navigation.is-open,.main-navigation.active,.main-navigation.open,.main-navigation.show{transform:translateX(0);visibility:visible}
+.main-navigation .nav-link{display:flex;align-items:center;min-height:50px;padding:12px 14px;border-radius:13px;background:#f5f7f5;color:#273a30;font-size:15px;font-weight:700;text-decoration:none}
+.main-navigation .nav-link:hover,.main-navigation .nav-link:focus{background:#eaf1ec;color:#173d2e}
+.main-navigation .nav-link.active{background:#eaf1ec;color:#173d2e}
+main{min-width:0;padding:0 0 max(30px,env(safe-area-inset-bottom))}
+.program-section{padding:22px 0 30px!important;margin:0!important}
+.program-section>.container{width:min(100% - 28px,760px);margin-inline:auto;padding:0!important}
+.program-section .section-heading{text-align:left!important;margin:0 0 18px!important}
+.program-section .section-label{font-size:10px;letter-spacing:.12em}
+.program-section .section-heading h1,.program-section .section-heading h2{margin:0 0 5px;font-size:clamp(22px,6vw,28px);line-height:1.2;letter-spacing:-.025em}
+.program-section .section-heading p{margin:0;font-size:13px;line-height:1.5;color:#647168}
+.program-grid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:10px!important;align-items:stretch}
+.program-card{display:flex;min-width:0;min-height:0!important;flex-direction:column;align-items:center;padding:15px 9px!important;border:1px solid #e5e9e5;border-radius:18px!important;background:#fff;box-shadow:0 5px 16px rgba(25,43,33,.045);text-align:center;overflow:hidden}
+.program-card-header,.program-card ul{display:none!important}
+.program-icon{width:62px!important;height:62px!important;min-width:62px;display:grid;place-items:center;margin:0 auto 10px;border-radius:50%!important;background:#edf3ee!important;color:#254b39!important;font-size:20px!important;font-weight:800;line-height:1}
+.program-card h3{margin:0 0 6px!important;font-size:14px!important;line-height:1.3!important;overflow-wrap:anywhere}
+.program-card p{display:-webkit-box;min-height:4.5em;margin:0 0 10px!important;overflow:hidden;-webkit-box-orient:vertical;-webkit-line-clamp:3;color:#657168;font-size:11px!important;line-height:1.5!important;overflow-wrap:anywhere}
+.program-card .text-link{display:inline-flex;align-items:center;justify-content:center;gap:4px;width:100%;min-height:36px;margin-top:auto;padding:7px 5px;border-radius:10px;background:#315844;color:#fff;font-size:11px;font-weight:700;text-decoration:none;white-space:normal}
+.program-card .text-link span{flex:none}
+@media(min-width:761px){.header-inner{max-width:1180px;margin-inline:auto}.program-grid{gap:16px!important}.program-card{padding:22px 18px!important}.program-icon{width:72px!important;height:72px!important;font-size:23px!important}.program-card h3{font-size:17px!important}.program-card p{font-size:13px!important}.program-card .text-link{font-size:13px}}
+@media(max-width:360px){.program-section>.container{width:calc(100% - 20px)}.program-grid{gap:7px!important}.program-card{padding:12px 6px!important}.program-icon{width:54px!important;height:54px!important;min-width:54px}.program-card h3{font-size:13px!important}.program-card p{font-size:10px!important}}
+@media(prefers-reduced-motion:reduce){.main-navigation{transition:none}}
+</style>
+<script id="fjis-sma-menu">
+(()=>{const button=document.getElementById('mobileMenuButton');const nav=document.getElementById('mainNavigation');if(!button||!nav)return;const close=()=>{nav.classList.remove('is-open','active','open','show');button.setAttribute('aria-expanded','false');button.setAttribute('aria-label','Buka menu kelas')};button.addEventListener('click',()=>{const open=!nav.classList.contains('is-open');nav.classList.toggle('is-open',open);button.setAttribute('aria-expanded',String(open));button.setAttribute('aria-label',open?'Tutup menu kelas':'Buka menu kelas')});nav.addEventListener('click',event=>{if(event.target.closest('a'))close()});document.addEventListener('keydown',event=>{if(event.key==='Escape')close()});})();
+</script>
 </head>
 
 
@@ -187,69 +223,11 @@ img,video,iframe{max-width:100%;height:auto}
 
             <!-- NAVIGATION -->
 
-            <nav
-                class="main-navigation"
-                id="mainNavigation"
-                aria-label="Navigasi utama"
-            >
-
-                <a
-                    href="../../index.html"
-                    class="nav-link"
-                >
-                    Beranda
-                </a>
-
-                <a
-                    href="../../index.html#tentang"
-                    class="nav-link"
-                >
-                    Tentang
-                </a>
-
-                <a
-                    href="../../index.html#program"
-                    class="nav-link active"
-                >
-                    Program
-                </a>
-
-                <a
-                    href="../../index.html#fitur"
-                    class="nav-link"
-                >
-                    Fitur
-                </a>
-
-                <a
-                    href="../../index.html#kontak"
-                    class="nav-link"
-                >
-                    Kontak
-                </a>
-
-            </nav>
-
-
-            <!-- HEADER ACTION -->
-
-            <div class="header-actions">
-
-                <a
-                    href="../login.html"
-                    class="button button-ghost"
-                >
-                    Masuk
-                </a>
-
-                <a
-                    href="../register.html"
-                    class="button button-primary"
-                >
-                    Daftar Sekarang
-                </a>
-
-            </div>
+            <nav class="main-navigation" id="mainNavigation" aria-label="Pilih kelas">
+  <a href="kelas-10.html" class="nav-link">Kelas 10</a>
+  <a href="kelas-11.html" class="nav-link">Kelas 11</a>
+  <a href="kelas-12.html" class="nav-link">Kelas 12</a>
+</nav>
 
 
             <!-- MOBILE MENU -->
@@ -258,7 +236,7 @@ img,video,iframe{max-width:100%;height:auto}
                 class="mobile-menu-button"
                 id="mobileMenuButton"
                 type="button"
-                aria-label="Buka menu"
+                aria-label="Buka menu kelas"
                 aria-expanded="false"
             >
 
@@ -281,64 +259,6 @@ img,video,iframe{max-width:100%;height:auto}
     <main>
 
 
-        <!-- =================================================
-             SMA HERO
-        ================================================== -->
-
-        <section class="hero-section">
-
-            <div class="container">
-
-                <div class="section-heading">
-
-                    <span class="section-label">
-                        PROGRAM SMA
-                    </span>
-
-                    <h1>
-                        Bangun fondasi,
-                        <br>
-                        siapkan masa depan.
-                    </h1>
-
-                    <p>
-                        Ruang belajar FJIS Academy untuk membantu
-                        kamu memahami materi SMA, berlatih,
-                        mengevaluasi kemampuan, dan mempersiapkan
-                        langkah berikutnya.
-                    </p>
-
-                </div>
-
-
-                <!-- REAL TIME -->
-
-                <div class="hero-meta">
-
-                    <div class="live-indicator">
-
-                        <span></span>
-
-                        <strong>
-                            Student Learner
-                        </strong>
-
-                    </div>
-
-                    <div
-                        class="real-time-clock"
-                        data-clock
-                    >
-                        Memuat waktu...
-                    </div>
-
-                </div>
-
-            </div>
-
-        </section>
-
-
 
         <!-- =================================================
              PILIH KELAS
@@ -356,12 +276,11 @@ img,video,iframe{max-width:100%;height:auto}
                     </span>
 
                     <h2>
-                        Mulai dari kelasmu.
+                        Pilih kelas
                     </h2>
 
                     <p>
-                        Pilih tingkat kelas untuk melihat
-                        pembelajaran yang tersedia.
+                        Pilih tingkat kelas untuk mulai belajar.
                     </p>
 
                 </div>
@@ -597,244 +516,6 @@ img,video,iframe{max-width:100%;height:auto}
             </div>
 
         </section>
-
-
-
-        <!-- =================================================
-             SISTEM PEMBELAJARAN
-        ================================================== -->
-
-        <section class="features-section">
-
-            <div class="container">
-
-
-                <div class="section-heading">
-
-                    <span class="section-label">
-                        SISTEM BELAJAR
-                    </span>
-
-                    <h2>
-                        Belajar secara bertahap.
-                    </h2>
-
-                    <p>
-                        Setiap materi nantinya akan tersusun
-                        dari tingkat kelas sampai latihan,
-                        sehingga perjalanan belajar tidak
-                        tercampur.
-                    </p>
-
-                </div>
-
-
-                <div class="features-layout">
-
-
-                    <!-- STEP 01 -->
-
-                    <article class="feature-item">
-
-                        <span>
-                            01
-                        </span>
-
-                        <div>
-
-                            <h3>
-                                Pilih Kelas
-                            </h3>
-
-                            <p>
-                                Tentukan kelas 10, 11, atau 12
-                                sesuai tingkat pendidikanmu.
-                            </p>
-
-                        </div>
-
-                    </article>
-
-
-                    <!-- STEP 02 -->
-
-                    <article class="feature-item">
-
-                        <span>
-                            02
-                        </span>
-
-                        <div>
-
-                            <h3>
-                                Pilih Semester
-                            </h3>
-
-                            <p>
-                                Materi akan dipisahkan berdasarkan
-                                semester agar pembelajaran lebih
-                                terarah.
-                            </p>
-
-                        </div>
-
-                    </article>
-
-
-                    <!-- STEP 03 -->
-
-                    <article class="feature-item">
-
-                        <span>
-                            03
-                        </span>
-
-                        <div>
-
-                            <h3>
-                                Pilih Mata Pelajaran
-                            </h3>
-
-                            <p>
-                                Setelah memilih semester, kamu
-                                dapat memilih mata pelajaran
-                                yang ingin dipelajari.
-                            </p>
-
-                        </div>
-
-                    </article>
-
-
-                    <!-- STEP 04 -->
-
-                    <article class="feature-item">
-
-                        <span>
-                            04
-                        </span>
-
-                        <div>
-
-                            <h3>
-                                Belajar & Berlatih
-                            </h3>
-
-                            <p>
-                                Pelajari materi, kerjakan latihan,
-                                lihat pembahasan, dan nantinya
-                                pantau perkembanganmu.
-                            </p>
-
-                        </div>
-
-                    </article>
-
-
-                </div>
-
-            </div>
-
-        </section>
-
-
-
-        <!-- =================================================
-             PERSIAPAN KELAS 12
-        ================================================== -->
-
-        <section class="about-section">
-
-            <div class="container">
-
-                <div class="section-heading">
-
-                    <span class="section-label">
-                        LANGKAH BERIKUTNYA
-                    </span>
-
-                    <h2>
-                        Dari belajar hari ini
-                        menuju tujuan berikutnya.
-                    </h2>
-
-                    <p>
-                        Khusus untuk kelas 12, FJIS Academy
-                        nantinya akan menyediakan ruang persiapan
-                        untuk TKA serta jalur menuju perguruan
-                        tinggi seperti SNBP, SNBT, dan seleksi
-                        mandiri.
-                    </p>
-
-                </div>
-
-
-                <div class="about-quote">
-
-                    <div class="quote-mark">
-                        “
-                    </div>
-
-                    <p>
-                        Kita belajar hari ini bukan karena
-                        kita sedang berlomba menjadi yang
-                        paling hebat, tetapi karena kita
-                        sedang mempersiapkan diri untuk
-                        menjadi lebih siap menghadapi hari esok.
-                    </p>
-
-                    <span>
-                        — FJIS Academy, Student Learner
-                    </span>
-
-                </div>
-
-            </div>
-
-        </section>
-
-
-
-        <!-- =================================================
-             BACK TO HOME
-        ================================================== -->
-
-        <section class="intro-section">
-
-            <div class="container">
-
-                <div class="section-heading centered">
-
-                    <span class="section-label">
-                        FJIS ACADEMY
-                    </span>
-
-                    <h2>
-                        Student Learner.
-                    </h2>
-
-                    <p>
-                        Belajar. Bertumbuh. Berbagi.
-                        Mempersiapkan diri.
-                    </p>
-
-                    <div class="hero-actions">
-
-                        <a
-                            href="../../index.html"
-                            class="button button-outline button-large"
-                        >
-                            ← Kembali ke Beranda
-                        </a>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-        </section>
-
     </main>
 
 
@@ -861,4 +542,6 @@ img,video,iframe{max-width:100%;height:auto}
 </body>
 
 </html>
+
+
 
