@@ -509,6 +509,18 @@ body.grade-page-body main{width:100%;min-width:0}
 }
 @media(max-width:370px){body.grade-page-body .page{width:calc(100% - 22px)}body.grade-page-body .class12-menu{grid-template-columns:1fr!important}body.grade-page-body .class12-menu .menu-card.featured{grid-column:auto}}
 </style>
+<style id="fjis-android-polish">
+@media(max-width:700px){
+  html,body{overflow-x:clip}
+  body.grade-page-body .page{padding-top:60px!important}
+  body.grade-page-body .class12-menu>*{min-width:0;overflow-wrap:anywhere}
+  body.grade-page-body .menu-icon{width:42px;height:42px;border-radius:50%;flex:none}
+  body.grade-page-body .menu-card{overflow:hidden}
+  body.grade-page-body .hero{padding:18px!important}
+  body.grade-page-body .hero h1{font-size:clamp(22px,7vw,30px);line-height:1.2;overflow-wrap:anywhere}
+  body.grade-page-body .hero p{font-size:13px;line-height:1.55}
+}
+</style>
 </head>
 
 <body class="grade-page-body"><button type="button" class="grade-side-toggle" aria-controls="gradeSideNav" aria-expanded="false">☰ Menu</button><aside class="grade-page-side" id="gradeSideNav" aria-label="Navigasi Kelas 12"><a href="../dashboard.html" class="grade-page-back">← Kembali ke Dashboard</a><a class="grade-page-brand" href="../dashboard.html"><span class="grade-page-logo">FJ</span><span>FJIS Academy</span></a><div class="grade-page-name">SMA · Kelas 12</div><div class="grade-page-clock"><b data-grade-time>--:--:--</b><span data-grade-date>Memuat tanggal…</span></div><div class="grade-page-label">Fitur Kelas 12</div><nav class="grade-page-subjects" data-grade-subjects><a href="kelas-12-materi.html">Materi Pembelajaran</a><a href="kelas-12-tka.html">TKA</a><a href="kelas-12-snbt.html">SNBT</a><a href="kelas-12-snbp.html">SNBP</a><a href="#openLihatPeluang">Lihat Peluang</a><a href="kelas-12-mandiri.html">Info Mandiri</a></nav></aside><div class="grade-page-backdrop" data-grade-backdrop></div>
@@ -1418,3 +1430,4 @@ body.grade-page-body main{width:100%;min-width:0}
 <script id="grade-page-script">(()=>{const aside=document.getElementById('gradeSideNav'),button=document.querySelector('.grade-side-toggle'),backdrop=document.querySelector('[data-grade-backdrop]'),clock=document.querySelector('[data-grade-time]'),date=document.querySelector('[data-grade-date]');const tick=()=>{const n=new Date();clock.textContent=new Intl.DateTimeFormat('id-ID',{timeZone:'Asia/Jakarta',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}).format(n);date.textContent=new Intl.DateTimeFormat('id-ID',{timeZone:'Asia/Jakarta',weekday:'long',day:'2-digit',month:'long',year:'numeric'}).format(n)};tick();setInterval(tick,1000);button.addEventListener('click',()=>{const open=aside.classList.toggle('open');backdrop.style.display=open?'block':'none';button.setAttribute('aria-expanded',String(open))});backdrop.addEventListener('click',()=>{aside.classList.remove('open');backdrop.style.display='none';button.setAttribute('aria-expanded','false')});const list=document.querySelector('[data-grade-subjects]');if(!list)return;const add=(label,url)=>{const a=document.createElement('a');a.textContent=label;a.href=url;list.append(a)};})();</script>
 </body>
 </html>
+
