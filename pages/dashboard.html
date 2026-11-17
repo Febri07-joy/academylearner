@@ -3111,6 +3111,32 @@ body.fjis-dark{background:#17191c!important;color:#e8eaed!important}body.fjis-da
     </div>
   </section>
 
+  <section class="fjis-announcement container" id="fjisDashboardAnnouncement" aria-labelledby="fjisAnnouncementHeading">
+    <header class="fjis-announcement-heading">
+      <div><span class="fjis-announcement-kicker">KABAR FJIS</span><h2 id="fjisAnnouncementHeading">Pengumuman terbaru</h2><p>Video singkat tentang fitur dan pembaruan website.</p></div>
+      <span class="fjis-announcement-mark" aria-hidden="true">▶</span>
+    </header>
+    <div class="fjis-announcement-viewer" id="fjisAnnouncementViewer" aria-live="polite">
+      <p class="fjis-announcement-empty" id="fjisAnnouncementEmpty">Belum ada video pengumuman.</p>
+    </div>
+    <details class="fjis-announcement-manage" id="fjisAnnouncementManage">
+      <summary>Kelola pengumuman</summary>
+      <div class="fjis-announcement-controls">
+        <form id="fjisAnnouncementAccessForm" class="fjis-announcement-access">
+          <label for="fjisAnnouncementCode">Kode akses uploader</label>
+          <div class="fjis-announcement-inline"><input id="fjisAnnouncementCode" type="password" autocomplete="off" maxlength="100" placeholder="Masukkan kode akses" required><button type="submit">Verifikasi</button></div>
+        </form>
+        <p id="fjisAnnouncementStatus" class="fjis-announcement-status" role="status" aria-live="polite">Masukkan kode akses untuk membuka fitur pengelolaan.</p>
+        <form id="fjisAnnouncementUploadForm" class="fjis-announcement-upload" hidden>
+          <label>Judul video<input id="fjisAnnouncementTitle" type="text" maxlength="100" placeholder="Contoh: Kenalan dengan fitur baru" required></label>
+          <label>Deskripsi singkat<textarea id="fjisAnnouncementDescription" maxlength="500" rows="2" placeholder="Jelaskan pembaruan ini secara singkat"></textarea></label>
+          <label>File video<input id="fjisAnnouncementFile" type="file" accept="video/mp4,video/webm,video/quicktime" required></label>
+          <div class="fjis-announcement-actions"><button type="submit" id="fjisAnnouncementUploadButton">Unggah / ganti video</button><button type="button" id="fjisAnnouncementDeleteButton" class="is-delete" hidden>Hapus video</button></div>
+          <small>Video tampil untuk semua pengguna yang masuk. Maksimum ukuran file 100 MB.</small>
+        </form>
+      </div>
+    </details>
+  </section>
   <div class="fjis-school-overlay" id="temukan-sekolah" aria-hidden="true">
     <section class="fjis-school-card fjis-school-dialog" role="dialog" aria-modal="true" aria-labelledby="fjisSchoolTitle" aria-describedby="fjisSchoolIntro">
       <div class="fjis-school-modal-top">
@@ -6901,41 +6927,11 @@ body.fjis-dark #fjisSocialWorkspace{background:#171a1d;color:#e8eaed}body.fjis-d
   .fjis-ticker-track, .fjis-ticker, .fjis-ticker:before, .fjis-ticker:after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
 }
 </style>
-<style id="fjis-dashboard-groups-mobile-polish">
-/* Presentation-only refinements for compact dashboard navigation and group workspace. */
-@media (max-width: 760px) {
-  .fjis-dashboard-actions { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 9px !important; }
-  .fjis-dashboard-action { min-height: 82px !important; align-items: flex-start !important; gap: 7px !important; padding: 11px !important; }
-  .fjis-dashboard-action .action-icon { width: 30px !important; height: 30px !important; flex-basis: 30px !important; font-size: 17px !important; }
-  .fjis-dashboard-action small { display: -webkit-box !important; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-  .fjis-social-topbar { flex: 0 0 auto; }
-  .fjis-social-layout { min-height: 0; }
-  .fjis-social-stage { min-height: 0; }
-  .fjis-social-workspace .fjis-groups-modal {
-    height: 100% !important; max-height: 100% !important; min-height: 0 !important;
-    grid-template-rows: minmax(0, 43dvh) minmax(0, 1fr) !important;
-    overflow: hidden !important;
-  }
-  .fjis-social-workspace .fjis-social-list {
-    min-height: 0; overflow-y: auto; overscroll-behavior: contain;
-    padding: 11px !important; scrollbar-width: thin;
-  }
-  .fjis-social-workspace .fjis-social-list h2 { margin-bottom: 8px !important; font-size: 19px !important; }
-  .fjis-social-workspace .fjis-social-list h3 { margin: 9px 0 5px !important; font-size: 14px !important; }
-  .fjis-social-workspace .fjis-social-list label { gap: 5px !important; margin: 7px 0 !important; font-size: 11px !important; line-height: 1.35; }
-  .fjis-social-workspace .fjis-social-list input { min-height: 42px; font-size: 14px; }
-  .fjis-social-workspace .fjis-social-primary { min-height: 42px; padding: 9px 13px; }
-  .fjis-social-workspace .fjis-group-chat { min-height: 0; padding: 10px !important; }
-  .fjis-social-workspace .fjis-group-chat > header { padding-bottom: 8px; }
-  .fjis-social-workspace .fjis-group-log { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
-  .fjis-social-workspace .fjis-group-chat form { flex: 0 0 auto; gap: 7px; }
-  .fjis-social-workspace .fjis-group-chat textarea { min-height: 46px; max-height: 110px; font-size: 14px; }
-}
-@media (max-width: 380px) {
-  .fjis-dashboard-actions { grid-template-columns: minmax(0, 1fr) !important; }
-  .fjis-dashboard-action { min-height: 66px !important; }
-  .fjis-social-workspace .fjis-groups-modal { grid-template-rows: minmax(0, 45dvh) minmax(0, 1fr) !important; }
-}
+  <script type="module" src="./dashboard-announcements.js"></script>
+<style id="fjis-dashboard-announcement-style">
+.fjis-announcement{box-sizing:border-box;margin:0 auto 24px;padding:18px;border:1px solid #e5e9e6;border-radius:18px;background:#fff;box-shadow:0 8px 24px rgba(22,36,28,.045)}
+.fjis-announcement-heading{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:14px}.fjis-announcement-heading h2{margin:4px 0;font-size:22px;line-height:1.2;color:#2d3731}.fjis-announcement-heading p{margin:0;color:#6f7973;font-size:13px}.fjis-announcement-kicker{font-size:10px;font-weight:800;letter-spacing:.13em;color:#587164}.fjis-announcement-mark{width:38px;height:38px;display:grid;place-items:center;flex:none;border-radius:12px;background:#edf2ee;color:#496353}.fjis-announcement-viewer{min-height:80px;display:grid;place-items:center;overflow:hidden;border:1px solid #edf0ed;border-radius:14px;background:#f8faf8}.fjis-announcement-empty{padding:18px;color:#7c8580;font-size:13px;text-align:center}.fjis-announcement-video-card{width:100%;padding:0 0 13px;background:#fff}.fjis-announcement-video{display:block;width:100%;height:auto;max-height:min(62vh,600px);object-fit:contain;background:#fff}.fjis-announcement-copy{padding:12px 15px 0}.fjis-announcement-copy h3{margin:0 0 5px;font-size:17px;color:#28332d}.fjis-announcement-copy p{margin:0;color:#68736c;font-size:13px;line-height:1.5;white-space:pre-wrap}.fjis-announcement-copy small{display:block;margin-top:8px;color:#8b938e;font-size:10px}.fjis-announcement-manage{margin-top:12px;border-top:1px solid #edf0ed;padding-top:10px}.fjis-announcement-manage>summary{width:max-content;max-width:100%;cursor:pointer;color:#53685b;font-size:12px;font-weight:700}.fjis-announcement-controls{max-width:640px;padding-top:10px}.fjis-announcement-access label,.fjis-announcement-upload label{display:grid;gap:6px;margin:9px 0;color:#4c5850;font-size:12px;font-weight:700}.fjis-announcement-inline,.fjis-announcement-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.fjis-announcement-controls input,.fjis-announcement-controls textarea{width:100%;box-sizing:border-box;min-height:42px;padding:10px 11px;border:1px solid #dfe6e0;border-radius:10px;background:#fff;color:#27332b;font:inherit;font-size:13px}.fjis-announcement-inline input{flex:1;min-width:150px}.fjis-announcement-controls button{min-height:42px;padding:9px 14px;border:0;border-radius:10px;background:#496353;color:#fff;font:inherit;font-size:12px;font-weight:700;cursor:pointer}.fjis-announcement-controls button:disabled{opacity:.6;cursor:wait}.fjis-announcement-controls .is-delete{background:#a84a46}.fjis-announcement-status{margin:8px 0;color:#6f7973;font-size:12px;line-height:1.4}.fjis-announcement-upload[hidden],.fjis-announcement-controls [hidden]{display:none!important}.fjis-announcement-upload small{display:block;margin-top:8px;color:#858d88;font-size:11px}
+@media(max-width:760px){.fjis-announcement{width:auto!important;margin:0 10px 18px!important;padding:13px!important;border-radius:16px}.fjis-announcement-heading{margin-bottom:10px}.fjis-announcement-heading h2{font-size:19px}.fjis-announcement-heading p{font-size:12px}.fjis-announcement-video{max-height:54dvh}.fjis-announcement-copy{padding:10px 11px 0}.fjis-announcement-copy h3{font-size:16px}.fjis-announcement-copy p{font-size:12px}.fjis-announcement-controls{width:100%}}
 </style>
 </body>
 </html>
