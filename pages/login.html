@@ -482,6 +482,7 @@ Belum punya akun?
 import { initializeApp } from "https://www.gstatic.com/firebasejs/12.4.0/firebase-app.js";
 import {
   getAuth,
+  onAuthStateChanged,
   signInWithEmailAndPassword,
   sendPasswordResetEmail,
   setPersistence,
@@ -529,9 +530,58 @@ const hideMessage = () => {
 if (localStorage.getItem("fjis_user_email") && loginEmail) {
   loginEmail.value = localStorage.getItem("fjis_user_email");
 }
-if (localStorage.getItem("fjis_remember_me") === "true" && rememberMe) {
-  rememberMe.checked = true;
+if (rememberMe) {
+  // Keep users signed in by default; the choice can still be turned off.
+  rememberMe.checked = localStorage.getItem("fjis_remember_me") !== "false";
 }
+
+let fjisLoginFlowStarted = false;
+
+function saveRestoredSession(user, account = {}) {
+  let saved = null;
+  try {
+    saved = JSON.parse(localStorage.getItem("fjis_current_user") || "null");
+  } catch (_) {}
+
+  if (!saved || saved.id !== user.uid) {
+    const email = (user.email || "").trim().toLowerCase();
+    const name = String(account.name || account.displayName || user.displayName || email.split("@")[0] || "Student").trim();
+    saved = {
+      id: user.uid,
+      name,
+      email,
+      level: account.level || "Student Learner",
+      avatar: account.avatar || null,
+      avatarSvg: account.avatarSvg || "",
+      createdAt: account.createdAt || null,
+      loginAt: new Date().toISOString()
+    };
+    localStorage.setItem("fjis_current_user", JSON.stringify(saved));
+    localStorage.setItem("fjis_user_name", name);
+    localStorage.setItem("fjis_user_email", email);
+    localStorage.setItem("fjis_logged_in", "true");
+    localStorage.setItem("fjis_login_time", saved.loginAt);
+    if (saved.avatar) localStorage.setItem("fjis_user_avatar", JSON.stringify(saved.avatar));
+    if (saved.avatarSvg) localStorage.setItem("fjis_user_avatar_svg", saved.avatarSvg);
+    if (localStorage.getItem("fjis_progress") === null) {
+      localStorage.setItem("fjis_progress", String(account.progress ?? 0));
+    }
+  }
+
+  window.location.replace("./dashboard.html");
+}
+
+onAuthStateChanged(firebaseAuth, async user => {
+  if (!user || fjisLoginFlowStarted) return;
+  let account = {};
+  try {
+    const profileSnap = await getDoc(doc(firebaseDb, "users", user.uid));
+    if (profileSnap.exists()) account = profileSnap.data() || {};
+  } catch (error) {
+    console.warn("[FJIS] Profil sesi tersimpan tidak terbaca; lanjut dengan akun Firebase.", error);
+  }
+  if (!fjisLoginFlowStarted) saveRestoredSession(user, account);
+});
 
 const passwordToggle = document.getElementById("passwordToggle");
 passwordToggle?.addEventListener("click", () => {
@@ -559,6 +609,7 @@ loginForm?.addEventListener("submit", async event => {
 
   loginSubmit.disabled = true;
   loginSubmit.textContent = "Memproses...";
+  fjisLoginFlowStarted = true;
 
   try {
     await setPersistence(
@@ -666,7 +717,7 @@ loginForm?.addEventListener("submit", async event => {
     if (rememberMe?.checked) {
       localStorage.setItem("fjis_remember_me", "true");
     } else {
-      localStorage.removeItem("fjis_remember_me");
+      localStorage.setItem("fjis_remember_me", "false");
     }
 
     const params = new URLSearchParams(window.location.search);
@@ -691,6 +742,7 @@ loginForm?.addEventListener("submit", async event => {
           ? "./kuliah/kuliah.html"
           : "./dashboard.html";
   } catch (error) {
+    fjisLoginFlowStarted = false;
     console.error("[FJIS] Firebase login error:", error);
 
     const messages = {
