@@ -102,6 +102,22 @@ img,video,iframe{max-width:100%;height:auto}
 }
 @media(max-width:380px){.container{width:calc(100% - 24px)}.header-inner{gap:6px}.brand-text small{font-size:9px}.hero-section h1{font-size:29px}}
 </style>
+<style id="fjis-android-polish">
+@media(max-width:700px){
+  html,body{overflow-x:clip}
+  .site-header{position:sticky;top:0;z-index:1200}
+  .header-inner{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between}
+  .brand{flex:1 1 auto;max-width:calc(100% - 58px)}
+  .header-actions{order:3;flex:1 0 100%;display:flex;gap:8px}
+  .header-actions .button{flex:1;min-width:0;justify-content:center;padding:10px 8px;font-size:13px}
+  .mobile-menu-button{order:2;width:42px;height:42px;display:grid;place-content:center;gap:4px;margin-left:auto}
+  .main-navigation{z-index:1250;max-width:calc(100vw - 24px);max-height:calc(100svh - 90px);overflow:auto;overscroll-behavior:contain}
+  main{min-width:0}
+  main section{min-width:0;scroll-margin-top:78px}
+  .hero-section h1,.section-heading h2,.program-card h3{overflow-wrap:anywhere;word-break:normal}
+  .program-card{overflow:hidden}
+}
+</style>
 </head>
 
 
@@ -845,3 +861,4 @@ img,video,iframe{max-width:100%;height:auto}
 </body>
 
 </html>
+
