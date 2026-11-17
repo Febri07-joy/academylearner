@@ -4129,8 +4129,18 @@ function showRanking(school) {
 
   const logoutButton = document.getElementById("logoutButton");
 
-  logoutButton.addEventListener("click", function () {
+  logoutButton.addEventListener("click", async function () {
+    logoutButton.disabled = true;
+    try {
+      if (typeof window.fjisSignOutCurrentUser === "function") {
+        await window.fjisSignOutCurrentUser();
+      }
+    } catch (error) {
+      console.error("[FJIS] Firebase sign-out failed:", error);
+    }
     localStorage.removeItem(currentUserKey);
+    localStorage.removeItem("fjis_logged_in");
+    localStorage.removeItem("fjis_login_time");
     window.location.replace("login.html");
   });
 
@@ -4184,7 +4194,7 @@ function showRanking(school) {
 
 <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/13.0.0/firebase-app.js";
-    import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.0.0/firebase-auth.js";
+    import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/13.0.0/firebase-auth.js";
     import { getFirestore, collection, doc, setDoc, updateDoc, query, orderBy, limit, onSnapshot } from "https://www.gstatic.com/firebasejs/13.0.0/firebase-firestore.js";
     import { initializeAppCheck, ReCaptchaEnterpriseProvider } from "https://www.gstatic.com/firebasejs/13.0.0/firebase-app-check.js";
     import { getAI, getGenerativeModel, GoogleAIBackend } from "https://www.gstatic.com/firebasejs/13.0.0/firebase-ai.js";
@@ -4204,6 +4214,7 @@ function showRanking(school) {
       isTokenAutoRefreshEnabled: true
     });
     const firebaseAuth = getAuth(firebaseApp);
+    window.fjisSignOutCurrentUser = () => signOut(firebaseAuth);
     const firebaseDb = getFirestore(firebaseApp);
     const firebaseAI = getAI(firebaseApp, { backend: new GoogleAIBackend() });
     const fjisTutorInstruction = "Kamu adalah asisten AI FJIS Academy yang ramah, sabar, dan mengedukasi dalam percakapan berkelanjutan. Jawab pertanyaan aman dari berbagai topik, bukan hanya tugas sekolah. Gunakan Bahasa Indonesia sederhana dan terstruktur. Untuk pertanyaan yang perlu penalaran, berikan inti masalah, analisis dan alasan utama, langkah penjelasan yang bisa diperiksa, lalu kesimpulan; sesuaikan panjangnya agar tetap mudah dipahami. Untuk soal akademik, jelaskan cara menyelesaikan dan hasilnya; jika berguna, tawarkan satu soal latihan menantang tanpa memaksakan. Pertahankan konteks percakapan sebelumnya dan pahami pertanyaan lanjutan. Jelaskan arti angka, rumus, dan simbol dengan kata-kata sederhana; jangan gunakan LaTeX, tanda dolar pembungkus rumus, tabel Markdown, atau kode mentah. Untuk berita atau fakta yang mungkin berubah, jangan mengaku telah memeriksa internet dan jangan mengarang detail; minta sumber bila perlu dan bedakan isi sumber dari fakta yang bisa dipastikan. Jika tidak yakin, katakan jujur. Tolak permintaan yang membahayakan secara singkat dan arahkan ke informasi aman.";
@@ -7421,8 +7432,3 @@ body.fjis-dark .fjis-announcement-upload[hidden],body.fjis-dark #fjisAnnouncemen
 </style>
 </body>
 </html>
-
-
-
-
-
