@@ -1,5 +1,3 @@
-import {SNBT_TRYOUT_DATA} from "./snbt-tryout-data.js";
-import {SNBT_TRYOUT_DATA_PAKET2} from "./snbt-tryout-paket2-data.js";
 import {SNBT_TRYOUT_DATA, SNBT_TRYOUT_DATA_PAKET2} from "./snbt-tryout-data.js";
 
 const SESSION_KEY = 'fjs-snbt-tryout-v4';
@@ -112,6 +110,7 @@ export function mountSnbtTryout(deps) {
   }
   renderLanding();
 }
+
 
 
 
