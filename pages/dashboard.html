@@ -6790,5 +6790,116 @@ body.fjis-dark #fjisSocialWorkspace{background:#171a1d;color:#e8eaed}body.fjis-d
 .fjis-chat-head{min-width:0}.fjis-chat-head .fjis-chat-profile-avatar{overflow:hidden;padding:0;border-radius:50%}.fjis-chat-head .fjis-chat-profile-avatar .fjis-contact-avatar{width:100%;height:100%;object-fit:cover}.fjis-bubble{display:grid;grid-template-columns:28px minmax(0,1fr);gap:7px;align-items:start}.fjis-bubble>.fjis-contact-avatar{grid-row:1;width:26px;height:26px;object-fit:cover;border-radius:50%;background:#e8eeea}.fjis-bubble-copy{min-width:0;white-space:pre-wrap}.fjis-bubble.mine{grid-template-columns:minmax(0,1fr) 28px}.fjis-bubble.mine>.fjis-contact-avatar{grid-column:2}.fjis-bubble.mine>.fjis-bubble-copy{grid-column:1;grid-row:1}.fjis-public-bio{max-width:52ch;margin:12px auto!important;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}
 @media(max-width:640px){.fjis-social-stage{padding:6px!important}.fjis-social-workspace .fjis-message-box{width:100%;height:100%;max-height:none}.fjis-social-workspace .fjis-message-list,.fjis-social-workspace .fjis-chat-pane{min-width:0}.fjis-social-workspace .fjis-chat-head{gap:7px;padding:9px}.fjis-social-workspace .fjis-chat-head-copy strong{max-width:34vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.fjis-social-workspace .fjis-conversation{grid-template-columns:36px minmax(0,1fr) auto}.fjis-social-workspace .fjis-group-message{max-width:94%}.fjis-social-workspace .fjis-profile-edit-modal{padding:14px;overflow:auto}.fjis-social-workspace .fjis-profile-edit-modal header{position:sticky;top:-14px;background:inherit;padding:4px 0 10px;z-index:1}}
 </style>
+<style id="fjis-android-dashboard-layout">
+/* Mobile layout polish: styling only; dashboard controls, links and scripts stay intact. */
+@media (max-width: 760px) {
+  html { scroll-padding-top: 12px; scroll-padding-bottom: 82px; }
+  body.fjis-dashboard-page { padding: 0 0 calc(76px + env(safe-area-inset-bottom, 0px)) !important; overflow-x: clip; }
+  body.fjis-dashboard-page main { width: 100%; min-width: 0; }
+
+  /* Compact, thumb-friendly bottom navigation for phones. */
+  .fjis-side-nav {
+    position: fixed !important; inset: auto 0 0 !important; z-index: 120 !important;
+    width: 100% !important; max-height: 74px; box-sizing: border-box;
+    margin: 0 !important; padding: 7px 8px calc(7px + env(safe-area-inset-bottom, 0px)) !important;
+    display: block !important; overflow: visible !important;
+    border: 0 !important; border-top: 1px solid #e5e8e7 !important;
+    border-radius: 14px 14px 0 0 !important; background: rgba(255,255,255,.97) !important;
+    box-shadow: 0 -5px 22px rgba(24,33,29,.09) !important;
+    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  }
+  .fjis-side-profile, .fjis-side-clock, .fjis-side-label, .fjis-online-box,
+  .fjis-dashboard-corner-logo { display: none !important; }
+  .fjis-side-links {
+    display: flex !important; align-items: stretch; gap: 5px !important;
+    width: 100%; overflow-x: auto; overflow-y: hidden; white-space: nowrap;
+    scrollbar-width: none; -webkit-overflow-scrolling: touch;
+    scroll-snap-type: x proximity; padding: 0 2px 2px;
+  }
+  .fjis-side-links::-webkit-scrollbar { display: none; }
+  .fjis-side-links > .fjis-side-link, .fjis-side-group > summary {
+    flex: 0 0 auto; min-height: 46px !important; min-width: 58px;
+    justify-content: center; padding: 7px 10px !important;
+    border: 1px solid #edf0ee !important; border-radius: 12px !important;
+    background: #fff !important; color: #39423d !important;
+    font-size: 11px !important; line-height: 1.15; scroll-snap-align: start;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .fjis-side-group { position: relative !important; flex: 0 0 auto; display: block !important; }
+  .fjis-side-group > summary { display: flex; }
+  .fjis-side-group .fjis-side-subnav {
+    position: absolute !important; bottom: calc(100% + 9px); left: 0; z-index: 2;
+    min-width: 138px; margin: 0 !important; padding: 7px !important;
+    border: 1px solid #e5e8e7; border-radius: 13px; background: #fff;
+    box-shadow: 0 8px 24px rgba(24,33,29,.14);
+  }
+  .fjis-side-group .fjis-side-subnav .fjis-side-link {
+    min-height: 42px !important; justify-content: flex-start;
+    font-size: 12px !important; border: 0 !important;
+  }
+
+  .site-header.fjis-dashboard-header { position: relative !important; top: auto !important; z-index: 5 !important; padding: 8px 12px 4px !important; }
+  .site-header.fjis-dashboard-header .header-inner {
+    width: 100%; min-height: 58px; box-sizing: border-box; margin: 0 !important;
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  }
+  .fjis-brand { min-width: 0; gap: 8px !important; }
+  .fjis-brand .brand-name { font-size: 15px !important; }
+  .fjis-brand .brand-tagline { font-size: 9px !important; letter-spacing: .08em; }
+  .fjis-user-area { min-width: 0; gap: 7px !important; }
+  .fjis-user-copy { max-width: 92px; }
+  .fjis-user-copy strong { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12px !important; }
+  .fjis-user-copy span { font-size: 10px !important; }
+  .fjis-user-area > .fjis-avatar { width: 34px !important; height: 34px !important; }
+  .fjis-logout { min-height: 36px; padding: 7px 9px !important; font-size: 11px !important; }
+  .fjis-ticker { width: calc(100% - 20px) !important; height: 34px !important; margin: 5px auto 10px !important; }
+  .fjis-ticker-item { padding-inline: 10px !important; font-size: 11px !important; }
+
+  .fjis-dashboard-hero { width: auto; margin: 8px 10px 12px !important; border-radius: 17px !important; }
+  .fjis-dashboard-hero-inner { padding: 16px !important; gap: 12px !important; }
+  .fjis-hero-copy { transform: none !important; }
+  .fjis-eyebrow { font-size: 9px !important; letter-spacing: .1em; }
+  .fjis-hero-copy h1 { font-size: clamp(32px, 9vw, 42px) !important; line-height: 1.06 !important; margin: 3px 0 7px !important; }
+  .fjis-hero-copy p { max-width: 38ch; margin: 0 !important; font-size: 14px !important; line-height: 1.5 !important; }
+  .fjis-quote-card { width: 100% !important; box-sizing: border-box; padding: 13px !important; border-radius: 13px !important; }
+  .fjis-motivation { font-size: 14px !important; line-height: 1.45 !important; }
+
+  .fjis-signature, .fjis-main-section, .fjis-program-section, .fjis-progress-section,
+  .fjis-ai-section, .fjis-experience-section { width: auto !important; max-width: none !important; margin: 0 10px 14px !important; padding: 0 !important; }
+  .fjis-signature-grid { grid-template-columns: minmax(0,1fr) !important; gap: 9px !important; }
+  .fjis-today-card, .fjis-letter-card { min-height: 0 !important; padding: 15px !important; border-radius: 15px !important; }
+  .fjis-today-card h2 { font-size: 19px !important; line-height: 1.25 !important; }
+  .fjis-today-card p, .fjis-letter-card strong { font-size: 13px !important; line-height: 1.5 !important; }
+  .fjis-letter-card { gap: 7px; }
+  .fjis-section-heading { margin: 0 0 10px !important; }
+  .fjis-section-heading h2 { margin: 3px 0 5px !important; font-size: clamp(24px, 7vw, 30px) !important; line-height: 1.15 !important; }
+  .fjis-section-heading p { margin: 0 !important; font-size: 13px !important; line-height: 1.45 !important; }
+  .fjis-dashboard-actions { grid-template-columns: minmax(0,1fr) !important; gap: 8px !important; }
+  .fjis-dashboard-action { min-height: 66px !important; padding: 12px !important; border-radius: 14px !important; gap: 10px !important; }
+  .fjis-dashboard-action .action-icon { width: 36px; height: 36px; display: grid; place-items: center; flex: 0 0 36px; font-size: 19px !important; }
+  .fjis-dashboard-action strong { font-size: 14px !important; }
+  .fjis-dashboard-action small { font-size: 11px !important; line-height: 1.35 !important; }
+  .fjis-ai-card { padding: 14px !important; border-radius: 16px !important; }
+  .fjis-ai-heading { flex-wrap: wrap; gap: 8px !important; }
+  .fjis-ai-heading h2 { font-size: 20px !important; }
+  .fjis-ai-input { min-height: 92px !important; font-size: 14px !important; }
+  .fjis-ai-controls { display: flex; flex-wrap: wrap; gap: 7px !important; }
+  .fjis-ai-controls button { min-height: 40px; }
+
+  .fjis-message-overlay { padding: 0 !important; }
+  .fjis-message-box { width: 100% !important; height: 100dvh !important; max-height: 100dvh !important; border-radius: 0 !important; }
+  .fjis-compose { padding-bottom: calc(12px + env(safe-area-inset-bottom, 0px)) !important; }
+  input, select, textarea, button, a { touch-action: manipulation; }
+}
+@media (max-width: 380px) {
+  .fjis-brand .brand-tagline, .fjis-user-copy span { display: none !important; }
+  .fjis-dashboard-hero-inner { padding: 13px !important; }
+  .fjis-hero-copy h1 { font-size: 32px !important; }
+  .fjis-dashboard-action { padding: 10px !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fjis-ticker-track, .fjis-ticker, .fjis-ticker:before, .fjis-ticker:after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+}
+</style>
 </body>
 </html>
