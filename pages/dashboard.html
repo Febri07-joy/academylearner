@@ -3024,6 +3024,7 @@ body.fjis-dark{background:#17191c!important;color:#e8eaed!important}body.fjis-da
     <button class="fjis-app-shortcut" type="button" data-fjis-click="openSharing"><span class="fjis-app-icon">🤝</span><span>Berbagi</span></button>
     <button class="fjis-app-shortcut" type="button" data-fjis-click="openProfileSettings"><span class="fjis-app-icon">👤</span><span>Profil</span></button>
     <button class="fjis-app-shortcut" type="button" data-fjis-click="fjisThemeToggle"><span class="fjis-app-icon">🌙</span><span>Tema</span></button>
+    <a class="fjis-app-shortcut" href="jangkauan.html"><span class="fjis-app-icon">✧</span><span>Jangkauan</span></a>
   </section>
 
   <section class="fjis-announcement container" id="fjisDashboardAnnouncement" aria-labelledby="fjisAnnouncementHeading">
@@ -5892,11 +5893,24 @@ function showRanking(school) {
        ===================================================== */
 
     function profileMessageComingSoon() {
-
-      showToast(
-        "Fitur Kirim Pesan masih dalam tahap pengembangan."
-      );
-
+      const storyId = profileBackdrop.dataset.storyId;
+      const story = getAllStories().find(function(item) {
+        return String(item.id) === String(storyId);
+      });
+      const uid = String(story && (story.userId || story.uid || story.authorUid) || "").trim();
+      if (!uid) {
+        showToast("Profil ini belum terhubung ke akun pesan.");
+        return;
+      }
+      window.dispatchEvent(new CustomEvent("fjis:open-chat-user", {
+        detail: {
+          uid: uid,
+          name: story.author || story.name || "Student",
+          username: story.username || "",
+          avatarUrl: story.avatarUrl || ""
+        }
+      }));
+      closeProfile();
     }
 
 
@@ -6720,7 +6734,7 @@ import {getAuth,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/13.
  const app=getApps()[0],auth=getAuth(app),db=getFirestore(app),$=id=>document.getElementById(id);
 let me=null,profile=null,selected=null,activeChatId=null,stopMessages=null,stopDirectory=null,stopPresence=null,stopCallInbox=null,unreadTotal=0;
 const convs=new Map(),unreadByChat=new Map(),readTimes=new Map(),unreadStops=new Map(),profileCache=new Map();let currentMessages=[];
-window.addEventListener("fjis:open-chat-user",event=>selectUser(event.detail));window.addEventListener("fjis:profile-updated",event=>{profile={...profile,...event.detail};profileCache.set(me.uid,{...profile});if(activeChatId)renderMessages(currentMessages);});
+window.addEventListener("fjis:open-chat-user",async event=>{const user=event.detail;if(!user?.uid)return;overlay.classList.add("open");overlay.setAttribute("aria-hidden","false");try{await selectUser(user)}catch(error){console.error("open story chat",error);$("chatStatus").textContent="Chat gagal dibuka. Periksa koneksi dan Firestore Rules."}});window.addEventListener("fjis:profile-updated",event=>{profile={...profile,...event.detail};profileCache.set(me.uid,{...profile});if(activeChatId)renderMessages(currentMessages);});
 const safe=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const mask=v=>{v=String(v||"user");return v.length<3?v[0]+"*":v.slice(0,2)+"***"+v.slice(-1)};
 const avatarHTML=(u,cls="fjis-contact-avatar")=>u?.avatarUrl?'<img class="'+cls+'" src="'+safe(u.avatarUrl)+'" alt="">':'<span class="'+cls+' fjis-avatar-fallback">'+safe((u?.name||u?.username||"S").slice(0,1).toUpperCase())+'</span>';
