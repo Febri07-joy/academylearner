@@ -178,6 +178,7 @@ body.fjis-snbt-locked{overflow:hidden}
   <a href="../../dashboard.html#pesan" aria-label="Friends dan pesan"><span aria-hidden="true">▤</span><span>Friends</span></a>
   <a href="../../dashboard.html#pengalaman" aria-label="Cerita"><span aria-hidden="true">▧</span><span>Cerita</span></a>
 </nav>
+</div>
 <script>
 (function(){
   "use strict";
@@ -913,6 +914,13 @@ function loadVideos(key){
 onAuthStateChanged(auth,function(user){authStatus.user=user||null;if(view.classList.contains('active')&&document.querySelector('[data-video-list]')){loadVideos(activeSubtest);restoreUploaderGrant(activeSubtest)}});
 
 </script>
+
+<nav class="fjis-bottom-nav" aria-label="Navigasi utama">
+  <a href="../../dashboard.html#profil-saya" aria-label="Profil"><span aria-hidden="true">♙</span><span>Profil</span></a>
+  <a href="../../dashboard.html#asisten-akademik" aria-label="AI Akademik"><span aria-hidden="true">✦</span><span>AI</span></a>
+  <a href="../../dashboard.html#pesan" aria-label="Friends dan pesan"><span aria-hidden="true">▤</span><span>Friends</span></a>
+  <a href="../../dashboard.html#pengalaman" aria-label="Cerita"><span aria-hidden="true">▧</span><span>Cerita</span></a>
+</nav>
 <script id="fjis-snbt-mobile-shell-script">
 (function(){
   const side=document.getElementById('fjisSnbtSidebar');
@@ -924,6 +932,24 @@ onAuthStateChanged(auth,function(user){authStatus.user=user||null;if(view.classL
   side?.addEventListener('click',e=>{if(e.target.closest('button[data-snbt-view],button[data-subtest-action]'))menu(false)});
   function tick(){const now=new Date();const time=document.querySelector('[data-fjis-clock]');const date=document.querySelector('[data-fjis-date]');if(time)time.textContent=new Intl.DateTimeFormat('id-ID',{timeZone:'Asia/Jakarta',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}).format(now);if(date)date.textContent=new Intl.DateTimeFormat('id-ID',{timeZone:'Asia/Jakarta',weekday:'long',day:'2-digit',month:'long',year:'numeric'}).format(now)}
   tick();setInterval(tick,1000);
+  function setMenuOpen(open){
+    if(!side||!toggle||!backdrop)return;
+    side.classList.toggle('fjis-open',open);
+    backdrop.classList.toggle('fjis-open',open);
+    toggle.setAttribute('aria-expanded',String(open));
+    document.body.style.overflow=open?'hidden':'';
+  }
+  if(toggle)toggle.addEventListener('click',function(){setMenuOpen(!side.classList.contains('fjis-open'))});
+  if(backdrop)backdrop.addEventListener('click',function(){setMenuOpen(false)});
+  document.addEventListener('keydown',function(event){if(event.key==='Escape')setMenuOpen(false)});
+  function updateClock(){
+    const now=new Date();
+    const time=document.querySelector('[data-fjis-clock]');
+    const date=document.querySelector('[data-fjis-date]');
+    if(time)time.textContent=new Intl.DateTimeFormat('id-ID',{timeZone:'Asia/Jakarta',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}).format(now);
+    if(date)date.textContent=new Intl.DateTimeFormat('id-ID',{timeZone:'Asia/Jakarta',weekday:'long',day:'2-digit',month:'long',year:'numeric'}).format(now);
+  }
+  updateClock();window.setInterval(updateClock,1000);
 })();
 </script>
 </body>
