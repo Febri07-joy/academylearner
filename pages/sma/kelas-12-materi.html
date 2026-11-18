@@ -392,6 +392,17 @@ body{padding-left:258px!important}.page{width:min(1180px,calc(100% - 34px));marg
 @media(max-width:980px){.page > .hero{grid-template-columns:minmax(220px,1fr) minmax(180px,.8fr);grid-template-areas:"eyebrow stats" "title stats" "description description";gap:8px 16px;padding:22px!important}.page > .hero .stats{grid-template-columns:repeat(3,minmax(66px,1fr))}.page > .hero p{max-width:none}}
 @media(max-width:620px){.page > .hero{grid-template-columns:1fr;grid-template-areas:"eyebrow" "title" "description" "stats";gap:10px;padding:19px!important;border-radius:18px}.page > .hero h1{font-size:32px!important}.page > .hero .stats{width:100%;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:5px!important}.page > .hero .stat{min-height:78px;padding:10px 6px!important}}
 </style>
+<style id="fjis-mobile-shell">
+.fjis-bottom-nav{display:none}
+.k12-side-toggle{width:42px;height:42px;padding:0!important;display:grid!important;place-items:center;font-size:0!important}
+.k12-side-toggle::before{content:"☰";font-size:20px;line-height:1}
+.fjis-bottom-nav a{color:#58635b;text-decoration:none;display:grid;justify-items:center;gap:3px;padding:8px 4px;border-radius:14px;font:600 10px/1.2 Inter,system-ui,sans-serif}
+.fjis-bottom-nav a span:first-child{font-size:18px;line-height:1.2}
+.fjis-bottom-nav a:active,.fjis-bottom-nav a:focus-visible{background:#edf3ee;color:#244633;outline:none}
+@media(max-width:780px){body{padding-bottom:calc(78px + env(safe-area-inset-bottom))!important}.page{padding-top:58px!important;padding-bottom:24px!important}.topbar{margin:0 0 18px!important;min-height:48px;gap:10px}.brand{min-width:0}.brand-title{font-size:15px}.back-button{padding:9px 10px;font-size:12px;white-space:nowrap}.hero{padding:18px!important;border-radius:18px!important;margin-bottom:16px!important}.page>.hero h1{font-size:clamp(25px,7vw,34px)!important;line-height:1.08!important}.page>.hero p{font-size:13px!important;line-height:1.55!important}.page>.hero .stats{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:7px!important}.page>.hero .stat{min-width:0;min-height:68px!important;padding:9px 5px!important}.page>.hero .stat-number{font-size:18px!important}.page>.hero .stat-label{font-size:10px!important}.section-header{align-items:flex-start;margin:22px 0 12px!important}.section-header h2{font-size:19px}.subject-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}.subject-card{min-height:145px!important;padding:15px!important;border-radius:16px!important}.subject-card h3{font-size:15px!important}.subject-card p{font-size:12px!important;line-height:1.5!important}.search{min-height:44px}.k12-subject-ticker{margin-top:0!important;margin-bottom:14px!important}.fjis-bottom-nav{position:fixed;z-index:1200;left:10px;right:10px;bottom:calc(8px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(4,1fr);padding:6px;border:1px solid #e4e8e3;border-radius:20px;background:rgba(255,255,255,.96);box-shadow:0 8px 30px rgba(20,40,28,.14);backdrop-filter:blur(16px)}footer{padding-bottom:18px!important}}
+@media(max-width:380px){.back-button{font-size:11px}.subject-grid{gap:8px!important}.subject-card{padding:12px!important}.page>.hero .stat-label{font-size:9px!important}}
+@media(prefers-reduced-motion:reduce){.fjis-bottom-nav *{scroll-behavior:auto!important}}
+</style>
 </head>
 
 <body>
@@ -1032,6 +1043,11 @@ loadSubjects();
 
 </script>
 
+<nav class="fjis-bottom-nav" aria-label="Navigasi utama">
+  <a href="../../dashboard.html#profil-saya" aria-label="Profil"><span aria-hidden="true">♙</span><span>Profil</span></a>
+  <a href="../../dashboard.html#asisten-akademik" aria-label="AI Akademik"><span aria-hidden="true">✦</span><span>AI</span></a>
+  <a href="../../dashboard.html#pesan" aria-label="Friends dan pesan"><span aria-hidden="true">▤</span><span>Friends</span></a>
+  <a href="../../dashboard.html#pengalaman" aria-label="Cerita"><span aria-hidden="true">▧</span><span>Cerita</span></a>
+</nav>
 </body>
 </html>
-
