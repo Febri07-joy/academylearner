@@ -246,7 +246,7 @@ body.fjis-snbt-locked{overflow:hidden}
 </script>
 
 <button class="fjis-snbt-menu-toggle" type="button" aria-label="Buka menu" aria-controls="fjisSnbtSidebar" aria-expanded="false">☰</button><div class="fjis-snbt-backdrop" data-fjis-snbt-backdrop></div><aside class="snbt-side" id="fjisSnbtSidebar" aria-label="Navigasi SNBT">
-  <div class="snbt-side-brand"><b>FJIS · SNBT</b><small>Belajar, latihan, rencanakan</small></div><a class="fjis-side-profile" href="../../dashboard.html#profil-saya"><span class="fjis-side-avatar" aria-hidden="true">♙</span><span>Profil saya</span></a><div class="fjis-side-clock"><b data-fjis-clock>--:--:--</b><span data-fjis-date>Memuat tanggal…</span></div>
+  <div class="snbt-side-brand"><b>FJIS · SNBT</b><small>Belajar, latihan, rencanakan</small></div><a class="fjis-side-profile" href="../dashboard.html#profil-saya"><span class="fjis-side-avatar" aria-hidden="true">♙</span><span>Profil saya</span></a><div class="fjis-side-clock"><b data-fjis-clock>--:--:--</b><span data-fjis-date>Memuat tanggal…</span></div>
   <nav aria-label="Menu materi SNBT">
     <button class="snbt-nav-link" type="button" data-snbt-view="overview">⌂ Beranda SNBT</button>
     <div class="snbt-side-label">TES POTENSI SKOLASTIK</div>
@@ -684,8 +684,13 @@ renderChoices();
 import {initializeApp,getApps} from "https://www.gstatic.com/firebasejs/12.4.0/firebase-app.js";
 import {getAuth,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/12.4.0/firebase-auth.js";
 import {getFirestore,collection,doc,getDoc,setDoc,addDoc,deleteDoc,query,where,onSnapshot,serverTimestamp} from "https://www.gstatic.com/firebasejs/12.4.0/firebase-firestore.js";
-import {SNBT_MATERIALS} from "./snbt-materi-data.js";
-import {SNBT_PRACTICE} from "./snbt-latihan-data.js";
+import * as materiDataModule from "./snbt-materi-data.js";
+import * as latihanDataModule from "./snbt-latihan-data.js";
+const findModuleValue=(mod,names,predicate)=>{for(const name of names){const value=mod[name];if(value&&typeof value==="object"&&predicate(value))return value}return Object.values(mod).find(value=>value&&typeof value==="object"&&predicate(value))||null};
+const SNBT_MATERIALS=findModuleValue(materiDataModule,["SNBT_MATERIALS","SNBT_MATERI","SNBT_MATERI_DATA","SNBT_MATERIAL_DATA","MATERI_SNBT","default"],value=>value.pu&&Array.isArray(value.pu.topics))||{};
+const SNBT_PRACTICE=findModuleValue(latihanDataModule,["SNBT_PRACTICE","SNBT_LATIHAN","SNBT_LATIHAN_DATA","LATIHAN_SNBT","default"],value=>value.pu&&Array.isArray(value.pu.sets))||{};
+if(!Object.keys(SNBT_MATERIALS).length)console.error("Ekspor materi SNBT tidak dikenali. Pastikan objek ekspor memiliki pu.topics.");
+if(!Object.keys(SNBT_PRACTICE).length)console.error("Ekspor latihan SNBT tidak dikenali. Pastikan objek ekspor memiliki pu.sets.");
 import {mountSnbtTryout} from "./snbt-tryout-engine.js";
 
 
@@ -910,10 +915,10 @@ onAuthStateChanged(auth,function(user){authStatus.user=user||null;if(view.classL
 </script>
 
 <nav class="fjis-bottom-nav" aria-label="Navigasi utama">
-  <a href="../../dashboard.html#profil-saya" aria-label="Profil"><span aria-hidden="true">♙</span><span>Profil</span></a>
-  <a href="../../dashboard.html#asisten-akademik" aria-label="AI Akademik"><span aria-hidden="true">✦</span><span>AI</span></a>
-  <a href="../../dashboard.html#pesan" aria-label="Friends dan pesan"><span aria-hidden="true">▤</span><span>Friends</span></a>
-  <a href="../../dashboard.html#pengalaman" aria-label="Cerita"><span aria-hidden="true">▧</span><span>Cerita</span></a>
+  <a href="../dashboard.html#profil-saya" aria-label="Profil"><span aria-hidden="true">♙</span><span>Profil</span></a>
+  <a href="../dashboard.html#asisten-akademik" aria-label="AI Akademik"><span aria-hidden="true">✦</span><span>AI</span></a>
+  <a href="../dashboard.html#pesan" aria-label="Friends dan pesan"><span aria-hidden="true">▤</span><span>Friends</span></a>
+  <a href="../dashboard.html#pengalaman" aria-label="Cerita"><span aria-hidden="true">▧</span><span>Cerita</span></a>
 </nav>
 <script id="fjis-snbt-mobile-shell-script">
 (function(){
@@ -942,5 +947,6 @@ onAuthStateChanged(auth,function(user){authStatus.user=user||null;if(view.classL
 </script>
 </body>
 </html>
+
 
 
