@@ -22,6 +22,20 @@ body{min-height:100vh}
 .access-small{font-size:12px;color:#7a8086;margin-top:12px}
 body.access-locked{overflow:hidden}
 
+<style id="fjis-snbp-mobile-ui">
+:root{--app-ink:#26332b;--app-muted:#69756d;--app-line:#e2e8e2;--app-green:#365d49;--app-soft:#edf3ee}
+body{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif!important;color:var(--app-ink)!important;background:#f5f7f5!important}
+.wrap{max-width:980px!important;margin:auto!important;padding:14px clamp(12px,3vw,32px) calc(96px + env(safe-area-inset-bottom))!important}
+.top{position:sticky;top:8px;z-index:30;display:flex!important;align-items:center;gap:10px!important;justify-content:space-between!important;margin:0 0 10px!important;padding:10px 12px;border:1px solid var(--app-line);border-radius:16px;background:rgba(255,255,255,.95);box-shadow:0 6px 22px #1832220b;backdrop-filter:blur(16px)}
+.top-brand{display:flex;align-items:center;gap:9px;min-width:0;color:#283a2f}.top-brand-mark{width:35px;height:35px;display:grid;place-items:center;flex:0 0 35px;border-radius:11px;background:#365d49;color:white;font-weight:850;font-size:12px}.top-brand-copy{min-width:0}.top-brand-copy strong,.top-brand-copy small{display:block}.top-brand-copy strong{font-size:13px;line-height:1.2}.top-brand-copy small{margin-top:3px;color:var(--app-muted);font-size:9px;letter-spacing:.1em}.top-tools{display:flex;align-items:center;gap:8px}.live-time{min-width:60px;color:#42564a;text-align:right;font-size:11px;font-weight:750;font-variant-numeric:tabular-nums}.profile-link{width:35px;height:35px;display:grid;place-items:center;border:1px solid #dce5dc;border-radius:50%;background:#f1f5f1;color:#365d49;font-size:17px}.top>a:not(.top-brand){padding:9px 10px!important;border:1px solid #dce5dc;border-radius:10px;background:#fff;color:#365d49!important;font-size:11px;font-weight:750;white-space:nowrap}
+.snbp-ticker{overflow:hidden;position:relative;margin:0 0 12px;border:1px solid #dbe6dc;border-radius:12px;background:#fff;color:#324538;box-shadow:0 4px 16px #18322208}.snbp-ticker:before,.snbp-ticker:after{content:"";position:absolute;z-index:2;inset:0 auto 0 0;width:20px;background:linear-gradient(90deg,#fff,transparent);pointer-events:none}.snbp-ticker:after{inset:0 0 0 auto;background:linear-gradient(270deg,#fff,transparent)}.snbp-ticker-track{display:flex;width:max-content;animation:snbpTicker 38s linear infinite}.snbp-ticker:hover .snbp-ticker-track{animation-play-state:paused}.snbp-ticker-group{display:flex;align-items:center;gap:20px;padding:10px 12px;white-space:nowrap}.snbp-ticker-item{display:inline-flex;align-items:center;gap:7px;font-size:10px;font-weight:800;letter-spacing:.05em}.snbp-ticker-item i{width:7px;height:7px;border-radius:50%;background:#ba9952;box-shadow:0 0 0 3px #ba995220}
+.snbp-quick-nav{position:sticky;top:65px;z-index:20;display:flex;gap:7px;overflow-x:auto;margin:0 0 12px;padding:2px 0 7px;scrollbar-width:thin}.snbp-quick-nav a{flex:0 0 auto;padding:8px 10px;border:1px solid #e1e7e1;border-radius:999px;background:#fff;color:#526258;font-size:10px;font-weight:750;white-space:nowrap}.snbp-quick-nav a:focus-visible,.snbp-quick-nav a:hover{outline:0;border-color:#9cb19f;background:var(--app-soft);color:#2d513b}
+.hero{padding:clamp(18px,3vw,28px)!important;margin:0 0 12px!important;border-radius:18px!important;background:linear-gradient(135deg,#edf4ef,#fff 70%)!important}.hero h1{font-size:clamp(25px,5vw,38px)!important;line-height:1.12;letter-spacing:-.03em}.hero p{font-size:13px!important;line-height:1.6}.card{padding:clamp(14px,2vw,20px)!important;margin-bottom:0!important;border-radius:16px!important;min-width:0}.card h2{font-size:16px!important;line-height:1.3}.card>.muted{font-size:12px!important;line-height:1.55}.field label{font-size:11px!important}.field input,.field select,.field textarea,input,select,textarea{min-height:42px;font-size:13px!important}.grid{gap:9px!important}.achievement{padding:11px!important;margin-top:9px!important}.achievement h3{font-size:13px!important}.actions{position:sticky;bottom:calc(74px + env(safe-area-inset-bottom));z-index:15;padding:9px;border:1px solid #e1e7e1;border-radius:14px;background:rgba(255,255,255,.95);box-shadow:0 6px 20px #18322210;backdrop-filter:blur(12px)}.actions .btn{flex:1;min-height:43px}.result{scroll-margin-top:120px}.metrics{gap:7px!important}.metric{padding:10px!important}.metric small{font-size:10px}.metric strong{font-size:14px}.score{font-size:29px!important}.access-gate{z-index:9999}.app-bottom-nav{display:none}.app-bottom-nav a{display:grid;justify-items:center;gap:3px;min-height:46px;padding:6px 3px;border-radius:13px;color:#526057;font-size:10px;font-weight:700}.app-bottom-nav a span:first-child{font-size:18px;line-height:1.2}.app-bottom-nav a:focus-visible,.app-bottom-nav a:active{outline:2px solid #76917e;background:#edf3ee}
+@keyframes snbpTicker{to{transform:translateX(-50%)}}
+@media(max-width:700px){.wrap{padding:8px 11px calc(94px + env(safe-area-inset-bottom))!important}.top{top:5px;padding:8px!important;gap:6px!important;border-radius:14px}.top-brand-mark{width:32px;height:32px;flex-basis:32px}.top-brand-copy strong{font-size:11px}.top-brand-copy small{font-size:8px}.top-tools{gap:5px}.live-time{min-width:48px;font-size:10px}.profile-link{width:32px;height:32px}.top>a:not(.top-brand){padding:8px!important;font-size:10px}.snbp-ticker{margin-bottom:9px}.snbp-ticker-group{gap:15px;padding:9px}.snbp-ticker-item{font-size:9px}.snbp-quick-nav{top:55px;margin-bottom:9px}.snbp-quick-nav a{padding:7px 9px;font-size:9px}.hero{padding:16px!important}.hero h1{font-size:26px!important}.hero p{font-size:12px!important}.card{padding:13px!important}.card h2{font-size:14px!important}.card>.grid,.card .grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:7px!important}.field label{font-size:10px!important;margin-bottom:4px!important}.field input,.field select,.field textarea,input,select,textarea{padding:9px 8px!important;min-height:40px!important;font-size:12px!important;border-radius:9px!important}.achievement{padding:10px!important}.achievement .grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}.actions{bottom:calc(70px + env(safe-area-inset-bottom));gap:7px}.actions .btn{padding:10px 8px;font-size:12px}.result{padding:14px!important}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))!important}.warning{font-size:11px!important}.app-bottom-nav{position:fixed;z-index:1500;left:9px;right:9px;bottom:calc(6px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;padding:5px;border:1px solid #e1e7e1;border-radius:18px;background:rgba(255,255,255,.97);box-shadow:0 9px 30px rgba(22,39,28,.16);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}}
+@media(max-width:360px){.top-brand-copy strong{font-size:10px}.top>a:not(.top-brand){font-size:9px}.card .grid{gap:6px!important}.field input,.field select{font-size:11px!important}.metrics{grid-template-columns:1fr 1fr!important}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.snbp-ticker-track{animation:none}}
+</style>
 </style>
 </head>
 
@@ -78,7 +92,12 @@ Do not publish this list. Client-side codes are not secure authentication.
 </div>
 
 <div class="wrap">
-<div class="top"><strong style="color:#315c4b">FJIS Academy · Student Learner</strong><a href="kelas-12-snbp.html">← Kembali ke SNBP</a></div>
+<div class="top">
+  <a class="top-brand" href="../../index.html" aria-label="FJIS Academy beranda"><span class="top-brand-mark" aria-hidden="true">FJ</span><span class="top-brand-copy"><strong>FJIS Academy</strong><small>STUDENT LEARNER</small></span></a>
+  <div class="top-tools"><time class="live-time" id="snbpLiveTime" aria-label="Waktu sekarang">--:--</time><a class="profile-link" href="../dashboard.html#profil-saya" aria-label="Buka profil">♙</a><a href="kelas-12-snbp.html">← SNBP</a></div>
+</div>
+<div class="snbp-ticker" role="region" aria-label="Panduan SNBP berjalan"><div class="snbp-ticker-track"><div class="snbp-ticker-group"><span class="snbp-ticker-item"><i></i>KENALI KEKUATAN AKADEMIK</span><span class="snbp-ticker-item"><i></i>CEK DATA SEKOLAH DAN PDSS</span><span class="snbp-ticker-item"><i></i>PILIH PRODI DENGAN PERTIMBANGAN</span><span class="snbp-ticker-item"><i></i>SIAPKAN PRESTASI DAN PORTOFOLIO</span><span class="snbp-ticker-item"><i></i>PERIKSA ULANG SEBELUM FINALISASI</span></div><div class="snbp-ticker-group" aria-hidden="true"><span class="snbp-ticker-item"><i></i>KENALI KEKUATAN AKADEMIK</span><span class="snbp-ticker-item"><i></i>CEK DATA SEKOLAH DAN PDSS</span><span class="snbp-ticker-item"><i></i>PILIH PRODI DENGAN PERTIMBANGAN</span><span class="snbp-ticker-item"><i></i>SIAPKAN PRESTASI DAN PORTOFOLIO</span><span class="snbp-ticker-item"><i></i>PERIKSA ULANG SEBELUM FINALISASI</span></div></div></div>
+<nav class="snbp-quick-nav" aria-label="Lompat ke bagian formulir"><a href="#snbp-step-1">1 · Rapor</a><a href="#snbp-step-2">2 · Mapel</a><a href="#snbp-step-3">3 · TKA</a><a href="#snbp-step-4">4 · Prestasi</a><a href="#snbp-step-5">5 · Portofolio</a><a href="#snbp-step-6">6 · Sekolah</a><a href="#snbp-step-7">7 · Pilihan PTN</a></nav>
 
 <div class="hero">
 <div style="font-size:12px;font-weight:700;color:#315c4b">SNBP 2026</div>
@@ -87,7 +106,7 @@ Do not publish this list. Client-side codes are not secure authentication.
 </div>
 
 <form id="form">
-<div class="card">
+<div class="card" id="snbp-step-1">
 <h2>1. Nilai Rapor</h2>
 <p class="muted">Masukkan rata-rata Semester 1-5. SNBP menggunakan rapor seluruh mata pelajaran sebagai komponen utama.</p>
 <div class="grid">
@@ -100,7 +119,7 @@ Do not publish this list. Client-side codes are not secure authentication.
 </div>
 </div>
 
-<div class="card">
+<div class="card" id="snbp-step-2">
 <h2>2. Mata Pelajaran Pendukung Prodi</h2>
 <p class="muted">Maksimal dua mata pelajaran pendukung dapat dicatat. Bobot resminya tidak dibuat universal karena komposisi seleksi ditetapkan masing-masing PTN.</p>
 <div class="grid">
@@ -111,7 +130,7 @@ Do not publish this list. Client-side codes are not secure authentication.
 </div>
 </div>
 
-<div class="card">
+<div class="card" id="snbp-step-3">
 <h2>3. TKA</h2>
 <p class="muted">TKA dicatat sebagai data akademik tambahan. Sistem tidak menganggap TKA sebagai bobot SNBP tertentu tanpa dasar aturan PTN/prodi.</p>
 <div class="grid">
@@ -129,7 +148,7 @@ Do not publish this list. Client-side codes are not secure authentication.
 </div>
 </div>
 
-<div class="card">
+<div class="card" id="snbp-step-4">
 <h2>4. Prestasi / Sertifikat</h2>
 <p class="muted">Bisa sampai 3 prestasi terbaik. Variasinya mencakup bidang, tingkat, posisi/pencapaian, individu/kelompok, tahun, dan lembaga.</p>
 <div id="ach"></div>
@@ -137,7 +156,7 @@ Do not publish this list. Client-side codes are not secure authentication.
 <p class="muted" style="margin-top:12px">Bidang: olahraga, seni rupa/lukis, seni tari, drama/sastra, musik/suara, pramuka/organisasi ekstrakurikuler, penelitian, serta olimpiade matematika, fisika, kimia, biologi, astronomi/astrofisika, komputer, geografi, ilmu kebumian, ekonomi, dan lainnya.</p>
 </div>
 
-<div class="card">
+<div class="card" id="snbp-step-5">
 <h2>5. Portofolio</h2>
 <p class="muted">Catat jika prodi tujuan mensyaratkan portofolio, terutama bidang seni dan olahraga.</p>
 <div class="grid">
@@ -146,7 +165,7 @@ Do not publish this list. Client-side codes are not secure authentication.
 </div>
 </div>
 
-<div class="card">
+<div class="card" id="snbp-step-6">
 <h2>6. Data Sekolah</h2>
 <p class="muted">Indikator konteks internal; bukan formula resmi SNBP. Isi peringkat sekolah dan rekam alumni di PTN tujuan.</p>
 <div class="grid"><div class="field"><label>Peringkat sekolah</label><select id="schoolRank" required><option value="" selected>Pilih peringkat sekolah</option><option value="1100">Di luar Top 1000</option><option value="1000">Top 1000</option><option value="10">Top 10</option><option value="20">Top 20</option><option value="30">Top 30</option><option value="50">Top 50</option><option value="100">Top 100</option><option value="300">Top 300</option><option value="500">Top 500</option><option value="750">Top 750</option></select></div><div class="field"><label>Alumni diterima di pilihan 1 (3 tahun terakhir)</label><input id="alumniCount1" type="number" min="0" max="500" placeholder="Kosongkan jika belum tahu; isi 0 jika memang tidak ada"></div><div class="field" id="alumni2Field"><label>Alumni diterima di pilihan 2 (3 tahun terakhir)</label><input id="alumniCount2" type="number" min="0" max="500" placeholder="Kosongkan jika belum tahu; isi 0 jika memang tidak ada"></div></div>
@@ -592,14 +611,14 @@ narrative+=' Skor ringkasan '+profileIndex.toFixed(2)+' adalah indeks profil int
 document.getElementById('text').textContent=narrative;
 document.getElementById('result').scrollIntoView({behavior:'smooth',block:'start'})};
 </script>
+<nav class="app-bottom-nav" aria-label="Navigasi utama aplikasi">
+  <a href="../dashboard.html#profil-saya" aria-label="Profil"><span aria-hidden="true">♙</span><span>Profil</span></a>
+  <a href="../dashboard.html#asisten-akademik" aria-label="AI Akademik"><span aria-hidden="true">✦</span><span>AI</span></a>
+  <a href="../dashboard.html#pesan" aria-label="Friends dan pesan"><span aria-hidden="true">▤</span><span>Friends</span></a>
+  <a href="../dashboard.html#pengalaman" aria-label="Cerita"><span aria-hidden="true">▧</span><span>Cerita</span></a>
+</nav>
+<script>
+(function(){const node=document.getElementById('snbpLiveTime');function update(){if(node)node.textContent=new Intl.DateTimeFormat('id-ID',{timeZone:'Asia/Jakarta',hour:'2-digit',minute:'2-digit',hour12:false}).format(new Date())}update();window.setInterval(update,30000)})();
+</script>
 </body>
 </html>
-
-
-
-
-
-
-
-
-
