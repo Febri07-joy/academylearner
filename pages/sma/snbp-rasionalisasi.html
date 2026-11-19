@@ -22,7 +22,7 @@ body{min-height:100vh}
 .access-small{font-size:12px;color:#7a8086;margin-top:12px}
 body.access-locked{overflow:hidden}
 
-<style id="fjis-snbp-mobile-ui">
+
 :root{--app-ink:#26332b;--app-muted:#69756d;--app-line:#e2e8e2;--app-green:#365d49;--app-soft:#edf3ee}
 body{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif!important;color:var(--app-ink)!important;background:#f5f7f5!important}
 .wrap{max-width:980px!important;margin:auto!important;padding:14px clamp(12px,3vw,32px) calc(96px + env(safe-area-inset-bottom))!important}
@@ -36,6 +36,16 @@ body{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif!important;c
 @media(max-width:360px){.top-brand-copy strong{font-size:10px}.top>a:not(.top-brand){font-size:9px}.card .grid{gap:6px!important}.field input,.field select{font-size:11px!important}.metrics{grid-template-columns:1fr 1fr!important}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.snbp-ticker-track{animation:none}}
 </style>
+<style id="connected-snbp-ui">
+:root{--app-bg:#f3f6f3;--app-paper:#fff;--app-ink:#1d2b23;--app-muted:#637168;--app-line:#dfe7e0;--app-green:#285b43;--app-green2:#3f7959;--app-soft:#eaf2ec;--app-gold:#d8b56d;--app-shadow:0 12px 32px rgba(22,52,35,.08);color-scheme:light}
+body.connected-dark{--app-bg:#121916;--app-paper:#1d2721;--app-ink:#eef5f0;--app-muted:#b6c3ba;--app-line:#34463a;--app-green:#9ad0aa;--app-green2:#b1dfbd;--app-soft:#263b2e;--app-gold:#e3c47f;--app-shadow:0 14px 34px rgba(0,0,0,.24);color-scheme:dark}
+body{background:var(--app-bg)!important;color:var(--app-ink)!important;transition:background .2s,color .2s}.wrap{max-width:1020px!important;padding-top:10px!important}.top{background:color-mix(in srgb,var(--app-paper) 94%,transparent)!important;border-color:var(--app-line)!important;box-shadow:var(--app-shadow)!important}.top-brand-mark{position:relative;border-radius:13px!important;background:linear-gradient(145deg,#285b43,#6b9872)!important;box-shadow:0 5px 14px #285b432b}.top-brand-mark:after{content:"";position:absolute;right:5px;top:5px;width:6px;height:6px;border-radius:50%;background:var(--app-gold)}.top-brand-copy strong,.top-tools,.live-time{color:var(--app-ink)!important}.top-brand-copy small{color:var(--app-muted)!important}.theme-toggle{width:35px;height:35px;border:1px solid var(--app-line);border-radius:50%;background:var(--app-soft);color:var(--app-ink);font-size:15px;cursor:pointer}.top>a:not(.top-brand){background:var(--app-paper)!important;border-color:var(--app-line)!important;color:var(--app-green)!important}.snbp-ticker,.snbp-quick-nav a,.hero,.card,.achievement,.metric,.ptn-result,.info-box,.access-box,.actions,.app-bottom-nav{background-color:var(--app-paper)!important;border-color:var(--app-line)!important;color:var(--app-ink)!important;box-shadow:var(--app-shadow)}.snbp-ticker{background:linear-gradient(105deg,var(--app-soft),var(--app-paper))!important;color:var(--app-ink)!important}.snbp-ticker:before{background:linear-gradient(90deg,var(--app-paper),transparent)}.snbp-ticker:after{background:linear-gradient(270deg,var(--app-paper),transparent)}.snbp-ticker-item,.snbp-quick-nav a,.top a,.hero h1,.card h2,.achievement h3,.metric strong,.ptn-result h3{color:var(--app-ink)}.hero{background:linear-gradient(135deg,var(--app-soft),var(--app-paper) 75%)!important}.hero>div:first-child{color:var(--app-green)!important}.muted,.hero p,.field label,.metric small,.access-box p,.access-small{color:var(--app-muted)!important}.field input,.field select,.field textarea,input,select,textarea{background:var(--app-paper)!important;border-color:var(--app-line)!important;color:var(--app-ink)!important}.field input:focus,.field select:focus,.field textarea:focus{outline:3px solid color-mix(in srgb,var(--app-green) 18%,transparent);border-color:var(--app-green)!important}.btn.primary{background:linear-gradient(135deg,var(--app-green),var(--app-green2))!important;color:#fff!important}.btn.secondary{background:var(--app-soft)!important;color:var(--app-ink)!important;border:1px solid var(--app-line)}.result{background:var(--app-paper)!important;border-color:var(--app-line)!important;color:var(--app-ink)!important}.score{color:var(--app-green)!important}.ptn-result{background:var(--app-soft)!important}.warning{background:color-mix(in srgb,#e9b54e 16%,var(--app-paper))!important;color:var(--app-ink)!important;border:1px solid color-mix(in srgb,#d3a142 42%,var(--app-line))}.access-gate{background:color-mix(in srgb,var(--app-bg) 96%,transparent)!important}.access-box{background:var(--app-paper)!important;color:var(--app-ink)!important}.access-box h2{color:var(--app-green)!important}.access-error{background:color-mix(in srgb,#bd5555 12%,var(--app-paper));color:#9e3535}.app-bottom-nav a{color:var(--app-muted)!important}.app-bottom-nav a:focus-visible,.app-bottom-nav a:active{background:var(--app-soft)!important}
+/* TKA choice grid: tap a subject tile to select, no confusing taken/not-taken dropdown. */
+#tkaElective{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important}.tka-elective-row{min-width:0;padding:11px!important;border:1px solid var(--app-line)!important;border-radius:15px;background:var(--app-paper)!important;box-shadow:0 4px 14px rgba(24,54,36,.045)}.tka-elective-row.is-selected{border-color:var(--app-green)!important;background:var(--app-soft)!important;box-shadow:inset 0 0 0 1px var(--app-green)}.tka-elective-row>label{display:flex;align-items:center;gap:7px;min-height:38px;color:var(--app-ink)!important;font-size:12px!important;font-weight:800!important;line-height:1.3}.tka-subject-icon{display:grid;place-items:center;flex:0 0 30px;width:30px;height:30px;border-radius:10px;background:var(--app-soft);font-size:16px}.tka-elective-select{position:absolute!important;width:1px!important;height:1px!important;opacity:0!important;pointer-events:none!important}.tka-elective-row .tka-subject-toggle{width:100%;min-height:38px;margin-top:7px;padding:8px 10px;border:1px solid var(--app-line);border-radius:11px;background:var(--app-soft);color:var(--app-green);font-size:12px;font-weight:850;cursor:pointer}.tka-elective-row.is-selected .tka-subject-toggle{background:var(--app-green)!important;color:#fff!important;border-color:var(--app-green)}.tka-elective-row .tka-score{margin-top:8px}.tka-elective-row:not(.is-selected) .tka-score{display:none}.tka-selection-hint{margin-top:9px;color:var(--app-muted);font-size:11px}.subject-select{min-height:44px}.field:has(.subject-select){min-width:0}
+#targetResults .ptn-result{padding:16px;border-radius:15px;line-height:1.6}#targetResults .ptn-result h3{font-size:15px}.result .metrics{grid-template-columns:repeat(3,minmax(0,1fr))}.result .metric{min-width:0;border-radius:13px}.result .warning{line-height:1.65}
+@media(max-width:700px){.wrap{padding:8px 10px calc(96px + env(safe-area-inset-bottom))!important}.top{top:5px;gap:5px!important}.top-tools{gap:5px!important}.live-time{min-width:44px!important}.profile-link,.theme-toggle{width:32px;height:32px;flex:0 0 32px}.top>a:not(.top-brand){padding:7px!important}.hero{margin-bottom:9px!important}.card{padding:13px!important}.card h2{font-size:15px!important}.card>.grid,.card .grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}.result .metrics{grid-template-columns:repeat(2,minmax(0,1fr))!important}#tkaElective{grid-template-columns:repeat(2,minmax(0,1fr))!important}.tka-elective-row{padding:9px!important}.tka-elective-row>label{font-size:11px!important}.actions{background:color-mix(in srgb,var(--app-paper) 95%,transparent)!important}.app-bottom-nav{background:color-mix(in srgb,var(--app-paper) 96%,transparent)!important}}
+@media(max-width:360px){#tkaElective{grid-template-columns:1fr!important}.top-brand-copy strong{font-size:10px!important}.top>a:not(.top-brand){font-size:9px!important}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
 </style>
 </head>
 
@@ -93,8 +103,8 @@ Do not publish this list. Client-side codes are not secure authentication.
 
 <div class="wrap">
 <div class="top">
-  <a class="top-brand" href="../../index.html" aria-label="FJIS Academy beranda"><span class="top-brand-mark" aria-hidden="true">FJ</span><span class="top-brand-copy"><strong>FJIS Academy</strong><small>STUDENT LEARNER</small></span></a>
-  <div class="top-tools"><time class="live-time" id="snbpLiveTime" aria-label="Waktu sekarang">--:--</time><a class="profile-link" href="../dashboard.html#profil-saya" aria-label="Buka profil">♙</a><a href="kelas-12-snbp.html">← SNBP</a></div>
+  <a class="top-brand" href="../../index.html" aria-label="Connected beranda"><span class="top-brand-mark" aria-hidden="true">C</span><span class="top-brand-copy"><strong>Connected</strong><small>STUDENT LEARNER</small></span></a>
+  <div class="top-tools"><time class="live-time" id="snbpLiveTime" aria-label="Waktu sekarang">--:--</time><button class="theme-toggle" id="connectedThemeToggle" type="button" aria-label="Aktifkan mode gelap">🌙</button><a class="profile-link" href="../dashboard.html#profil-saya" aria-label="Buka profil">♙</a><a href="kelas-12-snbp.html">← SNBP</a></div>
 </div>
 <div class="snbp-ticker" role="region" aria-label="Panduan SNBP berjalan"><div class="snbp-ticker-track"><div class="snbp-ticker-group"><span class="snbp-ticker-item"><i></i>KENALI KEKUATAN AKADEMIK</span><span class="snbp-ticker-item"><i></i>CEK DATA SEKOLAH DAN PDSS</span><span class="snbp-ticker-item"><i></i>PILIH PRODI DENGAN PERTIMBANGAN</span><span class="snbp-ticker-item"><i></i>SIAPKAN PRESTASI DAN PORTOFOLIO</span><span class="snbp-ticker-item"><i></i>PERIKSA ULANG SEBELUM FINALISASI</span></div><div class="snbp-ticker-group" aria-hidden="true"><span class="snbp-ticker-item"><i></i>KENALI KEKUATAN AKADEMIK</span><span class="snbp-ticker-item"><i></i>CEK DATA SEKOLAH DAN PDSS</span><span class="snbp-ticker-item"><i></i>PILIH PRODI DENGAN PERTIMBANGAN</span><span class="snbp-ticker-item"><i></i>SIAPKAN PRESTASI DAN PORTOFOLIO</span><span class="snbp-ticker-item"><i></i>PERIKSA ULANG SEBELUM FINALISASI</span></div></div></div>
 <nav class="snbp-quick-nav" aria-label="Lompat ke bagian formulir"><a href="#snbp-step-1">1 · Rapor</a><a href="#snbp-step-2">2 · Mapel</a><a href="#snbp-step-3">3 · TKA</a><a href="#snbp-step-4">4 · Prestasi</a><a href="#snbp-step-5">5 · Portofolio</a><a href="#snbp-step-6">6 · Sekolah</a><a href="#snbp-step-7">7 · Pilihan PTN</a></nav>
@@ -110,22 +120,22 @@ Do not publish this list. Client-side codes are not secure authentication.
 <h2>1. Nilai Rapor</h2>
 <p class="muted">Masukkan rata-rata Semester 1-5. SNBP menggunakan rapor seluruh mata pelajaran sebagai komponen utama.</p>
 <div class="grid">
-<div class="field"><label>Semester 1</label><input class="sem" type="number" min="0" max="100" step=".01" required></div>
-<div class="field"><label>Semester 2</label><input class="sem" type="number" min="0" max="100" step=".01" required></div>
-<div class="field"><label>Semester 3</label><input class="sem" type="number" min="0" max="100" step=".01" required></div>
-<div class="field"><label>Semester 4</label><input class="sem" type="number" min="0" max="100" step=".01" required></div>
-<div class="field"><label>Semester 5</label><input class="sem" type="number" min="0" max="100" step=".01" required></div>
-<div class="field"><label>Rata-rata S1-S5</label><input id="avg" readonly></div>
+<div class="field"><label>Semester 1</label><input class="sem" type="number" min="0" max="100" step=".01" list="snbpGradeSuggestions" inputmode="decimal" required></div>
+<div class="field"><label>Semester 2</label><input class="sem" type="number" min="0" max="100" step=".01" list="snbpGradeSuggestions" inputmode="decimal" required></div>
+<div class="field"><label>Semester 3</label><input class="sem" type="number" min="0" max="100" step=".01" list="snbpGradeSuggestions" inputmode="decimal" required></div>
+<div class="field"><label>Semester 4</label><input class="sem" type="number" min="0" max="100" step=".01" list="snbpGradeSuggestions" inputmode="decimal" required></div>
+<div class="field"><label>Semester 5</label><input class="sem" type="number" min="0" max="100" step=".01" list="snbpGradeSuggestions" inputmode="decimal" required></div>
+<div class="field"><label>Rata-rata S1-S5</label><input id="avg" readonly></div><datalist id="snbpGradeSuggestions"></datalist>
 </div>
 </div>
 
 <div class="card" id="snbp-step-2">
 <h2>2. Mata Pelajaran Pendukung Prodi</h2>
-<p class="muted">Maksimal dua mata pelajaran pendukung dapat dicatat. Bobot resminya tidak dibuat universal karena komposisi seleksi ditetapkan masing-masing PTN.</p>
+<p class="muted">Pilih maksimal dua mapel yang benar-benar tercantum di rapormu. Pilihan tersedia bisa berbeda antar sekolah; daftar ini membantu pencatatan dan tidak menetapkan bobot resmi PTN.</p>
 <div class="grid">
-<div class="field"><label>Mapel Pendukung 1</label><input id="m1" placeholder="Contoh: Matematika"></div>
+<div class="field"><label for="m1">Mapel Pendukung 1</label><select id="m1" class="subject-select"><option value="">Pilih mapel dari rapor</option><option value="Matematika">Matematika</option><option value="Matematika Tingkat Lanjut">Matematika Tingkat Lanjut</option><option value="Bahasa Indonesia">Bahasa Indonesia</option><option value="Bahasa Indonesia Tingkat Lanjut">Bahasa Indonesia Tingkat Lanjut</option><option value="Bahasa Inggris">Bahasa Inggris</option><option value="Bahasa Inggris Tingkat Lanjut">Bahasa Inggris Tingkat Lanjut</option><option value="Fisika">Fisika</option><option value="Kimia">Kimia</option><option value="Biologi">Biologi</option><option value="Ekonomi">Ekonomi</option><option value="Geografi">Geografi</option><option value="Sosiologi">Sosiologi</option><option value="Sejarah">Sejarah</option><option value="Antropologi">Antropologi</option><option value="PPKn / Pendidikan Pancasila">PPKn / Pendidikan Pancasila</option><option value="Informatika">Informatika</option><option value="Seni Budaya">Seni Budaya</option><option value="PJOK">PJOK</option><option value="Prakarya dan Kewirausahaan">Prakarya dan Kewirausahaan</option><option value="Bahasa Arab">Bahasa Arab</option><option value="Bahasa Jerman">Bahasa Jerman</option><option value="Bahasa Prancis">Bahasa Prancis</option><option value="Bahasa Jepang">Bahasa Jepang</option><option value="Bahasa Korea">Bahasa Korea</option><option value="Bahasa Mandarin">Bahasa Mandarin</option></select></div>
 <div class="field"><label>Nilai</label><input id="n1" type="number" min="0" max="100" step=".01"></div>
-<div class="field"><label>Mapel Pendukung 2</label><input id="m2" placeholder="Contoh: Fisika"></div>
+<div class="field"><label for="m2">Mapel Pendukung 2</label><select id="m2" class="subject-select"><option value="">Pilih mapel dari rapor</option><option value="Matematika">Matematika</option><option value="Matematika Tingkat Lanjut">Matematika Tingkat Lanjut</option><option value="Bahasa Indonesia">Bahasa Indonesia</option><option value="Bahasa Indonesia Tingkat Lanjut">Bahasa Indonesia Tingkat Lanjut</option><option value="Bahasa Inggris">Bahasa Inggris</option><option value="Bahasa Inggris Tingkat Lanjut">Bahasa Inggris Tingkat Lanjut</option><option value="Fisika">Fisika</option><option value="Kimia">Kimia</option><option value="Biologi">Biologi</option><option value="Ekonomi">Ekonomi</option><option value="Geografi">Geografi</option><option value="Sosiologi">Sosiologi</option><option value="Sejarah">Sejarah</option><option value="Antropologi">Antropologi</option><option value="PPKn / Pendidikan Pancasila">PPKn / Pendidikan Pancasila</option><option value="Informatika">Informatika</option><option value="Seni Budaya">Seni Budaya</option><option value="PJOK">PJOK</option><option value="Prakarya dan Kewirausahaan">Prakarya dan Kewirausahaan</option><option value="Bahasa Arab">Bahasa Arab</option><option value="Bahasa Jerman">Bahasa Jerman</option><option value="Bahasa Prancis">Bahasa Prancis</option><option value="Bahasa Jepang">Bahasa Jepang</option><option value="Bahasa Korea">Bahasa Korea</option><option value="Bahasa Mandarin">Bahasa Mandarin</option></select></div>
 <div class="field"><label>Nilai</label><input id="n2" type="number" min="0" max="100" step=".01"></div>
 </div>
 </div>
@@ -183,7 +193,7 @@ Do not publish this list. Client-side codes are not secure authentication.
 <div class="warning"><b>Status data:</b> katalog 2026 baru lengkap untuk 10 kampus prioritas (UI 80, USU 66, ITB 24, UGM 93, Unpad 73, Unair 62, UB 85, UPN Veteran Jakarta 30, UPN Veteran Yogyakarta 22, UPN Veteran Jawa Timur 29). Jadi katalog ini belum mencakup seluruh 76 PTN akademik SNBP; kampus lainnya masih memakai daftar awal yang belum lengkap. Total peserta SNPMB 2026 adalah 146 institusi: 76 PTN akademik, 44 PTN vokasi, dan 26 PTKIN. Daya tampung serta prodi berubah tiap tahun. Rujuk <a href="https://www.snpmb.id/snbp/daya-tampung-snbp" target="_blank" rel="noopener">katalog resmi daya tampung SNPMB</a> sebelum memilih. Katalog lokal ini tidak mengambil data secara otomatis.</div>
 </div>
 
-<div class="actions"><button class="btn primary">Analisis Profil</button><button type="reset" class="btn secondary">Reset</button></div>
+<div class="actions"><button class="btn primary">Analisis Profil</button><button type="reset" class="btn secondary">Reset pilihan · nilai tersimpan</button></div>
 </form>
 
 <div class="result" id="result">
@@ -259,13 +269,13 @@ const posisi=['Juara 1','Juara 2','Juara 3','Finalis','Medali Emas','Medali Pera
 const bentuk=['Individu','Kelompok'];
 function opts(a){return a.map(x=>'<option>'+x+'</option>').join('')}
 const tkaMandatorySubjects=['Bahasa Indonesia','Matematika','Bahasa Inggris'];
-const tkaElectiveSubjects=['Matematika Tingkat Lanjut','Bahasa Indonesia Tingkat Lanjut','Bahasa Inggris Tingkat Lanjut','Fisika','Kimia','Biologi','Pendidikan Pancasila dan Kewarganegaraan','Ekonomi','Geografi','Sosiologi','Sejarah','Antropologi','Bahasa Prancis','Bahasa Jerman','Bahasa Jepang','Bahasa Mandarin','Bahasa Korea','Bahasa Arab'];
+const tkaElectiveSubjects=['Matematika Tingkat Lanjut','Bahasa Indonesia Tingkat Lanjut','Bahasa Inggris Tingkat Lanjut','Fisika','Kimia','Biologi','Pendidikan Pancasila dan Kewarganegaraan','Ekonomi','Geografi','Sosiologi','Sejarah','Antropologi','Bahasa Prancis','Bahasa Jerman','Bahasa Jepang','Bahasa Mandarin','Bahasa Korea','Bahasa Arab','Projek/Produk Kreatif dan Kewirausahaan'];
 function makeTkaRow(name, elective){
   const id=(elective?'el-':'wa-')+name.toLowerCase().replace(/[^a-z0-9]+/g,'-');
   const wrap=document.createElement('div');
   wrap.className='field';
   wrap.innerHTML=elective
-    ? '<label>'+name+'</label><div style="display:flex;gap:8px"><select class="tka-elective-select" data-subject="'+name+'"><option value="">Tidak diambil</option><option value="yes">Diambil</option></select><input class="tka-score" data-subject="'+name+'" type="number" min="0" max="1000" step=".01" placeholder="Nilai" disabled></div>'
+    ? '<label>'+name+'</label><div style="display:flex;gap:8px"><select class="tka-elective-select" data-subject="'+name+'"><option value="">Pilih</option><option value="yes">Terpilih</option></select><input class="tka-score" data-subject="'+name+'" type="number" min="0" max="1000" step=".01" placeholder="Nilai" disabled></div>'
     : '<label>'+name+'</label><input class="tka-score" data-subject="'+name+'" type="number" min="0" max="1000" step=".01" placeholder="Nilai">';
   return wrap;
 }
@@ -584,12 +594,12 @@ function targetAssessment(ptnName,prodiName,choiceNumber){
   return {fit,competition:prodiCompetition,label,detail,qsText,historyText,seatRate,alumni,alumniAdj,rankAdj,qsAdj,competitionPenalty,fitBand,recommendation};
 }
 const a1=targetAssessment(ptn1,prodi1,1);
-let targetHtml='<div class="ptn-result"><h3>Pilihan 1</h3><div class="muted"><b>'+ptn1+'</b> · '+prodi1+' · '+prov1+'</div><div class="muted">Persaingan prodi: '+a1.label+(a1.seatRate!==null?' · rasio kursi/peminat historis '+a1.seatRate.toFixed(2)+'%':' · indeks pembanding FJIS '+a1.competition+'/100')+'</div><div class="muted"><b>Estimasi kecocokan internal FJIS: '+a1.fit+'%</b> <span class="muted">(bukan peluang resmi SNPMB)</span></div><div class="muted">'+a1.historyText+'</div><div class="muted">'+a1.detail+'</div><div class="muted"><b>Saran untuk pilihan ini:</b> '+a1.recommendation+'</div><div class="muted">'+a1.qsText+'</div></div>';
+let targetHtml='<div class="ptn-result"><h3>Pilihan 1</h3><div class="muted"><b>'+ptn1+'</b> · '+prodi1+' · '+prov1+'</div><div class="muted">Persaingan prodi: '+a1.label+(a1.seatRate!==null?' · rasio kursi/peminat historis '+a1.seatRate.toFixed(2)+'%':' · indeks pembanding FJIS '+a1.competition+'/100')+'</div><div class="muted"><b>Estimasi kecocokan internal FJIS: '+Number(a1.fit).toLocaleString('id-ID',{minimumFractionDigits:2,maximumFractionDigits:2})+'%</b> <span class="muted">(bukan peluang resmi SNPMB)</span></div><div class="muted">'+a1.historyText+'</div><div class="muted">'+a1.detail+'</div><div class="muted"><b>Saran untuk pilihan ini:</b> '+a1.recommendation+'</div><div class="muted">'+a1.qsText+'</div></div>';
 let a2=null;
 if(choiceCount.value==='2'){
   a2=targetAssessment(ptn2,prodi2,2);
   const secondContext=a2.fit>a1.fit?'Dari dua target yang kamu pilih, estimasi pilihan 2 lebih tinggi. Ini bisa menjadi alternatif yang lebih realistis, selama kamu memang bersedia kuliah di prodi dan PTN ini.':'Pilihan 2 juga masih berisiko dibanding profilmu; pertimbangkan prodi alternatif dengan rasio peminat per kursi yang lebih longgar dan tetap sesuai minatmu.';
-  targetHtml+='<div class="ptn-result"><h3>Pilihan 2</h3><div class="muted"><b>'+ptn2+'</b> · '+prodi2+' · '+prov2+'</div><div class="muted">Persaingan prodi: '+a2.label+(a2.seatRate!==null?' · rasio kursi/peminat historis '+a2.seatRate.toFixed(2)+'%':' · indeks pembanding FJIS '+a2.competition+'/100')+'</div><div class="muted"><b>Estimasi kecocokan internal FJIS: '+a2.fit+'%</b> <span class="muted">(bukan peluang resmi SNPMB)</span></div><div class="muted">'+a2.historyText+'</div><div class="muted">'+a2.detail+'</div><div class="muted"><b>Saran untuk pilihan ini:</b> '+a2.recommendation+'</div><div class="muted">'+a2.qsText+'</div><div class="warning">'+secondContext+' Urutan seleksi mengikuti aturan SNPMB: pilihan 2 diproses jika kamu tidak lulus di pilihan 1.</div></div>';
+  targetHtml+='<div class="ptn-result"><h3>Pilihan 2</h3><div class="muted"><b>'+ptn2+'</b> · '+prodi2+' · '+prov2+'</div><div class="muted">Persaingan prodi: '+a2.label+(a2.seatRate!==null?' · rasio kursi/peminat historis '+a2.seatRate.toFixed(2)+'%':' · indeks pembanding FJIS '+a2.competition+'/100')+'</div><div class="muted"><b>Estimasi kecocokan internal FJIS: '+Number(a2.fit).toLocaleString('id-ID',{minimumFractionDigits:2,maximumFractionDigits:2})+'%</b> <span class="muted">(bukan peluang resmi SNPMB)</span></div><div class="muted">'+a2.historyText+'</div><div class="muted">'+a2.detail+'</div><div class="muted"><b>Saran untuk pilihan ini:</b> '+a2.recommendation+'</div><div class="muted">'+a2.qsText+'</div><div class="warning">'+secondContext+' Urutan seleksi mengikuti aturan SNPMB: pilihan 2 diproses jika kamu tidak lulus di pilihan 1.</div></div>';
 }
 document.getElementById('targetResults').innerHTML=targetHtml;
 document.getElementById('r1').textContent=avg.toFixed(2);document.getElementById('r2').textContent=support===null?'Belum diisi':support.toFixed(2);document.getElementById('r3').textContent=count+' · indikator prestasi '+achievementPoints+'/30';
@@ -619,6 +629,37 @@ document.getElementById('result').scrollIntoView({behavior:'smooth',block:'start
 </nav>
 <script>
 (function(){const node=document.getElementById('snbpLiveTime');function update(){if(node)node.textContent=new Intl.DateTimeFormat('id-ID',{timeZone:'Asia/Jakarta',hour:'2-digit',minute:'2-digit',hour12:false}).format(new Date())}update();window.setInterval(update,30000)})();
+</script>
+<script id="connected-snbp-controls">
+(() => {
+  const THEME_KEY="connected-snbp-theme-v1", FORM_KEY="connected-snbp-inputs-v1";
+  const body=document.body, themeButton=document.getElementById("connectedThemeToggle");
+  const setTheme=theme=>{const dark=theme==="dark";body.classList.toggle("connected-dark",dark);if(themeButton){themeButton.textContent=dark?"☀️":"🌙";themeButton.setAttribute("aria-label",dark?"Aktifkan mode terang":"Aktifkan mode gelap");themeButton.setAttribute("aria-pressed",String(dark));}};
+  let savedTheme="";try{savedTheme=localStorage.getItem(THEME_KEY)||"";}catch(_){}
+  setTheme(savedTheme||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"));
+  themeButton?.addEventListener("click",()=>{const next=body.classList.contains("connected-dark")?"light":"dark";setTheme(next);try{localStorage.setItem(THEME_KEY,next);}catch(_){}});
+  const form=document.getElementById("form");
+  const grades=document.getElementById("snbpGradeSuggestions");if(grades)for(let n=0;n<=200;n++){const value=(n/2).toFixed(1).replace(/\.0$/,'');const option=document.createElement("option");option.value=value;grades.appendChild(option);}
+  const icons={Matematika:"➗",Fisika:"⚛️",Kimia:"🧪",Biologi:"🧬",Bahasa:"📖",Ekonomi:"📊",Geografi:"🌏",Sejarah:"🏛️",Sosiologi:"👥",Antropologi:"🧭",Pancasila:"🇮🇩",PPKn:"🇮🇩",Informatika:"💻",Projek:"💡",Kewirausahaan:"💡"};
+  const iconFor=name=>icons[Object.keys(icons).find(key=>name.toLowerCase().includes(key.toLowerCase()))]||"📚";
+  document.querySelectorAll(".tka-elective-select").forEach(select=>{
+    const row=select.closest(".field");if(!row)return;row.classList.add("tka-elective-row");
+    const label=row.querySelector("label"), name=select.dataset.subject||label?.textContent?.trim()||"Mapel pilihan";
+    if(label){label.innerHTML='<span class="tka-subject-icon" aria-hidden="true">'+iconFor(name)+'</span><span>'+name+'</span>';}
+    const button=document.createElement("button");button.type="button";button.className="tka-subject-toggle";button.setAttribute("aria-pressed",String(select.value==="yes"));
+    const sync=()=>{const chosen=select.value==="yes";row.classList.toggle("is-selected",chosen);button.textContent=chosen?"✓ Dipilih · ketuk untuk batal":"＋ Pilih mapel";button.setAttribute("aria-pressed",String(chosen));};
+    button.addEventListener("click",()=>{const chosen=select.value==="yes";const count=[...document.querySelectorAll(".tka-elective-select")].filter(item=>item.value==="yes").length;if(!chosen&&count>=2){const hint=document.getElementById("tka-choice-hint");if(hint)hint.textContent="Maksimal dua mapel TKA pilihan. Batalkan salah satu pilihan untuk menggantinya.";return;}select.value=chosen?"":"yes";select.dispatchEvent(new Event("change",{bubbles:true}));sync();});
+    select.insertAdjacentElement("afterend",button);select.setAttribute("aria-hidden","true");const score=row.querySelector(".tka-score");if(score){score.min="200";score.max="800";score.step="0.01";score.inputMode="decimal";}select.addEventListener("change",sync);sync();
+  });
+  const electiveGrid=document.getElementById("tkaElective");if(electiveGrid){const hint=document.createElement("p");hint.id="tka-choice-hint";hint.className="tka-selection-hint";hint.setAttribute("aria-live","polite");hint.textContent="Pilih tepat 2 mapel. Pilihanmu tersimpan di perangkat ini.";electiveGrid.insertAdjacentElement("afterend",hint);}
+  if(!form)return;
+  const persistFields=()=>[...form.querySelectorAll(".sem,#m1,#n1,#m2,#n2,#tkaStatus,.tka-elective-select,.tka-score")];
+  const keyFor=(el,index)=>el.classList.contains("sem")?"rapor-"+(index+1):el.classList.contains("tka-elective-select")?"tka-pilih-"+el.dataset.subject:el.classList.contains("tka-score")?"tka-nilai-"+el.dataset.subject:el.id;
+  const read=()=>{try{return JSON.parse(localStorage.getItem(FORM_KEY)||"{}");}catch(_){return {};}};
+  const save=()=>{const state={};persistFields().forEach((el,index)=>state[keyFor(el,index)]=el.value);try{localStorage.setItem(FORM_KEY,JSON.stringify(state));}catch(_){}};
+  const restore=()=>{const state=read();persistFields().forEach((el,index)=>{const key=keyFor(el,index);if(!(key in state))return;if(el.tagName==="SELECT"&&el.id?.startsWith("m")&&state[key]&&!([...el.options].some(opt=>opt.value===state[key]))){const opt=document.createElement("option");opt.value=state[key];opt.textContent=state[key]+" · tersimpan";el.appendChild(opt);}el.value=state[key];if(el.classList.contains("tka-elective-select"))el.dispatchEvent(new Event("change",{bubbles:true}));});document.querySelectorAll(".tka-elective-select").forEach(el=>el.dispatchEvent(new Event("change",{bubbles:true})));document.querySelectorAll(".sem").forEach(el=>el.dispatchEvent(new Event("input",{bubbles:true})));document.querySelectorAll(".tka-elective-select").forEach(el=>el.dispatchEvent(new Event("change",{bubbles:true})));};
+  restore();form.addEventListener("input",save);form.addEventListener("change",save);form.addEventListener("reset",()=>{const previous=read();window.setTimeout(()=>{const current=read();try{localStorage.setItem(FORM_KEY,JSON.stringify({...current,...previous}));}catch(_){}restore();save();},0);});
+})();
 </script>
 </body>
 </html>
