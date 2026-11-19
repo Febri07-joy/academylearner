@@ -75,3 +75,13 @@ body.fjis-dark #pengalaman #experienceFilters .filter-button.active{background:#
 body.fjis-dark .fjis-group-row{background:linear-gradient(120deg,#29352d,#222a24)!important;border-color:#46554a!important}
 body.fjis-dark .fjis-group-row:hover,body.fjis-dark .fjis-group-row.active{background:#35483b!important;border-color:#5b7a62!important}
 @media(max-width:640px){#pengalaman .experience-hero{padding:18px!important}#pengalaman .experience-hero:after{width:120px;height:120px;right:-42px;top:-30px}.fjis-app-shortcuts{gap:8px!important}.fjis-app-shortcut{min-height:74px!important}}
+/* Compact group creation: reveal the existing invite form only on demand. */
+#fjisGroupsModal .fjis-create-group{order:2;margin:0 0 8px;border:1px solid #dbe7dc;border-radius:14px;background:#f6faf6;overflow:hidden}
+#fjisGroupsModal .fjis-create-group>summary{display:flex;align-items:center;gap:9px;min-height:48px;padding:10px 13px;list-style:none;cursor:pointer;color:#244a36;font-size:14px;font-weight:750}
+#fjisGroupsModal .fjis-create-group>summary::-webkit-details-marker{display:none}
+#fjisGroupsModal .fjis-create-group>summary span{display:grid;place-items:center;width:27px;height:27px;border-radius:50%;background:#315c49;color:#fff;font-size:21px;line-height:1}
+#fjisGroupsModal .fjis-create-group[open]>summary{border-bottom:1px solid #dbe7dc}
+#fjisGroupsModal .fjis-create-group #fjisCreateGroupForm{margin:0!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+body.fjis-dark #fjisGroupsModal .fjis-create-group{background:#222d25;border-color:#46584a}
+body.fjis-dark #fjisGroupsModal .fjis-create-group>summary{color:#edf5ef}
+body.fjis-dark #fjisGroupsModal .fjis-create-group[open]>summary{border-color:#46584a}
