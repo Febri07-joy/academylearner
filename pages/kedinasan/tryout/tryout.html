@@ -5,40 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Tryout SKD Kedinasan — FJIS Academy</title>
   <style>
-    *{box-sizing:border-box}
-    body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#f5f3ee;color:#202020}
-    .container{width:min(1100px,94%);margin:0 auto}
-    .topbar{padding:18px 0;border-bottom:1px solid #ddd8ce;background:rgba(255,255,255,.88);position:sticky;top:0;z-index:10;backdrop-filter:blur(10px)}
-    .brand{font-weight:800;letter-spacing:.3px}.brand small{display:block;font-weight:500;color:#777;margin-top:3px}
-    .card{background:rgba(255,255,255,.92);border:1px solid #e1ddd5;border-radius:18px;padding:24px;box-shadow:0 8px 28px rgba(0,0,0,.06)}
-    main{padding:34px 0 50px}h1,h2,h3{margin-top:0}.muted{color:#707070;line-height:1.6}
-    .hidden{display:none!important}.gate{max-width:620px;margin:35px auto}
-    .referral-row{display:flex;gap:10px;margin-top:15px}.referral-row input{flex:1;min-width:0;padding:12px;border:1px solid #ccc;border-radius:10px;font-size:15px}
-    .btn{border:0;border-radius:11px;padding:12px 18px;font-weight:700;cursor:pointer}.btn-primary{background:#202020;color:#fff}.btn-secondary{background:#ece9e2;color:#222}
-    .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
-    .package-single{max-width:620px;margin:35px auto}.package{border:1.5px solid #222;border-radius:15px;padding:20px;background:#fff;box-shadow:0 0 0 2px #222 inset}
-    .package-title{font-weight:800;font-size:20px}.package-info{margin-top:8px;color:#666;font-size:14px;line-height:1.6}
-    #referralMessage,#packageMessage{margin-top:10px;font-size:14px}.error{color:#a11}.success{color:#176b35}
-    .tryout-head{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;margin-bottom:18px}
-    .timer{font-size:22px;font-weight:800;padding:10px 15px;border-radius:12px;background:#f0ede6}
-    .layout{display:grid;grid-template-columns:1fr 280px;gap:18px;align-items:start}
-    .question-number{font-size:14px;color:#777;margin-bottom:10px}
-    #questionText{font-size:18px;line-height:1.65;white-space:pre-line}
-    #options{display:grid;gap:10px;margin-top:20px}.option{width:100%;text-align:left;padding:14px;border:1px solid #d7d3ca;border-radius:12px;background:#fff;cursor:pointer;line-height:1.5;white-space:pre-wrap}
-    .option:hover{background:#f7f5f0}.option.selected{border-color:#222;box-shadow:0 0 0 1px #222 inset}
-    .nav-buttons{display:flex;justify-content:space-between;gap:10px;margin-top:22px}
-    .navigator{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin-top:14px}.nav-q{padding:9px 3px;border:1px solid #d3cec5;border-radius:8px;background:#fff;cursor:pointer;font-size:12px}
-    .nav-q.active{border-color:#222;font-weight:800}.nav-q.answered{background:#e9e6df}
-    .section-label{display:inline-block;padding:6px 9px;border-radius:8px;background:#eeeae2;font-size:12px;font-weight:700;margin-bottom:12px}
-    .result-card{margin-top:18px}.score-big{font-size:34px;font-weight:900}.score-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:15px}
-    .score-box{border:1px solid #ddd8cf;border-radius:12px;padding:14px;background:#faf9f6}.score-box strong{display:block;font-size:21px;margin-top:4px}
-    @media(max-width:800px){.layout{grid-template-columns:1fr}.referral-row{flex-direction:column}.score-grid{grid-template-columns:1fr}}
+    :root{color-scheme:light;--bg:#f4f6f3;--surface:#fff;--surface-soft:#f6f8f5;--ink:#18251f;--muted:#66736c;--line:#dfe7e1;--green:#245b45;--green-2:#397458;--green-soft:#e8f2eb;--gold:#d5ad62;--danger:#a53e36;--shadow:0 14px 38px rgba(27,54,40,.08);--header:rgba(255,255,255,.9)}
+    *{box-sizing:border-box}html{min-height:100%;scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased}body.fjis-dark{color-scheme:dark;--bg:#121916;--surface:#1c2621;--surface-soft:#222f28;--ink:#eef5f0;--muted:#b3c1b8;--line:#34463a;--green:#82c49b;--green-2:#a0d8b3;--green-soft:#253b2e;--gold:#e2bf79;--danger:#ff9b91;--shadow:0 16px 38px rgba(0,0,0,.24);--header:rgba(24,34,29,.92)}
+    button,input{font:inherit}button{touch-action:manipulation}.container{width:min(1120px,calc(100% - 36px));margin-inline:auto}.topbar{position:sticky;top:0;z-index:20;background:var(--header);border-bottom:1px solid var(--line);backdrop-filter:blur(16px)}.topbar .container{min-height:66px;display:flex;align-items:center;justify-content:space-between;gap:14px}.brand{font-weight:850;letter-spacing:.01em;color:var(--ink)}.brand small{display:block;font-size:11px;font-weight:600;letter-spacing:.04em;color:var(--muted);margin-top:1px}.theme-toggle{min-height:42px;padding:9px 13px;border:1px solid var(--line);border-radius:13px;background:var(--surface);color:var(--ink);font-size:13px;font-weight:750;cursor:pointer}.theme-toggle:hover,.btn:hover{filter:brightness(.97)}main.container{padding:26px 0 54px}.card{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:clamp(18px,3vw,28px);box-shadow:var(--shadow)}h1,h2,h3{margin:0 0 8px;line-height:1.2;letter-spacing:-.025em}h2{font-size:clamp(20px,3vw,26px)}h3{font-size:17px}.muted{color:var(--muted);line-height:1.65}.hidden{display:none!important}.gate,.package-single{width:min(620px,100%);margin:clamp(18px,7vh,64px) auto}.referral-row{display:flex;gap:10px;margin-top:18px}.referral-row input{flex:1;min-width:0;min-height:48px;padding:12px 14px;border:1px solid var(--line);border-radius:13px;background:var(--surface-soft);color:var(--ink);font-size:15px;outline:none}.referral-row input:focus{border-color:var(--green-2);box-shadow:0 0 0 3px color-mix(in srgb,var(--green-2) 20%,transparent)}.btn{min-height:46px;border:0;border-radius:13px;padding:11px 17px;font-weight:750;cursor:pointer;transition:transform .16s ease,filter .16s ease}.btn:active{transform:scale(.98)}.btn-primary{background:linear-gradient(135deg,var(--green),var(--green-2));color:#fff}.btn-secondary{background:var(--surface-soft);color:var(--ink);border:1px solid var(--line)}body.fjis-dark .btn-primary{color:#102018}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.package{border:1px solid color-mix(in srgb,var(--green) 42%,var(--line));border-radius:17px;padding:19px;background:var(--green-soft);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--green) 8%,transparent)}.package-title{font-weight:850;font-size:19px}.package-info{margin-top:7px;color:var(--muted);font-size:14px;line-height:1.7}#referralMessage,#packageMessage{margin-top:12px;font-size:14px}.error{color:var(--danger)}.success{color:var(--green)}
+    .tryout-head{display:flex;justify-content:space-between;align-items:center;gap:14px;margin:4px 0 18px;padding:17px 20px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(120deg,var(--surface),var(--green-soft));box-shadow:var(--shadow)}.tryout-head h2{margin:0 0 4px}.timer{flex:none;min-width:94px;text-align:center;font-variant-numeric:tabular-nums;font-size:20px;font-weight:850;padding:10px 14px;border-radius:14px;background:var(--surface);border:1px solid var(--line);color:var(--green)}.layout{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:18px;align-items:start}.layout>div{min-width:0}.question-number{font-size:13px;font-weight:750;color:var(--muted);margin:0 0 14px}.section-label{display:inline-flex;align-items:center;padding:6px 10px;border-radius:999px;background:var(--green-soft);color:var(--green);font-size:11px;font-weight:850;letter-spacing:.08em;margin-bottom:12px}#questionText{font-size:clamp(16px,2vw,18px);font-weight:550;line-height:1.75;white-space:pre-line;overflow-wrap:anywhere}#options{display:grid;gap:10px;margin-top:20px}.option{width:100%;min-height:52px;text-align:left;padding:13px 15px;border:1px solid var(--line);border-radius:15px;background:var(--surface-soft);color:var(--ink);cursor:pointer;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere;transition:border-color .15s ease,background .15s ease,transform .15s ease}.option:hover{border-color:var(--green-2);transform:translateY(-1px)}.option.selected{border-color:var(--green);background:var(--green-soft);box-shadow:inset 0 0 0 1px var(--green);font-weight:700}.nav-buttons{display:flex;justify-content:space-between;gap:10px;margin-top:22px;padding-top:17px;border-top:1px solid var(--line)}.nav-buttons .btn{min-width:120px}.layout aside{position:sticky;top:82px}.navigator{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;margin-top:14px;max-height:min(55vh,480px);overflow:auto;padding:2px}.nav-q{min-height:39px;padding:6px 3px;border:1px solid var(--line);border-radius:10px;background:var(--surface-soft);color:var(--ink);cursor:pointer;font-size:12px;font-weight:650}.nav-q.active{border-color:var(--green);box-shadow:inset 0 0 0 1px var(--green);color:var(--green);font-weight:850}.nav-q.answered{background:var(--green-soft)}.layout aside .actions .btn{width:100%}.result-card{margin-top:18px}.score-big{font-size:clamp(30px,6vw,42px);font-weight:900;color:var(--green)}.score-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px}.score-box{border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--surface-soft);color:var(--muted);font-size:13px}.score-box strong{display:block;font-size:21px;margin-top:4px;color:var(--ink)}
+    @media(max-width:800px){.container{width:min(100% - 24px,620px)}main.container{padding-top:15px;padding-bottom:32px}.layout{grid-template-columns:1fr;gap:12px}.layout aside{position:static;order:2}.layout>div{order:1}.layout aside .navigator{grid-template-columns:repeat(8,minmax(0,1fr));max-height:150px}.layout aside{padding:16px}.layout aside .actions{margin-top:12px}.tryout-head{padding:15px;margin-bottom:12px}.card{border-radius:18px}.score-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+    @media(max-width:520px){.container{width:calc(100% - 20px)}.topbar .container{min-height:58px}.brand{font-size:15px}.brand small{font-size:10px}.theme-toggle{min-height:39px;padding:8px 10px;font-size:12px}.card{padding:16px}.gate,.package-single{margin:18px auto}.referral-row{flex-direction:column}.referral-row input,.referral-row .btn{width:100%;min-height:48px}.tryout-head{align-items:flex-start;padding:13px;gap:8px}.tryout-head h2{font-size:18px}.tryout-head .muted{font-size:12px}.timer{min-width:80px;padding:8px 10px;font-size:17px}.question-number{margin-bottom:11px}#questionText{font-size:16px;line-height:1.7}#options{gap:8px;margin-top:16px}.option{min-height:50px;padding:12px;border-radius:13px;font-size:14px}.nav-buttons{gap:8px;margin-top:17px}.nav-buttons .btn{flex:1;min-width:0;padding:10px 8px;font-size:13px}.layout aside h3{font-size:15px}.layout aside .navigator{grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;max-height:126px}.nav-q{min-height:36px;font-size:11px}.score-grid{grid-template-columns:1fr}.score-box{display:flex;align-items:center;justify-content:space-between;gap:10px}.score-box strong{margin:0}.actions .btn{flex:1}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
   </style>
 </head>
 <body>
   <header class="topbar">
     <div class="container">
-      <div class="brand">FJIS Academy<small>Student Learner • Tryout SKD Kedinasan</small></div>
+      <div class="brand">Connected<small>Student Learner · Tryout SKD Kedinasan</small></div><button id="themeToggle" class="theme-toggle" type="button" aria-label="Aktifkan mode gelap">🌙 Mode gelap</button>
     </div>
   </header>
 
@@ -128,6 +107,28 @@
     </section>
   </main>
 
+  <script id="tryout-appearance">
+    (() => {
+      const button = document.getElementById("themeToggle");
+      const applyTheme = (theme) => {
+        document.body.classList.toggle("fjis-dark", theme === "dark");
+        if (button) {
+          const dark = theme === "dark";
+          button.textContent = dark ? "☀️ Mode terang" : "🌙 Mode gelap";
+          button.setAttribute("aria-label", dark ? "Aktifkan mode terang" : "Aktifkan mode gelap");
+          button.setAttribute("aria-pressed", String(dark));
+        }
+      };
+      let savedTheme = null;
+      try { savedTheme = localStorage.getItem("fjis-theme"); } catch (_) {}
+      applyTheme(savedTheme || (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"));
+      button?.addEventListener("click", () => {
+        const theme = document.body.classList.contains("fjis-dark") ? "light" : "dark";
+        applyTheme(theme);
+        try { localStorage.setItem("fjis-theme", theme); } catch (_) {}
+      });
+    })();
+  </script>
   <script>
     /*
       SATU KODE = SATU PAKET
