@@ -13,6 +13,31 @@
     @media(max-width:520px){.container{width:calc(100% - 20px)}.topbar .container{min-height:58px}.brand{font-size:15px}.brand small{font-size:10px}.theme-toggle{min-height:39px;padding:8px 10px;font-size:12px}.card{padding:16px}.gate,.package-single{margin:18px auto}.referral-row{flex-direction:column}.referral-row input,.referral-row .btn{width:100%;min-height:48px}.tryout-head{align-items:flex-start;padding:13px;gap:8px}.tryout-head h2{font-size:18px}.tryout-head .muted{font-size:12px}.timer{min-width:80px;padding:8px 10px;font-size:17px}.question-number{margin-bottom:11px}#questionText{font-size:16px;line-height:1.7}#options{gap:8px;margin-top:16px}.option{min-height:50px;padding:12px;border-radius:13px;font-size:14px}.nav-buttons{gap:8px;margin-top:17px}.nav-buttons .btn{flex:1;min-width:0;padding:10px 8px;font-size:13px}.layout aside h3{font-size:15px}.layout aside .navigator{grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;max-height:126px}.nav-q{min-height:36px;font-size:11px}.score-grid{grid-template-columns:1fr}.score-box{display:flex;align-items:center;justify-content:space-between;gap:10px}.score-box strong{margin:0}.actions .btn{flex:1}}
     @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
   </style>
+  <style id="tryout-question-result-polish">
+    /* Kartu soal terpisah secara visual, tanpa mengubah konten atau event tryout. */
+    .layout>div>.card:first-child{border-color:color-mix(in srgb,var(--green) 22%,var(--line));background:var(--surface);box-shadow:0 16px 38px rgba(25,55,39,.09)}
+    #questionNumber{display:inline-flex;align-items:center;min-height:30px;padding:5px 10px;border:1px solid var(--line);border-radius:999px;background:var(--surface-soft);color:var(--muted);font-size:12px;font-weight:800;letter-spacing:.02em}
+    #questionText{display:block;margin-top:8px;padding:clamp(16px,3vw,24px);border:1px solid var(--line);border-left:4px solid var(--green);border-radius:17px;background:var(--surface-soft);color:var(--ink);font-size:clamp(16px,2.1vw,19px);font-weight:620;line-height:1.75;box-shadow:inset 0 1px 0 rgba(255,255,255,.24)}
+    #options{gap:11px;margin-top:18px}
+    #options .option{position:relative;display:block;min-height:58px;padding:15px 16px 15px 56px;border:1px solid var(--line);border-radius:15px;background:var(--surface);color:var(--ink);font-size:15px;font-weight:550;line-height:1.6;box-shadow:0 3px 10px rgba(25,55,39,.035);overflow-wrap:anywhere;transition:border-color .16s ease,background .16s ease,box-shadow .16s ease,transform .16s ease}
+    #options .option::first-letter{color:var(--green);font-size:1.08em;font-weight:900}
+    #options .option:hover{border-color:var(--green-2);background:var(--green-soft);box-shadow:0 6px 16px rgba(25,55,39,.09);transform:translateY(-1px)}
+    #options .option.selected{border:2px solid var(--green);padding:14px 15px 14px 55px;background:var(--green-soft);color:var(--ink);box-shadow:0 0 0 3px color-mix(in srgb,var(--green) 12%,transparent)}
+    #options .option.selected::first-letter{color:var(--green)}
+    body.fjis-dark #options .option{background:#202b25;border-color:#3b4b40;color:#edf5ef;box-shadow:none}
+    body.fjis-dark #options .option:hover,body.fjis-dark #options .option.selected{background:#2a4032;border-color:#8bc7a0;color:#f4fff7}
+    body.fjis-dark #questionText{background:#202b25;border-color:#3b4b40;border-left-color:#8bc7a0;color:#f1f7f2;box-shadow:none}
+    /* Hasil tetap memakai class/id dari tryout.js, tetapi mengikuti palet tema. */
+    #result{background:var(--surface)!important;border-color:var(--line)!important;color:var(--ink)!important}
+    #result h1,#result h2,#result h3,#result h4,#result p,#result li,#result label,#result span,#result strong,#result small{color:var(--ink)}
+    #result .muted,#result .helper,#result .description{color:var(--muted)!important}
+    #result .score-grid,#result .result-grid{gap:10px}
+    #result .score-box,#result .result-box,#result [class*="score"],#result [class*="result"]{border-color:var(--line)!important;background:var(--surface-soft)!important;color:var(--ink)!important}
+    #result table{width:100%;border-collapse:collapse;color:var(--ink);background:var(--surface)}
+    #result th,#result td{padding:10px;border-bottom:1px solid var(--line);text-align:left;color:var(--ink)}
+    #result button{border-radius:12px}
+    @media(max-width:520px){#questionText{padding:15px;border-radius:14px;font-size:16px;line-height:1.7}#options{gap:9px;margin-top:14px}#options .option{min-height:54px;padding:13px 12px 13px 48px;font-size:14px;border-radius:13px}#options .option.selected{padding:12px 11px 12px 47px}#result{padding:16px!important;overflow-wrap:anywhere}#result table{display:block;overflow-x:auto;white-space:nowrap}}
+  </style>
 </head>
 <body>
   <header class="topbar">
@@ -81,24 +106,17 @@
 
       <div class="layout">
         <div>
-          <div class="card">
-            <div id="sectionLabel" class="section-label">TWK</div>
-            <div id="questionNumber" class="question-number">Soal 1 dari 110</div>
-            <div id="questionText"></div>
-            <div id="options"></div>
-
-            <div class="nav-buttons">
-              <button id="prevBtn" class="btn btn-secondary">Sebelumnya</button>
-              <button id="nextBtn" class="btn btn-primary">Berikutnya</button>
-            </div>
+          <div id="questionArea" class="card"></div>
+          <div class="nav-buttons">
+            <button id="prevBtn" class="btn btn-secondary" type="button">Sebelumnya</button>
+            <button id="nextBtn" class="btn btn-primary" type="button">Berikutnya</button>
           </div>
-
           <div id="result" class="card result-card hidden"></div>
         </div>
 
         <aside class="card">
           <h3>Nomor Soal</h3>
-          <div id="navigator" class="navigator"></div>
+          <div id="questionGrid" class="navigator question-grid" aria-label="Navigasi nomor soal"></div>
           <div class="actions">
             <button id="finishBtn" class="btn btn-primary">Selesai & Nilai</button>
           </div>
@@ -375,7 +393,7 @@
       }
 
       try {
-        await loadScript("./tryout.js?v=6");
+        await loadScript("./tryout.js?v=7");
 
         tryoutStarted = true;
         packageGate.classList.add("hidden");
@@ -408,3 +426,6 @@
   </script>
 </body>
 </html>
+
+
+
