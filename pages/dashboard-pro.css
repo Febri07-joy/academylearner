@@ -39,3 +39,39 @@ body.fjis-dark .fjis-compose textarea,body.fjis-dark .fjis-message-list input,bo
 @media(max-width:760px){#pengalaman .experience-toolbar{align-items:flex-start!important;flex-direction:column!important;gap:8px!important}#pengalaman .write-button{width:100%!important}#pengalaman .experience-card{padding:13px!important}.fjis-profile-edit-modal{padding:15px!important}.fjis-profile-preview{width:54px!important;height:54px!important}.fjis-message-box{border-radius:0!important}.fjis-social-workspace{border-radius:0!important}}
 body.fjis-dark #pengalaman #experienceFeed,body.fjis-dark #pengalaman .experience-card{background:#202722!important;border-color:#3a463e!important;color:#edf3ef!important}body.fjis-dark #pengalaman .experience-card .story-text{color:#e3ebe5!important}body.fjis-dark #pengalaman .filter-button{background:#242d27!important;border-color:#445148!important;color:#d4ded6!important}body.fjis-dark #pengalaman .filter-button.active{background:#304238!important;color:#f0f5f1!important}body.fjis-dark #pengalaman .write-button,body.fjis-dark .fjis-social-primary{background:#477253!important;color:#fff!important}
 body.fjis-dark .fjis-profile-identity,body.fjis-dark .fjis-profile-privacy,body.fjis-dark #fjisGroupsModal #fjisCreateGroupForm,body.fjis-dark #fjisGroupsModal #fjisGroupList,body.fjis-dark #fjisGroupsModal #fjisGroupLog{background:#252e28!important;border-color:#46534a!important;color:#edf3ef!important}body.fjis-dark .fjis-profile-edit-modal label{color:#d5dfd7!important}body.fjis-dark .fjis-profile-edit-modal input,body.fjis-dark .fjis-profile-edit-modal select,body.fjis-dark .fjis-profile-edit-modal textarea,body.fjis-dark .fjis-sharing-modal>input,body.fjis-dark #fjisGroupsModal #fjisCreateGroupForm input,body.fjis-dark #fjisGroupsModal #fjisGroupChatForm textarea{background:#1b231e!important;border-color:#46534a!important;color:#edf3ef!important}body.fjis-dark .fjis-profile-edit-modal>header,body.fjis-dark .fjis-sharing-modal>header,body.fjis-dark #fjisGroupsModal .fjis-group-chat>header{border-color:#3b4940!important}body.fjis-dark .fjis-conversation{border-color:#344139!important}body.fjis-dark .fjis-social-workspace{background:#171e19!important;color:#edf3ef!important}body.fjis-dark .fjis-social-topbar{background:rgba(29,36,31,.96)!important}
+
+/* Connected brand and visual-first green actions */
+.fjis-app-shortcut[href="reach.html"] .fjis-app-icon{background:linear-gradient(145deg,#315c49,#5d9270)!important;color:#fff!important}
+.fjis-app-shortcuts .fjis-app-shortcut,.fjis-dashboard-action,.fjis-bottom-tab,.fjis-side-link{transition:transform .18s ease,background .18s ease,box-shadow .18s ease!important}
+.fjis-dashboard-action{background:linear-gradient(145deg,#edf5ef,#fff)!important}
+.fjis-social-primary,.fjis-send,.fjis-primary-button,.fjis-action-primary,#fjisGroupsModal .fjis-social-primary,#fjisSharingModal button{background:linear-gradient(135deg,#315c49,#43805c)!important;color:#fff!important;border-color:transparent!important}
+.fjis-social-brand strong{letter-spacing:-.02em}
+body.fjis-dark .fjis-dashboard-action{background:linear-gradient(145deg,#293a2f,#222a24)!important}
+body.fjis-dark .fjis-social-primary,body.fjis-dark .fjis-send,body.fjis-dark .fjis-primary-button,body.fjis-dark .fjis-action-primary{background:linear-gradient(135deg,#477253,#5b8e68)!important;color:#fff!important}
+@media(max-width:640px){.fjis-app-shortcut{min-height:70px!important}.fjis-app-shortcut .fjis-app-icon{width:48px!important;height:48px!important}.fjis-social-primary{min-height:46px!important}}.fjis-group-row{display:grid!important;gap:4px!important;text-align:left!important}.fjis-group-row strong{font-size:13px!important;color:#24372a!important}.fjis-group-row .fjis-group-created-by{font-size:10px!important;color:#58705e!important}.fjis-group-row .fjis-group-last-message{overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important;color:#778178!important;font-size:11px!important}
+body.fjis-dark .fjis-group-row strong{color:#f0f5f1!important}body.fjis-dark .fjis-group-row .fjis-group-created-by{color:#b5d6bc!important}body.fjis-dark .fjis-group-row .fjis-group-last-message{color:#bdc7bf!important}
+/* Connected dashboard: visual accents, accessible cards, and mobile story feed. */
+:root{--connected-green:#315c49;--connected-green-2:#4c8060;--connected-green-soft:#eaf3ec}
+.fjis-dashboard-hero{background:linear-gradient(135deg,#e7f1e9 0%,#f6faf6 54%,#d9e9dd 100%)!important;border-color:#cbdccf!important}
+.fjis-dashboard-hero .fjis-hero-copy h1 span,.fjis-dashboard-clock strong{color:#315c49!important}
+.fjis-app-shortcut[href="reach.html"] .fjis-app-icon{background:linear-gradient(145deg,#315c49,#5d9270)!important;color:#fff!important}
+.fjis-app-shortcut:hover .fjis-app-icon,.fjis-dashboard-action:hover .action-icon{transform:translateY(-2px);box-shadow:0 9px 20px rgba(49,92,73,.22)!important}
+#pengalaman .experience-hero{position:relative;overflow:hidden;background:linear-gradient(130deg,#e8f2ea,#f8fbf8 70%,#d9e9dd)!important;border-color:#ccddcf!important}
+#pengalaman .experience-hero:after{content:"";position:absolute;right:-32px;top:-50px;width:170px;height:170px;border:24px solid rgba(49,92,73,.08);border-radius:50%;pointer-events:none}
+#pengalaman #experienceFilters .filter-button{min-height:40px;padding:9px 13px;border:1px solid #d9e5dc;border-radius:999px;background:#f5f9f6;color:#315c49;font-weight:700;cursor:pointer}
+#pengalaman #experienceFilters .filter-button.active{background:#315c49!important;border-color:#315c49!important;color:#fff!important}
+#pengalaman .write-button,#pengalaman .experience-card button,.fjis-social-primary,.fjis-send{background:linear-gradient(135deg,#315c49,#4c8060)!important;color:#fff!important;border-color:transparent!important}
+#pengalaman .experience-card .card-header{align-items:center!important}
+#pengalaman .experience-card .story-avatar{width:42px!important;height:42px!important;flex:none!important;border:2px solid #e5efe7!important;object-fit:cover!important}
+#pengalaman .experience-card .story-author{color:#26392d!important;font-size:13px!important;font-weight:750!important}
+#pengalaman .experience-card .story-date{color:#758178!important;font-size:10px!important}
+.fjis-group-row{padding:11px 12px!important;border:1px solid #e3ebe4!important;background:linear-gradient(120deg,#f4f8f4,#fff)!important}
+.fjis-group-row:hover,.fjis-group-row.active{border-color:#b7cfbc!important;background:#eaf3ec!important}
+body.fjis-dark .fjis-dashboard-hero{background:linear-gradient(135deg,#26392e,#202722 74%)!important;border-color:#46594b!important}
+body.fjis-dark #pengalaman .experience-hero{background:linear-gradient(130deg,#26392e,#202722 74%)!important;border-color:#46594b!important}
+body.fjis-dark #pengalaman .experience-hero h1,body.fjis-dark #pengalaman .experience-card .story-author{color:#f1f6f2!important}
+body.fjis-dark #pengalaman #experienceFilters .filter-button{background:#28332c!important;border-color:#46554a!important;color:#e5eee7!important}
+body.fjis-dark #pengalaman #experienceFilters .filter-button.active{background:#477253!important;color:#fff!important}
+body.fjis-dark .fjis-group-row{background:linear-gradient(120deg,#29352d,#222a24)!important;border-color:#46554a!important}
+body.fjis-dark .fjis-group-row:hover,body.fjis-dark .fjis-group-row.active{background:#35483b!important;border-color:#5b7a62!important}
+@media(max-width:640px){#pengalaman .experience-hero{padding:18px!important}#pengalaman .experience-hero:after{width:120px;height:120px;right:-42px;top:-30px}.fjis-app-shortcuts{gap:8px!important}.fjis-app-shortcut{min-height:74px!important}}
