@@ -556,6 +556,18 @@ body.grade-lp-modal-open .grade-app-bottom{display:none!important}
 body.grade-dark .lp-competition-label{background:#294435;border-color:#4c7058;color:#d5f0db}body.grade-dark .lp-competition p{color:#d7e3d9}
 @media(max-width:760px){.lp-backdrop{scroll-padding-top:64px;scroll-padding-bottom:20px}.lp-dialog{min-height:100dvh}.lp-body{padding-bottom:max(28px,env(safe-area-inset-bottom))!important}.lp-suggest{max-height:min(260px,36dvh)!important}.lp-backdrop.has-open-suggestions .lp-actions{display:flex!important;margin-top:12px!important;padding:0!important;border:0!important;background:transparent!important}.lp-competition{grid-template-columns:1fr;gap:7px}.lp-competition-label{grid-row:auto;min-height:32px;width:max-content}.lp-competition p{grid-column:auto}}
 </style>
+<style id="kelas12-opportunity-mobile-flow-fix">
+/* On phones, suggestions are part of the form flow, not floating overlays. */
+@media(max-width:760px){
+  .lp-fields{display:grid!important;grid-template-columns:minmax(0,1fr)!important;overflow:visible!important;isolation:auto!important}
+  .lp-field,.lp-field:focus-within{position:relative!important;z-index:auto!important;overflow:visible!important}
+  .lp-suggest:not([hidden]){position:static!important;inset:auto!important;display:block!important;width:100%!important;max-height:min(30dvh,220px)!important;margin:7px 0 0!important;transform:none!important;overflow-y:auto!important;overscroll-behavior:auto!important;-webkit-overflow-scrolling:touch!important;touch-action:pan-y!important;box-shadow:0 5px 16px rgba(15,35,21,.12)!important}
+  .lp-actions,.lp-backdrop.has-open-suggestions .lp-actions{position:static!important;inset:auto!important;z-index:auto!important;margin:12px 0 0!important;padding:0!important;border:0!important;background:transparent!important;box-shadow:none!important;backdrop-filter:none!important}
+  .lp-actions .lp-button{min-height:48px;flex:1 1 0}
+  .lp-backdrop{overscroll-behavior-y:contain!important;touch-action:pan-y}
+  .lp-suggest button{min-height:52px!important;padding:12px!important}
+}
+</style>
 </head>
 
 <body class="grade-page-body"><header class="grade-appbar"><button type="button" class="grade-side-toggle" id="gradeSideToggle" aria-controls="gradeSideNav" aria-expanded="false" aria-label="Buka menu">☰</button><a class="grade-appbar-brand" href="../../dashboard.html" aria-label="Connected"><img class="grade-connected-mark" src="../../assets/connected-icon-192.png" alt=""><span><strong>Connected</strong><small>STUDENT LEARNER · KELAS 12</small></span></a><time class="grade-appbar-clock" id="gradeAppbarClock" aria-label="Waktu Jakarta">--:--:--</time><button type="button" class="grade-theme-toggle grade-theme-toggle-top" id="gradeThemeToggle" aria-pressed="false" aria-label="Ganti tema">☾</button><a class="grade-appbar-profile" href="../../dashboard.html?reachNav=profile" aria-label="Buka profil"><img id="gradeProfilePhoto" alt="Foto profil" hidden><span id="gradeProfileFallback">👤</span></a></header><aside class="grade-page-side" id="gradeSideNav" aria-label="Navigasi Kelas 12"><a href="../../dashboard.html" class="grade-page-back">← Kembali ke Dashboard</a><div class="grade-drawer-brand"><a class="grade-page-brand" href="../../dashboard.html"><span class="grade-page-logo">C</span><span>Connected</span></a><button type="button" class="grade-drawer-close" aria-label="Tutup menu">×</button></div><div class="grade-page-name">SMA · Kelas 12</div><div class="grade-page-clock"><b data-grade-time>--:--:--</b><span data-grade-date>Memuat tanggal…</span></div><div class="grade-page-label">Fitur Kelas 12</div><nav class="grade-page-subjects" data-grade-subjects><a href="kelas-12-materi.html">Materi Pembelajaran</a><a href="kelas-12-tka.html">TKA</a><a href="kelas-12-snbt.html">SNBT</a><a href="kelas-12-snbp.html">SNBP</a><a href="#openLihatPeluang">Lihat Peluang</a><a href="kelas-12-mandiri.html">Info Mandiri</a></nav></aside><div class="grade-page-backdrop" data-grade-backdrop></div>
@@ -1073,7 +1085,12 @@ body.grade-dark .lp-competition-label{background:#294435;border-color:#4c7058;co
         if (!isOpen || !activeField) return;
 
         requestAnimationFrame(() => {
-            const viewportBottom = (window.visualViewport?.height || window.innerHeight) - 14;
+            const viewport = window.visualViewport;
+            const visibleBottom = (viewport?.offsetTop || 0) + (viewport?.height || window.innerHeight);
+            const resultSpace = matchMedia('(max-width: 760px)').matches && isOpen
+                ? Math.min(190, (viewport?.height || window.innerHeight) * 0.32)
+                : 14;
+            const viewportBottom = visibleBottom - resultSpace;
             const rect = activeField.getBoundingClientRect();
             if (rect.bottom > viewportBottom) {
                 backdrop.scrollBy({
