@@ -95,6 +95,39 @@ body.snbt-in-learning>.hero,body.snbt-in-learning>main.container,body.snbt-in-le
 @media(min-width:781px){.snbt-side{padding-top:18px}}
 @media(prefers-reduced-motion:reduce){.snbt-side{transition:none}}
 </style>
+<style id="connected-snbt-visual-refresh">
+:root{--cx-bg:#f4f6f3;--cx-paper:#fff;--cx-ink:#1d2b23;--cx-muted:#66736a;--cx-line:#dfe7e0;--cx-soft:#eaf2ec;--cx-green:#285b43;--cx-green2:#4d8061}
+body{background:var(--cx-bg)!important;color:var(--cx-ink)!important;transition:background .2s,color .2s}
+.topbar{display:flex!important;align-items:center!important;flex-wrap:nowrap!important;gap:clamp(6px,1.2vw,14px)!important;min-height:60px;padding:8px clamp(10px,2vw,24px)!important;background:color-mix(in srgb,var(--cx-paper) 94%,transparent)!important;border-bottom:1px solid var(--cx-line)!important;box-shadow:0 6px 22px rgba(25,48,32,.07);backdrop-filter:blur(14px)}
+.topbar .brand{display:flex;align-items:center;gap:9px;flex:1 1 auto;min-width:0;color:var(--cx-ink)}
+.brand-icon{display:block;width:38px;height:38px;flex:0 0 38px;overflow:hidden;border:1px solid var(--cx-line);border-radius:12px;background:var(--cx-paper)}.brand-icon img{display:block;width:100%;height:100%;object-fit:cover}
+.topbar .brand-name{font-size:14px;line-height:1.15;color:var(--cx-ink)}.topbar .brand-motto{font-size:9px;letter-spacing:.08em;color:var(--cx-muted)}
+.topbar-page-label{flex:0 0 auto;padding:7px 10px;border:1px solid var(--cx-line);border-radius:999px;background:var(--cx-soft);color:var(--cx-green);font-size:10px;font-weight:800;letter-spacing:.06em}
+.topbar-clock{flex:0 0 auto;color:var(--cx-ink);font-size:11px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.connected-theme-toggle,.connected-profile{display:grid;place-items:center;width:36px;height:36px;flex:0 0 36px;border:1px solid var(--cx-line);border-radius:50%;background:var(--cx-soft);color:var(--cx-green);cursor:pointer}
+.connected-theme-toggle{font-size:16px}.connected-profile{position:relative;overflow:hidden;text-decoration:none;background:var(--cx-green);color:white;font-size:12px;font-weight:850}.connected-profile img{position:absolute;inset:0;width:100%;height:100%;border-radius:inherit;object-fit:cover}.connected-profile img[hidden],.connected-profile span[hidden]{display:none!important}
+.fjis-snbt-menu-toggle{display:none!important}
+.snbt-side{background:var(--cx-paper)!important;border-color:var(--cx-line)!important;color:var(--cx-ink)}
+.snbt-side-brand{display:flex;align-items:center;gap:9px}.snbt-side-brand:before{content:"";width:30px;height:30px;flex:0 0 30px;border-radius:9px;background:url("../assets/connected-brand.jpg") center/cover no-repeat}
+.snbt-side-brand b{color:var(--cx-ink)}.snbt-side-brand small{color:var(--cx-muted)!important}
+.snbt-home-intro,.snbt-home-card,.snbt-learning-head,.snbt-topic-card,.snbt-video-card,.snbt-quiz-card,.snbt-choice-card,.snbt-practice-package,.section,.choice,.result-choice,.metric,.snbt-mastery-card,.snbt-example,.snbt-video-item{background:var(--cx-paper)!important;border-color:var(--cx-line)!important;color:var(--cx-ink)!important}
+.snbt-home-intro{background:linear-gradient(135deg,var(--cx-paper),var(--cx-soft))!important}.snbt-home-card p,.snbt-home-intro p,.snbt-learning-head p,.snbt-topic-card p,.snbt-video-card p,.snbt-quiz-card p,.muted,.small{color:var(--cx-muted)}
+.snbt-choice-card span,.snbt-practice-package>span:not(.snbt-package-title),.snbt-topic-card ul,.snbt-steps{color:var(--cx-muted)}
+.topbar .back-btn{flex:0 0 auto;padding:8px 10px;border-color:var(--cx-line);background:var(--cx-paper);color:var(--cx-green);white-space:nowrap}
+body.connected-dark{--cx-bg:#111815;--cx-paper:#1b2520;--cx-ink:#eef5f0;--cx-muted:#bac7bd;--cx-line:#34463a;--cx-soft:#263a2e;--cx-green:#a6d4b3;--cx-green2:#b7dfc0;color-scheme:dark}
+body.connected-dark .topbar,body.connected-dark .snbt-side{background:color-mix(in srgb,var(--cx-paper) 96%,transparent)!important;border-color:var(--cx-line)!important}
+body.connected-dark .fjis-snbt-menu-toggle{background:var(--cx-paper)!important;color:var(--cx-ink)!important;border-color:var(--cx-line)!important}
+body.connected-dark :is(.snbt-home-intro,.snbt-home-card,.snbt-learning-head,.snbt-topic-card,.snbt-video-card,.snbt-quiz-card,.snbt-choice-card,.snbt-practice-package,.section,.choice,.result-choice,.metric,.snbt-mastery-card,.snbt-example,.snbt-video-item,.snbt-progress-ring:before){background:var(--cx-paper)!important;border-color:var(--cx-line)!important;color:var(--cx-ink)!important}
+body.connected-dark :is(p,small,.muted,.small,.snbt-home-card p,.snbt-home-intro p,.snbt-learning-head p,.snbt-topic-card p,.snbt-video-card p,.snbt-quiz-card p,.snbt-choice-card span,.snbt-topic-card ul,.snbt-steps,.snbt-status,.metric span){color:var(--cx-muted)!important}
+body.connected-dark :is(input,select,textarea,.snbt-example button,.snbt-quiz-options button,.snbt-home-subtests button){background:var(--cx-paper)!important;border-color:var(--cx-line)!important;color:var(--cx-ink)!important}
+body.connected-dark :is(.snbt-nav-link,.snbt-sub-link,.snbt-group>summary,.fjis-side-profile){color:var(--cx-ink)!important}
+body.connected-dark :is(.snbt-nav-link:hover,.snbt-sub-link:hover,.snbt-nav-link.active,.snbt-sub-link.active,.snbt-home-subtests button:hover){background:var(--cx-soft)!important;color:var(--cx-ink)!important}
+body.connected-dark .fjis-side-clock,body.connected-dark .fjis-side-profile{background:var(--cx-soft)!important;border-color:var(--cx-line)!important;color:var(--cx-ink)!important}body.connected-dark .fjis-side-clock b{color:var(--cx-ink)!important}
+body.connected-dark .fjis-bottom-nav{background:rgba(27,37,32,.97)!important;border-color:var(--cx-line)!important}body.connected-dark .fjis-bottom-nav a{color:var(--cx-muted)!important}
+@media(max-width:780px){body{padding-top:0!important;padding-bottom:calc(82px + env(safe-area-inset-bottom))!important}.topbar{position:sticky!important;top:0!important;z-index:1400!important;min-height:56px;padding:7px 10px!important;gap:6px!important}.fjis-snbt-menu-toggle{position:static!important;display:grid!important;width:36px!important;height:36px!important;flex:0 0 36px!important;border:1px solid var(--cx-line)!important;border-radius:11px!important;background:var(--cx-paper)!important;color:var(--cx-green)!important;font-size:19px!important;box-shadow:none!important}.topbar .brand{flex:1 1 auto!important;gap:7px!important}.brand-icon{width:34px;height:34px;flex-basis:34px}.topbar .brand-name{font-size:12px}.topbar .brand-motto{display:none!important}.topbar-page-label{padding:6px 8px;font-size:9px}.topbar-clock{font-size:10px}.connected-theme-toggle,.connected-profile{width:32px;height:32px;flex-basis:32px}.topbar .back-btn{display:none!important}.fjis-snbt-marquee{display:none!important}.snbt-home-grid,.container{width:min(100% - 22px,900px)!important}.hero{padding:18px 14px!important}.hero h1,h1{font-size:clamp(24px,7vw,34px)!important}.section{padding:14px!important}.snbt-side.fjis-open{z-index:1500!important}.fjis-snbt-backdrop.fjis-open{z-index:1450!important}.fjis-bottom-nav{z-index:1300!important}}
+@media(max-width:370px){.topbar{gap:4px!important;padding-inline:7px!important}.brand-icon{width:30px;height:30px;flex-basis:30px}.topbar .brand-name{font-size:11px}.topbar-page-label{padding:5px 6px;font-size:8px}.topbar-clock{font-size:9px}.connected-theme-toggle,.connected-profile,.fjis-snbt-menu-toggle{width:29px!important;height:29px!important;flex-basis:29px!important}}
+@media(prefers-reduced-motion:reduce){body{transition:none}}
+</style>
 </head>
 <body class="snbt-home-view">
 
@@ -245,7 +278,7 @@ body.fjis-snbt-locked{overflow:hidden}
 })();
 </script>
 
-<button class="fjis-snbt-menu-toggle" type="button" aria-label="Buka menu" aria-controls="fjisSnbtSidebar" aria-expanded="false">☰</button><div class="fjis-snbt-backdrop" data-fjis-snbt-backdrop></div><aside class="snbt-side" id="fjisSnbtSidebar" aria-label="Navigasi SNBT">
+<div class="fjis-snbt-backdrop" data-fjis-snbt-backdrop></div><aside class="snbt-side" id="fjisSnbtSidebar" aria-label="Navigasi SNBT">
   <div class="snbt-side-brand"><b>FJIS · SNBT</b><small>Belajar, latihan, rencanakan</small></div><a class="fjis-side-profile" href="../dashboard.html#profil-saya"><span class="fjis-side-avatar" aria-hidden="true">♙</span><span>Profil saya</span></a><div class="fjis-side-clock"><b data-fjis-clock>--:--:--</b><span data-fjis-date>Memuat tanggal…</span></div>
   <nav aria-label="Menu materi SNBT">
     <button class="snbt-nav-link" type="button" data-snbt-view="overview">⌂ Beranda SNBT</button>
@@ -267,9 +300,12 @@ body.fjis-snbt-locked{overflow:hidden}
 </aside>
 
 <header class="topbar">
-<a class="brand" href="kelas-12-snbt.html"><div class="brand-icon">📚</div><div><span class="brand-name">FJIS Academy</span><span class="brand-motto">Student Learner</span></div></a>
-<a class="back-btn" href="kelas-12-snbt.html">← SNBT</a>
-<div class="fjis-snbt-marquee" role="region" aria-label="Subtes dan fitur belajar SNBT"><div class="fjis-snbt-marquee-viewport"><div class="fjis-snbt-marquee-track"><div class="fjis-snbt-marquee-group"><span class="fjis-snbt-marquee-item">PENALARAN UMUM</span><span class="fjis-snbt-marquee-item">PENGETAHUAN & PEMAHAMAN UMUM</span><span class="fjis-snbt-marquee-item">PEMAHAMAN BACAAN & MENULIS</span><span class="fjis-snbt-marquee-item">PENGETAHUAN KUANTITATIF</span><span class="fjis-snbt-marquee-item">LITERASI BAHASA INDONESIA</span><span class="fjis-snbt-marquee-item">LITERASI BAHASA INGGRIS</span><span class="fjis-snbt-marquee-item">PENALARAN MATEMATIKA</span><span class="fjis-snbt-marquee-item">MATERI</span><span class="fjis-snbt-marquee-item">VIDEO PEMBELAJARAN</span><span class="fjis-snbt-marquee-item">PROGRESS</span><span class="fjis-snbt-marquee-item">LATIHAN</span><span class="fjis-snbt-marquee-item">EVALUASIKU</span><span class="fjis-snbt-marquee-item">RASIONALISASI SNBT</span></div><div class="fjis-snbt-marquee-group" aria-hidden="true"><span class="fjis-snbt-marquee-item">PENALARAN UMUM</span><span class="fjis-snbt-marquee-item">PENGETAHUAN & PEMAHAMAN UMUM</span><span class="fjis-snbt-marquee-item">PEMAHAMAN BACAAN & MENULIS</span><span class="fjis-snbt-marquee-item">PENGETAHUAN KUANTITATIF</span><span class="fjis-snbt-marquee-item">LITERASI BAHASA INDONESIA</span><span class="fjis-snbt-marquee-item">LITERASI BAHASA INGGRIS</span><span class="fjis-snbt-marquee-item">PENALARAN MATEMATIKA</span><span class="fjis-snbt-marquee-item">MATERI</span><span class="fjis-snbt-marquee-item">VIDEO PEMBELAJARAN</span><span class="fjis-snbt-marquee-item">PROGRESS</span><span class="fjis-snbt-marquee-item">LATIHAN</span><span class="fjis-snbt-marquee-item">EVALUASIKU</span><span class="fjis-snbt-marquee-item">RASIONALISASI SNBT</span></div></div></div></div>
+<button class="fjis-snbt-menu-toggle" type="button" aria-label="Buka menu" aria-controls="fjisSnbtSidebar" aria-expanded="false">☰</button>
+<a class="brand" href="kelas-12-snbt.html" aria-label="Connected"><div class="brand-icon"><img src="../assets/connected-brand.jpg" alt="" width="38" height="38"></div><div><span class="brand-name">Connected</span><span class="brand-motto">STUDENT LEARNER</span></div></a>
+<span class="topbar-page-label">SNBT</span>
+<time class="topbar-clock" data-fjis-clock aria-label="Waktu WIB">--:--:--</time>
+<button class="connected-theme-toggle" id="connectedSnbtThemeToggle" type="button" aria-label="Aktifkan mode gelap" aria-pressed="false">🌙</button>
+<a class="connected-profile" id="connectedSnbtProfile" href="../dashboard.html#profil-saya" aria-label="Buka profil saya"><img id="connectedSnbtProfileImage" alt="" hidden><span id="connectedSnbtProfileFallback">S</span></a>
 </header>
 
 <main class="snbt-learning" id="snbtLearningView" aria-live="polite"></main>
@@ -910,7 +946,11 @@ function loadVideos(key){
   }).join(''):'<p class="snbt-status">Belum ada video atau foto untuk subtes ini.</p>';
  },function(error){console.error('SNBT media listener',error);host.innerHTML=error?.code==='permission-denied'?'<p class="snbt-status">Firestore menolak daftar video. Pastikan akun login dan Rules snbtVideoLessons mengizinkan read/list.</p>':'<p class="snbt-status">Video/foto belum bisa dimuat: '+esc(error?.message||'periksa koneksi Firebase.')+'</p>';});
 }
-onAuthStateChanged(auth,function(user){authStatus.user=user||null;if(view.classList.contains('active')&&document.querySelector('[data-video-list]')){loadVideos(activeSubtest);restoreUploaderGrant(activeSubtest)}});
+function applySnbtProfileAvatar(url,name){const image=document.getElementById('connectedSnbtProfileImage'),fallback=document.getElementById('connectedSnbtProfileFallback');if(fallback)fallback.textContent=String(name||'Student').trim().split(/\s+/).slice(0,2).map(function(part){return part[0]||''}).join('').toUpperCase()||'S';if(!image||!url)return;image.onload=function(){image.hidden=false;if(fallback)fallback.hidden=true};image.onerror=function(){image.hidden=true;if(fallback)fallback.hidden=false};image.src=url}
+function cachedSnbtIdentity(){try{return JSON.parse(localStorage.getItem('fjis_current_user')||'{}')}catch(_){return {}}}
+function showCachedSnbtAvatar(){const saved=cachedSnbtIdentity();let url=saved.avatarUrl||saved.photoURL||saved.photoUrl||saved.picture||'';if(!url){try{url=localStorage.getItem('fjis_user_avatar_url')||''}catch(_){}}if(!url){let svg=saved.avatarSvg||'';try{svg=svg||localStorage.getItem('fjis_user_avatar_svg')||''}catch(_){}if(svg.trim().startsWith('<svg'))url=URL.createObjectURL(new Blob([svg],{type:'image/svg+xml'}))}applySnbtProfileAvatar(url,saved.name||saved.username||'Student')}
+showCachedSnbtAvatar();
+onAuthStateChanged(auth,async function(user){authStatus.user=user||null;if(user){try{const [directorySnap,profileSnap]=await Promise.all([getDoc(doc(db,'userDirectory',user.uid)),getDoc(doc(db,'users',user.uid))]);const directory=directorySnap.exists()?directorySnap.data():{},profile=profileSnap.exists()?profileSnap.data():{},saved=cachedSnbtIdentity();applySnbtProfileAvatar(saved.avatarUrl||saved.photoURL||directory.avatarUrl||profile.avatarUrl||profile.photoURL||user.photoURL||'',directory.name||profile.name||saved.name||user.displayName||'Student')}catch(error){console.warn('Connected SNBT profile photo unavailable',error)}}if(view.classList.contains('active')&&document.querySelector('[data-video-list]')){loadVideos(activeSubtest);restoreUploaderGrant(activeSubtest)}});
 
 </script>
 
@@ -937,16 +977,17 @@ onAuthStateChanged(auth,function(user){authStatus.user=user||null;if(view.classL
   document.addEventListener('keydown',function(event){if(event.key==='Escape')setMenuOpen(false)});
   function updateClock(){
     const now=new Date();
-    const time=document.querySelector('[data-fjis-clock]');
+    const times=document.querySelectorAll('[data-fjis-clock]');
     const date=document.querySelector('[data-fjis-date]');
-    if(time)time.textContent=new Intl.DateTimeFormat('id-ID',{timeZone:'Asia/Jakarta',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}).format(now);
+    const formattedTime=new Intl.DateTimeFormat('id-ID',{timeZone:'Asia/Jakarta',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}).format(now);
+    times.forEach(function(time){time.textContent=formattedTime});
     if(date)date.textContent=new Intl.DateTimeFormat('id-ID',{timeZone:'Asia/Jakarta',weekday:'long',day:'2-digit',month:'long',year:'numeric'}).format(now);
   }
   updateClock();window.setInterval(updateClock,1000);
 })();
 </script>
+<script id="connected-snbt-theme-control">
+(function(){const button=document.getElementById('connectedSnbtThemeToggle'),key='connected-snbt-theme-v1';if(!button)return;function apply(theme){const dark=theme==='dark';document.body.classList.toggle('connected-dark',dark);button.textContent=dark?'☀️':'🌙';button.setAttribute('aria-label',dark?'Aktifkan mode terang':'Aktifkan mode gelap');button.setAttribute('aria-pressed',String(dark))}let saved='';try{saved=localStorage.getItem(key)||''}catch(_){}apply(saved||(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));button.addEventListener('click',function(){const theme=document.body.classList.contains('connected-dark')?'light':'dark';apply(theme);try{localStorage.setItem(key,theme)}catch(_){}})})();
+</script>
 </body>
 </html>
-
-
-
