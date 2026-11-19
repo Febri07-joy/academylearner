@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#f7f8f5">
-    <title>Kedinasan | FJIS Academy</title>
+    <meta name="theme-color" content="#6f1020">
+    <title>Kedinasan | Connected</title>
     <link rel="stylesheet" href="./kedinasan.css">
     <style id="kedinasan-sidebar-ticker-style">
         :root{--kd-side-width:252px;--kd-ink:#26372e;--kd-muted:#718077;--kd-line:#e5e9e4;--kd-green:#365b47;--kd-gold:#c7a45f}
@@ -53,58 +53,106 @@
         @media(max-width:520px){body.kedinasan-layout .kedinasan-card{min-height:unset;padding:17px!important}body.kedinasan-layout .motto{font-size:14px}body.kedinasan-layout .kedinasan-header{margin-bottom:18px!important}}
         @media(prefers-reduced-motion:reduce){.kd-track,.kd-ticker:before,.kd-ticker:after{animation:none!important}}
     </style>
+    <link rel="stylesheet" href="./kedinasan-ui.css">
 </head>
 <body class="kedinasan-layout">
-    <button class="kd-side-toggle" type="button" aria-controls="kedinasanSidebar" aria-expanded="false">☰ Menu</button>
-    <aside class="kd-sidebar" id="kedinasanSidebar" aria-label="Navigasi Kedinasan">
-        <a class="kd-brand" href="../dashboard.html"><span class="kd-brand-icon" aria-hidden="true">FJ</span><span>FJIS Academy</span></a>
-        <div class="kd-clock"><b data-kd-time>--:--:--</b><span data-kd-date>Memuat tanggal…</span></div>
-        <div class="kd-nav-label">Menu utama</div>
-        <nav class="kd-nav">
-            <a href="../dashboard.html"><span class="kd-nav-icon" aria-hidden="true">⌂</span><span>Dashboard</span></a>
-            <a href="#kedinasan" aria-current="page"><span class="kd-nav-icon" aria-hidden="true">▦</span><span>Kedinasan</span></a>
-            <a href="./informasi/kedinasan-detail.html"><span class="kd-nav-icon" aria-hidden="true">ℹ</span><span>Informasi</span></a>
-            <a href="./tryout/tryout.html"><span class="kd-nav-icon" aria-hidden="true">✎</span><span>Tryout</span></a>
-        </nav>
-    </aside>
+    <button class="kd-side-toggle" type="button" aria-label="Buka menu" aria-controls="kedinasanSidebar" aria-expanded="false">☰</button>
+<aside class="kd-sidebar" id="kedinasanSidebar" aria-label="Navigasi Kedinasan">
+  <a class="kd-brand" href="../dashboard.html"><img src="../assets/connected-brand.jpg" alt="Connected" class="kd-brand-logo"><span><b>Connected</b><small>Student Learner</small></span></a>
+  <a class="kd-profile" href="../dashboard.html?reachNav=profile" aria-label="Buka profil"><span class="kd-avatar-wrap"><img data-kd-avatar alt="Foto profil"><span data-kd-initial>U</span></span><span class="kd-profile-copy"><b data-kd-name>Profil saya</b><small data-kd-username>Sinkron dengan akun</small></span><span class="kd-profile-arrow">↗</span></a>
+  <div class="kd-clock"><b data-kd-time>--:--:--</b><span data-kd-date>Memuat tanggal…</span></div>
+  <div class="kd-nav-label">Kedinasan</div>
+  <nav class="kd-nav">
+    <a href="../dashboard.html"><span class="kd-nav-icon">⌂</span><span>Dashboard</span></a>
+    <a href="#home" data-kd-route="home"><span class="kd-nav-icon">◉</span><span>Ringkasan</span></a>
+    <a href="#schools" data-kd-route="schools"><span class="kd-nav-icon">🏛</span><span>Daftar sekolah</span></a>
+    <a href="#flow" data-kd-route="flow"><span class="kd-nav-icon">➜</span><span>Alur seleksi</span></a>
+    <a href="#requirements" data-kd-route="requirements"><span class="kd-nav-icon">✓</span><span>Syarat & dokumen</span></a>
+    <a href="#plan" data-kd-route="plan"><span class="kd-nav-icon">✦</span><span>Strategi belajar</span></a>
+    <a href="./tryout/tryout.html"><span class="kd-nav-icon">✎</span><span>Tryout</span></a>
+  </nav>
+  <button class="kd-theme-toggle" type="button" data-kd-theme-toggle>☾ <span>Mode gelap</span></button>
+</aside>
     <div class="kd-backdrop" data-kd-backdrop></div>
 
     <main class="kedinasan-page" id="kedinasan">
-        <header class="kedinasan-header">
-            <a href="../dashboard.html" class="back-button">← Kembali</a>
-            <div class="kd-ticker" aria-label="Informasi Kedinasan FJIS Academy">
-                <div class="kd-track" data-kd-track></div>
-            </div>
-            <div class="header-content">
-                <p class="academy-label">FJIS ACADEMY</p>
-                <h1>Kedinasan</h1>
-                <p class="motto">Persiapkan langkahmu, pahami prosesnya, dan belajar dengan terarah.</p>
-            </div>
-        </header>
-
-        <section class="kedinasan-menu" aria-label="Fitur Kedinasan">
-            <a href="./informasi/kedinasan-detail.html" class="kedinasan-card">
-                <div class="card-icon" aria-hidden="true">ℹ️</div>
-                <div class="card-content">
-                    <h2>Informasi</h2>
-                    <p>Cari informasi sekolah kedinasan, persyaratan, tahapan seleksi, pendaftaran, dan informasi penting lainnya.</p>
-                </div>
-                <span class="card-arrow" aria-hidden="true">→</span>
-            </a>
-            <a href="./tryout/tryout.html" class="kedinasan-card" aria-label="Buka Tryout Kedinasan">
-                <div class="card-icon" aria-hidden="true">📝</div>
-                <div class="card-content">
-                    <h2>Tryout</h2>
-                    <p>Latihan TWK, TIU, dan TKP melalui paket tryout yang disediakan FJIS Academy.</p>
-                </div>
-                <span class="card-arrow" aria-hidden="true">→</span>
-            </a>
-        </section>
-
-        <footer class="kedinasan-footer"><p>FJIS Academy · Student Learner</p></footer>
-    </main>
+  <header class="kedinasan-header">
+    <div class="kd-ticker" aria-label="Info Kedinasan"><div class="kd-track" data-kd-track></div></div>
+    <div class="kd-page-top"><div><p class="academy-label">CONNECTED · RUANG PERSIAPAN</p><h1>Kedinasan</h1><p class="motto">Kenali jalurnya, siapkan dirimu, dan cek ketentuan langsung dari sumber resmi.</p></div><a class="kd-header-profile" href="../dashboard.html?reachNav=profile"><span class="kd-avatar-wrap"><img data-kd-avatar alt="Foto profil"><span data-kd-initial>U</span></span><span><b data-kd-name>Profil saya</b><small data-kd-username>Akun pelajar</small></span></a></div>
+  </header>
+  <section class="kd-page-view" data-kd-page="home" aria-label="Ringkasan Kedinasan">
+    <div class="kd-welcome-card"><div><span class="kd-eyebrow">PERSIAPAN TERARAH</span><h2>Bangun peluangmu selangkah demi selangkah.</h2><p>Mulai dari mengenal bidang sekolah, memahami proses seleksi, lalu latih kemampuan secara konsisten.</p></div><span class="kd-welcome-mark" aria-hidden="true">✦</span></div>
+    <div class="kd-section-head"><div><span class="kd-eyebrow">PINTASAN</span><h2>Yang ingin kamu siapkan?</h2></div><span class="kd-live-pill"><i></i> Belajar terarah</span></div>
+    <div class="kd-feature-grid" aria-label="Fitur Kedinasan">
+      <a class="kd-feature" href="#schools" data-kd-route="schools"><span class="kd-feature-icon tone-wine">🏛</span><b>Sekolah</b><small>Kenali bidangnya</small></a>
+      <a class="kd-feature" href="#flow" data-kd-route="flow"><span class="kd-feature-icon tone-gold">⇢</span><b>Alur seleksi</b><small>Pahami tahapannya</small></a>
+      <a class="kd-feature" href="#requirements" data-kd-route="requirements"><span class="kd-feature-icon tone-green">✓</span><b>Persyaratan</b><small>Siapkan dokumen</small></a>
+      <a class="kd-feature" href="#plan" data-kd-route="plan"><span class="kd-feature-icon tone-blue">✦</span><b>Strategi</b><small>Susun ritme belajar</small></a>
+      <a class="kd-feature" href="./tryout/tryout.html"><span class="kd-feature-icon tone-orange">✎</span><b>Tryout</b><small>Latihan kemampuan</small></a>
+      <a class="kd-feature" href="#sources" data-kd-route="schools"><span class="kd-feature-icon tone-plum">↗</span><b>Sumber resmi</b><small>Cek pengumuman</small></a>
+    </div>
+    <div class="kd-section-head kd-section-spaced"><div><span class="kd-eyebrow">MULAI DARI MINAT</span><h2>Jelajahi pilihan sekolah</h2><p>Pilih bidang yang cocok, lalu baca informasi penerimaan terbaru di portal resminya.</p></div><a class="kd-text-link" href="#schools" data-kd-route="schools">Lihat semua <span>→</span></a></div>
+    <div class="kd-school-preview">
+      <a href="#schools" data-kd-route="schools" class="kd-mini-school"><span>💼</span><b>Keuangan</b><small>PKN STAN</small></a>
+      <a href="#schools" data-kd-route="schools" class="kd-mini-school"><span>🏢</span><b>Pemerintahan</b><small>IPDN</small></a>
+      <a href="#schools" data-kd-route="schools" class="kd-mini-school"><span>📊</span><b>Statistika</b><small>Polstat STIS</small></a>
+      <a href="#schools" data-kd-route="schools" class="kd-mini-school"><span>🌦️</span><b>MKG</b><small>STMKG</small></a>
+    </div>
+    <div class="kd-note-card"><span class="kd-note-icon">i</span><p><b>Ingat:</b> jadwal, syarat, formasi, dan tahap tambahan dapat berbeda setiap tahun dan setiap instansi. Gunakan portal resmi untuk keputusan akhir.</p><a href="https://dikdin.bkn.go.id/" target="_blank" rel="noopener">Portal Sekdin BKN ↗</a></div>
+  </section>
+  <section class="kd-page-view" data-kd-page="schools" hidden>
+    <div class="kd-view-heading"><button class="kd-back-link" type="button" data-kd-route="home">← Ringkasan</button><span class="kd-eyebrow">DIREKTORI</span><h2>Pilih bidang yang ingin kamu kenali</h2><p>Direktori ini adalah pintu awal. Ketentuan dan pengumuman lengkap selalu mengikuti situs instansi.</p></div>
+    <label class="kd-search"><span>⌕</span><input id="kdSchoolSearch" type="search" placeholder="Cari sekolah atau bidang…" aria-label="Cari sekolah kedinasan"><kbd>⌘ K</kbd></label>
+    <div class="kd-school-grid" id="kdSchoolGrid">
+      <article class="kd-school-card" data-school="pkn stan keuangan pajak bea cukai akuntansi"><div class="kd-school-card-head"><span class="kd-school-badge tone-wine">💼</span><span class="kd-school-kicker">KEUANGAN NEGARA</span></div><h3>Politeknik Keuangan Negara STAN</h3><p>Kenali pendidikan vokasi dan seleksi PKN STAN di bidang keuangan negara.</p><a href="https://pknstan.ac.id/spmb" target="_blank" rel="noopener">Buka SPMB resmi <span>↗</span></a></article>
+      <article class="kd-school-card" data-school="ipdn pemerintahan kepamongprajaan praja"><div class="kd-school-card-head"><span class="kd-school-badge tone-blue">🏢</span><span class="kd-school-kicker">PEMERINTAHAN</span></div><h3>Institut Pemerintahan Dalam Negeri</h3><p>Pelajari pendidikan kepamongprajaan dan proses penerimaan calon praja.</p><a href="https://spcp.ipdn.ac.id/" target="_blank" rel="noopener">Buka SPCP resmi <span>↗</span></a></article>
+      <article class="kd-school-card" data-school="polstat stis statistik data bps"><div class="kd-school-card-head"><span class="kd-school-badge tone-green">📊</span><span class="kd-school-kicker">STATISTIKA & DATA</span></div><h3>Politeknik Statistika STIS</h3><p>Kenali program statistika dan komputasi statistik serta jalur penerimaannya.</p><a href="https://spmb.stis.ac.id/site/pendaftaranId" target="_blank" rel="noopener">Buka SPMB resmi <span>↗</span></a></article>
+      <article class="kd-school-card" data-school="stmkg meteorologi klimatologi geofisika cuaca"><div class="kd-school-card-head"><span class="kd-school-badge tone-orange">🌦️</span><span class="kd-school-kicker">METEOROLOGI · KLIMATOLOGI · GEOFISIKA</span></div><h3>Sekolah Tinggi Meteorologi Klimatologi dan Geofisika</h3><p>Pelajari bidang meteorologi, klimatologi, geofisika, dan instrumentasi MKG.</p><a href="https://ptb.stmkg.ac.id/" target="_blank" rel="noopener">Buka PTB resmi <span>↗</span></a></article>
+      <article class="kd-school-card" data-school="stin intelijen keamanan negara"><div class="kd-school-card-head"><span class="kd-school-badge tone-plum">◈</span><span class="kd-school-kicker">INTELIJEN</span></div><h3>Sekolah Tinggi Intelijen Negara</h3><p>Pelajari informasi pendidikan dan penerimaan langsung melalui portal resmi STIN.</p><a href="https://ptb.stin.ac.id/" target="_blank" rel="noopener">Buka PTB resmi <span>↗</span></a></article>
+      <article class="kd-school-card" data-school="poltek ssn siber sandi negara keamanan siber persandian"><div class="kd-school-card-head"><span class="kd-school-badge tone-gold">⌘</span><span class="kd-school-kicker">SIBER & PERSANDIAN</span></div><h3>Politeknik Siber dan Sandi Negara</h3><p>Kenali pendidikan keamanan siber dan persandian, termasuk proses seleksi taruna.</p><a href="https://poltekssn.ac.id/" target="_blank" rel="noopener">Buka situs resmi <span>↗</span></a></article>
+    </div>
+    <p class="kd-empty" id="kdSchoolEmpty" hidden>Sekolah atau bidang yang kamu cari belum ditemukan.</p>
+    <div class="kd-source-strip" id="sources"><b>Portal lintas-instansi</b><span>Informasi daftar instansi dan jalur nasional:</span><a href="https://dikdin.bkn.go.id/instansi" target="_blank" rel="noopener">Portal Sekdin BKN ↗</a></div>
+  </section>
+  <section class="kd-page-view" data-kd-page="flow" hidden>
+    <div class="kd-view-heading"><button class="kd-back-link" type="button" data-kd-route="home">← Ringkasan</button><span class="kd-eyebrow">PETA PROSES</span><h2>Kenali alurnya sebelum mendaftar</h2><p>Ini gambaran umum, bukan jadwal baku. Urutan serta seleksi lanjutan ditentukan tiap instansi.</p></div>
+    <div class="kd-step-list">
+      <article class="kd-step"><span>01</span><div><h3>Riset instansi dan bidang</h3><p>Bandingkan kurikulum, ikatan/penempatan, lokasi, biaya, serta kecocokan minat dan kesiapanmu.</p></div></article>
+      <article class="kd-step"><span>02</span><div><h3>Baca pengumuman resmi tahun berjalan</h3><p>Catat syarat usia, pendidikan, nilai, kesehatan, dokumen, formasi, periode pendaftaran, dan kanal pengumuman.</p></div></article>
+      <article class="kd-step"><span>03</span><div><h3>Daftar pada portal yang ditentukan</h3><p>Isi data dengan teliti, unggah berkas sesuai format, simpan bukti pendaftaran, dan pantau status verifikasi.</p></div></article>
+      <article class="kd-step"><span>04</span><div><h3>Ikuti SKD dan seleksi lanjutan</h3><p>SKD sekolah kedinasan memuat TWK, TIU, dan TKP. Seleksi lanjutan dapat berbeda antarinstansi.</p></div></article>
+      <article class="kd-step"><span>05</span><div><h3>Pantau hasil dan proses daftar ulang</h3><p>Gunakan hanya portal resmi. Cek tenggat, lokasi, biaya resmi, dan instruksi lanjutan pada pengumuman peserta.</p></div></article>
+    </div>
+    <div class="kd-note-card"><span class="kd-note-icon">!</span><p><b>Waspada penipuan.</b> Jangan mengirim uang atau data sensitif ke nomor/akun di luar kanal yang dicantumkan oleh instansi.</p><a href="https://dikdin.bkn.go.id/" target="_blank" rel="noopener">Cek portal BKN ↗</a></div>
+  </section>
+  <section class="kd-page-view" data-kd-page="requirements" hidden>
+    <div class="kd-view-heading"><button class="kd-back-link" type="button" data-kd-route="home">← Ringkasan</button><span class="kd-eyebrow">CHECKLIST AWAL</span><h2>Siapkan diri tanpa menebak syarat</h2><p>Daftar ini membantu menata persiapan. Checklist tidak menggantikan syarat resmi tiap sekolah.</p></div>
+    <div class="kd-checklist">
+      <label><input type="checkbox" data-kd-check="identity"><span><b>Data identitas</b><small>Pastikan NIK, KK, nama, tanggal lahir, dan data sekolah konsisten dengan dokumen resmi.</small></span></label>
+      <label><input type="checkbox" data-kd-check="school"><span><b>Dokumen pendidikan</b><small>Siapkan rapor/ijazah/SKL sesuai jenjang dan format yang diminta pengumuman.</small></span></label>
+      <label><input type="checkbox" data-kd-check="account"><span><b>Akun dan kontak aktif</b><small>Gunakan email dan nomor yang bisa diakses selama rangkaian seleksi.</small></span></label>
+      <label><input type="checkbox" data-kd-check="health"><span><b>Kesiapan kesehatan dan fisik</b><small>Periksa apakah instansi pilihan mengadakan tes kesehatan, kebugaran, atau pemeriksaan lain.</small></span></label>
+      <label><input type="checkbox" data-kd-check="announcement"><span><b>Pengumuman resmi tersimpan</b><small>Simpan tautan/pedoman resmi tahun berjalan dan tandai tenggat penting.</small></span></label>
+    </div>
+    <div class="kd-warning"><b>Persyaratan bukan seragam.</b><p>Ketentuan umur, nilai, tinggi badan, domisili, kesehatan, dokumen, dan biaya bisa berbeda. Jangan memakai syarat atau jadwal dari tahun sebelumnya.</p></div>
+  </section>
+  <section class="kd-page-view" data-kd-page="plan" hidden>
+    <div class="kd-view-heading"><button class="kd-back-link" type="button" data-kd-route="home">← Ringkasan</button><span class="kd-eyebrow">STRATEGI BELAJAR</span><h2>Latihan yang terukur dan konsisten</h2><p>Atur prioritas dari kebutuhan seleksi resmi instansi pilihanmu—bukan sekadar mengejar banyak soal.</p></div>
+    <div class="kd-plan-grid">
+      <article class="kd-plan-card"><span>01 · PETAKAN</span><h3>Mulai dari diagnosis</h3><p>Kerjakan latihan awal TWK, TIU, dan TKP. Catat akurasi, waktu, serta jenis kesalahan per materi.</p></article>
+      <article class="kd-plan-card"><span>02 · LATIH</span><h3>Fokus pada titik lemah</h3><p>Latih penalaran numerik, verbal, logika, wawasan, dan pengambilan keputusan secara bergiliran.</p></article>
+      <article class="kd-plan-card"><span>03 · EVALUASI</span><h3>Ulangi dengan batas waktu</h3><p>Simulasikan CAT, tinjau pembahasan, lalu ulangi tipe soal yang masih sering keliru.</p></article>
+      <article class="kd-plan-card"><span>04 · SEIMBANGKAN</span><h3>Jaga kesiapan menyeluruh</h3><p>Jika instansi mengadakan tes fisik/kesehatan, latih bertahap dan jaga istirahat; ikuti arahan tenaga profesional.</p></article>
+    </div>
+    <div class="kd-action-card"><div><span class="kd-eyebrow">SIAP BERLATIH?</span><h3>Mulai dari tryout Kedinasan</h3><p>Gunakan hasil latihan untuk menentukan materi yang perlu diperkuat.</p></div><a class="kd-primary-button" href="./tryout/tryout.html">Buka tryout <span>→</span></a></div>
+    <details class="kd-faq"><summary>Apakah SKD saja cukup untuk semua sekolah?</summary><p>Tidak selalu. SKD merupakan salah satu tahap; instansi dapat menyelenggarakan seleksi lanjutan dengan bentuk dan aturan berbeda. Periksa pengumuman resmi sekolah yang kamu pilih.</p></details>
+  </section>
+  <footer class="kedinasan-footer"><p>Connected · Student Learner · Belajar dengan sumber resmi</p></footer>
+</main>
+<nav class="kd-bottom-nav" aria-label="Navigasi aplikasi"><a href="../dashboard.html?reachNav=profile"><span>♙</span><small>Profil</small></a><a href="../dashboard.html?reachNav=ai"><span>✦</span><small>AI</small></a><a href="../dashboard.html?reachNav=friends"><span>☏</span><small>Friends</small></a><a href="../dashboard.html?reachNav=stories"><span>▧</span><small>Cerita</small></a></nav>
 
     <script src="./kedinasan.js"></script>
+    <script type="module" src="./kedinasan-ui.js"></script>
     <script id="kedinasan-sidebar-ticker-script">
         (()=>{
             const sidebar=document.getElementById('kedinasanSidebar');
@@ -118,7 +166,7 @@
             updateClock();setInterval(updateClock,1000);
             toggle.addEventListener('click',()=>{const open=!sidebar.classList.contains('open');sidebar.classList.toggle('open',open);backdrop.classList.toggle('open',open);toggle.setAttribute('aria-expanded',String(open))});
             backdrop.addEventListener('click',closeMenu);
-            const messages=[['FJIS Academy','✦'],['Informasi Sekolah Kedinasan','ℹ'],['Persyaratan dan Tahapan Seleksi','✓'],['Tryout TWK · TIU · TKP','✎'],['Belajar Terarah, Selangkah demi Selangkah','→']];
+            const messages=[['Connected','✦'],['Informasi Sekolah Kedinasan','ℹ'],['Persyaratan dan Tahapan Seleksi','✓'],['Tryout TWK · TIU · TKP','✎'],['Belajar Terarah, Selangkah demi Selangkah','→']];
             const escape=value=>String(value).replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
             const content=messages.map(([label,icon])=>`<span class="kd-ticker-item"><span class="kd-ticker-icon" aria-hidden="true">${escape(icon)}</span>${escape(label)}<span class="kd-ticker-separator" aria-hidden="true">•</span></span>`).join('');
             track.innerHTML=`<div class="kd-ticker-group">${content}</div><div class="kd-ticker-group" aria-hidden="true">${content}</div>`;
