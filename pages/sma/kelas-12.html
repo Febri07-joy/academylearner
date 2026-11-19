@@ -543,9 +543,22 @@ body.grade-dark .lp-backdrop{background:#101713!important}body.grade-dark .lp-di
 @media(max-width:760px){.grade-appbar{min-height:56px;padding:6px 9px!important;gap:6px!important}.grade-side-toggle{width:35px!important;height:35px!important}.grade-connected-mark{width:34px;height:34px;flex-basis:34px}.grade-appbar-brand strong{font-size:12px!important}.grade-appbar-brand small{font-size:8px!important}.grade-appbar-clock{font-size:10px}.grade-theme-toggle-top{width:32px!important;height:32px!important;flex-basis:32px!important}.grade-appbar-profile{width:34px;height:34px;flex-basis:34px}.lp-head{min-height:54px;padding:7px 11px!important;gap:8px!important}.lp-head:before{width:30px;height:30px;flex-basis:30px}.lp-head strong{font-size:13px!important}.lp-close{min-height:36px;padding:7px 10px!important;font-size:11px!important}.lp-body{padding:12px 11px max(20px,env(safe-area-inset-bottom))!important}.lp-intro{padding:12px!important;font-size:11px!important;line-height:1.55!important}.lp-tabs{margin-bottom:10px!important}.lp-tabs button{min-height:42px;font-size:12px}.lp-fields{grid-template-columns:1fr!important;gap:10px!important;padding:12px!important;border-radius:15px!important}.lp-field label{font-size:10px!important}.lp-field input,.lp-field select{min-height:47px!important;font-size:12px!important}.lp-suggest{max-height:42vh!important}.lp-suggest button{min-height:48px;padding:10px!important}.lp-actions{position:sticky;bottom:calc(78px + env(safe-area-inset-bottom));z-index:8;padding:8px;margin:10px -2px 0!important;border:1px solid #dce7dd;border-radius:14px;background:rgba(245,249,245,.96);box-shadow:0 5px 18px rgba(20,48,29,.09);backdrop-filter:blur(12px)}.lp-actions .lp-button{flex:1}.lp-metrics{grid-template-columns:repeat(2,minmax(0,1fr))!important}.lp-metric{padding:10px!important}.lp-callout{font-size:11px!important}.grade-dark .lp-actions{background:rgba(29,39,33,.97);border-color:#3b4f40}}
 @media(max-width:370px){.grade-appbar{gap:4px!important;padding-inline:6px!important}.grade-appbar-brand small{display:none}.grade-appbar-clock{font-size:9px}.grade-theme-toggle-top,.grade-appbar-profile,.grade-side-toggle{width:29px!important;height:29px!important;flex-basis:29px!important}.lp-metrics{grid-template-columns:1fr 1fr!important}.lp-metric b{font-size:14px!important}}
 </style>
+<style id="kelas12-opportunity-mobile-fix">
+.lp-field{z-index:1}.lp-field:focus-within{z-index:45}
+.lp-suggest{z-index:50!important;max-height:min(300px,40dvh)!important;overflow-y:auto!important;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y}
+.lp-suggest button{touch-action:manipulation}
+.lp-backdrop.has-open-suggestions .lp-actions{position:static!important;inset:auto!important;z-index:auto!important;backdrop-filter:none!important;box-shadow:none!important}
+.lp-backdrop.has-open-suggestions .lp-fields{position:relative;z-index:2}
+body.grade-lp-modal-open .grade-app-bottom{display:none!important}
+.lp-competition{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:5px 10px}
+.lp-competition-label{grid-row:span 2;display:grid;place-items:center;min-width:82px;min-height:42px;padding:6px 10px;border:1px solid #c7ddcc;border-radius:12px;background:#e3f1e6;color:#28583b;font-size:11px;font-weight:850;text-align:center}
+.lp-competition p{grid-column:2;margin:0;color:#405346;font-size:12px;line-height:1.6}
+body.grade-dark .lp-competition-label{background:#294435;border-color:#4c7058;color:#d5f0db}body.grade-dark .lp-competition p{color:#d7e3d9}
+@media(max-width:760px){.lp-backdrop{scroll-padding-top:64px;scroll-padding-bottom:20px}.lp-dialog{min-height:100dvh}.lp-body{padding-bottom:max(28px,env(safe-area-inset-bottom))!important}.lp-suggest{max-height:min(260px,36dvh)!important}.lp-backdrop.has-open-suggestions .lp-actions{display:flex!important;margin-top:12px!important;padding:0!important;border:0!important;background:transparent!important}.lp-competition{grid-template-columns:1fr;gap:7px}.lp-competition-label{grid-row:auto;min-height:32px;width:max-content}.lp-competition p{grid-column:auto}}
+</style>
 </head>
 
-<body class="grade-page-body"><header class="grade-appbar"><button type="button" class="grade-side-toggle" id="gradeSideToggle" aria-controls="gradeSideNav" aria-expanded="false" aria-label="Buka menu">☰</button><a class="grade-appbar-brand" href="../dashboard.html" aria-label="Connected"><img class="grade-connected-mark" src="../../assets/connected-icon-192.png" alt=""><span><strong>Connected</strong><small>STUDENT LEARNER · KELAS 12</small></span></a><time class="grade-appbar-clock" id="gradeAppbarClock" aria-label="Waktu Jakarta">--:--:--</time><button type="button" class="grade-theme-toggle grade-theme-toggle-top" id="gradeThemeToggle" aria-pressed="false" aria-label="Ganti tema">☾</button><a class="grade-appbar-profile" href="../dashboard.html#profil-saya" aria-label="Buka profil"><img id="gradeProfilePhoto" alt="Foto profil" hidden><span id="gradeProfileFallback">👤</span></a></header><aside class="grade-page-side" id="gradeSideNav" aria-label="Navigasi Kelas 12"><a href="../dashboard.html" class="grade-page-back">← Kembali ke Dashboard</a><div class="grade-drawer-brand"><a class="grade-page-brand" href="../dashboard.html"><span class="grade-page-logo">C</span><span>Connected</span></a><button type="button" class="grade-drawer-close" aria-label="Tutup menu">×</button></div><div class="grade-page-name">SMA · Kelas 12</div><div class="grade-page-clock"><b data-grade-time>--:--:--</b><span data-grade-date>Memuat tanggal…</span></div><div class="grade-page-label">Fitur Kelas 12</div><nav class="grade-page-subjects" data-grade-subjects><a href="kelas-12-materi.html">Materi Pembelajaran</a><a href="kelas-12-tka.html">TKA</a><a href="kelas-12-snbt.html">SNBT</a><a href="kelas-12-snbp.html">SNBP</a><a href="#openLihatPeluang">Lihat Peluang</a><a href="kelas-12-mandiri.html">Info Mandiri</a></nav></aside><div class="grade-page-backdrop" data-grade-backdrop></div>
+<body class="grade-page-body"><header class="grade-appbar"><button type="button" class="grade-side-toggle" id="gradeSideToggle" aria-controls="gradeSideNav" aria-expanded="false" aria-label="Buka menu">☰</button><a class="grade-appbar-brand" href="../../dashboard.html" aria-label="Connected"><img class="grade-connected-mark" src="../../assets/connected-icon-192.png" alt=""><span><strong>Connected</strong><small>STUDENT LEARNER · KELAS 12</small></span></a><time class="grade-appbar-clock" id="gradeAppbarClock" aria-label="Waktu Jakarta">--:--:--</time><button type="button" class="grade-theme-toggle grade-theme-toggle-top" id="gradeThemeToggle" aria-pressed="false" aria-label="Ganti tema">☾</button><a class="grade-appbar-profile" href="../../dashboard.html?reachNav=profile" aria-label="Buka profil"><img id="gradeProfilePhoto" alt="Foto profil" hidden><span id="gradeProfileFallback">👤</span></a></header><aside class="grade-page-side" id="gradeSideNav" aria-label="Navigasi Kelas 12"><a href="../../dashboard.html" class="grade-page-back">← Kembali ke Dashboard</a><div class="grade-drawer-brand"><a class="grade-page-brand" href="../../dashboard.html"><span class="grade-page-logo">C</span><span>Connected</span></a><button type="button" class="grade-drawer-close" aria-label="Tutup menu">×</button></div><div class="grade-page-name">SMA · Kelas 12</div><div class="grade-page-clock"><b data-grade-time>--:--:--</b><span data-grade-date>Memuat tanggal…</span></div><div class="grade-page-label">Fitur Kelas 12</div><nav class="grade-page-subjects" data-grade-subjects><a href="kelas-12-materi.html">Materi Pembelajaran</a><a href="kelas-12-tka.html">TKA</a><a href="kelas-12-snbt.html">SNBT</a><a href="kelas-12-snbp.html">SNBP</a><a href="#openLihatPeluang">Lihat Peluang</a><a href="kelas-12-mandiri.html">Info Mandiri</a></nav></aside><div class="grade-page-backdrop" data-grade-backdrop></div>
 <div class="page">
 
     <!-- TOPBAR -->
@@ -1028,6 +1041,7 @@ body.grade-dark .lp-backdrop{background:#101713!important}body.grade-dark .lp-di
         });
 
         schoolOptions.hidden = ranked.length === 0;
+        syncSuggestionState(school);
     }
 
     // Menampilkan daftar program studi.
@@ -1046,7 +1060,37 @@ body.grade-dark .lp-backdrop{background:#101713!important}body.grade-dark .lp-di
             pickProgram,
             programOptions
         );
+        syncSuggestionState(programInput);
     }
+
+    // Keep the active search field and its scrollable results visible above
+    // the Android keyboard. The action bar returns to normal document flow
+    // while a suggestion list is open, so it cannot cover the results.
+    function syncSuggestionState(activeField) {
+        const isOpen = !schoolOptions.hidden || !programOptions.hidden;
+        backdrop.classList.toggle('has-open-suggestions', isOpen);
+        document.body.classList.toggle('grade-lp-modal-open', !backdrop.hidden);
+        if (!isOpen || !activeField) return;
+
+        requestAnimationFrame(() => {
+            const viewportBottom = (window.visualViewport?.height || window.innerHeight) - 14;
+            const rect = activeField.getBoundingClientRect();
+            if (rect.bottom > viewportBottom) {
+                backdrop.scrollBy({
+                    top: rect.bottom - viewportBottom + 18,
+                    behavior: 'smooth'
+                });
+            }
+        });
+    }
+
+    window.visualViewport?.addEventListener('resize', () => {
+        if (backdrop.hidden) return;
+        const activeField = document.activeElement === school
+            ? school
+            : document.activeElement === programInput ? programInput : null;
+        if (activeField) syncSuggestionState(activeField);
+    });
 
     // Memilih kampus.
     function pickInstitution(institution) {
@@ -1055,12 +1099,14 @@ body.grade-dark .lp-backdrop{background:#101713!important}body.grade-dark .lp-di
 
         school.value = institution.name;
         schoolOptions.hidden = true;
+        syncSuggestionState();
 
         programInput.disabled = false;
         programInput.placeholder = 'Ketik nama program studi…';
         programInput.value = '';
 
         programOptions.hidden = true;
+        syncSuggestionState();
         analyzeButton.disabled = true;
         analysisBox.hidden = true;
 
@@ -1076,6 +1122,7 @@ body.grade-dark .lp-backdrop{background:#101713!important}body.grade-dark .lp-di
             `${program.name} (${program.degree || 'Prodi'})`;
 
         programOptions.hidden = true;
+        syncSuggestionState();
         analyzeButton.disabled = false;
         analysisBox.hidden = true;
     }
@@ -1134,6 +1181,61 @@ body.grade-dark .lp-backdrop{background:#101713!important}body.grade-dark .lp-di
         `;
     }
 
+    // Competition labels are derived only from the selected program's
+    // published applicant/capacity counts. They are not personal odds.
+    function competitionAssessment(applicantsPerSeat) {
+        if (!Number.isFinite(applicantsPerSeat)) {
+            return {
+                label: 'Belum cukup data',
+                level: 'Data peminat dan daya tampung belum cukup untuk membaca tingkat persaingan prodi ini.'
+            };
+        }
+        if (applicantsPerSeat >= 25) return { label: 'Sangat ketat', level: 'Data historis menunjukkan persaingan sangat ketat: jumlah peminat jauh melampaui kursi yang tersedia.' };
+        if (applicantsPerSeat >= 10) return { label: 'Ketat', level: 'Data historis menunjukkan persaingan ketat: ada banyak peminat untuk setiap kursi.' };
+        if (applicantsPerSeat >= 4) return { label: 'Kompetitif', level: 'Persaingannya kompetitif. Rasio historis masih menunjukkan beberapa peminat memperebutkan tiap kursi.' };
+        if (applicantsPerSeat >= 1.5) return { label: 'Menengah', level: 'Tekanan historisnya menengah dibanding prodi dengan rasio peminat per kursi lebih tinggi. Ini tetap seleksi, bukan jalur aman.' };
+        return { label: 'Relatif lebih rendah', level: 'Rasio historisnya relatif lebih rendah, tetapi angka ini tidak berarti prodi mudah atau peluang pribadi pasti besar.' };
+    }
+
+    function makeStrategy({ assessment, applicantsPerSeat, capacity, applicants, historicalAcceptance, campus, programName }) {
+        const hasComparableYears = Boolean(capacity && applicants && Number(capacity.year) === Number(applicants.year));
+        const ratio = Number(applicantsPerSeat);
+        const competitionLine = assessment.label === 'Belum cukup data'
+            ? `Untuk ${programName} di ${campus}, data yang tersedia belum cukup untuk menyebut persaingannya ringan atau ketat.`
+            : `${programName} di ${campus} tercatat ${assessment.label.toLowerCase()}: ${decimal(ratio)} peminat per kursi pada data yang tersedia.`;
+
+        if (pathway === 'SNBT') {
+            const steps = assessment.label === 'Sangat ketat' || assessment.label === 'Ketat'
+                ? [
+                    `Perlakukan ${programName} sebagai target ambisius. Jangan mengandalkan satu tryout: bandingkan hasil beberapa simulasi berbatas waktu dan lihat kestabilan skor tiap subtes.`,
+                    'Tentukan dua subtes dengan hasil terendah, latih tipe soal yang paling sering salah, lalu catat apakah kesalahannya karena konsep, ketelitian, atau waktu.',
+                    'Cek aturan pilihan program studi tahun berjalan di SNPMB. Jika kamu punya pilihan lain, pastikan pilihan itu memang bersedia kamu ambil dan datanya realistis; jangan memilih hanya karena dianggap aman.'
+                ]
+                : [
+                    `Gunakan ${programName} sebagai target yang tetap perlu persiapan. Jadikan beberapa tryout berbatas waktu sebagai tolok ukur, bukan satu nilai tertinggi saja.`,
+                    'Perbaiki subtes yang paling sering kehilangan poin dan cek lagi hasilnya setelah latihan; strategi belajar sebaiknya mengikuti pola salahmu sendiri.',
+                    'Cocokkan pilihan lain dengan minat dan kesiapanmu, lalu cek aturan pilihan prodi resmi untuk tahun pendaftaranmu.'
+                ];
+            return `<h3>Strategi untuk pilihanmu</h3><p>${esc(competitionLine)} ${esc(assessment.level)}</p><ul>${steps.map(step => `<li>${esc(step)}</li>`).join('')}</ul>`;
+        }
+
+        const steps = assessment.label === 'Sangat ketat' || assessment.label === 'Ketat'
+            ? [
+                `Untuk ${programName}, jadikan konsistensi rapor dan kecocokan mata pelajaran pendukung sebagai prioritas evaluasi. Bandingkan nilaimu per semester, bukan hanya rata-rata akhir.`,
+                'Pastikan status eligible dan data sekolah di PDSS sudah benar bersama pihak sekolah; rapikan bukti prestasi yang benar-benar relevan dan portofolio bila prodi mewajibkannya.',
+                'Karena tekanan historisnya tinggi, siapkan pilihan alternatif yang tetap kamu minati dan periksa ketentuan resmi SNBP sebelum finalisasi.'
+            ]
+            : [
+                `Untuk ${programName}, cek apakah tren rapor dan mata pelajaran pendukungmu selaras dengan bidang prodi. Rasio yang lebih rendah tetap tidak menghapus seleksi.`,
+                'Pastikan status eligible, data rapor/PDSS, prestasi yang ingin diajukan, dan portofolio bila diwajibkan sudah sesuai ketentuan sekolah serta PTN.',
+                'Simpan pilihan alternatif yang kamu minati dan pastikan setiap pilihan memenuhi aturan resmi SNBP tahun berjalan.'
+            ];
+        if (historicalAcceptance == null && hasComparableYears) {
+            steps.push('Jumlah diterima untuk tahun yang sama belum ada, jadi rasio kursi hanya memberi gambaran tekanan peminat; jangan menafsirkannya sebagai persentase peluang lolos.');
+        }
+        return `<h3>Strategi untuk pilihanmu</h3><p>${esc(competitionLine)} ${esc(assessment.level)}</p><ul>${steps.map(step => `<li>${esc(step)}</li>`).join('')}</ul>`;
+    }
+
     // Menampilkan hasil analisis.
     function renderAnalysis() {
         if (!selectedProgram || !selectedInstitution) return;
@@ -1181,6 +1283,8 @@ body.grade-dark .lp-backdrop{background:#101713!important}body.grade-dark .lp-di
                     Number(applicants.value) * 100
                 : null;
 
+        const assessment = competitionAssessment(applicantsPerSeat);
+
         const ratioText = applicantsPerSeat == null
             ? 'Belum dapat dihitung'
             : `1 kursi diperebutkan sekitar ${decimal(applicantsPerSeat)} peminat (≈ 1:${Math.max(1, Math.round(applicantsPerSeat))}).`;
@@ -1191,35 +1295,15 @@ body.grade-dark .lp-backdrop{background:#101713!important}body.grade-dark .lp-di
                 ? `Daya tampung ${capacity.year} dibandingkan dengan peminat ${applicants.year}. Ini indikator pembanding lintas tahun, bukan keketatan resmi tahun ${capacity.year}.`
                 : `Daya tampung dan peminat menggunakan tahun ${capacity?.year || applicants?.year || 'yang tersedia'}.`;
 
-        const advice = pathway === 'SNBP'
-            ? `
-                <h3>Analisis dan strategi SNBP</h3>
-                <ul>
-                    <li>Perhatikan konsistensi nilai rapor seluruh mata pelajaran, bukan hanya satu mata pelajaran.</li>
-                    <li>Pelajari mata pelajaran pendukung prodi dan ketentuan resmi PTN tujuan.</li>
-                    <li>Periksa persyaratan siswa eligible, prestasi, portofolio untuk prodi yang mensyaratkannya, serta ketentuan pilihan prodi.</li>
-                    <li>Gunakan data peminat dan daya tampung sebagai bahan membandingkan pilihan, bukan sebagai jaminan diterima.</li>
-                </ul>
-                <p class="lp-source">
-                    <a href="https://snpmb.id/snbp/informasi-umum" target="_blank" rel="noopener">
-                        Panduan resmi SNBP
-                    </a>
-                </p>
-            `
-            : `
-                <h3>Analisis dan strategi SNBT</h3>
-                <ul>
-                    <li>Petakan kemampuan melalui tryout dan evaluasi hasil tiap subtes UTBK.</li>
-                    <li>Prioritaskan materi yang masih lemah, lalu latih akurasi dan manajemen waktu.</li>
-                    <li>Periksa persyaratan prodi, ketentuan portofolio seni/olahraga jika berlaku, dan aturan pilihan program studi.</li>
-                    <li>Gunakan rasio peminat per kursi sebagai indikator persaingan historis, bukan target nilai atau prediksi kelulusan.</li>
-                </ul>
-                <p class="lp-source">
-                    <a href="https://snpmb.id/utbk-snbt/informasi-umum" target="_blank" rel="noopener">
-                        Panduan resmi SNBT
-                    </a>
-                </p>
-            `;
+        const advice = makeStrategy({
+            assessment,
+            applicantsPerSeat,
+            capacity,
+            applicants,
+            historicalAcceptance,
+            campus: selectedInstitution.name,
+            programName: program.name
+        });
 
         analysisBox.innerHTML = `
             <h3>
@@ -1238,6 +1322,12 @@ body.grade-dark .lp-backdrop{background:#101713!important}body.grade-dark .lp-di
                 ${metric('Kursi / daya tampung', capacity)}
                 ${metric('Peminat', applicants)}
                 ${metric('Jumlah diterima', accepted)}
+            </div>
+
+            <div class="lp-callout lp-competition">
+                <span class="lp-competition-label">${esc(assessment.label)}</span>
+                <b>Pembacaan persaingan ${pathway}</b>
+                <p>${esc(assessment.level)}</p>
             </div>
 
             <div class="lp-callout">
@@ -1265,11 +1355,11 @@ body.grade-dark .lp-backdrop{background:#101713!important}body.grade-dark .lp-di
 
             ${advice}
 
-            <h3>Catatan kualitas data</h3>
+            <h3>Seberapa kuat datanya?</h3>
             <ul>
-                <li>Angka yang tidak tersedia ditampilkan sebagai “Belum tersedia”, bukan diperkirakan.</li>
-                <li>Jumlah diterima hanya ditampilkan jika dataset menyediakan angka historis untuk jalur dan tahun yang sama dengan peminat.</li>
-                <li>Rasio ini tidak mempertimbangkan nilai rapor, skor UTBK, pilihan peserta lain, atau faktor seleksi individual.</li>
+                <li>${capacity && applicants ? `Daya tampung ${esc(capacity.year)} dibandingkan dengan peminat ${esc(applicants.year)}.` : 'Data kapasitas atau peminat belum lengkap untuk membuat pembanding.'} ${capacity && applicants && Number(capacity.year) !== Number(applicants.year) ? 'Karena tahunnya berbeda, rasio ini hanya indikator kasar lintas tahun.' : 'Angka kapasitas dan peminat memakai tahun yang sama.'}</li>
+                <li>${historicalAcceptance == null ? 'Belum ada pasangan jumlah diterima dan peminat pada tahun yang sama; persentase diterima historis tidak dihitung.' : `Pada ${esc(accepted.year)}, data mencatat ${decimal(historicalAcceptance)}% diterima dari peminat. Itu ringkasan hasil satu tahun, bukan peluangmu.`}</li>
+                <li>Database ini tidak memuat nilai rapor, skor UTBK, rekam prestasi, atau profil pesaingmu. Jadi halaman ini menilai tingkat persaingan program dari data agregat, bukan menghitung peluang pribadi atau menjanjikan kelulusan.</li>
             </ul>
 
             <h3>Sumber data</h3>
@@ -1311,6 +1401,7 @@ body.grade-dark .lp-backdrop{background:#101713!important}body.grade-dark .lp-di
 
         schoolOptions.hidden = true;
         programOptions.hidden = true;
+        syncSuggestionState();
 
         analyzeButton.disabled = true;
         analysisBox.hidden = true;
@@ -1327,6 +1418,7 @@ body.grade-dark .lp-backdrop{background:#101713!important}body.grade-dark .lp-di
 
         previousFocus = document.activeElement;
         backdrop.hidden = false;
+        document.body.classList.add('grade-lp-modal-open');
         document.body.style.overflow = 'hidden';
 
         school.focus();
@@ -1335,6 +1427,8 @@ body.grade-dark .lp-backdrop{background:#101713!important}body.grade-dark .lp-di
     // Menutup modal.
     function closeModal() {
         backdrop.hidden = true;
+        backdrop.classList.remove('has-open-suggestions');
+        document.body.classList.remove('grade-lp-modal-open');
         document.body.style.overflow = '';
 
         previousFocus?.focus?.();
@@ -1450,9 +1544,9 @@ body.grade-dark .lp-backdrop{background:#101713!important}body.grade-dark .lp-di
 <script src="../../js/navigation.js"></script>
 
 <script id="grade-page-script">(()=>{const aside=document.getElementById('gradeSideNav'),button=document.querySelector('.grade-side-toggle'),backdrop=document.querySelector('[data-grade-backdrop]'),clocks=document.querySelectorAll('[data-grade-time]'),appClock=document.getElementById('gradeAppbarClock'),date=document.querySelector('[data-grade-date]');const tick=()=>{const n=new Date(),value=new Intl.DateTimeFormat('id-ID',{timeZone:'Asia/Jakarta',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}).format(n);clocks.forEach(clock=>clock.textContent=value);if(appClock)appClock.textContent=value;if(date)date.textContent=new Intl.DateTimeFormat('id-ID',{timeZone:'Asia/Jakarta',weekday:'long',day:'2-digit',month:'long',year:'numeric'}).format(n)};tick();setInterval(tick,1000);const mobile=()=>matchMedia('(max-width:760px)').matches;const closeMenu=()=>{aside.classList.remove('open');document.body.classList.remove('grade-side-collapsed');backdrop.style.display='none';button.setAttribute('aria-expanded','false')};button.addEventListener('click',()=>{if(mobile()){const open=aside.classList.toggle('open');backdrop.style.display=open?'block':'none';button.setAttribute('aria-expanded',String(open))}else{const closed=document.body.classList.toggle('grade-side-collapsed');button.setAttribute('aria-expanded',String(!closed))}});backdrop.addEventListener('click',closeMenu);document.querySelector('.grade-drawer-close')?.addEventListener('click',closeMenu);document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu()});const list=document.querySelector('[data-grade-subjects]');if(!list)return;const add=(label,url)=>{const a=document.createElement('a');a.textContent=label;a.href=url;list.append(a)};})();</script>
-<nav class="grade-app-bottom" aria-label="Navigasi aplikasi"><a href="../dashboard.html" aria-label="Profil"><span aria-hidden="true">♙</span><small>Profil</small></a><a href="../dashboard.html#asisten-akademik" aria-label="AI"><span aria-hidden="true">✧</span><small>AI</small></a><a href="../dashboard.html#pesan" aria-label="Pesan"><span aria-hidden="true">▤</span><small>Pesan</small></a><a href="../dashboard.html#pengalaman" aria-label="Cerita"><span aria-hidden="true">▧</span><small>Cerita</small></a></nav>
+<nav class="grade-app-bottom" aria-label="Navigasi aplikasi"><a href="../../dashboard.html?reachNav=profile" aria-label="Profil"><span aria-hidden="true">♙</span><small>Profil</small></a><a href="../../dashboard.html?reachNav=ai" aria-label="AI"><span aria-hidden="true">✧</span><small>AI</small></a><a href="../../dashboard.html?reachNav=friends" aria-label="Friends"><span aria-hidden="true">▤</span><small>Friends</small></a><a href="../../dashboard.html?reachNav=stories" aria-label="Cerita"><span aria-hidden="true">▧</span><small>Cerita</small></a></nav>
 <script type="module" id="grade-profile-theme">
-import{initializeApp,getApps}from"https://www.gstatic.com/firebasejs/12.4.0/firebase-app.js";import{getAuth,onAuthStateChanged}from"https://www.gstatic.com/firebasejs/12.4.0/firebase-auth.js";import{getFirestore,doc,getDoc}from"https://www.gstatic.com/firebasejs/12.4.0/firebase-firestore.js";const themeButton=document.getElementById('gradeThemeToggle'),photo=document.getElementById('gradeProfilePhoto'),fallback=document.getElementById('gradeProfileFallback'),key='fjis-theme-preference';function theme(dark,save=true){document.body.classList.toggle('grade-dark',dark);themeButton?.setAttribute('aria-pressed',String(dark));if(themeButton){themeButton.textContent=dark?'☀':'☾';themeButton.title=dark?'Aktifkan mode terang':'Aktifkan mode gelap';themeButton.setAttribute('aria-label',themeButton.title)}try{if(save)localStorage.setItem(key,dark?'dark':'light')}catch{}}try{theme(localStorage.getItem(key)==='dark'||localStorage.getItem('fjis-dark-mode')==='true',false)}catch{}themeButton?.addEventListener('click',()=>theme(!document.body.classList.contains('grade-dark')));function setPhoto(url){if(typeof url==='string'&&url.startsWith('https://')){photo.src=url;photo.hidden=false;fallback.hidden=true}}try{for(const k of ['fjis_current_user','fjisUser','currentUser','userProfile']){const raw=localStorage.getItem(k);if(raw){try{const u=JSON.parse(raw);setPhoto(u.photoURL||u.photoUrl||u.avatarUrl||u.imageUrl||u.profilePhoto||u.avatar)}catch{}}}}catch{}try{const config={apiKey:'AIzaSyDH4Gdhb1ICZ-vne842Gn5Xp-m0ZHOMkgw',authDomain:'academy-fjis.firebaseapp.com',projectId:'academy-fjis',storageBucket:'academy-fjis.firebasestorage.app',messagingSenderId:'176549388983',appId:'1:176549388983:web:e4145fe81c0d1d01b7a332'};const app=getApps().length?getApps()[0]:initializeApp(config),auth=getAuth(app),db=getFirestore(app);onAuthStateChanged(auth,async user=>{if(!user)return;setPhoto(user.photoURL);for(const name of ['userDirectory','users']){try{const snap=await getDoc(doc(db,name,user.uid));if(!snap.exists())continue;const d=snap.data();setPhoto(d.photoURL||d.photoUrl||d.avatarUrl||d.imageUrl||d.profilePhoto||d.avatar);if(!photo.hidden)break}catch(error){console.info('[Kelas XII] Foto profil tidak dapat dimuat dari '+name,error?.code||'')}}})}catch(error){console.info('[Kelas XII] Sinkronisasi profil dilewati',error?.message||error)}
+import{initializeApp,getApps}from"https://www.gstatic.com/firebasejs/12.4.0/firebase-app.js";import{getAuth,onAuthStateChanged}from"https://www.gstatic.com/firebasejs/12.4.0/firebase-auth.js";import{getFirestore,doc,getDoc}from"https://www.gstatic.com/firebasejs/12.4.0/firebase-firestore.js";const themeButton=document.getElementById('gradeThemeToggle'),photo=document.getElementById('gradeProfilePhoto'),fallback=document.getElementById('gradeProfileFallback'),key='fjis-theme-preference';function theme(dark,save=true){document.body.classList.toggle('grade-dark',dark);themeButton?.setAttribute('aria-pressed',String(dark));if(themeButton){themeButton.textContent=dark?'☀':'☾';themeButton.title=dark?'Aktifkan mode terang':'Aktifkan mode gelap';themeButton.setAttribute('aria-label',themeButton.title)}try{if(save)localStorage.setItem(key,dark?'dark':'light')}catch{}}try{theme(localStorage.getItem(key)==='dark'||localStorage.getItem('fjis-dark-mode')==='true',false)}catch{}themeButton?.addEventListener('click',()=>theme(!document.body.classList.contains('grade-dark')));function setPhoto(url){if(typeof url==='string'&&url.startsWith('https://')){photo.src=url;photo.hidden=false;fallback.hidden=true}}photo?.addEventListener('error',()=>{photo.hidden=true;fallback.hidden=false});try{for(const k of ['fjis_current_user','fjisUser','currentUser','userProfile']){const raw=localStorage.getItem(k);if(raw){try{const u=JSON.parse(raw);setPhoto(u.photoURL||u.photoUrl||u.avatarUrl||u.imageUrl||u.profilePhoto||u.avatar)}catch{}}}}catch{}try{const config={apiKey:'AIzaSyDH4Gdhb1ICZ-vne842Gn5Xp-m0ZHOMkgw',authDomain:'academy-fjis.firebaseapp.com',projectId:'academy-fjis',storageBucket:'academy-fjis.firebasestorage.app',messagingSenderId:'176549388983',appId:'1:176549388983:web:e4145fe81c0d1d01b7a332'};const app=getApps().length?getApps()[0]:initializeApp(config),auth=getAuth(app),db=getFirestore(app);onAuthStateChanged(auth,async user=>{if(!user)return;setPhoto(user.photoURL);for(const name of ['userDirectory','users']){try{const snap=await getDoc(doc(db,name,user.uid));if(!snap.exists())continue;const d=snap.data();setPhoto(d.photoURL||d.photoUrl||d.avatarUrl||d.imageUrl||d.profilePhoto||d.avatar);if(!photo.hidden)break}catch(error){console.info('[Kelas XII] Foto profil tidak dapat dimuat dari '+name,error?.code||'')}}})}catch(error){console.info('[Kelas XII] Sinkronisasi profil dilewati',error?.message||error)}
 </script>
 </body>
 </html>
