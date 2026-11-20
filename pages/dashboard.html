@@ -7736,5 +7736,29 @@ body.fjis-dark .fjis-side-link .fjis-unread{background:#d9534f!important;color:#
   renderCatalog();
 })();
 </script>
-</body>
+<style id="fjis-chat-mobile-viewport-fix">
+/* Friends chat: keep the message list scrollable and composer in view. */
+#messageOverlay.open{align-items:stretch;}
+#messageOverlay .fjis-message-box{min-height:0;overflow:hidden;}
+#messageOverlay .fjis-chat-pane{min-width:0;min-height:0;height:100%;overflow:hidden;}
+#messageOverlay .fjis-chat-head{flex:0 0 auto;min-width:0;}
+#messageOverlay .fjis-chat-log{flex:1 1 0;min-height:0;min-width:0;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scrollbar-gutter:stable;}
+#messageOverlay .fjis-compose{position:relative;z-index:1;flex:0 0 auto;min-width:0;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:8px;padding-bottom:calc(10px + env(safe-area-inset-bottom,0px))!important;}
+#messageOverlay .fjis-chat-tools,#messageOverlay .fjis-chat-status{grid-column:1/-1;}
+#messageOverlay .fjis-chat-tools{display:flex;flex-wrap:wrap;align-items:center;gap:7px;min-width:0;}
+#messageOverlay .fjis-compose textarea{display:block;width:100%;min-width:0;min-height:48px;max-height:112px;resize:none;overflow-y:auto;line-height:1.45;}
+#messageOverlay .fjis-send{min-height:48px;padding:0 16px;white-space:nowrap;}
+#messageOverlay .fjis-chat-status{max-height:2.8em;overflow:hidden;line-height:1.35;}
+@media(max-width:760px){
+  #messageOverlay.open{padding:0!important;}
+  #messageOverlay .fjis-message-box{width:100%!important;height:100vh!important;height:100dvh!important;max-height:100dvh!important;min-height:0!important;grid-template-columns:minmax(0,1fr)!important;grid-template-rows:minmax(0,1fr)!important;border-radius:0!important;}
+  #messageOverlay .fjis-chat-pane{height:100%;min-height:0;}
+  #messageOverlay .fjis-chat-log{padding:12px!important;}
+  #messageOverlay .fjis-compose{padding:8px 10px calc(8px + env(safe-area-inset-bottom,0px))!important;}
+  #messageOverlay .fjis-compose textarea{font-size:16px!important;}
+  #messageOverlay .fjis-send{min-width:68px;min-height:46px;padding:0 12px;}
+  #messageOverlay .fjis-chat-status{font-size:10px;}
+}
+@media(prefers-reduced-motion:no-preference){#messageOverlay .fjis-chat-log{scroll-behavior:smooth;}}
+</style></body>
 </html>
