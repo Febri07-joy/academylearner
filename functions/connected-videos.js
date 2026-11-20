@@ -20,7 +20,12 @@ function signParams(params, secret) {
 }
 
 exports.signConnectedReelUpload = onCall(
-  { secrets: [CLOUDINARY_API_SECRET], maxInstances: 20 },
+  {
+    region: "us-central1",
+    cors: ["https://academylearner.vercel.app"],
+    secrets: [CLOUDINARY_API_SECRET],
+    maxInstances: 20,
+  },
   async (request) => {
     if (!request.auth) throw new HttpsError("unauthenticated", "Login diperlukan untuk mengunggah video.");
     const uid = request.auth.uid;
@@ -51,7 +56,12 @@ exports.signConnectedReelUpload = onCall(
 );
 
 exports.deleteConnectedReel = onCall(
-  { secrets: [CLOUDINARY_API_SECRET], maxInstances: 20 },
+  {
+    region: "us-central1",
+    cors: ["https://academylearner.vercel.app"],
+    secrets: [CLOUDINARY_API_SECRET],
+    maxInstances: 20,
+  },
   async (request) => {
     if (!request.auth) throw new HttpsError("unauthenticated", "Login diperlukan.");
     const videoId = String(request.data?.videoId || "");
