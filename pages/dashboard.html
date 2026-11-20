@@ -3069,33 +3069,27 @@ body.fjis-dark .fjis-music-dialog{background:#171d19;color:#eaf1ec;border-color:
         <button type="button" class="fjis-music-close" id="fjisMusicClose" aria-label="Tutup pemutar musik">×</button>
       </header>
       <div class="fjis-music-content">
-        <section class="fjis-music-connect-card" aria-labelledby="fjisSpotifyConnectTitle">
-          <div class="fjis-music-connect-copy"><span class="fjis-spotify-dot" aria-hidden="true"></span><div><h2 id="fjisSpotifyConnectTitle">Hubungkan akun Spotify</h2><p>Masuk dengan Spotify untuk menampilkan playlist milikmu. Izin yang diminta hanya untuk membaca playlist.</p></div></div>
-          <label class="fjis-music-client-label" for="fjisSpotifyClientId">Spotify Client ID <span>(ID publik, bukan Client Secret)</span></label>
-          <div class="fjis-music-connect-controls"><input id="fjisSpotifyClientId" type="text" inputmode="text" autocomplete="off" placeholder="Tempel Client ID Spotify"><button type="button" id="fjisSpotifyConnect">Hubungkan Spotify</button></div>
-          <p class="fjis-music-redirect-note" id="fjisSpotifyRedirectNote"></p>
-          <p class="fjis-music-status" id="fjisSpotifyStatus" role="status" aria-live="polite">Atau tempel tautan lagu/playlist Spotify untuk langsung memutarnya.</p>
-        </section>
-        <div class="fjis-music-columns">
-          <section class="fjis-music-playlists" aria-labelledby="fjisMusicPlaylistsTitle">
-            <div class="fjis-music-section-heading"><div><span class="fjis-music-eyebrow">KOLEKSI KAMU</span><h2 id="fjisMusicPlaylistsTitle">Playlist Spotify</h2></div><button id="fjisSpotifyDisconnect" type="button" hidden>Putuskan</button></div>
-            <label class="fjis-music-search-label" for="fjisMusicPlaylistSearch">Cari playlist</label>
-            <input id="fjisMusicPlaylistSearch" class="fjis-music-input" type="search" placeholder="Hubungkan akun lebih dulu" disabled>
-            <div class="fjis-music-playlist-list" id="fjisMusicPlaylistList" aria-live="polite"><p class="fjis-music-empty">Playlist akunmu akan tampil di sini setelah terhubung.</p></div>
-            <button class="fjis-music-more" id="fjisSpotifyMore" type="button" hidden>Muat playlist berikutnya</button>
-          </section>
-          <section class="fjis-music-player-section" aria-labelledby="fjisMusicPlayerTitle">
-            <div class="fjis-music-section-heading"><div><span class="fjis-music-eyebrow">PEMUTAR</span><h2 id="fjisMusicPlayerTitle">Dengarkan musik</h2></div><span class="fjis-music-equalizer" aria-hidden="true"><i></i><i></i><i></i></span></div>
-            <form class="fjis-music-link-form" id="fjisMusicLinkForm"><label for="fjisMusicLink">Tautan lagu atau playlist</label><div><input id="fjisMusicLink" type="url" placeholder="https://open.spotify.com/playlist/..." required><button type="submit" aria-label="Putar tautan Spotify">Putar</button></div></form>
-            <div class="fjis-music-embed" id="fjisMusicEmbed"><div class="fjis-music-embed-empty"><span aria-hidden="true">♫</span><strong>Pilih playlist atau tempel tautan Spotify</strong><small>Pemutar Spotify akan muncul di sini.</small></div></div>
-            <a class="fjis-music-open-spotify" id="fjisMusicOpenSpotify" href="https://open.spotify.com/" target="_blank" rel="noopener noreferrer" hidden>Buka di Spotify ↗</a>
-          </section>
-        </div>
-        <p class="fjis-music-disclaimer">Pemutaran dan ketersediaan lagu mengikuti Spotify serta akun/perangkatmu. Connected menampilkan pemutar resmi Spotify; kontrol pemutaran disediakan oleh Spotify.</p>
-      </div>
+    <section class="fjis-music-connect-card" aria-labelledby="fjisMusicCatalogTitle">
+      <div class="fjis-music-connect-copy"><span class="fjis-spotify-dot" aria-hidden="true"></span><div><h2 id="fjisMusicCatalogTitle">Musik siap diputar</h2><p>Pilih koleksi pilihan Connected. Tidak perlu menghubungkan akun atau menempel tautan.</p></div></div>
+      <form class="fjis-music-link-form" id="fjisMusicSearchForm"><label for="fjisMusicPlaylistSearch">Cari lagu atau koleksi</label><div><input id="fjisMusicPlaylistSearch" type="search" placeholder="Cari chart Indonesia, Global, atau lo-fi" autocomplete="off"><button type="submit" aria-label="Cari lagu di Spotify">Cari lagu</button></div></form>
+      <p class="fjis-music-status" id="fjisSpotifyStatus" role="status" aria-live="polite">Koleksi chart diperbarui oleh Spotify. Pencarian katalog lengkap dibuka di Spotify.</p>
     </section>
+    <div class="fjis-music-columns">
+      <section class="fjis-music-playlists" aria-labelledby="fjisMusicPlaylistsTitle">
+        <div class="fjis-music-section-heading"><div><span class="fjis-music-eyebrow">PILIHAN CONNECTED</span><h2 id="fjisMusicPlaylistsTitle">Koleksi musik</h2></div><span class="fjis-music-equalizer" aria-hidden="true"><i></i><i></i><i></i></span></div>
+        <div class="fjis-music-playlist-list" id="fjisMusicPlaylistList" aria-live="polite"></div>
+        <p class="fjis-music-empty" id="fjisMusicNoResults" hidden>Koleksi tidak ditemukan. Gunakan Cari lagu untuk membuka pencarian Spotify.</p>
+      </section>
+      <section class="fjis-music-player-section" aria-labelledby="fjisMusicPlayerTitle">
+        <div class="fjis-music-section-heading"><div><span class="fjis-music-eyebrow">PEMUTAR SPOTIFY</span><h2 id="fjisMusicPlayerTitle">Top 50 Indonesia</h2></div></div>
+        <div class="fjis-music-embed" id="fjisMusicEmbed" aria-label="Pemutar musik Spotify"></div>
+        <a class="fjis-music-open-spotify" id="fjisMusicOpenSpotify" href="https://open.spotify.com/playlist/37i9dQZEVXbObFQZ3JLcXt" target="_blank" rel="noopener noreferrer">Buka di Spotify ↗</a>
+      </section>
+    </div>
+    <p class="fjis-music-disclaimer">Musik diputar oleh Spotify melalui pemutar resmi. Ketersediaan dan durasi putar mengikuti Spotify, browser, wilayah, serta akun pendengar. Isi chart diperbarui di sisi Spotify.</p>
   </div>
-  <section class="fjis-announcement container" id="fjisDashboardAnnouncement" aria-labelledby="fjisAnnouncementHeading">
+    </section>
+  </div>  <section class="fjis-announcement container" id="fjisDashboardAnnouncement" aria-labelledby="fjisAnnouncementHeading">
     <header class="fjis-announcement-heading">
       <div><h2 id="fjisAnnouncementHeading">Your apps</h2></div>
       <span class="fjis-announcement-mark" aria-hidden="true">▶</span>
@@ -7543,234 +7537,83 @@ body.fjis-dark .fjis-side-link .fjis-unread{background:#d9534f!important;color:#
   "use strict";
   const $ = (id) => document.getElementById(id);
   const modal = $("fjisMusicModal"), openButton = $("fjisMusicOpen"), closeButton = $("fjisMusicClose");
-  const clientInput = $("fjisSpotifyClientId"), connectButton = $("fjisSpotifyConnect"), status = $("fjisSpotifyStatus");
-  const playlistList = $("fjisMusicPlaylistList"), searchInput = $("fjisMusicPlaylistSearch"), moreButton = $("fjisSpotifyMore");
-  const linkInput = $("fjisMusicLink"), linkForm = $("fjisMusicLinkForm"), embedHost = $("fjisMusicEmbed"), openSpotify = $("fjisMusicOpenSpotify");
-  if (!modal || !openButton) return;
-  const CLIENT_KEY = "connected_spotify_client_id";
-  const TOKEN_KEY = "connected_spotify_session";
-  const VERIFIER_KEY = "connected_spotify_pkce_verifier";
-  const STATE_KEY = "connected_spotify_oauth_state";
-  const redirectUri = window.location.origin + window.location.pathname;
-  let playlists = [];
-  let offset = 0;
-  let hasMore = false;
-  let previousOverflow = "";
-  clientInput.value = localStorage.getItem(CLIENT_KEY) || "";
-  $("fjisSpotifyRedirectNote").textContent = "Redirect URI yang harus didaftarkan di Spotify Developer Dashboard: " + redirectUri;
+  const searchInput = $("fjisMusicPlaylistSearch"), searchForm = $("fjisMusicSearchForm");
+  const playlistList = $("fjisMusicPlaylistList"), noResults = $("fjisMusicNoResults");
+  const embedHost = $("fjisMusicEmbed"), openSpotify = $("fjisMusicOpenSpotify");
+  if (!modal || !openButton || !searchInput || !playlistList || !embedHost) return;
 
-  function setStatus(message, kind) {
-    status.textContent = message;
-    if (kind) status.dataset.kind = kind;
-    else delete status.dataset.kind;
+  const catalog = [
+    { id: "37i9dQZEVXbObFQZ3JLcXt", name: "Top 50 Indonesia", maker: "Spotify Charts", detail: "Lagu populer yang sedang diputar di Indonesia", tags: "indonesia lokal hits terbaru populer" },
+    { id: "37i9dQZEVXbMDoHDwVN2tF", name: "Top 50 Global", maker: "Spotify Charts", detail: "Chart harian lagu populer dunia", tags: "global dunia internasional hits terbaru" },
+    { id: "37i9dQZF1DWWQRwui0ExPn", name: "lofi beats", maker: "Spotify", detail: "Beat santai untuk fokus dan belajar", tags: "lofi belajar fokus santai instrumental" }
+  ];
+  let previousOverflow = "";
+
+  function safeText(value) {
+    return String(value).replace(/[&<>"']/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" }[ch]));
   }
-  function randomString(length) {
-    const bytes = crypto.getRandomValues(new Uint8Array(length));
-    return Array.from(bytes, value => value.toString(16).padStart(2, "0")).join("");
-  }
-  async function challengeFor(verifier) {
-    const bytes = new TextEncoder().encode(verifier);
-    const digest = await crypto.subtle.digest("SHA-256", bytes);
-    return btoa(String.fromCharCode(...new Uint8Array(digest))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/g, "");
-  }
-  function currentClientId() {
-    const value = clientInput.value.trim();
-    if (!value) throw new Error("Masukkan Spotify Client ID lebih dulu.");
-    localStorage.setItem(CLIENT_KEY, value);
-    return value;
-  }
-  function readToken() {
-    try {
-      const token = JSON.parse(sessionStorage.getItem(TOKEN_KEY) || "null");
-      return token && token.expiresAt > Date.now() + 30000 ? token : null;
-    } catch { return null; }
-  }
-  function saveToken(payload, previousRefreshToken) {
-    const token = {
-      accessToken: payload.access_token,
-      refreshToken: payload.refresh_token || previousRefreshToken || "",
-      expiresAt: Date.now() + Number(payload.expires_in || 3600) * 1000
-    };
-    sessionStorage.setItem(TOKEN_KEY, JSON.stringify(token));
-    return token;
-  }
-  async function tokenRequest(body) {
-    const response = await fetch("https://accounts.spotify.com/api/token", {
-      method: "POST",
-      headers: { "Content-Type": "application/x-www-form-urlencoded" },
-      body: new URLSearchParams(body)
-    });
-    const payload = await response.json().catch(() => ({}));
-    if (!response.ok) throw new Error(payload.error_description || payload.error || "Spotify gagal memberikan token.");
-    return payload;
-  }
-  async function getAccessToken() {
-    const active = readToken();
-    if (active) return active.accessToken;
-    let saved = null;
-    try { saved = JSON.parse(sessionStorage.getItem(TOKEN_KEY) || "null"); } catch {}
-    if (saved?.refreshToken) {
-      const payload = await tokenRequest({ grant_type: "refresh_token", refresh_token: saved.refreshToken, client_id: currentClientId() });
-      return saveToken(payload, saved.refreshToken).accessToken;
-    }
-    throw new Error("Sesi Spotify berakhir. Hubungkan kembali akunmu.");
-  }
-  async function api(path) {
-    let token = await getAccessToken();
-    let response = await fetch("https://api.spotify.com/v1" + path, { headers: { Authorization: "Bearer " + token } });
-    if (response.status === 401) {
-      sessionStorage.removeItem(TOKEN_KEY);
-      token = await getAccessToken();
-      response = await fetch("https://api.spotify.com/v1" + path, { headers: { Authorization: "Bearer " + token } });
-    }
-    const payload = await response.json().catch(() => ({}));
-    if (!response.ok) throw new Error(payload.error?.message || "Spotify API tidak dapat memuat data.");
-    return payload;
-  }
-  async function connect() {
-    try {
-      const clientId = currentClientId();
-      const verifier = randomString(32);
-      const state = randomString(16);
-      const challenge = await challengeFor(verifier);
-      sessionStorage.setItem(VERIFIER_KEY, verifier);
-      sessionStorage.setItem(STATE_KEY, state);
-      const params = new URLSearchParams({
-        response_type: "code",
-        client_id: clientId,
-        redirect_uri: redirectUri,
-        scope: "playlist-read-private",
-        state,
-        code_challenge_method: "S256",
-        code_challenge: challenge
-      });
-      window.location.assign("https://accounts.spotify.com/authorize?" + params.toString());
-    } catch (error) { setStatus(error.message, "error"); }
-  }
-  async function finishAuthorization() {
-    const params = new URLSearchParams(window.location.search);
-    const code = params.get("code"), returnedState = params.get("state"), error = params.get("error");
-    if (!code && !error) return;
-    const expectedState = sessionStorage.getItem(STATE_KEY);
-    const verifier = sessionStorage.getItem(VERIFIER_KEY);
-    history.replaceState({}, document.title, window.location.pathname + window.location.hash);
-    sessionStorage.removeItem(STATE_KEY);
-    sessionStorage.removeItem(VERIFIER_KEY);
-    if (error) { setStatus("Spotify membatalkan izin. Kamu tetap bisa tempel tautan Spotify di bawah.", "error"); return; }
-    if (!expectedState || returnedState !== expectedState || !verifier) { setStatus("Verifikasi OAuth Spotify gagal. Coba hubungkan lagi.", "error"); return; }
-    try {
-      const payload = await tokenRequest({ grant_type: "authorization_code", code, redirect_uri: redirectUri, client_id: currentClientId(), code_verifier: verifier });
-      saveToken(payload);
-      await loadPlaylists(true);
-    } catch (authError) { setStatus("Gagal menyambungkan Spotify: " + authError.message, "error"); }
-  }
-  function safeImage(url) {
-    if (typeof url !== "string") return "";
-    try { const parsed = new URL(url); return parsed.protocol === "https:" ? parsed.href : ""; } catch { return ""; }
-  }
-  function renderPlaylists(filter) {
-    const q = (filter || "").trim().toLocaleLowerCase("id");
-    const visible = playlists.filter(item => String(item.name || "").toLocaleLowerCase("id").includes(q));
-    if (!visible.length) {
-      playlistList.innerHTML = '<p class="fjis-music-empty">' + (q ? "Tidak ada playlist dengan nama itu." : "Belum ada playlist yang bisa ditampilkan.") + "</p>";
-      return;
-    }
-    playlistList.innerHTML = visible.map(item => {
-      const img = safeImage(item.images?.[0]?.url);
-      const cover = img ? '<img src="' + img + '" alt="" loading="lazy">' : '<span class="fjis-music-cover-fallback" aria-hidden="true">♫</span>';
-      const title = String(item.name || "Playlist").replace(/[&<>\"]/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'\"':"&quot;"}[ch]));
-      const owner = String(item.owner?.display_name || "Spotify").replace(/[&<>\"]/g, "");
-      return '<button class="fjis-music-playlist" type="button" data-playlist-id="' + encodeURIComponent(item.id) + '" aria-label="Putar playlist ' + title + '">' + cover + '<span class="fjis-music-playlist-copy"><strong>' + title + '</strong><small>' + owner + ' · ' + Number(item.tracks?.total || 0) + ' lagu</small></span><span class="fjis-music-playlist-play" aria-hidden="true">▶</span></button>';
-    }).join("");
-    playlistList.querySelectorAll("[data-playlist-id]").forEach(button => button.addEventListener("click", () => {
-      const id = decodeURIComponent(button.dataset.playlistId);
-      const selected = playlists.find(item => item.id === id);
-      if (selected?.external_urls?.spotify) linkInput.value = selected.external_urls.spotify;
-      playSpotifyUrl("https://open.spotify.com/playlist/" + encodeURIComponent(id));
-    }));
-  }
-  async function loadPlaylists(reset) {
-    if (reset) { offset = 0; playlists = []; }
-    playlistList.innerHTML = '<p class="fjis-music-empty">Memuat playlist Spotify…</p>';
-    try {
-      const data = await api("/me/playlists?limit=50&offset=" + offset);
-      playlists = playlists.concat(data.items || []);
-      offset += (data.items || []).length;
-      hasMore = Boolean(data.next);
-      searchInput.disabled = false;
-      searchInput.placeholder = "Cari playlist di akunmu";
-      moreButton.hidden = !hasMore;
-      $("fjisSpotifyDisconnect").hidden = false;
-      setStatus("Spotify terhubung. Pilih playlist untuk memutarnya di sini.", "success");
-      renderPlaylists(searchInput.value);
-    } catch (error) {
-      playlistList.innerHTML = '<p class="fjis-music-empty">Tidak dapat memuat playlist.</p>';
-      setStatus(error.message + " Kamu juga bisa tempel tautan playlist publik.", "error");
-    }
-  }
-  function playSpotifyUrl(rawUrl) {
-    let type = "", id = "", canonical = "";
-    const value = String(rawUrl || "").trim();
-    const uriMatch = value.match(/^spotify:(playlist|album|track|episode|show):([A-Za-z0-9]+)$/i);
-    if (uriMatch) { type = uriMatch[1].toLowerCase(); id = uriMatch[2]; canonical = "https://open.spotify.com/" + type + "/" + id; }
-    else {
-      try {
-        const url = new URL(value);
-        if (url.protocol !== "https:" || !["open.spotify.com", "play.spotify.com"].includes(url.hostname.toLowerCase())) throw new Error("Gunakan tautan lengkap dari open.spotify.com.");
-        const parts = url.pathname.split("/").filter(Boolean);
-        const index = parts.findIndex(part => ["playlist", "album", "track", "episode", "show"].includes(part));
-        if (index < 0 || !parts[index + 1] || !/^[A-Za-z0-9]+$/.test(parts[index + 1])) throw new Error("Tautan harus menuju lagu, album, playlist, podcast, atau acara Spotify.");
-        type = parts[index]; id = parts[index + 1]; canonical = "https://open.spotify.com/" + type + "/" + id;
-      } catch (error) { setStatus(error.message || "Tautan Spotify tidak valid.", "error"); return; }
-    }
+  function playCollection(item) {
+    const url = "https://open.spotify.com/embed/playlist/" + encodeURIComponent(item.id) + "?theme=" + (document.body.classList.contains("fjis-dark") ? "0" : "1");
+    embedHost.innerHTML = "";
     const iframe = document.createElement("iframe");
-    iframe.title = "Spotify " + type + " player";
-    iframe.loading = "lazy";
+    iframe.title = "Spotify playlist: " + item.name;
+    iframe.src = url;
+    iframe.width = "100%";
+    iframe.height = "352";
+    iframe.style.border = "0";
+    iframe.style.borderRadius = "14px";
     iframe.allow = "autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture";
-    iframe.allowFullscreen = true;
-    iframe.referrerPolicy = "strict-origin-when-cross-origin";
-    iframe.style.height = type === "playlist" || type === "album" ? "352px" : "152px";
-    iframe.src = "https://open.spotify.com/embed/" + type + "/" + encodeURIComponent(id) + "?utm_source=generator&theme=" + (document.body.classList.contains("fjis-dark") ? "0" : "1");
-    embedHost.replaceChildren(iframe);
-    openSpotify.href = canonical;
+    iframe.loading = "lazy";
+    iframe.setAttribute("allowfullscreen", "");
+    embedHost.appendChild(iframe);
+    $("fjisMusicPlayerTitle").textContent = item.name;
+    openSpotify.href = "https://open.spotify.com/playlist/" + encodeURIComponent(item.id);
     openSpotify.hidden = false;
-    setStatus("Pemutar Spotify siap. Tekan tombol putar di pemutar.", "success");
+    playlistList.querySelectorAll("[data-collection-id]").forEach((button) => {
+      button.setAttribute("aria-pressed", String(button.dataset.collectionId === item.id));
+    });
   }
-  function showModal() {
+  function renderCatalog() {
+    const query = searchInput.value.trim().toLocaleLowerCase("id");
+    const filtered = catalog.filter((item) => (item.name + " " + item.detail + " " + item.tags).toLocaleLowerCase("id").includes(query));
+    playlistList.innerHTML = filtered.map((item) =>
+      '<button class="fjis-music-playlist" type="button" data-collection-id="' + safeText(item.id) + '" aria-pressed="false">' +
+      '<span class="fjis-music-cover-fallback" aria-hidden="true">♫</span>' +
+      '<span class="fjis-music-playlist-copy"><strong>' + safeText(item.name) + '</strong><small>' + safeText(item.maker + " · " + item.detail) + '</small></span>' +
+      '<span class="fjis-music-playlist-play" aria-hidden="true">▶</span></button>'
+    ).join("");
+    noResults.hidden = filtered.length > 0;
+    playlistList.querySelectorAll("[data-collection-id]").forEach((button) => {
+      button.addEventListener("click", () => {
+        const item = catalog.find((entry) => entry.id === button.dataset.collectionId);
+        if (item) playCollection(item);
+      });
+    });
+  }
+  function openModal() {
     previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
     modal.hidden = false;
-    openButton.setAttribute("aria-expanded", "true");
-    closeButton.focus();
+    document.body.style.overflow = "hidden";
+    renderCatalog();
+    searchInput.focus({ preventScroll: true });
   }
-  function hideModal() {
+  function closeModal() {
     modal.hidden = true;
     document.body.style.overflow = previousOverflow;
-    openButton.setAttribute("aria-expanded", "false");
-    openButton.focus();
   }
-  openButton.addEventListener("click", showModal);
-  closeButton.addEventListener("click", hideModal);
-  modal.addEventListener("click", event => { if (event.target === modal) hideModal(); });
-  document.addEventListener("keydown", event => { if (event.key === "Escape" && !modal.hidden) hideModal(); });
-  connectButton.addEventListener("click", connect);
-  linkForm.addEventListener("submit", event => { event.preventDefault(); playSpotifyUrl(linkInput.value); });
-  searchInput.addEventListener("input", () => renderPlaylists(searchInput.value));
-  moreButton.addEventListener("click", () => loadPlaylists(false));
-  $("fjisSpotifyDisconnect").addEventListener("click", () => {
-    sessionStorage.removeItem(TOKEN_KEY);
-    playlists = []; offset = 0; searchInput.value = ""; searchInput.disabled = true;
-    searchInput.placeholder = "Hubungkan akun lebih dulu";
-    moreButton.hidden = true; $("fjisSpotifyDisconnect").hidden = true;
-    playlistList.innerHTML = '<p class="fjis-music-empty">Akun Spotify diputuskan dari Connected.</p>';
-    setStatus("Sesi Spotify dihapus dari browser ini.");
+  openButton.addEventListener("click", openModal);
+  closeButton?.addEventListener("click", closeModal);
+  modal.addEventListener("click", (event) => { if (event.target === modal) closeModal(); });
+  document.addEventListener("keydown", (event) => { if (event.key === "Escape" && !modal.hidden) closeModal(); });
+  searchInput.addEventListener("input", renderCatalog);
+  searchForm?.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const query = searchInput.value.trim();
+    if (!query) { searchInput.focus(); return; }
+    window.open("https://open.spotify.com/search/" + encodeURIComponent(query), "_blank", "noopener,noreferrer");
   });
-  clientInput.addEventListener("change", () => { if (clientInput.value.trim()) localStorage.setItem(CLIENT_KEY, clientInput.value.trim()); });
-
-  (async () => {
-    await finishAuthorization();
-    if (readToken()) await loadPlaylists(true);
-  })();
+  renderCatalog();
+  playCollection(catalog[0]);
 })();
 </script>
 </body>
