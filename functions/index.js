@@ -137,7 +137,14 @@ exports.notifyDirectMessage = onDocumentCreated(
     const recipients = chat.data().members.filter(
       (uid) => uid !== message.senderUid
     );
-    let senderName = message.senderName;\n    if (!senderName) {\n      const senderProfile = await db.doc(`userDirectory/${message.senderUid}`).get();\n      senderName = senderProfile.exists\n        ? senderProfile.data().name || senderProfile.data().username\n        : "Teman";\n    }\n    const sender = String(senderName || "Teman").slice(0, 70);
+    let senderName = message.senderName;
+    if (!senderName) {
+      const senderProfile = await db.doc(`userDirectory/${message.senderUid}`).get();
+      senderName = senderProfile.exists
+        ? senderProfile.data().name || senderProfile.data().username
+        : "Teman";
+    }
+    const sender = String(senderName || "Teman").slice(0, 70);
     await sendToUsers(
       recipients,
       `Pesan dari ${sender}`,
@@ -181,7 +188,14 @@ exports.notifyStudyGroupMessage = onDocumentCreated(
       (uid) => uid !== message.senderUid
     );
     const groupName = String(group.data().name || "Grup belajar").slice(0, 70);
-    let senderName = message.senderName;\n    if (!senderName) {\n      const senderProfile = await db.doc(`userDirectory/${message.senderUid}`).get();\n      senderName = senderProfile.exists\n        ? senderProfile.data().name || senderProfile.data().username\n        : "Teman";\n    }\n    const sender = String(senderName || "Teman").slice(0, 70);
+    let senderName = message.senderName;
+    if (!senderName) {
+      const senderProfile = await db.doc(`userDirectory/${message.senderUid}`).get();
+      senderName = senderProfile.exists
+        ? senderProfile.data().name || senderProfile.data().username
+        : "Teman";
+    }
+    const sender = String(senderName || "Teman").slice(0, 70);
     await sendToUsers(
       recipients,
       groupName,
@@ -190,3 +204,6 @@ exports.notifyStudyGroupMessage = onDocumentCreated(
     );
   }
 );
+
+// Public Connected short-video feed (signed Cloudinary uploads + safe counters).
+Object.assign(exports, require("./connected-videos"));
