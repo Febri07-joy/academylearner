@@ -2988,7 +2988,7 @@ body.fjis-dark .fjis-music-genre{background:color-mix(in srgb,var(--music-tone,#
 @media(max-width:700px){.fjis-music-playlist{min-height:68px;padding:9px}.fjis-music-playlist .fjis-music-cover-fallback{width:42px;height:42px}.fjis-music-playlist-copy small{font-size:10px}}
 </style><style id="connected-music-header-player">
 .fjis-music-persistent-bar[hidden]{display:none!important}
-.fjis-music-persistent-bar{position:sticky;top:var(--fjis-music-header-offset,0px);z-index:50;width:min(1240px,calc(100% - 28px));margin:10px auto 14px;padding:11px 13px;border:1px solid #dbe7dd;border-radius:17px;background:linear-gradient(135deg,#f8fcf8,#edf6ef);box-shadow:0 8px 25px rgba(29,74,46,.09)}
+.fjis-music-persistent-bar{position:relative;top:auto;z-index:1;width:min(1240px,calc(100% - 28px));margin:10px auto 14px;padding:11px 13px;border:1px solid #dbe7dd;border-radius:17px;background:linear-gradient(135deg,#f8fcf8,#edf6ef);box-shadow:0 8px 25px rgba(29,74,46,.09)}
 .fjis-music-persistent-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
 .fjis-music-persistent-brand{display:flex;align-items:center;gap:9px;min-width:0}
 .fjis-music-persistent-brand>span{width:34px;height:34px;display:grid;place-items:center;flex:none;border-radius:11px;background:linear-gradient(145deg,#51d999,#11834d);color:#fff;font-size:20px;font-weight:900}
@@ -3030,7 +3030,7 @@ body.fjis-dark .fjis-music-theme-toggle,body.fjis-dark .fjis-music-close{backgro
     </details>
     <a class="fjis-side-link" href="./kuliah/kuliah.html">🎓 Kuliah</a>
     <a class="fjis-side-link" href="./kedinasan/kedinasan.html">🏛 Kedinasan</a>
-    <a class="fjis-side-link" href="./pages/reels.html">▶ Video Connected</a>
+    <a class="fjis-side-link" href="./reels.html">▶ Video Connected</a>
     <button class="fjis-side-link" id="fjisSchoolSidebarOpen" type="button">🏫 Temukan Sekolahmu</button>
     <a class="fjis-side-link" href="#asisten-akademik">AI Akademik</a>
     <a class="fjis-side-link" href="#pengalaman">☕ Pengalaman</a>
@@ -3109,7 +3109,7 @@ body.fjis-dark .fjis-music-theme-toggle,body.fjis-dark .fjis-music-close{backgro
     <button class="fjis-app-shortcut" type="button" data-fjis-click="fjisThemeToggle"><span class="fjis-app-icon">🌙</span><span>Tema</span></button>
     <a class="fjis-app-shortcut" href="reach.html"><span class="fjis-app-icon">🎓</span><span>Reach</span></a>
     <button class="fjis-app-shortcut fjis-music-shortcut" id="fjisMusicOpen" type="button" aria-haspopup="dialog" aria-controls="fjisMusicModal"><span class="fjis-app-icon" aria-hidden="true">♫</span><span>Musik</span></button>
-    <a class="fjis-app-shortcut" href="pages/reels.html"><span class="fjis-app-icon" aria-hidden="true">▶</span><span>Video</span></a>
+    <a class="fjis-app-shortcut" href="./reels.html"><span class="fjis-app-icon" aria-hidden="true">▶</span><span>Video</span></a>
   </section>
 
   <div class="fjis-music-overlay" id="fjisMusicModal" hidden>
@@ -7720,10 +7720,6 @@ body.fjis-dark .fjis-side-link .fjis-unread{background:#d9534f!important;color:#
     else document.body.classList.toggle("fjis-dark");
     updateThemeControl();
   });
-  const dashboardHeader = document.querySelector(".site-header.fjis-dashboard-header");
-  const syncMusicHeaderOffset = () => { if (dashboardHeader) document.documentElement.style.setProperty("--fjis-music-header-offset", Math.ceil(dashboardHeader.getBoundingClientRect().height) + "px"); };
-  syncMusicHeaderOffset();
-  if (dashboardHeader && "ResizeObserver" in window) new ResizeObserver(syncMusicHeaderOffset).observe(dashboardHeader);
   const themeObserver = new MutationObserver(updateThemeControl);
   themeObserver.observe(document.body, { attributes: true, attributeFilter: ["class"] });
   updateThemeControl();
