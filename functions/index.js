@@ -1,6 +1,6 @@
 const { onDocumentCreated, onDocumentUpdated } = require("firebase-functions/v2/firestore");
 const { initializeApp } = require("firebase-admin/app");
-const { getFirestore } = require("firebase-admin/firestore");
+const { getFirestore, FieldValue } = require("firebase-admin/firestore");
 const { getMessaging } = require("firebase-admin/messaging");
 
 initializeApp();
@@ -82,17 +82,24 @@ async function broadcast(title, body, url) {
   await sendToDeviceRows(rows, title, body, url);
 }
 
+async function recordNotificationEvent(title, body, url, ownerUid = "system") {
+  await db.collection("notificationEvents").add({
+    kind: "update", ownerUid, title: String(title || "Update Connected").slice(0, 100),
+    body: String(body || "Ada pembaruan baru.").slice(0, 300),
+    url: String(url || "/").slice(0, 500), createdAt: FieldValue.serverTimestamp(),
+  });
+}
+
 // Pengumuman video homepage.
 exports.notifyNewIntroVideo = onDocumentCreated(
   "homepageIntroVideos/{videoId}",
   async (event) => {
     if (event.params.videoId !== "current" || !event.data) return;
     const data = event.data.data();
-    await broadcast(
-      "Video pengenalan baru",
-      data.title || "Video FJIS Academy sudah tersedia.",
-      "/index.html#website-intro-video"
-    );
+    const title = "Video pengenalan baru";
+    const body = data.title || "Video FJIS Academy sudah tersedia.";
+    const url = "/index.html#website-intro-video";
+    await Promise.all([broadcast(title, body, url), recordNotificationEvent(title, body, url)]);
   }
 );
 
@@ -103,11 +110,10 @@ exports.notifyChangedIntroVideo = onDocumentUpdated(
     const before = event.data.before.data();
     const after = event.data.after.data();
     if (before.mediaUrl === after.mediaUrl) return;
-    await broadcast(
-      "Video FJIS Academy diperbarui",
-      after.title || "Video pengenalan sudah diperbarui.",
-      "/index.html#website-intro-video"
-    );
+    const title = "Video FJIS Academy diperbarui";
+    const body = after.title || "Video pengenalan sudah diperbarui.";
+    const url = "/index.html#website-intro-video";
+    await Promise.all([broadcast(title, body, url), recordNotificationEvent(title, body, url)]);
   }
 );
 
@@ -117,11 +123,10 @@ exports.notifySiteUpdate = onDocumentCreated(
   async (event) => {
     if (!event.data) return;
     const data = event.data.data();
-    await broadcast(
-      data.title || "Update FJIS Academy",
-      data.body || "Ada pembaruan baru.",
-      data.url || "/"
-    );
+    const title = data.title || "Update FJIS Academy";
+    const body = data.body || "Ada pembaruan baru.";
+    const url = data.url || "/";
+    await Promise.all([broadcast(title, body, url), recordNotificationEvent(title, body, url)]);
   }
 );
 
@@ -207,3 +212,20 @@ exports.notifyStudyGroupMessage = onDocumentCreated(
 
 // Public Connected short-video feed (signed Cloudinary uploads + safe counters).
 Object.assign(exports, require("./connected-videos"));
+
+
+// Push to opted-in devices when a user publishes a Connected Reel.
+exports.notifyNewConnectedReel = onDocumentCreated(
+  { document: "connectedVideos/{videoId}", region: "us-central1" },
+  async (event) => {
+    if (!event.data) return;
+    const video = event.data.data();
+    if (video.status !== "published" || !video.mediaUrl) return;
+    const snapshot = await db.collectionGroup("devices").get();
+    const rows = snapshot.docs.filter((deviceDoc) => deviceDoc.ref.parent.parent?.id !== video.ownerUid)
+      .map((deviceDoc) => ({ data: deviceDoc.data(), ref: deviceDoc.ref }));
+    await sendToDeviceRows(rows, "Video baru di Connected",
+      String(video.ownerName || "Teman") + " membagikan video baru.",
+      "/pages/reels.html?video=" + event.params.videoId);
+  }
+);
