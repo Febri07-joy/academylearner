@@ -2955,7 +2955,7 @@ body.fjis-dashboard-page .fjis-app-shortcut:nth-child(11) .fjis-app-icon{backgro
 body.fjis-dashboard-page .fjis-app-shortcut:nth-child(12) .fjis-app-icon{background:linear-gradient(145deg,#f1c46e,#ad7e21)!important}
 body.fjis-dashboard-page .fjis-app-shortcut:nth-child(13) .fjis-app-icon{background:linear-gradient(145deg,#cb9bff,#7651c4)!important}
 body.fjis-dashboard-page .fjis-app-shortcut:nth-child(14) .fjis-app-icon{background:linear-gradient(145deg,#72f0c1,#09a976)!important}
-body.fjis-dashboard-page .fjis-music-shortcut .fjis-app-icon{font-size:26px!important;font-weight:900}
+body.fjis-dashboard-page .fjis-music-shortcut .fjis-app-icon{font-size:26px!important;font-weight:900}body.fjis-dashboard-page .fjis-reels-shortcut .fjis-reels-icon{background:linear-gradient(145deg,#f4d28a 0%,#9c2638 42%,#4b0713 100%)!important;color:#fff!important;font-size:23px!important;text-shadow:0 1px 4px #36000c!important;box-shadow:inset 0 1px 0 #fff9,0 8px 20px #7a142b44!important}body.fjis-dashboard-page .fjis-reels-shortcut:hover .fjis-reels-icon{filter:saturate(1.2) brightness(1.08)}
 body.fjis-dark .fjis-app-shortcuts{background:#202522!important;border-color:#3d4941!important;box-shadow:0 8px 24px rgba(0,0,0,.2)!important}
 body.fjis-dark .fjis-app-shortcut{color:#edf3ef!important}
 body.fjis-dark .fjis-app-shortcut:hover,body.fjis-dark .fjis-app-shortcut:focus-visible{background:#2b342e!important}
@@ -3030,7 +3030,7 @@ body.fjis-dark .fjis-music-theme-toggle,body.fjis-dark .fjis-music-close{backgro
     </details>
     <a class="fjis-side-link" href="./kuliah/kuliah.html">🎓 Kuliah</a>
     <a class="fjis-side-link" href="./kedinasan/kedinasan.html">🏛 Kedinasan</a>
-    <a class="fjis-side-link" href="./reels.html">▶ Video Connected</a>
+    <a class="fjis-side-link" href="./pages/reels.html">▣ Reels Connected</a>
     <button class="fjis-side-link" id="fjisSchoolSidebarOpen" type="button">🏫 Temukan Sekolahmu</button>
     <a class="fjis-side-link" href="#asisten-akademik">AI Akademik</a>
     <a class="fjis-side-link" href="#pengalaman">☕ Pengalaman</a>
@@ -3109,7 +3109,7 @@ body.fjis-dark .fjis-music-theme-toggle,body.fjis-dark .fjis-music-close{backgro
     <button class="fjis-app-shortcut" type="button" data-fjis-click="fjisThemeToggle"><span class="fjis-app-icon">🌙</span><span>Tema</span></button>
     <a class="fjis-app-shortcut" href="reach.html"><span class="fjis-app-icon">🎓</span><span>Reach</span></a>
     <button class="fjis-app-shortcut fjis-music-shortcut" id="fjisMusicOpen" type="button" aria-haspopup="dialog" aria-controls="fjisMusicModal"><span class="fjis-app-icon" aria-hidden="true">♫</span><span>Musik</span></button>
-    <a class="fjis-app-shortcut" href="./reels.html"><span class="fjis-app-icon" aria-hidden="true">▶</span><span>Video</span></a>
+    <a class="fjis-app-shortcut fjis-reels-shortcut" href="./pages/reels.html" aria-label="Buka Reels Connected"><span class="fjis-app-icon fjis-reels-icon" aria-hidden="true">▣</span><span>Reels</span></a>
   </section>
 
   <div class="fjis-music-overlay" id="fjisMusicModal" hidden>
@@ -7758,5 +7758,14 @@ body.fjis-dark .fjis-side-link .fjis-unread{background:#d9534f!important;color:#
   #messageOverlay .fjis-chat-status{font-size:10px;}
 }
 @media(prefers-reduced-motion:no-preference){#messageOverlay .fjis-chat-log{scroll-behavior:smooth;}}
-</style><script type="module" src="/js/connected-notifications.js"></script><script type="module" src="/pwa-notifications.js"></script></body>
+</style><script type="module" src="/js/connected-notifications.js"></script><script type="module" src="/pwa-notifications.js"></script><style id="connected-reels-shortcut-polish">
+.fjis-app-shortcuts .fjis-app-icon{position:relative;overflow:hidden;background-image:linear-gradient(145deg,rgba(255,255,255,.2),rgba(255,255,255,0) 54%),linear-gradient(145deg,#31704e,#1d4d36);box-shadow:inset 0 1px 0 #ffffff80,0 7px 16px #153b2850;transition:transform .2s ease,filter .2s ease,box-shadow .2s ease}
+.fjis-app-shortcut:hover .fjis-app-icon,.fjis-app-shortcut:focus-visible .fjis-app-icon{transform:translateY(-2px) scale(1.04);filter:saturate(1.12);box-shadow:inset 0 1px 0 #ffffff9c,0 10px 20px #153b2855}
+.fjis-app-shortcut:focus-visible{outline:2px solid #63b884;outline-offset:3px;border-radius:14px}
+.fjis-reels-shortcut .fjis-app-icon{background:linear-gradient(145deg,#e15759 0%,#a51d42 48%,#5a1b32 100%);box-shadow:inset 0 1px 0 #ffffff90,0 7px 18px #78253b44}
+.fjis-reels-shortcut .fjis-app-icon svg{width:24px;height:24px;fill:none;stroke:#fff;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.7;filter:drop-shadow(0 1px 2px #49132299)}
+body.fjis-dark .fjis-app-shortcuts{border-color:#39483d!important;background:#18231c!important}body.fjis-dark .fjis-app-shortcut{color:#edf4ee!important}body.fjis-dark .fjis-app-shortcut:hover{background:#25352a!important}
+@media(prefers-reduced-motion:reduce){.fjis-app-icon,.fjis-app-shortcut{transition:none!important}}
+</style>
+</body>
 </html>
