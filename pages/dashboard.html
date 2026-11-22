@@ -7775,5 +7775,43 @@ body.fjis-dark #messageOverlay .fjis-tool-btn{background:#27322a!important;color
 <style id="fjis-complete-chat-history">
 .fjis-history-more{align-self:center;margin:4px auto 12px;padding:9px 14px;border:1px solid #dbe6dd;border-radius:999px;background:#f1f7f2;color:#315f43;font-size:12px;font-weight:750;cursor:pointer}.fjis-history-more:disabled{opacity:.6;cursor:wait}body.fjis-dark .fjis-history-more{background:#29372e;color:#dff4e4;border-color:#46574a}
 </style>
+<style id="connected-dashboard-contrast-ai-fix">
+/* High-contrast Connected theme: keep feature colors recognizable while ensuring readable text. */
+:root{color-scheme:light}
+body.fjis-dark{color-scheme:dark;background:#101713!important;color:#edf5ef!important}
+body.fjis-dark :is(.fjis-dashboard-action,.fjis-app-shortcut,.fjis-feature-card,.fjis-progress-card,.fjis-school-card,.fjis-side-link,.fjis-mobile-nav,.fjis-music-modal,.fjis-dialog,.fjis-modal-card){background-color:#1b2720!important;color:#eff8f1!important;border-color:#3a5142!important}
+body.fjis-dark :is(.fjis-dashboard-action,.fjis-app-shortcut,.fjis-feature-card) :is(strong,b,small,span,p){color:inherit}
+body.fjis-dark :is(.fjis-dashboard-action,.fjis-app-shortcut):focus-visible,body.fjis-dark button:focus-visible,body.fjis-dark a:focus-visible{outline:3px solid #a9e8bd!important;outline-offset:3px}
+body.fjis-dark :is(.fjis-dashboard-action,.fjis-app-shortcut) .action-icon,body.fjis-dark .fjis-app-icon{background:#263c2e!important;color:#c8f5d2!important;border:1px solid #4c7258;box-shadow:0 5px 16px #0005}
+body.fjis-dark :is(.fjis-section-heading p,.fjis-dashboard-action small,.fjis-side-link small,.fjis-muted,.muted){color:#c0cec3!important}
+/* AI is a clear, contained workspace with readable messages and high-contrast controls. */
+.fjis-ai-section{max-width:1120px}
+.fjis-ai-card{position:relative;overflow:hidden;border:1px solid #d8e7dc!important;border-radius:26px!important;background:linear-gradient(145deg,#fbfffc 0%,#eef8f1 58%,#f6f9ff 100%)!important;box-shadow:0 18px 48px rgba(29,67,43,.12)!important}
+.fjis-ai-card:before{content:"";position:absolute;inset:0 0 auto;height:4px;background:linear-gradient(90deg,#3c9c63,#82d8a1,#729bea)}
+.fjis-ai-heading{align-items:center!important}
+.fjis-ai-icon{width:52px!important;height:52px!important;border-radius:17px!important;background:linear-gradient(145deg,#155c37,#359d62)!important;box-shadow:0 8px 20px #23644335;font-weight:850!important;letter-spacing:-.05em}
+.fjis-ai-heading h2{color:#183b27!important;letter-spacing:-.025em}
+.fjis-ai-heading p{max-width:680px;color:#4c6354!important}
+.fjis-ai-messages{height:min(56vh,520px)!important;min-height:280px!important;border-color:#d8e7dc!important;background:rgba(255,255,255,.82)!important;padding:clamp(14px,2.5vw,22px)!important}
+.fjis-ai-bubble{border-color:#dce8df!important;border-radius:17px!important;background:#fff!important;color:#21372a!important;box-shadow:0 4px 14px #183b270a}
+.fjis-ai-message.user .fjis-ai-bubble{border-color:#28784a!important;background:linear-gradient(135deg,#236443,#328c55)!important;color:#fff!important}
+.fjis-ai-message-label,.fjis-ai-file-tag,.fjis-ai-file-name,.fjis-ai-privacy,.fjis-ai-status{color:#52685a!important}
+.fjis-ai-input{min-height:88px!important;border-color:#cddfd2!important;background:#fff!important;color:#203329!important;box-shadow:inset 0 1px 2px #16301e0a}
+.fjis-ai-input:focus{outline:3px solid #3f9b5b30!important;border-color:#338655!important}
+.fjis-ai-button{min-height:44px!important;border-color:#cfddd3!important;background:#fff!important;color:#234331!important;transition:transform .16s ease,box-shadow .16s ease}
+.fjis-ai-button:hover{transform:translateY(-1px);box-shadow:0 7px 18px #16301e16}
+.fjis-ai-button.primary{border-color:#236443!important;background:linear-gradient(135deg,#236443,#34965b)!important;color:#fff!important}
+.fjis-ai-new-chat{border-color:#cddfd2!important;background:#fff!important;color:#24553a!important}
+body.fjis-dark .fjis-ai-card{border-color:#385342!important;background:linear-gradient(145deg,#19251e 0%,#1b2d23 58%,#202b3a 100%)!important;box-shadow:0 18px 48px #0005!important}
+body.fjis-dark .fjis-ai-heading h2{color:#f0faf2!important}
+body.fjis-dark .fjis-ai-heading p,body.fjis-dark .fjis-ai-message-label,body.fjis-dark .fjis-ai-file-tag,body.fjis-dark .fjis-ai-file-name,body.fjis-dark .fjis-ai-privacy,body.fjis-dark .fjis-ai-status{color:#c2d2c6!important}
+body.fjis-dark .fjis-ai-messages{border-color:#3a5142!important;background:#121a15!important}
+body.fjis-dark .fjis-ai-bubble{border-color:#3b5142!important;background:#202c24!important;color:#edf6ef!important}
+body.fjis-dark .fjis-ai-message.user .fjis-ai-bubble{border-color:#41895a!important;background:linear-gradient(135deg,#245d39,#32784b)!important;color:#fff!important}
+body.fjis-dark .fjis-ai-input,body.fjis-dark .fjis-ai-button,body.fjis-dark .fjis-ai-new-chat{border-color:#496151!important;background:#1d2b22!important;color:#eff8f1!important}
+body.fjis-dark .fjis-ai-button.primary{border-color:#78c994!important;background:linear-gradient(135deg,#286b42,#358654)!important;color:#fff!important}
+body.fjis-dark .fjis-ai-input::placeholder{color:#aabbb0!important}
+@media(max-width:600px){.fjis-ai-section{margin-top:18px!important}.fjis-ai-heading{gap:10px!important}.fjis-ai-heading h2{font-size:21px!important}.fjis-ai-messages{min-height:250px!important}.fjis-ai-controls{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))}.fjis-ai-file-name{grid-column:1/-1}.fjis-ai-button.primary{grid-column:1/-1}}
+</style>
 </body>
 </html>
