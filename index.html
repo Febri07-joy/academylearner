@@ -2386,14 +2386,14 @@ html body .home-intro-video-player[hidden],html body .home-intro-video-empty[hid
                             href="./pages/login.html"
                             class="btn btn-primary"
                         >
-                            Mulai Belajar →
+                            Let’s Connected →
                         </a>
 
                         <a
                             href="#program"
                             class="btn btn-outline"
                         >
-                            Lihat Program
+                            Explore
                         </a>
 
                     </div>
@@ -3150,7 +3150,7 @@ html body .home-intro-video-player[hidden],html body .home-intro-video-empty[hid
                         href="#program"
                         class="btn btn-outline"
                     >
-                        Lihat program
+                        Explore
                     </a>
 
                 </div>
@@ -3851,5 +3851,30 @@ deleteButton.addEventListener('click',async()=>{if(!uploadVerified||!uploadGrant
 })();
 </script>    <script type="module" src="/js/connected-notifications.js"></script><script type="module" src="/pwa-notifications.js"></script>
 <script id="connected-theme-script">(()=>{const root=document.documentElement,button=document.getElementById("connectedLandingThemeToggle");if(localStorage.getItem("fjis-theme")==="dark")root.classList.add("connected-dark");const sync=()=>{if(!button)return;const dark=root.classList.contains("connected-dark");button.textContent=dark?"☀":"☾";button.setAttribute("aria-label",dark?"Ganti ke mode terang":"Ganti ke mode gelap");button.title=dark?"Mode terang":"Mode gelap"};sync();button?.addEventListener("click",()=>{const dark=root.classList.toggle("connected-dark");localStorage.setItem("fjis-theme",dark?"dark":"light");sync()})})();</script>
+<style id="connected-index-contrast-polish">
+/* Contrast and polished landing surfaces; existing navigation and app logic stay intact. */
+.hero{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(135deg,#f4fbf5,#edf7ef 52%,#f7f9ff)}
+.hero:before,.hero:after{content:"";position:absolute;z-index:-1;border-radius:50%;pointer-events:none;filter:blur(2px)}
+.hero:before{width:min(58vw,680px);height:min(58vw,680px);right:-14%;top:-25%;background:radial-gradient(circle,rgba(121,220,153,.22),transparent 68%)}
+.hero:after{width:min(40vw,460px);height:min(40vw,460px);left:-14%;bottom:-34%;background:radial-gradient(circle,rgba(100,147,238,.13),transparent 70%)}
+.hero-label{color:#236443!important;font-weight:800;letter-spacing:.1em}.hero h1,.hero h2,.section h2,.section h3{color:#172b20}.hero-description,.hero-note,.section p{color:#45594b}
+.btn{transition:transform .18s ease,box-shadow .18s ease,background .18s ease,border-color .18s ease}.btn:hover{transform:translateY(-2px)}
+.btn-primary{color:#fff!important;background:linear-gradient(135deg,#1f6840,#31985a)!important;border:1px solid #26794a!important;box-shadow:0 10px 26px #1f684038,inset 0 1px 0 #ffffff48!important}.btn-primary:hover{box-shadow:0 14px 32px #1f68404d,inset 0 1px 0 #ffffff59!important}
+.btn-outline{color:#205236!important;background:rgba(255,255,255,.94)!important;border:1px solid #b8d3c0!important;box-shadow:0 7px 20px #1c442a12,inset 0 1px 0 #fff}.btn-outline:hover{color:#16452b!important;background:#eef9f1!important;border-color:#6eb786!important}
+.card,.feature-card,.program-card,.hero-motivation-panel{border-color:#d8e6db;box-shadow:0 14px 36px #1f3d2817}.card:hover,.feature-card:hover,.program-card:hover{box-shadow:0 18px 42px #1f3d2826}
+:where(a,button,input,textarea,select):focus-visible{outline:3px solid #398858!important;outline-offset:3px}.connected-theme-toggle{box-shadow:0 7px 20px #142b1c1f,inset 0 1px 0 #fff!important}
+html.connected-dark,html.connected-dark body{color-scheme:dark;background:#0c1510!important;color:#eef6ef!important}
+html.connected-dark .site-header,html.connected-dark .main-nav,html.connected-dark .header-inner{background:rgba(18,31,23,.98)!important;color:#f0f7f1!important;border-color:#344b3b!important}
+html.connected-dark .hero,html.connected-dark #home,html.connected-dark #about,html.connected-dark #program,html.connected-dark #features,html.connected-dark #experience,html.connected-dark #contact,html.connected-dark .section,html.connected-dark .contact-section,html.connected-dark .cta,html.connected-dark .fjis-install-banner,html.connected-dark .home-intro-video-card{background:linear-gradient(145deg,#111d16,#14231a 58%,#17241f)!important;color:#f0f7f1!important;border-color:#344b3b!important}
+html.connected-dark .hero:before{background:radial-gradient(circle,rgba(83,196,119,.18),transparent 68%)}html.connected-dark .hero:after{background:radial-gradient(circle,rgba(103,147,255,.14),transparent 70%)}
+html.connected-dark :is(.card,.feature-card,.program-card,.home-intro-video-empty,.home-intro-video-player,.hero-motivation-panel){background:linear-gradient(145deg,#1a2a20,#1b2b23)!important;color:#f0f7f1!important;border-color:#405744!important;box-shadow:0 14px 34px #0005,inset 0 1px 0 #ffffff0a!important}
+html.connected-dark :is(h1,h2,h3,h4,strong,b,.hero-label,.brand-copy,.main-nav a){color:#f1f8f2!important}html.connected-dark :is(p,small,.muted,.hero p,.hero-note,.section p,.feature-card p,.program-card p){color:#c4d2c7!important}
+html.connected-dark a:not(.btn){color:#bcebc9}html.connected-dark .btn-primary{color:#fff!important;background:linear-gradient(135deg,#277145,#36965a)!important;border-color:#65bd82!important;box-shadow:0 10px 26px #1d6a3c55,inset 0 1px 0 #ffffff35!important}
+html.connected-dark .btn-outline{color:#e5f5e9!important;background:#1d3024!important;border-color:#54755d!important;box-shadow:0 7px 20px #0003,inset 0 1px 0 #ffffff0a!important}html.connected-dark .btn-outline:hover{background:#294331!important;border-color:#8bd09e!important;color:#fff!important}
+html.connected-dark input,html.connected-dark textarea,html.connected-dark select{background:#17251b!important;color:#f0f7f1!important;border-color:#49614e!important;color-scheme:dark}html.connected-dark input::placeholder,html.connected-dark textarea::placeholder{color:#adbdaf!important}
+html.connected-dark :where(a,button,input,textarea,select):focus-visible{outline-color:#a5e6b5!important}html.connected-dark .connected-theme-toggle{background:#22372a!important;color:#ffe5a1!important;border-color:#52705a!important;box-shadow:0 7px 20px #0005,inset 0 1px 0 #ffffff12!important}
+@media(prefers-reduced-motion:reduce){.btn,.card,.feature-card,.program-card{transition:none!important}.btn:hover{transform:none}}
+</style>
+
 </body>
 </html>
