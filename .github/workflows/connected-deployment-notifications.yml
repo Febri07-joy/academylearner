@@ -26,6 +26,19 @@ jobs:
           const admin = require('firebase-admin');
           const { execFileSync } = require('node:child_process');
           const credentials = JSON.parse(process.env.FIREBASE_SERVICE_ACCOUNT);
+          const rawCredentials = process.env.FIREBASE_SERVICE_ACCOUNT;
+          if (!rawCredentials || !rawCredentials.trim()) {
+            throw new Error('GitHub Actions secret FIREBASE_SERVICE_ACCOUNT is missing or empty. Add the complete service-account JSON in repository Settings > Secrets and variables > Actions.');
+          }
+          let credentials;
+          try {
+            credentials = JSON.parse(rawCredentials);
+          } catch {
+            throw new Error('FIREBASE_SERVICE_ACCOUNT is not valid JSON. Paste the complete contents of the downloaded service-account JSON key as the secret value.');
+          }
+          if (credentials.project_id !== process.env.FIREBASE_PROJECT_ID) {
+            throw new Error('The service-account project_id must be academy-fjis.');
+          }
           admin.initializeApp({
             credential: admin.credential.cert(credentials),
             projectId: process.env.FIREBASE_PROJECT_ID,
