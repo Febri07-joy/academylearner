@@ -532,10 +532,9 @@ achievementPoints=Math.min(30,achievementPoints);
 const supportIndex=support===null?0:Math.min(100,support);
 const portfolioIndex=document.getElementById('portfolio').value==='Ada / relevan'?5:0;
 
-/* Indeks FJIS hanya alat pembanding internal:
-   70% rapor + 20% mapel pendukung + 10% TKA jika tersedia,
-   lalu prestasi/portofolio ditampilkan sebagai indikator terpisah.
-   Ini bukan formula resmi SNBP. */
+/* Indeks FJIS internal, bukan formula resmi SNPMB atau peluang kelulusan.
+   Bila TKA tersedia: 70% rapor, 20% mapel pendukung, 10% TKA.
+   Tanpa TKA, rapor/mapel pendukung dinormalisasi menjadi 80%/20%. */
 let academicIndex;
 if(tkaReady&&tkaValues.length){
   academicIndex=(avg*.70)+(supportIndex*.20)+(tkaIndex*.10);
@@ -544,22 +543,14 @@ if(tkaReady&&tkaValues.length){
 }else{
   academicIndex=avg;
 }
-/* Indeks akademik internal: rapor/mapel pendukung sebagai dasar, lalu TKA
-   memberi penyesuaian risiko yang terlihat terpisah. Bukan formula resmi. */
-let academicIndex=support!==null?(avg*.80)+(supportIndex*.20):avg;
-academicIndex=Math.max(0,academicIndex-tkaRiskPenalty);
-academicIndex=Math.max(0,Math.min(100,academicIndex));
-/* Skor tampilan sengaja dikompresi agar tidak terbaca sebagai peluang diterima.
-   Maksimum 85 adalah batas tampilan internal FJIS, bukan standar SNBP. */
+/* Penalti hanya heuristik tinjauan FJIS, ditampilkan terpisah dan bukan batas resmi. */
+academicIndex=Math.max(0,Math.min(100,academicIndex-tkaRiskPenalty));
 const rank=+document.getElementById('schoolRank').value;
 const rankIndex=rank<=10?4:rank<=20?3.8:rank<=30?3.5:rank<=50?3.2:rank<=100?2.8:rank<=300?2:rank<=500?1.4:rank<=750?0.8:rank<=1000?0.4:0;
-const profileIndex=Math.min(84,Math.max(55,55+(academicIndex*0.27)+rankIndex+Math.min(2,achievementPoints/15)+(portfolioIndex?1:0)));
+const profileIndex=Math.min(84,Math.max(0,55+(academicIndex*.27)+rankIndex+Math.min(2,achievementPoints/15)+(portfolioIndex?1:0)));
 const reportContribution=avg*(tkaReady&&tkaValues.length?0.70:(support!==null?0.80:1));
-const profileIndex=Math.min(84,Math.max(0,55+(academicIndex*0.27)+rankIndex+Math.min(2,achievementPoints/15)+(portfolioIndex?1:0)));
-const reportContribution=avg*(support!==null?0.80:1);
-const supportContribution=support===null?0:support*0.20;
-const tkaContribution=tkaReady&&tkaValues.length?tkaIndex*0.10:0;
-const tkaBand=tkaValues.length===5&&tkaValues.every(v=>v>=725)?'Istimewa (batas resmi per mata uji)':tkaScore>=600?'Baik · indikasi FJIS':tkaScore>=400?'Memenuhi · indikasi FJIS':'Cukup · indikasi FJIS';
+const supportContribution=support===null?0:support*.20;
+const tkaContribution=tkaReady&&tkaValues.length?tkaIndex*.10:0;
 const tkaBand=tkaVeryLowCount?'Ada skor rendah yang perlu dicermati':tkaReviewCount?'Ada skor menengah yang perlu dicermati':'Tidak ada skor di bawah rentang tinjauan internal';
 document.getElementById('result').style.display='block';
 document.getElementById('score').textContent=profileIndex.toFixed(2);
@@ -593,12 +584,10 @@ function targetAssessment(ptnName,prodiName,choiceNumber){
   const alumniAdj=alumniProvided?Math.min(6,Math.log2(alumni+1)*2):0;
   const qsRank=qs?parseInt(qs.rank.replace(/[^0-9]/g,''),10):null;
   const qsAdj=qsRank?(qsRank<=200?3:qsRank<=300?2:qsRank<=500?1:0):0;
-  const academicAdj=Math.max(-18,Math.min(12,(academicIndex-80)*.65));
   const academicAdj=Math.max(-24,Math.min(12,(academicIndex-80)*.65));
   const achievementAdj=Math.min(6,achievementPoints*.2);
   const portfolioAdj=portfolioIndex?2:0;
   const competitionPenalty=historical?(seatRate<=3?24:seatRate<=5?19:seatRate<=8?15:seatRate<=12?11:seatRate<=20?6:2):Math.max(0,Math.min(22,Math.round((d.competition+fieldDemand-55)*.5)));
-  const fit=Math.max(3,Math.min(60,Math.round(30+academicAdj+rankAdj+alumniAdj+achievementAdj+portfolioAdj+(relevance?2:0)-qsAdj-competitionPenalty)));
   const fit=Math.max(0,Math.min(60,30+academicAdj+rankAdj+alumniAdj+achievementAdj+portfolioAdj+(relevance?2:0)-qsAdj-competitionPenalty));
   const fitBand=fit>=45?'profilmu relatif seimbang dengan target ini':fit>=30?'target ini masih mungkin, tetapi ada beberapa risiko yang perlu diperhatikan':fit>=18?'target ini cukup berisiko untuk profil yang tercatat':'target ini sangat berisiko; siapkan alternatif yang lebih realistis';
   const schoolBand=rank<=10?'Top 10':rank<=20?'Top 20':rank<=30?'Top 30':rank<=50?'Top 50':rank<=100?'Top 100':rank<=300?'Top 300':rank<=500?'Top 500':rank<=750?'Top 750':rank<=1000?'Top 1000':'di luar Top 1000';
@@ -607,7 +596,6 @@ function targetAssessment(ptnName,prodiName,choiceNumber){
   const historyText=historical?'SNPMB mencatat '+historical[0]+' kursi SNBP 2026 dan '+historical[1].toLocaleString('id-ID')+' peminat pada 2025 untuk prodi ini: sekitar '+applicantPerSeat.toFixed(1)+' peminat per kursi. Rasio kursi 2026 terhadap peminat 2025 sekitar '+seatRate.toFixed(2)+'%; ini pembanding lintas tahun, bukan peluang pribadimu. ':'Jumlah kursi dan peminat spesifik prodi ini belum tersedia dalam katalog lokal, jadi tingkat persaingannya hanya perkiraan dari profil kampus dan kelompok bidang '+demandLabel+'. Keyakinan estimasi lebih rendah sampai rasio resmi prodi ditambahkan. ';
   const matchText=relevance?'Nilai mapel pendukung yang kamu isi cocok dengan bidang prodi dan menambah dukungan pada analisis.':'Dari nama mapel pendukung yang kamu isi, belum terlihat kecocokan yang cukup kuat dengan bidang prodi ini.';
   const qsText=qs?'QS WUR 2026 kampus ini '+qs.rank+'; ranking institusi hanya memberi penyesuaian kecil pada model, karena QS tidak mengukur keketatan SNBP per prodi.':'Ranking QS WUR 2026 kampus ini belum dimasukkan; model tidak menebak ranking yang tidak tersedia.';
-  const detail='Dengan rata-rata rapor '+avg.toFixed(2)+' dan rata-rata mapel pendukung '+(support===null?'belum diisi':support.toFixed(2))+', '+fitBand+'. '+rankText+' '+alumniText+' '+matchText+' '+(tkaReady?'Rata-rata TKA-mu '+tkaScore.toFixed(1)+' dari 800 ikut menjadi konteks akademik tambahan, bukan bobot resmi yang ditetapkan SNPMB.':'Nilai TKA belum tersedia, jadi faktor itu tidak dipakai dan tidak diasumsikan rendah.');
   const detail='Dengan rata-rata rapor '+avg.toFixed(2)+' dan rata-rata mapel pendukung '+(support===null?'belum diisi':support.toFixed(2))+', '+fitBand+'. '+rankText+' '+alumniText+' '+matchText+' '+(tkaReady?'TKA memberi penyesuaian risiko internal sebesar '+tkaRiskPenalty.toLocaleString('id-ID',{minimumFractionDigits:2,maximumFractionDigits:2})+' poin pada indeks akademik; skor di bawah 400 mendapat −3 poin dan skor 400–599 mendapat −1,50 poin per mapel. Rentang ini heuristik FJIS, bukan ambang resmi atau peluang SNBP.':'Nilai TKA belum tersedia, jadi faktor itu tidak dipakai dan tidak diasumsikan rendah.');
   let recommendation=fit<18?'Saran jujur: jangan mengandalkan target ini sebagai satu-satunya rencana. Cari alternatif yang tetap kamu minati dengan rasio peminat per kursi lebih rendah, dan prioritaskan perbaikan nilai mapel pendukung yang relevan.':fit<30?'Saran: perlakukan ini sebagai target berisiko. Pasangkan dengan pilihan yang lebih realistis, dan pastikan pilihan kedua memang kampus/prodi yang siap kamu ambil.':fit<45?'Saran: target ini masih menantang. Pertahankan persiapan akademik dan cek kembali rekam nilai mapel yang paling dekat dengan prodi tujuan.':'Saran: profil yang kamu isi cukup mendukung target ini, tetapi jangan menganggapnya aman; seleksi dan kuota tetap kompetitif.';
   if(historical){
@@ -628,7 +616,6 @@ document.getElementById('targetResults').innerHTML=targetHtml;
 document.getElementById('r1').textContent=avg.toFixed(2);document.getElementById('r2').textContent=support===null?'Belum diisi':support.toFixed(2);document.getElementById('r3').textContent=count+' · indikator prestasi '+achievementPoints+'/30';
 document.getElementById('c1').textContent=reportContribution.toFixed(2);
 document.getElementById('c2').textContent=supportContribution.toFixed(2);
-document.getElementById('c3').textContent=tkaReady&&tkaValues.length?tkaContribution.toFixed(2):'Tidak digunakan'; document.getElementById('tkaClass').textContent=tkaReady&&tkaValues.length?'Rata-rata internal '+tkaScore.toFixed(2)+' / 800 · '+tkaBand+' (kategori resmi selain Istimewa tidak dipetakan oleh aplikasi ini)' :'TKA tidak digunakan';
 document.getElementById('c3').textContent=tkaReady&&tkaValues.length?(tkaRiskPenalty?('−'+tkaRiskPenalty.toLocaleString('id-ID',{minimumFractionDigits:2,maximumFractionDigits:2})+' poin'):'0,00 poin'):'Belum dinilai'; document.getElementById('tkaClass').textContent=tkaReady&&tkaValues.length?'Rata-rata '+tkaScore.toFixed(2)+' / 800 · '+tkaBand+'. '+tkaVeryLowCount+' skor <400 dan '+tkaReviewCount+' skor 400–599; rentang ini heuristik FJIS, bukan kategori resmi.':'TKA belum dimasukkan; tidak diberi penalti.';
 let label=profileIndex>=80?'Profil relatif kuat':profileIndex>=72?'Profil cukup kompetitif':profileIndex>=65?'Profil perlu diperkuat':'Profil masih perlu diperkuat';
 const schoolRankValue=+document.getElementById('schoolRank').value;
@@ -639,10 +626,8 @@ let narrative='Rata-rata rapormu dari Semester 1 sampai 5 adalah '+avg.toFixed(2
 narrative+=' Peringkat sekolah yang kamu pilih adalah '+schoolRankLabel+'. '+(schoolRankValue<=20?'Itu sinyal konteks sekolah yang relatif kuat dalam model ini.':schoolRankValue>=1000?'Ini konteks yang kurang menguntungkan dibanding sekolah berperingkat lebih tinggi, tetapi tidak otomatis menutup peluangmu.':'Peringkat ini memberi dukungan terbatas, bukan penentu tunggal.');
 narrative+=' Untuk pilihan 1, '+(alumniOne===null?'data alumni yang diterima di '+ptn1+' belum kamu isi.':('kamu mencatat '+alumniOne+' alumni diterima di '+ptn1+' dalam tiga tahun terakhir'+(alumniOne===0?'—jadi rekam jejak sekolah ke kampus itu belum terlihat di data yang kamu isi.':', yang memberi sedikit konteks rekam jejak sekolah.')));
 if(choiceCount.value==='2')narrative+=' Untuk pilihan 2, '+(alumniTwo===null?'data alumni yang diterima di '+ptn2+' belum kamu isi.':('jumlah alumni yang kamu catat di '+ptn2+' adalah '+alumniTwo+'.'))+' '+(a2.fit>a1.fit?'Model membaca pilihan 2 sebagai alternatif yang lebih sesuai/lebih longgar daripada pilihan 1.':'Pilihan 2 belum terlihat lebih ringan daripada pilihan 1 dari data yang tersedia.');
-narrative+=tkaReady?' Rata-rata TKA-mu '+tkaScore.toFixed(1)+' dari 800; nilainya '+(tkaScore>=600?'cukup mendukung profil akademik internal.':tkaScore>=400?'menunjukkan dasar yang sedang dan masih bisa diperkuat.':'berada di sisi rendah pada skala yang dimasukkan, sehingga bagian akademik ini perlu diperkuat.'):' Hasil TKA belum kamu masukkan, jadi sistem tidak menganggapnya nol atau menyimpulkan nilainya kurang.';
 narrative+=tkaReady?' Rata-rata TKA-mu '+tkaScore.toFixed(2)+' dari 800. Skala ini bukan persen benar. Penyesuaian risiko internal FJIS sebesar '+tkaRiskPenalty.toLocaleString('id-ID',{minimumFractionDigits:2,maximumFractionDigits:2})+' poin diterapkan karena '+tkaVeryLowCount+' skor berada di bawah 400 dan '+tkaReviewCount+' skor berada pada 400–599. Batas tersebut hanya heuristik untuk meninjau konsistensi data, bukan kategori atau bobot resmi SNPMB. Jika rapor tinggi tetapi TKA jauh lebih rendah, periksa kembali data dan konteks belajar; perbedaan itu sendiri bukan bukti kecurangan atau rapor tidak valid.' :' Hasil TKA belum kamu masukkan, jadi sistem tidak menganggapnya nol atau menyimpulkan nilainya kurang.';
 narrative+=' '+(achievementPoints>=20?'Prestasi yang dicatat memberi dukungan tambahan yang cukup terlihat.':achievementPoints>=10?'Prestasi yang dicatat memberi dukungan, meski bukan pengganti rapor dan kecocokan prodi.':'Data prestasi yang diisi masih sedikit, jadi belum banyak bukti prestasi yang bisa ikut mendukung profilmu.')+(portfolioIndex?' Portofolio relevan juga tercatat.':'');
-narrative+=' Skor ringkasan '+profileIndex.toFixed(2)+' adalah indeks profil internal, bukan nilai rapor atau peluang masuk. Persentase per pilihan adalah estimasi kecocokan internal FJIS (rentang 3–60%), bukan peluang resmi atau hasil model yang divalidasi dari data kelulusan individu. Angka dibentuk dari profil akademik, peringkat sekolah, riwayat alumni yang kamu masukkan, kesesuaian mapel, dan rasio persaingan prodi bila tersedia. Periksa alasan dan saran spesifik tiap target di bawah, lalu pilih hanya prodi yang memang siap kamu jalani.';
 narrative+=' Skor ringkasan '+profileIndex.toFixed(2)+' adalah indeks profil internal, bukan nilai rapor atau peluang masuk. Persentase per pilihan adalah indeks kecocokan internal FJIS (rentang 0–60), bukan peluang resmi atau hasil model yang divalidasi dari data kelulusan individu. Angka dibentuk dari profil akademik, peringkat sekolah, riwayat alumni yang kamu masukkan, kesesuaian mapel, dan rasio persaingan prodi bila tersedia. Periksa alasan dan saran spesifik tiap target di bawah, lalu pilih hanya prodi yang memang siap kamu jalani.';
 document.getElementById('text').textContent=narrative;
 document.getElementById('result').scrollIntoView({behavior:'smooth',block:'start'})};
@@ -752,5 +737,19 @@ document.getElementById('result').scrollIntoView({behavior:'smooth',block:'start
     try { localStorage.setItem("fjis_profile_return_to", location.href); } catch (_) {}
   });
 </script>
+<style id="connected-snbp-contrast-fix">
+body.connected-dark{color-scheme:dark;--app-bg:#101713;--app-paper:#1b2720;--app-ink:#eff8f1;--app-muted:#c0cec3;--app-line:#3a5142;--app-green:#a9e8bd;--app-green2:#b9f0c9;--app-soft:#263c2e}
+body.connected-dark :is(.wrap,.card,.section,.ptn-result,.result-card,.summary-card,.tka-card,.choice-card,.achievement,.field,.notice,.warning,.history-card,.school-card){background-color:#1b2720!important;color:#eff8f1!important;border-color:#3a5142!important}
+body.connected-dark :is(h1,h2,h3,h4,label,strong,b,p,small,span,legend){color:inherit}
+body.connected-dark :is(.muted,.hint,.help,.description,.subtext){color:#c0cec3!important}
+body.connected-dark input,body.connected-dark select,body.connected-dark textarea{background:#121a15!important;color:#eff8f1!important;border-color:#496151!important;color-scheme:dark}
+body.connected-dark input::placeholder,body.connected-dark textarea::placeholder{color:#aabbb0!important}
+body.connected-dark option{background:#121a15;color:#eff8f1}
+body.connected-dark button{color:#eff8f1}
+body.connected-dark :is(button,.btn,.choice-button):focus-visible,body.connected-dark a:focus-visible,body.connected-dark select:focus-visible,body.connected-dark input:focus-visible{outline:3px solid #a9e8bd!important;outline-offset:2px}
+body.connected-dark :is(.primary,.btn-primary,.analyze-button){background:linear-gradient(135deg,#286b42,#358654)!important;color:#fff!important;border-color:#78c994!important}
+body.connected-dark .warning{background:#3b3020!important;color:#ffdf9a!important;border-color:#80622f!important}
+body.connected-dark .tka-selection-hint{color:#c0cec3!important}
+</style>
 </body>
 </html>
