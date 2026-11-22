@@ -25,7 +25,6 @@ jobs:
           node <<'NODE'
           const admin = require('firebase-admin');
           const { execFileSync } = require('node:child_process');
-          const credentials = JSON.parse(process.env.FIREBASE_SERVICE_ACCOUNT);
           const rawCredentials = process.env.FIREBASE_SERVICE_ACCOUNT;
           if (!rawCredentials || !rawCredentials.trim()) {
             throw new Error('GitHub Actions secret FIREBASE_SERVICE_ACCOUNT is missing or empty. Add the complete service-account JSON in repository Settings > Secrets and variables > Actions.');
