@@ -3874,6 +3874,7 @@ html.connected-dark .btn-outline{color:#e5f5e9!important;background:#1d3024!impo
 html.connected-dark input,html.connected-dark textarea,html.connected-dark select{background:#17251b!important;color:#f0f7f1!important;border-color:#49614e!important;color-scheme:dark}html.connected-dark input::placeholder,html.connected-dark textarea::placeholder{color:#adbdaf!important}
 html.connected-dark :where(a,button,input,textarea,select):focus-visible{outline-color:#a5e6b5!important}html.connected-dark .connected-theme-toggle{background:#22372a!important;color:#ffe5a1!important;border-color:#52705a!important;box-shadow:0 7px 20px #0005,inset 0 1px 0 #ffffff12!important}
 @media(prefers-reduced-motion:reduce){.btn,.card,.feature-card,.program-card{transition:none!important}.btn:hover{transform:none}}
+</style>
 
 
 
@@ -3940,7 +3941,12 @@ html.connected-dark body .connected-update-item{background:#1c231e!important;col
 html.connected-dark body .connected-update-item small,html.connected-dark body .connected-notify-optin p{color:#d1dbd3!important}
 html.connected-dark :where(a,button,input,textarea,select):focus-visible{outline:3px solid #b6efc4!important;outline-offset:3px}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
-</style>
+/* The clock/quote panel is dark in both themes, so its copy stays white in both. */
+html:not(.connected-dark) body main .hero-motivation-panel,html.connected-dark body main .hero-motivation-panel{background:#101210!important;color:#fff!important;border-color:#3b403c!important}
+html:not(.connected-dark) body main .hero-motivation-panel .fjis-live-time,html:not(.connected-dark) body main .hero-motivation-panel #fjisLiveTime,html:not(.connected-dark) body main .hero-motivation-panel .fjis-live-date,html:not(.connected-dark) body main .hero-motivation-panel #fjisLiveDate,html:not(.connected-dark) body main .hero-motivation-panel .quote-mark,html:not(.connected-dark) body main .hero-motivation-panel #motivationText,html:not(.connected-dark) body main .hero-motivation-panel p,html.connected-dark body main .hero-motivation-panel .fjis-live-time,html.connected-dark body main .hero-motivation-panel #fjisLiveTime,html.connected-dark body main .hero-motivation-panel .fjis-live-date,html.connected-dark body main .hero-motivation-panel #fjisLiveDate,html.connected-dark body main .hero-motivation-panel .quote-mark,html.connected-dark body main .hero-motivation-panel #motivationText,html.connected-dark body main .hero-motivation-panel p{color:#fff!important;-webkit-text-fill-color:#fff!important;opacity:1!important}
+/* The feature and program tiles stay white with genuinely black copy in either theme. */
+html:not(.connected-dark) body main .feature-grid .feature,html:not(.connected-dark) body main .programs .program,html.connected-dark body main .feature-grid .feature,html.connected-dark body main .programs .program{background:#fff!important;color:#080a08!important;border:1px solid #cfd5d0!important;box-shadow:0 10px 28px #0002!important;opacity:1!important}
+html:not(.connected-dark) body main .feature-grid .feature *,html:not(.connected-dark) body main .programs .program *,html.connected-dark body main .feature-grid .feature *,html.connected-dark body main .programs .program *{color:#080a08!important;-webkit-text-fill-color:#080a08!important;opacity:1!important}</style>
 
 </body>
 </html>
