@@ -1,6 +1,1858 @@
 {
-  "generatedAt": null,
-  "sources": [],
-  "sourceErrors": [],
-  "items": []
+  "generatedAt": "2026-11-23T12:11:59.065Z",
+  "sources": [
+    {
+      "source": "ANTARA",
+      "url": "https://www.antaranews.com/rss/terkini.xml",
+      "count": 50
+    },
+    {
+      "source": "ANTARA Pendidikan",
+      "url": "https://www.antaranews.com/rss/humaniora.xml",
+      "count": 20
+    },
+    {
+      "source": "ANTARA Teknologi",
+      "url": "https://www.antaranews.com/rss/tekno.xml",
+      "count": 20
+    },
+    {
+      "source": "ANTARA Olahraga",
+      "url": "https://www.antaranews.com/rss/olahraga.xml",
+      "count": 20
+    },
+    {
+      "source": "ANTARA Hiburan",
+      "url": "https://www.antaranews.com/rss/hiburan.xml",
+      "count": 20
+    },
+    {
+      "source": "ANTARA Dunia",
+      "url": "https://www.antaranews.com/rss/dunia.xml",
+      "count": 20
+    },
+    {
+      "source": "ANTARA Ekonomi",
+      "url": "https://www.antaranews.com/rss/ekonomi.xml",
+      "count": 20
+    },
+    {
+      "source": "CNN Indonesia",
+      "url": "https://www.cnnindonesia.com/rss",
+      "count": 100
+    },
+    {
+      "source": "BBC News Indonesia",
+      "url": "https://feeds.bbci.co.uk/indonesia/rss.xml",
+      "count": 21
+    }
+  ],
+  "sourceErrors": [
+    {
+      "source": "Tribunnews",
+      "error": "HTTP 403"
+    }
+  ],
+  "items": [
+    {
+      "id": "eb910eb073b7cc26a5dca371",
+      "source": "ANTARA",
+      "title": "Lima tewas, 18 luka akibat serangan udara dan drone di Yaman",
+      "summary": "ANTARA -&nbsp;Ledakan keras mengguncang sejumlah wilayah di Yaman pada Minggu (22/11), setelah rentetan serangan udara ...",
+      "url": "https://www.antaranews.com/video/5873143/lima-tewas-18-luka-akibat-serangan-udara-dan-drone-di-yaman",
+      "imageUrl": "https://img.antaranews.com/cache/800x533/2026/11/Screenshot-2026-11-23-184332.jpg",
+      "publishedAt": "2026-11-23T12:10:48.000Z",
+      "category": "Nasional"
+    },
+    {
+      "id": "51813986f1b12be47685e79e",
+      "source": "ANTARA",
+      "title": "Tujuh orang meninggal dalam kecelakaan beruntun di Kabupaten Sumedang",
+      "summary": "Petugas gabungan mengevakuasi mobil yang ringsek pascakecelakaan beruntun di Jalan Raya Cirebon-Bandung, Kabupaten ...",
+      "url": "https://www.antaranews.com/foto/5873175/tujuh-orang-meninggal-dalam-kecelakaan-beruntun-di-kabupaten-sumedang",
+      "imageUrl": "https://img.antaranews.com/cache/800x533/2026/11/23/Pascakecelakaan-Beruntun-di-Kabupaten-Sumedang-231126-DAN-11.jpg",
+      "publishedAt": "2026-11-23T12:10:41.000Z",
+      "category": "Nasional"
+    },
+    {
+      "id": "d0a2f95f2f23f53f54352e27",
+      "source": "ANTARA",
+      "title": "Komnas HAM gandeng Pemprov DKI gaungkan pembangunan berbasis HAM",
+      "summary": "ANTARA - Komisi Nasional Hak Asasi Manusia (Komnas HAM) berkolaborasi dengan Pemerintah Provinsi (Pemprov) DKI Jakarta ...",
+      "url": "https://www.antaranews.com/video/5873079/komnas-ham-gandeng-pemprov-dki-gaungkan-pembangunan-berbasis-ham",
+      "imageUrl": "https://img.antaranews.com/cache/800x533/2026/11/KOMNAS-HAM-GANDENG-PEMPROV-DKI-GAUNGKAN-PEMBANGUNAN-BERBASIS-HAM.jpg",
+      "publishedAt": "2026-11-23T12:08:54.000Z",
+      "category": "Nasional"
+    },
+    {
+      "id": "fe03190dcc07cd015d8b366c",
+      "source": "ANTARA",
+      "title": "Wamentan bidik peningkatan produktivitas kedelai lewat PM-AAS",
+      "summary": "Wakil Menteri Pertanian (Wamentan) Alim Setiawan Slamet membidik peningkatan produktivitas tanaman kedelai melalui ...",
+      "url": "https://www.antaranews.com/berita/5873171/wamentan-bidik-peningkatan-produktivitas-kedelai-lewat-pm-aas",
+      "imageUrl": "https://img.antaranews.com/cache/800x533/2026/11/23/1001640899.jpg",
+      "publishedAt": "2026-11-23T12:06:59.000Z",
+      "category": "Nasional"
+    },
+    {
+      "id": "d73498b07e5211ac62a86890",
+      "source": "ANTARA",
+      "title": "AMAN kecewa hasil COP31 karena belum jawab persoalan krisis iklim",
+      "summary": "Aliansi Masyarakat Adat Nusantara (AMAN) menyatakan kekecewaannya terhadap hasil Konferensi Perubahan Iklim ...",
+      "url": "https://www.antaranews.com/berita/5873167/aman-kecewa-hasil-cop31-karena-belum-jawab-persoalan-krisis-iklim",
+      "imageUrl": "https://img.antaranews.com/cache/800x533/2026/11/23/20259.jpg",
+      "publishedAt": "2026-11-23T12:06:02.000Z",
+      "category": "Nasional"
+    },
+    {
+      "id": "ba605a62cf8351512288d1f3",
+      "source": "ANTARA",
+      "title": "BTN-Kadin Surabaya perluas akses modal dan pendampingan UMKM",
+      "summary": "PT Bank Tabungan Negara (Persero) Tbk (BTN) menggandeng Kamar Dagang dan Industri (Kadin) Kota Surabaya untuk ...",
+      "url": "https://www.antaranews.com/berita/5873163/btn-kadin-surabaya-perluas-akses-modal-dan-pendampingan-umkm",
+      "imageUrl": "https://img.antaranews.com/cache/800x533/2026/11/23/WhatsApp-Image-2026-11-23-at-17.28.47.jpeg",
+      "publishedAt": "2026-11-23T12:05:33.000Z",
+      "category": "Nasional"
+    },
+    {
+      "id": "d6db6a428b497a82bc876f4b",
+      "source": "ANTARA",
+      "title": "Indonesia-Uni Eropa bahas implementasi IEU CEPA terkait SPS",
+      "summary": "Pemerintah Indonesia dan Uni Eropa membahas implementasi Persetujuan Kemitraan Ekonomi Komprehensif Indonesia-Uni Eropa ...",
+      "url": "https://www.antaranews.com/berita/5873159/indonesia-uni-eropa-bahas-implementasi-ieu-cepa-terkait-sps",
+      "imageUrl": "https://img.antaranews.com/cache/800x533/2026/11/23/IMG_3102.jpeg",
+      "publishedAt": "2026-11-23T12:02:08.000Z",
+      "category": "Dunia"
+    },
+    {
+      "id": "70555ee22eb43db27bfd8328",
+      "source": "CNN Indonesia",
+      "title": "iCar V27 Resmi Mengaspal di Indonesia, Harga Mulai Rp629,9 Juta",
+      "summary": "iCar mengumumkan harga V27 di GAW 2026. SUV berteknologi REEV ini dijual Rp629,9 juta hingga Rp749,9 juta OTR Jakarta untuk tiga varian.",
+      "url": "https://www.cnnindonesia.com/otomotif/20261123180138-603-1430503/icar-v27-resmi-mengaspal-di-indonesia-harga-mulai-rp6299-juta",
+      "imageUrl": "https://akcdn.detik.net.id/visual/2026/11/23/icar-v27-1795431981150_169.jpeg?w=360&q=90",
+      "publishedAt": "2026-11-23T12:00:43.000Z",
+      "category": "Teknologi"
+    },
+    {
+      "id": "da1565ac4dcef69d1b27dfe0",
+      "source": "ANTARA",
+      "title": "MPR RI umumkan Andi Amran Sulaiman dan Sugiono jadi Cawapres",
+      "summary": "ANTARA - Ketua MPR RI Ahmad Muzani pada Senin (23/11), mengumumkan dua nama calon Wakil Presiden RI usulan Presiden ...",
+      "url": "https://www.antaranews.com/video/5873063/mpr-ri-umumkan-andi-amran-sulaiman-dan-sugiono-jadi-cawapres",
+      "imageUrl": "https://img.antaranews.com/cache/800x533/2026/11/Screenshot-2026-11-23-183028.jpg",
+      "publishedAt": "2026-11-23T12:00:31.000Z",
+      "category": "Nasional"
+    },
+    {
+      "id": "534c868d6233867a6a0a683f",
+      "source": "CNN Indonesia",
+      "title": "Athar Bawa Suara Anak Indonesia ke Panggung COP31",
+      "summary": "Seorang anak berusia sembilan tahun mencuri perhatian saat menghadiri Konferensi COP31 pada Kamis (19/11).",
+      "url": "https://www.cnnindonesia.com/gaya-hidup/20261123180302-288-1430504/athar-bawa-suara-anak-indonesia-ke-panggung-cop31",
+      "imageUrl": "https://akcdn.detik.net.id/visual/2026/11/23/athar-bawa-suara-anak-indonesia-ke-panggung-cop31-1795432375869_169.jpeg?w=360&q=90",
+      "publishedAt": "2026-11-23T12:00:30.000Z",
+      "category": "Nasional"
+    },
+    {
+      "id": "d5842a41580892028234dadb",
+      "source": "CNN Indonesia",
+      "title": "Usai Jadi Tersangka Aniaya, Erin Sepakat Damai dengan Eks ART",
+      "summary": "Rien Wartia Trigina alias Erin dan mantan asisten rumah tangganya, Herawati, sepakat berdamai setelah saling melaporkan ke Polres Metro Jakarta Selatan.",
+      "url": "https://www.cnnindonesia.com/hiburan/20261123182643-234-1430520/usai-jadi-tersangka-aniaya-erin-sepakat-damai-dengan-eks-art",
+      "imageUrl": "https://akcdn.detik.net.id/visual/2025/10/18/erin-taulany-1760776421590_169.png?w=360&q=90",
+      "publishedAt": "2026-11-23T12:00:03.000Z",
+      "category": "Nasional"
+    },
+    {
+      "id": "97c1d10ab2feed0eaf579ea1",
+      "source": "CNN Indonesia",
+      "title": "Minta Rakyat Hemat Listrik, Presiden Iran Pamer Kerja 'Gelap-gelapan'",
+      "summary": "Presiden Iran Masoud Pezeshkian mengajak masyarakat menghemat energi dengan menunjukkan dirinya bekerja di kantor dengan minim pencahayaan dan tanpa pemanas.",
+      "url": "https://www.cnnindonesia.com/internasional/20261123180558-120-1430519/minta-rakyat-hemat-listrik-presiden-iran-pamer-kerja-gelap-gelapan",
+      "imageUrl": "https://akcdn.detik.net.id/visual/2026/09/24/presiden-iran-masoud-pezeshkian-di-sidang-pbb-1790215455557_169.jpeg?w=360&q=90",
+      "publishedAt": "2026-11-23T12:00:00.000Z",
+      "category": "Nasional"
+    },
+    {
+      "id": "09246d928ae37217e10a3b2c",
+      "source": "ANTARA",
+      "title": "Satu juta warga Afghanistan tewas selama 20 tahun kehadiran AS, NATO",
+      "summary": "Sekitar satu juta warga Afghanistan tewas selama invasi dan kehadiran militer Amerika Serikat dan NATO di Afghanistan ...",
+      "url": "https://www.antaranews.com/berita/5873155/satu-juta-warga-afghanistan-tewas-selama-20-tahun-kehadiran-as-nato",
+      "imageUrl": "https://img.antaranews.com/cache/800x533/2026/11/18/ilustrasi-Amerika-Serikat-AS-bendera.jpg",
+      "publishedAt": "2026-11-23T11:59:47.000Z",
+      "category": "Dunia"
+    },
+    {
+      "id": "88e804e2446d423a0508db24",
+      "source": "ANTARA",
+      "title": "Aftech minta pelaku fintech makin waspada di tengah isu keamanan siber",
+      "summary": "Asosiasi Fintech Indonesia (Aftech) mengajak seluruh pelaku industri teknologi finansial (fintech) untuk meningkatkan ...",
+      "url": "https://www.antaranews.com/berita/5873151/aftech-minta-pelaku-fintech-makin-waspada-di-tengah-isu-keamanan-siber",
+      "imageUrl": "https://img.antaranews.com/cache/800x533/2026/07/07/IMG-20260707-WA0037.jpg",
+      "publishedAt": "2026-11-23T11:59:30.000Z",
+      "category": "Teknologi"
+    },
+    {
+      "id": "85dd5ffa82a8f147e012177d",
+      "source": "ANTARA",
+      "title": "Wagub: Pemprov Jateng prioritaskan Bosda bagi siswa desil 1-5",
+      "summary": "Pemerintah Provinsi Jawa Tengah memprioritaskan penyaluran Bantuan Operasional Sekolah Daerah (Bosda) dari APBD untuk ...",
+      "url": "https://www.antaranews.com/berita/5873147/wagub-pemprov-jateng-prioritaskan-bosda-bagi-siswa-desil-1-5",
+      "imageUrl": "https://img.antaranews.com/cache/800x533/2026/11/23/taj-yasin-2.jpg",
+      "publishedAt": "2026-11-23T11:59:09.000Z",
+      "category": "Pendidikan"
+    },
+    {
+      "id": "8580265c50db5bd8405e0193",
+      "source": "CNN Indonesia",
+      "title": "Kapten Persib: Melatih Timnas Malaysia adalah Impian Bojan Hodak",
+      "summary": "Kapten Persib Bandung, Marc Klok, mendukung Bojan Hodak menjadi pelatih timnas Malaysia. Dukungan juga datang dari Beckham Putra Nugraha.",
+      "url": "https://www.cnnindonesia.com/olahraga/20261123184250-142-1430529/kapten-persib-melatih-timnas-malaysia-adalah-impian-bojan-hodak",
+      "imageUrl": "https://akcdn.detik.net.id/visual/2025/05/25/perayaan-persib-juara-liga-1-1748162569736_169.jpeg?w=360&q=90",
+      "publishedAt": "2026-11-23T11:56:57.000Z",
+      "category": "Olahraga"
+    },
+    {
+      "id": "78cc6a0b4db1f4eca8f51fcc",
+      "source": "CNN Indonesia",
+      "title": "Prabowo Resmi Usulkan Sugiono dan Amran Jadi Cawapres ke MPR",
+      "summary": "Presiden RI Prabowo Subianto resmi menyerahkan dua nama Amran dan Sugiono sebagai cawapres ke MPR pada Senin (23/11).",
+      "url": "https://www.cnnindonesia.com/nasional/20261123174738-36-1430492/prabowo-resmi-usulkan-sugiono-dan-amran-jadi-cawapres-ke-mpr",
+      "imageUrl": "https://akcdn.detik.net.id/visual/2026/11/23/prabowo-resmi-usulkan-sugiono-dan-amran-jadi-cawapres-ke-mpr-1795431040276_169.jpeg?w=360&q=90",
+      "publishedAt": "2026-11-23T11:56:42.000Z",
+      "category": "Nasional"
+    },
+    {
+      "id": "dc4aeb29c220ea354075bea3",
+      "source": "CNN Indonesia",
+      "title": "Profil Hatta Rajasa, Wakil Ketua Wantimpres yang Jadi Komisaris Bayan",
+      "summary": "Hatta Rajasa ditunjuk menjadi komisaris PT Bayan Resources Tbk dalam RUPSLB. Ia merupakan politikus senior PAN senior yang kini menjabat Wakil Ketua Wantimpres.",
+      "url": "https://www.cnnindonesia.com/ekonomi/20261123142415-92-1430396/profil-hatta-rajasa-wakil-ketua-wantimpres-yang-jadi-komisaris-bayan",
+      "imageUrl": "https://akcdn.detik.net.id/visual/2026/10/02/mohammad-syafii-1790925845707_169.jpeg?w=360&q=90",
+      "publishedAt": "2026-11-23T11:56:29.000Z",
+      "category": "Nasional"
+    },
+    {
+      "id": "6e2e98c7b04474ae20857a16",
+      "source": "ANTARA",
+      "title": "DKI operasikan shuttle gratis usai keluhan akses JPO RS Harapan Kita",
+      "summary": "Pemerintah Provinsi DKI Jakarta melalui Transjakarta&nbsp;mengoperasikan shuttle gratis untuk memudahkan pasien yang ...",
+      "url": "https://www.antaranews.com/berita/5873139/dki-operasikan-shuttle-gratis-usai-keluhan-akses-jpo-rs-harapan-kita",
+      "imageUrl": "https://img.antaranews.com/cache/800x533/2026/11/23/IMG-20261123-WA0030.jpg",
+      "publishedAt": "2026-11-23T11:56:26.000Z",
+      "category": "Nasional"
+    },
+    {
+      "id": "7c5f1b3fe6b7d4530e3916d7",
+      "source": "ANTARA",
+      "title": "Kate Middleton kenang dukungan adik dalam perjalanan melawan kanker",
+      "summary": "Putri Kate Middleton membagikan kisah emosional tentang perjalanan melawan kanker melalui momen kebersamaan dengan adik ...",
+      "url": "https://www.antaranews.com/berita/5873135/kate-middleton-kenang-dukungan-adik-dalam-perjalanan-melawan-kanker",
+      "imageUrl": "https://img.antaranews.com/cache/800x533/2026/06/29/IMG_20260629_123712.jpg",
+      "publishedAt": "2026-11-23T11:55:04.000Z",
+      "category": "Nasional"
+    },
+    {
+      "id": "641111d1d22d190dde2dd467",
+      "source": "ANTARA",
+      "title": "UI edukasi ibu hamil terkait kesehatan gigi-kesejahteraan psikologis",
+      "summary": "Departemen Periodonsia Fakultas Kedokteran Gigi (FKG) Universitas Indonesia (UI) bekerja sama dengan Puskesmas ...",
+      "url": "https://www.antaranews.com/berita/5873131/ui-edukasi-ibu-hamil-terkait-kesehatan-gigi-kesejahteraan-psikologis",
+      "imageUrl": "https://img.antaranews.com/cache/800x533/2026/11/23/IMG-20261123-WA0037.jpg",
+      "publishedAt": "2026-11-23T11:53:52.000Z",
+      "category": "Pendidikan"
+    },
+    {
+      "id": "c9f8e41976bb9530ba5159e5",
+      "source": "ANTARA",
+      "title": "BTN bidik digitalisasi Warung Madura untuk perluas transaksi keuangan",
+      "summary": "PT Bank Tabungan Negara (Persero) Tbk (BTN) memperluas akses layanan keuangan digital melalui jaringan Warung Madura ...",
+      "url": "https://www.antaranews.com/berita/5873127/btn-bidik-digitalisasi-warung-madura-untuk-perluas-transaksi-keuangan",
+      "imageUrl": "https://img.antaranews.com/cache/800x533/2026/11/23/WhatsApp-Image-2026-11-23-at-18.37.58.jpeg",
+      "publishedAt": "2026-11-23T11:53:45.000Z",
+      "category": "Teknologi"
+    },
+    {
+      "id": "6189f9c41b8ed2035837dbab",
+      "source": "ANTARA",
+      "title": "Prabowo ajukan Amran dan Sugiono sebagai cawapres pengganti Gibran",
+      "summary": "ANTARA - Presiden RI Prabowo Subianto, Selasa (23/11) sore, resmi menyerahkan dua calon nama wakil presiden pengganti ...",
+      "url": "https://www.antaranews.com/video/5873111/prabowo-ajukan-amran-dan-sugiono-sebagai-cawapres-pengganti-gibran",
+      "imageUrl": "https://img.antaranews.com/cache/800x533/2026/11/AB_PRABOWO-AJUKAN-AMRAN-DAN-SUGIONO-SEBAGAI-CAWAPRES-PENGGANTI-GIBRAN.jpg",
+      "publishedAt": "2026-11-23T11:50:41.000Z",
+      "category": "Nasional"
+    },
+    {
+      "id": "e6c81000c79de600326f0cab",
+      "source": "ANTARA",
+      "title": "Polda Jabar selidiki dugaan truk kecelakaan Sumedang kelebihan muatan",
+      "summary": "Polda Jawa Barat menyelidiki dugaan truk yang terlibat kecelakaan beruntun di Samoja, Kabupaten Sumedang, membawa ...",
+      "url": "https://www.antaranews.com/berita/5873123/polda-jabar-selidiki-dugaan-truk-kecelakaan-sumedang-kelebihan-muatan",
+      "imageUrl": "https://img.antaranews.com/cache/800x533/2026/11/23/638931.jpg",
+      "publishedAt": "2026-11-23T11:47:46.000Z",
+      "category": "Nasional"
+    },
+    {
+      "id": "4875342d7420d86c001f0316",
+      "source": "ANTARA",
+      "title": "Cegah cedera olahraga, utamakan latihan penguatan dan keseimbangan",
+      "summary": "Founder dan Chief Physiotherapist Physiorehab Simon Tri Prasetyo mengatakan latihan penguatan otot dan keseimbangan ...",
+      "url": "https://www.antaranews.com/berita/5873119/cegah-cedera-olahraga-utamakan-latihan-penguatan-dan-keseimbangan",
+      "imageUrl": "https://img.antaranews.com/cache/800x533/2026/11/23/1000829315.jpg",
+      "publishedAt": "2026-11-23T11:47:32.000Z",
+      "category": "Olahraga"
+    },
+    {
+      "id": "1498577a8e1bea7f10437677",
+      "source": "ANTARA",
+      "title": "Dasco sampaikan terima kasih atas dukungan masyarakat-pengamat",
+      "summary": "Wakil Ketua DPR Sufmi Dasco Ahmad&nbsp;menyampaikan terima kasih kepada masyarakat, organisasi, hingga pengamat yang ...",
+      "url": "https://www.antaranews.com/berita/5873115/dasco-sampaikan-terima-kasih-atas-dukungan-masyarakat-pengamat",
+      "imageUrl": "https://img.antaranews.com/cache/800x533/2026/11/23/IMG_9203.jpeg",
+      "publishedAt": "2026-11-23T11:46:21.000Z",
+      "category": "Nasional"
+    },
+    {
+      "id": "b0257f05675d07569eac55b9",
+      "source": "BBC News Indonesia",
+      "title": "Amran Sulaiman dan Sugiono menjadi cawapres pilihan Presiden Prabowo",
+      "summary": "Jadwal penyerahan dua nama calon wakil presiden sempat mendapat sorotan sebelum akhirnya MPR mengubah jadwalnya kembali.",
+      "url": "https://www.bbc.com/indonesia/articles/cxyvdmm794qro?at_medium=RSS&at_campaign=rss",
+      "imageUrl": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/f84f/live/3378b7d0-e72d-11f1-99a1-253766e7ad8b.png",
+      "publishedAt": "2026-11-23T11:44:58.000Z",
+      "category": "Nasional"
+    },
+    {
+      "id": "086a897dc7be10b234bc38d2",
+      "source": "ANTARA",
+      "title": "Polda Kalteng sita 59,17 kg sabu dan teken MoU dengan GDAN",
+      "summary": "ANTARA - Polda Kalimantan Tengah menandatangani nota kesepahaman dengan Gerakan Dayak Anti Narkoba (GDAN) untuk ...",
+      "url": "https://www.antaranews.com/video/5873003/polda-kalteng-sita-5917-kg-sabu-dan-teken-mou-dengan-gdan",
+      "imageUrl": "https://img.antaranews.com/cache/800x533/2026/11/POLDA-KALTENG-SITA-59-17-KG-SABU-DAN-TEKEN-MOU-DENGAN-GDAN.jpg",
+      "publishedAt": "2026-11-23T11:43:38.000Z",
+      "category": "Nasional"
+    },
+    {
+      "id": "9ff427cbf94ed89463137e15",
+      "source": "CNN Indonesia",
+      "title": "Bahlil Siapkan Skema Agar Negara Bisa Kuasai 70 Persen Hasil Tambang",
+      "summary": "Bahlil menyebut bagi kegiatan pertambangan yang sudah berjalan, pemerintah mendorong agar 70 persen pendapatan menjadi bagian negara.",
+      "url": "https://www.cnnindonesia.com/ekonomi/20261123175422-85-1430496/bahlil-siapkan-skema-agar-negara-bisa-kuasai-70-persen-hasil-tambang",
+      "imageUrl": "https://akcdn.detik.net.id/visual/2026/11/23/konpers-menko-bidang-hilirisasi-dan-transisi-energi-1795426560853_169.jpeg?w=360&q=90",
+      "publishedAt": "2026-11-23T11:43:30.000Z",
+      "category": "Nasional"
+    },
+    {
+      "id": "143d3a7d06a2f1a7e17c19c3",
+      "source": "ANTARA",
+      "title": "ANTARA-PJT I sinergi informasi air kawal swasembada pangan dan energi",
+      "summary": "Perum LKBN ANTARA dan Perum Jasa Tirta (PJT) I memperkuat komunikasi publik mengenai pengelolaan sumber daya air (SDA) ...",
+      "url": "https://www.antaranews.com/berita/5873099/antara-pjt-i-sinergi-informasi-air-kawal-swasembada-pangan-dan-energi",
+      "imageUrl": "https://img.antaranews.com/cache/800x533/2026/11/23/E89F760C-7FF4-47B4-9E1A-4C79CFB00354.jpeg",
+      "publishedAt": "2026-11-23T11:42:06.000Z",
+      "category": "Nasional"
+    },
+    {
+      "id": "4657b28d99d60b24ed467aa5",
+      "source": "ANTARA",
+      "title": "Bupati Pekalongan nonaktif Fadia Arafiq divonis empat tahun penjara",
+      "summary": "ANTARA - Majelis hakim Pengadilan Tindak Pidana Korupsi Semarang menjatuhkan vonis empat tahun penjara kepada Bupati ...",
+      "url": "https://www.antaranews.com/video/5873075/bupati-pekalongan-nonaktif-fadia-arafiq-divonis-empat-tahun-penjara",
+      "imageUrl": "https://img.antaranews.com/cache/800x533/2026/11/BUPATI-PEKALONGAN-NONAKTIF-FADIA-ARAFIQ-DIVONIS-EMPAT-TAHUN-PENJARA.jpg",
+      "publishedAt": "2026-11-23T11:41:59.000Z",
+      "category": "Nasional"
+    },
+    {
+      "id": "66abab48df0a2a2e1fdc9891",
+      "source": "ANTARA",
+      "title": "Sutradara \"Zona Merah\" sebut filmnya dapat ditonton tanpa ikuti serial",
+      "summary": "Duet sutradara Sidharta Tata dan Fajar Martha Santosa memastikan film \"Zona Merah\" dapat langsung dinikmati ...",
+      "url": "https://www.antaranews.com/berita/5873095/sutradara-zona-merah-sebut-filmnya-dapat-ditonton-tanpa-ikuti-serial",
+      "imageUrl": "https://img.antaranews.com/cache/800x533/2026/11/23/IMG_20261123_173110.jpg",
+      "publishedAt": "2026-11-23T11:41:36.000Z",
+      "category": "Hiburan"
+    },
+    {
+      "id": "530ef84266b070b7136c9e83",
+      "source": "ANTARA",
+      "title": "Wali Kota Medan minta 74 pejabat baru dilantik tunjukkan integritas",
+      "summary": "Wali Kota Medan Rico Tri Putra Waas minta 74 pejabat manajerial dan fungsional yang baru dilantik untuk menunjukkan ...",
+      "url": "https://www.antaranews.com/berita/5873091/wali-kota-medan-minta-74-pejabat-baru-dilantik-tunjukkan-integritas",
+      "imageUrl": "https://img.antaranews.com/cache/800x533/2026/11/23/cd09c1fb-34c5-4b66-8f15-55cb524fe9ea.jpeg",
+      "publishedAt": "2026-11-23T11:41:33.000Z",
+      "category": "Nasional"
+    },
+    {
+      "id": "c54591b9b03c8148fdb2b012",
+      "source": "CNN Indonesia",
+      "title": "Tak Diusulkan Prabowo Jadi Cawapres, Dasco Buka Suara",
+      "summary": "Wakil Ketua DPR Sufmi Dasco menanggapi namanya yang tidak terpilih sebagai cawapres Prabowo gantikan Gibran.",
+      "url": "https://www.cnnindonesia.com/nasional/20261123182505-32-1430518/tak-diusulkan-prabowo-jadi-cawapres-dasco-buka-suara",
+      "imageUrl": "https://akcdn.detik.net.id/visual/2026/11/16/presiden-prabowo-subianto-gibran-rakabuming-raka-sufmi-dasco-ahmad-1794796075999_169.jpeg?w=360&q=90",
+      "publishedAt": "2026-11-23T11:41:09.000Z",
+      "category": "Nasional"
+    },
+    {
+      "id": "e74635341ba521e620b024c4",
+      "source": "ANTARA",
+      "title": "OCBC: Cermat kelola portofolio di tengah dinamika pasar keuangan",
+      "summary": "Wealth Management Advisory Head OCBC Diamond Stole mengingatkan&nbsp;investor perlu untuk mencermati pengelolaan ...",
+      "url": "https://www.antaranews.com/berita/5873087/ocbc-cermat-kelola-portofolio-di-tengah-dinamika-pasar-keuangan",
+      "imageUrl": "https://img.antaranews.com/cache/800x533/2026/11/23/WhatsApp-Image-2026-11-23-at-16.03.48.jpeg",
+      "publishedAt": "2026-11-23T11:40:37.000Z",
+      "category": "Nasional"
+    },
+    {
+      "id": "5dba96e3712c1e36c480ab23",
+      "source": "ANTARA",
+      "title": "Pemkab Indramayu optimalkan program LTT guna jaga produksi pangan 2026",
+      "summary": "Pemerintah Kabupaten Indramayu, Jawa Barat, mengoptimalkan program luas tambah tanam (LTT) padi, jagung, dan kedelai ...",
+      "url": "https://www.antaranews.com/berita/5873083/pemkab-indramayu-optimalkan-program-ltt-guna-jaga-produksi-pangan-2026",
+      "imageUrl": "https://img.antaranews.com/cache/800x533/2026/11/23/1001689038.jpg",
+      "publishedAt": "2026-11-23T11:39:56.000Z",
+      "category": "Nasional"
+    },
+    {
+      "id": "0e024b76d7b651ba165d80f5",
+      "source": "ANTARA",
+      "title": "Sumedang dorong truk sumbu tiga lewat tol usai kecelakaan beruntun",
+      "summary": "Pemerintah Kabupaten (Pemkab) Sumedang, Jawa Barat, mendorong kebijakan kendaraan bersumbu tiga agar masuk Jalan Tol ...",
+      "url": "https://www.antaranews.com/berita/5873071/sumedang-dorong-truk-sumbu-tiga-lewat-tol-usai-kecelakaan-beruntun",
+      "imageUrl": "https://img.antaranews.com/cache/800x533/2026/11/23/638919.jpg",
+      "publishedAt": "2026-11-23T11:38:17.000Z",
+      "category": "Nasional"
+    },
+    {
+      "id": "9ccb678a3674349d39bcaa2c",
+      "source": "ANTARA",
+      "title": "Ekonom: Kenaikan tinggi UMP 2027 berpotensi pada penundaan perekrutan",
+      "summary": "nya telah jauh melampaui UMP, pengaruh langsung kenaikan UMP relatif terbatas. Sebaliknya, ia mengatakan dampaknya ...",
+      "url": "https://www.antaranews.com/berita/5873067/ekonom-kenaikan-tinggi-ump-2027-berpotensi-pada-penundaan-perekrutan",
+      "imageUrl": "https://img.antaranews.com/cache/800x533/2026/11/23/WhatsApp-Image-2026-11-23-at-17.23.16.jpeg",
+      "publishedAt": "2026-11-23T11:37:29.000Z",
+      "category": "Nasional"
+    },
+    {
+      "id": "ebc5967cb72b0eed2ccafb61",
+      "source": "CNN Indonesia",
+      "title": "Telat Panas, Mampukah Megawati dan Hillstate Meledak di Putaran 2?",
+      "summary": "Hyundai Hillstate bangkit dengan dua kemenangan berturut-turut menjelang putaran kedua Liga Voli Korea. Megawati Hangestri Pertiwi diharapkan bisa meledak lagi.",
+      "url": "https://www.cnnindonesia.com/olahraga/20261123182053-178-1430517/telat-panas-mampukah-megawati-dan-hillstate-meledak-di-putaran-2",
+      "imageUrl": "https://akcdn.detik.net.id/visual/2026/11/18/megawati-hangestri-pertiwi-bersama-hyundai-hillstate-di-liga-voli-korea-1795000024579_169.png?w=360&q=90",
+      "publishedAt": "2026-11-23T11:36:03.000Z",
+      "category": "Olahraga"
+    },
+    {
+      "id": "a3d32a05ae2f8321ded45c9f",
+      "source": "ANTARA",
+      "title": "Menhan: Pembangunan Yon TP adalah amanat konstitusi",
+      "summary": "ANTARA - Menteri Pertahanan Sjafrie Sjamsoeddin menegaskan pembangunan Batalyon Teritorial Pembangunan (Yon TP) ...",
+      "url": "https://www.antaranews.com/video/5873023/menhan-pembangunan-yon-tp-adalah-amanat-konstitusi",
+      "imageUrl": "https://img.antaranews.com/cache/800x533/2026/11/MENHAN-PEMBANGUNAN-YON-TP-ADALAH-AMANAT-KONSTITUSI.jpg",
+      "publishedAt": "2026-11-23T11:35:16.000Z",
+      "category": "Nasional"
+    },
+    {
+      "id": "2d0c6b883ee8854e07af680f",
+      "source": "ANTARA",
+      "title": "Putusan uji formil UU Polri diwarnai dissenting dan concurring opinion",
+      "summary": "Sidang pengucapan putusan pengujian formil Undang-Undang Nomor 5 Tahun 2026 tentang Polri (UU Polri) yang dipimpin ...",
+      "url": "https://www.antaranews.com/berita/5873059/putusan-uji-formil-uu-polri-diwarnai-dissenting-dan-concurring-opinion",
+      "imageUrl": "https://img.antaranews.com/cache/800x533/2026/11/23/1000047820.jpg",
+      "publishedAt": "2026-11-23T11:34:54.000Z",
+      "category": "Pendidikan"
+    },
+    {
+      "id": "9e6466f6b41d3e404c2e9137",
+      "source": "ANTARA",
+      "title": "Pakar Hukum Pemilu jelaskan tahapan usai Prabowo ajukan dua cawapres",
+      "summary": "Pengajar Hukum Pemilu Bidang Studi Hukum Tata Negara Universitas Indonesia Titi Anggraini menjelaskan sejumlah tahapan ...",
+      "url": "https://www.antaranews.com/berita/5873055/pakar-hukum-pemilu-jelaskan-tahapan-usai-prabowo-ajukan-dua-cawapres",
+      "imageUrl": "https://img.antaranews.com/cache/800x533/2025/02/26/pixelcut-export-4.jpg",
+      "publishedAt": "2026-11-23T11:34:53.000Z",
+      "category": "Pendidikan"
+    },
+    {
+      "id": "64a7ff26f7e5be240734088f",
+      "source": "ANTARA",
+      "title": "FT Tuban salurkan 227,6 juta liter BBM untuk jaga pasokan energi",
+      "summary": "Fuel Terminal (FT) Tuban, Jawa Timur, menyalurkan sekitar 227,6 juta liter bahan bakar minyak (BBM) selama periode 1 ...",
+      "url": "https://www.antaranews.com/berita/5873051/ft-tuban-salurkan-2276-juta-liter-bbm-untuk-jaga-pasokan-energi",
+      "imageUrl": "https://img.antaranews.com/cache/800x533/2026/11/20/WhatsApp-Image-2026-11-20-at-21.34.10.jpeg",
+      "publishedAt": "2026-11-23T11:34:38.000Z",
+      "category": "Nasional"
+    },
+    {
+      "id": "7ba0ae0a80489412dea359ad",
+      "source": "ANTARA",
+      "title": "Stok iPhone Duo membaik, pengiriman dipercepat ke Desember",
+      "summary": "Apple tampaknya telah mengatasi persoalan keterbatasan stok iPhone Duo yang terlihat dari estimasi pengiriman unit ...",
+      "url": "https://www.antaranews.com/berita/5873047/stok-iphone-duo-membaik-pengiriman-dipercepat-ke-desember",
+      "imageUrl": "https://img.antaranews.com/cache/800x533/2026/10/24/iphone-duo.jpeg",
+      "publishedAt": "2026-11-23T11:33:57.000Z",
+      "category": "Nasional"
+    },
+    {
+      "id": "cda12b6e8cb7399e1967a879",
+      "source": "ANTARA",
+      "title": "Kemendikdasmen buka pelatihan cipta lagu PAUD dalam empat tahap",
+      "summary": "Kementerian Pendidikan Dasar dan Menengah (Kemendikdasmen) membuka pelatihan mandiri cipta lagu pembelajaran anak usia ...",
+      "url": "https://www.antaranews.com/berita/5873043/kemendikdasmen-buka-pelatihan-cipta-lagu-paud-dalam-empat-tahap",
+      "imageUrl": "https://img.antaranews.com/cache/800x533/2026/11/05/anak-paud-di-kukar.jpeg",
+      "publishedAt": "2026-11-23T11:33:08.000Z",
+      "category": "Pendidikan"
+    },
+    {
+      "id": "cf423de74a37cf578bb6c485",
+      "source": "ANTARA",
+      "title": "Komnas HAM gelar edukasi dan diskusi publik peringati Hari HAM 2026",
+      "summary": "Komisi Nasional Hak Asasi Manusia (Komnas HAM) menggelar rangkaian kegiatan edukasi, diskusi publik, dan ekspresi seni ...",
+      "url": "https://www.antaranews.com/berita/5873039/komnas-ham-gelar-edukasi-dan-diskusi-publik-peringati-hari-ham-2026",
+      "imageUrl": "https://img.antaranews.com/cache/800x533/2025/12/10/Peringatan-Hari-HAM-Sedunia-Di-Bandung-101225-rai-5.jpg",
+      "publishedAt": "2026-11-23T11:32:59.000Z",
+      "category": "Nasional"
+    },
+    {
+      "id": "e768357d57b26802301bb3ef",
+      "source": "CNN Indonesia",
+      "title": "Telkomsel Rilis Paket AI Token mulai Rp100 Ribu, Apa Fungsinya?",
+      "summary": "Telkomsel meluncurkan paket AI Token bernama Octa Token yang dapat dibeli mulai dari Rp100.000.",
+      "url": "https://www.cnnindonesia.com/teknologi/20261123171028-213-1430480/telkomsel-rilis-paket-ai-token-mulai-rp100-ribu-apa-fungsinya",
+      "imageUrl": "https://akcdn.detik.net.id/visual/2026/11/23/telkomsel-octa-ai-1795428731445_169.jpeg?w=360&q=90",
+      "publishedAt": "2026-11-23T11:30:29.000Z",
+      "category": "Teknologi"
+    },
+    {
+      "id": "0b9e04e5c5eb7a451da1c0eb",
+      "source": "CNN Indonesia",
+      "title": "Militer Israel Tangkap Puluhan Warga Palestina di Ramallah",
+      "summary": "Pasukan militer Israel lakukan penggerebekan di kamp pengungsi Al-Amari dekat Kota Ramallah, Tepi Barat, Palestina pada Senin (23/11).",
+      "url": "https://www.cnnindonesia.com/internasional/20261123181732-124-1430509/militer-israel-tangkap-puluhan-warga-palestina-di-ramallah",
+      "imageUrl": "https://akcdn.detik.net.id/visual/2026/11/23/militer-israel-tangkap-puluhan-warga-palestina-di-ramallah-1795432817478_169.jpeg?w=360&q=90",
+      "publishedAt": "2026-11-23T11:30:23.000Z",
+      "category": "Nasional"
+    },
+    {
+      "id": "f957d1cfa6441b6d5533053d",
+      "source": "CNN Indonesia",
+      "title": "Filosofi Rumah Suku Baduy, Cermin Harmoni Manusia dengan Semesta",
+      "summary": "Rumah tradisional masyarakat Suku Baduy tak hanya difungsikan sebagai tempat tinggal, tetapi juga menyimpan aturan adat dan pandangan hidup.",
+      "url": "https://www.cnnindonesia.com/gaya-hidup/20261123153536-269-1430449/filosofi-rumah-suku-baduy-cermin-harmoni-manusia-dengan-semesta",
+      "imageUrl": "https://akcdn.detik.net.id/visual/2020/06/18/wisata-badui_169.jpeg?w=360&q=90",
+      "publishedAt": "2026-11-23T11:30:00.000Z",
+      "category": "Nasional"
+    },
+    {
+      "id": "047334fe1b718aa8dba3fcf3",
+      "source": "ANTARA",
+      "title": "Tzu Chi Hospital PIK hadirkan beragam paket MCU untuk deteksi dini penyakit",
+      "summary": "Jakarta (ANTARA) &ndash; Tzu Chi Hospital Pantai Indah Kapuk (PIK), Jakarta Utara, menghadirkan beragam paket medical ...",
+      "url": "https://www.antaranews.com/berita/5873035/tzu-chi-hospital-pik-hadirkan-beragam-paket-mcu-untuk-deteksi-dini-penyakit",
+      "imageUrl": "https://img.antaranews.com/cache/800x533/2026/11/23/Tzu-Chi-Hospital.jpg",
+      "publishedAt": "2026-11-23T11:29:07.000Z",
+      "category": "Nasional"
+    },
+    {
+      "id": "9563569207543af176f4c086",
+      "source": "ANTARA",
+      "title": "Danantara bakal rilis laporan keuangan 2025 Rabu ini",
+      "summary": "Chief Executive Officer (CEO) BPI Danantara Rosan Roeslani menyatakan laporan keuangan Badan Pengelola Investasi (BPI) ...",
+      "url": "https://www.antaranews.com/berita/5873031/danantara-bakal-rilis-laporan-keuangan-2025-rabu-ini",
+      "imageUrl": "https://img.antaranews.com/cache/800x533/2026/11/23/tempImageZ98eZ1.jpg",
+      "publishedAt": "2026-11-23T11:28:59.000Z",
+      "category": "Nasional"
+    },
+    {
+      "id": "c736d1566039b6d0f5d4f003",
+      "source": "ANTARA",
+      "title": "Menko Bahlil hargai kontrak ekspor gas ke Singapura",
+      "summary": "Menteri Koordinator Bidang Hilirisasi dan Energi Bahlil Lahadalia menyampaikan Indonesia menghargai kontrak ekspor gas ...",
+      "url": "https://www.antaranews.com/berita/5873027/menko-bahlil-hargai-kontrak-ekspor-gas-ke-singapura",
+      "imageUrl": "https://img.antaranews.com/cache/800x533/2026/11/23/IMG_3118.jpeg",
+      "publishedAt": "2026-11-23T11:28:51.000Z",
+      "category": "Nasional"
+    },
+    {
+      "id": "1fcf7a18315cdb0c954ed255",
+      "source": "ANTARA",
+      "title": "Dasco: Nama cawapres kewenangan Presiden",
+      "summary": "Wakil Ketua DPR Sufmi Dasco Ahmad menegaskan bahwa kewenangan untuk mengajukan dua nama calon wakil presiden sepenuhnya ...",
+      "url": "https://www.antaranews.com/berita/5873015/dasco-nama-cawapres-kewenangan-presiden",
+      "imageUrl": "https://img.antaranews.com/cache/800x533/2026/11/23/53067cc2-5046-4dc6-afbc-481b37dda138.jpeg",
+      "publishedAt": "2026-11-23T11:25:03.000Z",
+      "category": "Nasional"
+    },
+    {
+      "id": "cbd5a3ac22c42864637732d4",
+      "source": "ANTARA",
+      "title": "PDIP: Masa Depan Geopolitik Indonesia ditentukan penguasaan IPTEK",
+      "summary": "Dosen Universitas Bung Karno yang juga Sekretaris Jenderal DPP PDI Perjuangan Hasto Kristiyanto menilai penguasaan ilmu ...",
+      "url": "https://www.antaranews.com/berita/5873011/pdip-masa-depan-geopolitik-indonesia-ditentukan-penguasaan-iptek",
+      "imageUrl": "https://img.antaranews.com/cache/800x533/2026/11/23/1000672961.jpg",
+      "publishedAt": "2026-11-23T11:22:53.000Z",
+      "category": "Pendidikan"
+    },
+    {
+      "id": "df9c4a962716e8e816ed31cc",
+      "source": "ANTARA",
+      "title": "Cek fakta, foto penggeledahan rumah mantan Kapolri Listyo Sigit",
+      "summary": "Jakarta (ANTARA/JACX) &ndash; Sebuah unggahan di&nbsp;Facebook&nbsp;menampilkan foto sejumlah anggota TNI yang ...",
+      "url": "https://www.antaranews.com/berita/5873007/cek-fakta-foto-penggeledahan-rumah-mantan-kapolri-listyo-sigit",
+      "imageUrl": "https://img.antaranews.com/cache/800x533/2026/10/16/1000041519.jpg",
+      "publishedAt": "2026-11-23T11:22:47.000Z",
+      "category": "Nasional"
+    },
+    {
+      "id": "f2c1eca061bf4a482fbddbf6",
+      "source": "ANTARA",
+      "title": "Persija rotasi pemain antisipasi kekelahan hadapi laga beruntun",
+      "summary": "Persija Jakarta melakukan pergantian atau rotasi pemain inti yang diturunkan sebagai starting untuk mengantisipasi ...",
+      "url": "https://www.antaranews.com/berita/5872999/persija-rotasi-pemain-antisipasi-kekelahan-hadapi-laga-beruntun",
+      "imageUrl": "https://img.antaranews.com/cache/800x533/2026/10/26/persija-jakarta-kalahkan-persik-kediri-2893643.jpg",
+      "publishedAt": "2026-11-23T11:21:25.000Z",
+      "category": "Nasional"
+    },
+    {
+      "id": "7398479ef23e5a05af3af3dc",
+      "source": "ANTARA",
+      "title": "Berikut isi surat Presiden yang usulkan Amran-Sugiono jadi cawapres",
+      "summary": "Presiden Prabowo Subianto resmi menyerahkan surat ke MPR RI yang berisi dua nama calon wakil presiden (cawapres) yakni ...",
+      "url": "https://www.antaranews.com/berita/5872995/berikut-isi-surat-presiden-yang-usulkan-amran-sugiono-jadi-cawapres",
+      "imageUrl": "https://img.antaranews.com/cache/800x533/2026/11/23/ketua-mpr-umumkan-dua-nama-cawapres-2912647.jpg",
+      "publishedAt": "2026-11-23T11:21:23.000Z",
+      "category": "Nasional"
+    },
+    {
+      "id": "6f6ff1b9f780992c8e8f7884",
+      "source": "ANTARA",
+      "title": "Wicky Olindo dan Luna Maya luncurkan trailer film \"Zona Merah\"",
+      "summary": "Produser Wicky V. Olindo bersama produser eksekutif sekaligus pemeran Luna Maya meluncurkan cuplikan resmi (official ...",
+      "url": "https://www.antaranews.com/berita/5872991/wicky-olindo-dan-luna-maya-luncurkan-trailer-film-zona-merah",
+      "imageUrl": "https://img.antaranews.com/cache/800x533/2026/11/23/IMG_20261123_170913.jpg",
+      "publishedAt": "2026-11-23T11:21:16.000Z",
+      "category": "Hiburan"
+    },
+    {
+      "id": "f35dc13a48838d9a055c9297",
+      "source": "ANTARA",
+      "title": "PKP pastikan belum ada perubahan bunga perumahan meski BI rate naik",
+      "summary": "Menteri Perumahan dan Kawasan Permukiman (PKP) Maruarar Sirait memastikan hingga saat ini belum ada kenaikan bunga ...",
+      "url": "https://www.antaranews.com/berita/5872987/pkp-pastikan-belum-ada-perubahan-bunga-perumahan-meski-bi-rate-naik",
+      "imageUrl": "https://img.antaranews.com/cache/800x533/2026/11/23/IMG_20261123_174726.jpg",
+      "publishedAt": "2026-11-23T11:21:05.000Z",
+      "category": "Nasional"
+    },
+    {
+      "id": "0082818bed9e327384bdba5b",
+      "source": "ANTARA",
+      "title": "Setahun pascabencana Sumatera, sejauh mana pemulihan lahan warga?",
+      "summary": "ANTARA - Bencana hidrometeorologi yang melanda Aceh, Sumatera Utara dan Sumatera Barat pada November 2025 lalu tak ...",
+      "url": "https://www.antaranews.com/video/5872907/setahun-pascabencana-sumatera-sejauh-mana-pemulihan-lahan-warga",
+      "imageUrl": "https://img.antaranews.com/cache/800x533/2026/11/Thumbnail-BENCANA-SUMATERA.jpg",
+      "publishedAt": "2026-11-23T11:18:33.000Z",
+      "category": "Nasional"
+    },
+    {
+      "id": "6b7dcb42634278223cb87398",
+      "source": "ANTARA",
+      "title": "DKI Jakarta pimpin raihan medali PON Pantai 2026",
+      "summary": "DKI Jakarta memimpin raihan medali Pekan Olahraga Nasional (PON) Pantai I 2026 hingga Senin pukul 14.30 WIB dengan ...",
+      "url": "https://www.antaranews.com/berita/5872983/dki-jakarta-pimpin-raihan-medali-pon-pantai-2026",
+      "imageUrl": "https://img.antaranews.com/cache/800x533/2026/11/23/f26ad0e7-a82c-4698-8b10-19cf2e251cad.jpeg",
+      "publishedAt": "2026-11-23T11:18:24.000Z",
+      "category": "Olahraga"
+    },
+    {
+      "id": "6b2f46b96a72de1299acfdff",
+      "source": "CNN Indonesia",
+      "title": "LPS Batal Bangun Gedung Rp400 M di IKN, Pilih Berkantor di Jakarta",
+      "summary": "Lembaga Penjamin Simpanan (LPS) membatalkan rencana pembangunan gedung kantor di Ibu Kota Nusantara (IKN).",
+      "url": "https://www.cnnindonesia.com/ekonomi/20261123175900-78-1430501/lps-batal-bangun-gedung-rp400-m-di-ikn-pilih-berkantor-di-jakarta",
+      "imageUrl": "https://akcdn.detik.net.id/visual/2023/02/02/mantan-kepala-bpkh-anggito-abimanyu-7_169.jpeg?w=360&q=90",
+      "publishedAt": "2026-11-23T11:15:18.000Z",
+      "category": "Nasional"
+    },
+    {
+      "id": "8e440678b2c6ccb67240ae09",
+      "source": "CNN Indonesia",
+      "title": "Sepak Terjang Calon Wapres Sugiono di Dua Kementerian",
+      "summary": "Sebelum menjabat sebagai Menko PMK, Sugiono sempat menjabat sebagai menteri luar negeri.",
+      "url": "https://www.cnnindonesia.com/nasional/20261123180859-32-1430507/sepak-terjang-calon-wapres-sugiono-di-dua-kementerian",
+      "imageUrl": "https://akcdn.detik.net.id/visual/2026/11/23/sugiono-1795422614133_169.jpeg?w=360&q=90",
+      "publishedAt": "2026-11-23T11:13:26.000Z",
+      "category": "Nasional"
+    },
+    {
+      "id": "06de4a925768b3ab35d6f16d",
+      "source": "ANTARA",
+      "title": "Kemendikdasmen: Kreativitas guru hadirkan kegiatan PAUD menyenangkan",
+      "summary": "Kementerian Pendidikan Dasar dan Menengah (Kemendikdasmen) menekankan pentingnya kreativitas guru dalam menghadirkan ...",
+      "url": "https://www.antaranews.com/berita/5872975/kemendikdasmen-kreativitas-guru-hadirkan-kegiatan-paud-menyenangkan",
+      "imageUrl": "https://img.antaranews.com/cache/800x533/2026/11/20/lomba-mewarnai-karakter-wayang-orang-di-semarang-2910399.jpg",
+      "publishedAt": "2026-11-23T11:04:36.000Z",
+      "category": "Pendidikan"
+    },
+    {
+      "id": "13181b4f2ea4a5fa2aef27bf",
+      "source": "CNN Indonesia",
+      "title": "VIDEO: Demo Gen Z Eropa Tuntut Perbaikan Pendidikan dan Masa Depan",
+      "summary": "Gelombang demonstrasi generasi muda melanda sejumlah kota di Eropa. Ribuan pelajar dan mahasiswa turun ke jalan.",
+      "url": "https://www.cnnindonesia.com/tv/20261123175625-401-1430500/video-demo-gen-z-eropa-tuntut-perbaikan-pendidikan-dan-masa-depan",
+      "imageUrl": "https://akcdn.detik.net.id/visual/2026/11/23/thumbnail-1795431626563_169.jpeg?w=360&q=90",
+      "publishedAt": "2026-11-23T11:00:38.000Z",
+      "category": "Pendidikan"
+    },
+    {
+      "id": "8f2b11e76f6c624fa99c8ad2",
+      "source": "CNN Indonesia",
+      "title": "Arhan Respons Namanya Masuk Daftar 12 Pelempar Jauh Terbaik Dunia",
+      "summary": "Bek kiri Persija Jakarta, Pratama Arhan, merespons rilisan media Inggris yang memasukukan namya dalam daftar 12 pelempar bola terbaik dunia.",
+      "url": "https://www.cnnindonesia.com/olahraga/20261123161400-142-1430461/arhan-respons-namanya-masuk-daftar-12-pelempar-jauh-terbaik-dunia",
+      "imageUrl": "https://akcdn.detik.net.id/visual/2026/08/30/persija-jakarta-kalahkan-brisbane-roar-fc-1788044917743_169.jpeg?w=360&q=90",
+      "publishedAt": "2026-11-23T10:21:20.000Z",
+      "category": "Dunia"
+    },
+    {
+      "id": "7236f6bd9678008bcd25f74d",
+      "source": "CNN Indonesia",
+      "title": "Surabaya Raih Dua Penghargaan Nasional Berkat Inovasi Smart City",
+      "summary": "Pemkot Surabaya raih 2 penghargaan di Forum Nasional Kota Cerdas 2026, Inovasi digitalnya tingkatkan pelayanan publik dan stabilitas ekonomi melalui teknologi.",
+      "url": "https://www.cnnindonesia.com/nasional/20261123163203-25-1430471/surabaya-raih-dua-penghargaan-nasional-berkat-inovasi-smart-city",
+      "imageUrl": "https://akcdn.detik.net.id/visual/2026/11/23/pemprov-surabaya-1795425927986_169.jpeg?w=360&q=90",
+      "publishedAt": "2026-11-23T10:05:04.000Z",
+      "category": "Teknologi"
+    },
+    {
+      "id": "c63532b2b2165bb794c432d9",
+      "source": "CNN Indonesia",
+      "title": "Rapor Hillstate di Putaran 1 Liga Voli Korea: Megawati Wajib Bangkit",
+      "summary": "Hyundai Hillstate menutup putaran pertama Liga Voli Korea 2026/2027 dengan hasil kurang memuaskan. Berikut rapor tim yang dibela Megawati Hangestri Pertiwi.",
+      "url": "https://www.cnnindonesia.com/olahraga/20261123161615-178-1430462/rapor-hillstate-di-putaran-1-liga-voli-korea-megawati-wajib-bangkit",
+      "imageUrl": "https://akcdn.detik.net.id/visual/2026/11/18/megawati-hangestri-pertiwi-bersama-hyundai-hillstate-di-liga-voli-korea-1795000024707_169.png?w=360&q=90",
+      "publishedAt": "2026-11-23T09:50:07.000Z",
+      "category": "Olahraga"
+    },
+    {
+      "id": "4b654d97e0cac0548c2fd74b",
+      "source": "CNN Indonesia",
+      "title": "RI Kembali ke Dewan ICAO, InJourney Airports Siap Pacu Standar Global",
+      "summary": "InJourney Airports ambil bagian dengan mendorong transformasi untuk meningkatkan kualitas infrastruktur, keandalan operasional, dan pelayanan kebandarudaraan.",
+      "url": "https://www.cnnindonesia.com/ekonomi/20261123164014-625-1430472/ri-kembali-ke-dewan-icao-injourney-airports-siap-pacu-standar-global",
+      "imageUrl": "https://akcdn.detik.net.id/visual/2026/11/23/injourney-1795418157557_169.jpeg?w=360&q=90",
+      "publishedAt": "2026-11-23T09:42:53.000Z",
+      "category": "Dunia"
+    },
+    {
+      "id": "ee7e5cb503272b08c4e8050d",
+      "source": "CNN Indonesia",
+      "title": "Gus Ipul Ungkap Peran Strategis Wali Asuh dan Wali Asrama Sekolah Rakyat",
+      "summary": "Mensos menyatakan wali asuh dan wali asrama berperan strategis bagi siswa Sekolah Rakyat, mulai mengawasi hingga menjadi pendengar, penasihat, dan pelindung.",
+      "url": "https://www.cnnindonesia.com/nasional/20261123155000-25-1430452/gus-ipul-ungkap-peran-strategis-wali-asuh-wali-asrama-sekolah-rakyat",
+      "imageUrl": "https://akcdn.detik.net.id/visual/2026/11/23/kemensos-1795423948190_169.jpeg?w=360&q=90",
+      "publishedAt": "2026-11-23T09:20:01.000Z",
+      "category": "Pendidikan"
+    },
+    {
+      "id": "81be9d8f55ec4a46e61d04f7",
+      "source": "CNN Indonesia",
+      "title": "Pidato di COP31, Athar yang Berusia 9 Tahun Curi Perhatian Dunia",
+      "summary": "Muhammad Rafardhan Atharizz atau Athar, gaet perhatian dunia berkat pidatonya di COP31 pada Kamis (19/11) lalu.",
+      "url": "https://www.cnnindonesia.com/gaya-hidup/20261123150202-284-1430418/pidato-di-cop31-athar-yang-berusia-9-tahun-curi-perhatian-dunia",
+      "imageUrl": "https://akcdn.detik.net.id/visual/2026/11/23/muhammad-rafardhan-atharizz-1795420531142_169.png?w=360&q=90",
+      "publishedAt": "2026-11-23T08:30:00.000Z",
+      "category": "Dunia"
+    },
+    {
+      "id": "97d062195aec4f93c08fe372",
+      "source": "CNN Indonesia",
+      "title": "UB Raih Dua Penghargaan Terbaik Pertama Anugerah Media Humas Komdigi",
+      "summary": "Universitas Brawijaya meraih dua penghargaan terbaik di Anugerah Media Humas, mengapresiasi strategi komunikasi publik yang efektif dan inovatif.",
+      "url": "https://www.cnnindonesia.com/ekonomi/20261123151414-625-1430438/ub-raih-dua-penghargaan-terbaik-pertama-anugerah-media-humas-komdigi",
+      "imageUrl": "https://akcdn.detik.net.id/visual/2026/11/22/universitas-brawijaya-1795314070150_169.jpeg?w=360&q=90",
+      "publishedAt": "2026-11-23T08:28:58.000Z",
+      "category": "Pendidikan"
+    },
+    {
+      "id": "3fdc016c10226c2d3c918f7a",
+      "source": "CNN Indonesia",
+      "title": "Global MSP Tekankan Pentingnya Penataan Ruang Laut Negara Kepulauan",
+      "summary": "Global Marine Spatial Planning Conference 2026 di Bali akan membahas penataan ruang laut untuk mendukung pembangunan berkelanjutan dan kolaborasi.",
+      "url": "https://www.cnnindonesia.com/ekonomi/20261123143530-92-1430401/global-msp-tekankan-pentingnya-penataan-ruang-laut-negara-kepulauan",
+      "imageUrl": "https://akcdn.detik.net.id/visual/2026/11/03/berenang-bersama-raksasa-laut-gorontalo-1793685990286_169.jpeg?w=360&q=90",
+      "publishedAt": "2026-11-23T08:26:43.000Z",
+      "category": "Dunia"
+    },
+    {
+      "id": "105905f4a44be5c556b2282e",
+      "source": "CNN Indonesia",
+      "title": "Debat GOAT Berakhir, Marquez Histeris usai Juara MotoGP 2026",
+      "summary": "Marc Marquez merayakan keberhasilannya mengunci gelar juara dunia MotoGP 2026 usai finis di posisi kedelapan pada Grand Prix Portugal, Minggu (22/11).",
+      "url": "https://www.cnnindonesia.com/olahraga/20261123134751-160-1430385/debat-goat-berakhir-marquez-histeris-usai-juara-motogp-2026",
+      "imageUrl": "https://akcdn.detik.net.id/visual/2026/11/23/momen-marquez-rayakan-kemenangan-juara-dunia-2026-1795416969259_169.jpeg?w=360&q=90",
+      "publishedAt": "2026-11-23T08:19:52.000Z",
+      "category": "Dunia"
+    },
+    {
+      "id": "36bd2787facb1a66a9d42c83",
+      "source": "CNN Indonesia",
+      "title": "Lagi Tren di Korsel, Rebahan Bareng Tanpa Rasa Bersalah",
+      "summary": "Kegiatan rebahan bersama sedang jadi tren di Korea Selatan. Banyak anak muda berpartisipasi dalam kegiatan unik ini.",
+      "url": "https://www.cnnindonesia.com/gaya-hidup/20261119132856-277-1428979/lagi-tren-di-korsel-rebahan-bareng-tanpa-rasa-bersalah",
+      "imageUrl": "https://akcdn.detik.net.id/visual/2026/11/19/ilustrasi-rebahan-nonton-konser-1795070955505_169.jpeg?w=360&q=90",
+      "publishedAt": "2026-11-23T08:00:30.000Z",
+      "category": "Hiburan"
+    },
+    {
+      "id": "fad769fa4460a2cc1f6124ba",
+      "source": "CNN Indonesia",
+      "title": "5 Pengaturan HP Android untuk Hemat Paket Data",
+      "summary": "Koneksi internet jadi kebutuhan pokok. Simak 5 pengaturan Android untuk menghemat kuota data tanpa mengganggu fungsi utama ponsel Anda.",
+      "url": "https://www.cnnindonesia.com/teknologi/20261116152022-185-1427716/5-pengaturan-hp-android-untuk-hemat-paket-data",
+      "imageUrl": "https://akcdn.detik.net.id/visual/2022/02/22/ilustrasi-main-handphone-malam-hari_169.jpeg?w=360&q=90",
+      "publishedAt": "2026-11-23T07:00:23.000Z",
+      "category": "Teknologi"
+    },
+    {
+      "id": "fedcbae88b6a0a7e07e354bd",
+      "source": "CNN Indonesia",
+      "title": "Ubed Kalahkan 5 Pemain 10 Besar Dunia di 2026",
+      "summary": "Moh Zaki Ubaidillah mencatat sejumlah torehan bagus tahun ini termasuk keberhasilan mengalahkan sejumlah pemain 10 besar dunia.",
+      "url": "https://www.cnnindonesia.com/olahraga/20261123123900-170-1430359/ubed-kalahkan-5-pemain-10-besar-dunia-di-2026",
+      "imageUrl": "https://akcdn.detik.net.id/visual/2026/11/12/moh-zaki-ubaidillah-1794457783837_169.jpeg?w=360&q=90",
+      "publishedAt": "2026-11-23T06:54:43.000Z",
+      "category": "Dunia"
+    },
+    {
+      "id": "eb5591f39c4af5f1b92b3200",
+      "source": "CNN Indonesia",
+      "title": "Elon Musk Diam-diam Bikin Dua Pulau di Negara Dekat RI",
+      "summary": "Taipan Amerika Serikat sekaligus CEO Tesla dan SpaceX Elon Musk disebut tengah mengembangkan hingga dua pulau di Filipina.",
+      "url": "https://www.cnnindonesia.com/internasional/20261123115901-106-1430337/elon-musk-diam-diam-bikin-dua-pulau-di-negara-dekat-ri",
+      "imageUrl": "https://akcdn.detik.net.id/visual/2025/11/29/elon-musk-1764412190190_169.jpeg?w=360&q=90",
+      "publishedAt": "2026-11-23T06:45:00.000Z",
+      "category": "Dunia"
+    },
+    {
+      "id": "9d10c09db00661eb605fde11",
+      "source": "CNN Indonesia",
+      "title": "Tak Cuma Bansos, Kopdes Merah Putih Juga Bakal Salurkan Beasiswa",
+      "summary": "Zulhas menyiapkan Kopdes Merah Putih untuk menyalurkan bantuan pendidikan, termasuk beasiswa. Pendataan akan dilakukan oleh manajer Kopdes masing-masing desa.",
+      "url": "https://www.cnnindonesia.com/ekonomi/20261123131202-92-1430362/tak-cuma-bansos-kopdes-merah-putih-juga-bakal-salurkan-beasiswa",
+      "imageUrl": "https://akcdn.detik.net.id/visual/2026/04/16/zulhas-beber-proyeksi-stok-beras-ri-saat-ancaman-krisis-pangan-mengintai-1776312812815_169.jpeg?w=360&q=90",
+      "publishedAt": "2026-11-23T06:43:44.000Z",
+      "category": "Pendidikan"
+    },
+    {
+      "id": "ecde9f0ec3519b65e5a73047",
+      "source": "ANTARA Teknologi",
+      "title": "Sering pakai ChatGPT? Waspadai dampaknya pada kemampuan berpikir",
+      "summary": "Perkembangan kecerdasan buatan atau artificial intelligence (AI) membuat berbagai aktivitas manusia menjadi lebih ...",
+      "url": "https://www.antaranews.com/berita/5871463/sering-pakai-chatgpt-waspadai-dampaknya-pada-kemampuan-berpikir",
+      "imageUrl": "https://img.antaranews.com/cache/800x533/2026/11/22/1001687476.jpg",
+      "publishedAt": "2026-11-22T22:54:20.000Z",
+      "category": "Teknologi"
+    },
+    {
+      "id": "b005462713708876db8ca774",
+      "source": "ANTARA Teknologi",
+      "title": "Segini kapasitas penyimpanan yang dibutuhkan untuk mainkan GTA VI",
+      "summary": "Grand Theft Auto VI (GTA VI) resmi dirilis pada 19 November 2026. Gim terbaru besutan Rockstar Games ini langsung ...",
+      "url": "https://www.antaranews.com/berita/5871239/segini-kapasitas-penyimpanan-yang-dibutuhkan-untuk-mainkan-gta-vi",
+      "imageUrl": "https://img.antaranews.com/cache/800x533/2026/06/19/intro-1781790834.jpg",
+      "publishedAt": "2026-11-22T14:15:39.000Z",
+      "category": "Teknologi"
+    },
+    {
+      "id": "f40f988fdcfaff5dda575bf3",
+      "source": "ANTARA Teknologi",
+      "title": "Mengenal Leonida, negara bagian fiktif yang jadi latar dunia GTA VI",
+      "summary": "Grand Theft Auto VI (GTA VI) resmi dirilis pada 19 November 2026. Gim terbaru besutan Rockstar Games ini membawa pemain ...",
+      "url": "https://www.antaranews.com/berita/5871235/mengenal-leonida-negara-bagian-fiktif-yang-jadi-latar-dunia-gta-vi",
+      "imageUrl": "https://img.antaranews.com/cache/800x533/2026/11/18/AA-20261118-43110811-43110806-GTA_6_PREPARES_FOR_NOVEMBER_19_LAUNCH.jpg",
+      "publishedAt": "2026-11-22T14:13:19.000Z",
+      "category": "Teknologi"
+    },
+    {
+      "id": "f2ed3323c3ef9806e5c8bc5f",
+      "source": "BBC News Indonesia",
+      "title": "Perpustakaan raksasa India diselidiki usai beli buku-buku yang diduga dibuat AI",
+      "summary": "Pemerintah Tamil Nadu telah memerintahkan audit internal terhadap koleksi perpustakaan di seluruh negara bagian tersebut.",
+      "url": "https://www.bbc.com/indonesia/articles/cje39194n5gro?at_medium=RSS&at_campaign=rss",
+      "imageUrl": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/a10f/live/ec975ef0-dd88-11f1-994d-0d0f033add01.png",
+      "publishedAt": "2026-11-22T08:15:48.000Z",
+      "category": "Teknologi"
+    },
+    {
+      "id": "1bd04d07dcb44e8f1b943991",
+      "source": "ANTARA Teknologi",
+      "title": "5 alasan orang lebih nyaman curhat kepada AI daripada manusia",
+      "summary": "Kehadiran kecerdasan buatan atau artificial intelligence (AI) kini tidak hanya dimanfaatkan untuk membantu pekerjaan, ...",
+      "url": "https://www.antaranews.com/berita/5870747/5-alasan-orang-lebih-nyaman-curhat-kepada-ai-daripada-manusia",
+      "imageUrl": "https://img.antaranews.com/cache/800x533/2026/11/20/pameran-dan-lomba-pemanfaatan-kecerdasan-buatan-di-malang-2910559.jpg",
+      "publishedAt": "2026-11-22T06:48:29.000Z",
+      "category": "Teknologi"
+    },
+    {
+      "id": "86535a9e9b8b2b50ef394ab3",
+      "source": "ANTARA Teknologi",
+      "title": "Green line di layar HP? Coba 5 cara mengatasinya sebelum servis",
+      "summary": "Munculnya garis vertikal atau horizontal secara tiba-tiba pada layar ponsel yang sering dikenal sebagai green line atau ...",
+      "url": "https://www.antaranews.com/berita/5870731/green-line-di-layar-hp-coba-5-cara-mengatasinya-sebelum-servis",
+      "imageUrl": "https://img.antaranews.com/cache/800x533/2021/04/09/antarafoto-sertifikasi-nasional-teknisi-ponsel-090421-ia-7.jpg",
+      "publishedAt": "2026-11-22T06:37:29.000Z",
+      "category": "Teknologi"
+    },
+    {
+      "id": "efe128cdf406fb667b038d7f",
+      "source": "ANTARA Teknologi",
+      "title": "Dari Vice City hingga Mount Kalaga, ini 10 lokasi di GTA VI",
+      "summary": "Grand Theft Auto VI (GTA VI) resmi dirilis pada 19 November 2026. Gim terbaru besutan Rockstar Games ini membawa pemain ...",
+      "url": "https://www.antaranews.com/berita/5870491/dari-vice-city-hingga-mount-kalaga-ini-10-lokasi-di-gta-vi",
+      "imageUrl": "https://img.antaranews.com/cache/800x533/2025/01/03/rockstargames-website-wide-gtavi-banner-mobile.jpg.jpg",
+      "publishedAt": "2026-11-22T02:29:19.000Z",
+      "category": "Teknologi"
+    },
+    {
+      "id": "a92e30b1217c0e808461c212",
+      "source": "ANTARA Teknologi",
+      "title": "Layar laptop hitam total tapi masih menyala? Ini 4 cara mengatasinya",
+      "summary": "Layar laptop yang tiba-tiba gelap total (black screen) padahal lampu indikator daya menyala atau suara kipas terdengar ...",
+      "url": "https://www.antaranews.com/berita/5870107/layar-laptop-hitam-total-tapi-masih-menyala-ini-4-cara-mengatasinya",
+      "imageUrl": "https://img.antaranews.com/cache/800x533/2026/09/19/huawei-qingyun-l420z-2x.jpg",
+      "publishedAt": "2026-11-21T14:44:01.000Z",
+      "category": "Teknologi"
+    },
+    {
+      "id": "387c6a71bce74435281f2247",
+      "source": "ANTARA Teknologi",
+      "title": "GTA VI sudah rilis! Ini karakter-karakternya yang harus Anda ketahui",
+      "summary": "Setelah penantian panjang selama lebih dari satu dekade, Grand Theft Auto VI (GTA VI) akhirnya resmi meluncur pada 19 ...",
+      "url": "https://www.antaranews.com/berita/5869195/gta-vi-sudah-rilis-ini-karakter-karakternya-yang-harus-anda-ketahui",
+      "imageUrl": "https://img.antaranews.com/cache/800x533/2026/06/19/intro-1781790834.jpg",
+      "publishedAt": "2026-11-21T04:41:10.000Z",
+      "category": "Teknologi"
+    },
+    {
+      "id": "febde29c2c966988d5204846",
+      "source": "ANTARA Teknologi",
+      "title": "10 fakta unik GTA VI yang perlu diketahui sebelum jelajahi Vice City",
+      "summary": "Grand Theft Auto VI (GTA VI) akhirnya resmi dirilis pada 19 November 2026. Setelah penantian selama kurang lebih 13 ...",
+      "url": "https://www.antaranews.com/berita/5869191/10-fakta-unik-gta-vi-yang-perlu-diketahui-sebelum-jelajahi-vice-city",
+      "imageUrl": "https://img.antaranews.com/cache/800x533/2026/11/18/AA-20261118-43110811-43110806-GTA_6_PREPARES_FOR_NOVEMBER_19_LAUNCH.jpg",
+      "publishedAt": "2026-11-21T04:39:42.000Z",
+      "category": "Teknologi"
+    },
+    {
+      "id": "0f9dbc6ed6b69f67eece452d",
+      "source": "BBC News Indonesia",
+      "title": "Pemerintah klaim layar interaktif jadi solusi perbaikan pendidikan - 'Tidak ada listrik di sini, anak-anak lebih butuh buku’",
+      "summary": "Sejak dilantik pada 20 Oktober 2024, pemerintahan Prabowo Subianto-Gibran Rakabuming mengedepankan proyek pengadaan Interactive Flat Panel (IFP) atau layar datar interaktif sebagai salah satu upaya meningkatkan mutu pendidikan. Apakah benar pengadaan layar datar interaktif ini bisa meningkatkan mutu pendidikan?",
+      "url": "https://www.bbc.com/indonesia/articles/cr86zn2ngx8jo?at_medium=RSS&at_campaign=rss",
+      "imageUrl": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/859a/live/6aad5020-d798-11f1-93e1-3b657b665bcf.jpg",
+      "publishedAt": "2026-11-20T04:31:56.000Z",
+      "category": "Pendidikan"
+    },
+    {
+      "id": "43cbed216d7e01e8d352020f",
+      "source": "BBC News Indonesia",
+      "title": "Apa arti putusan bersejarah pengadilan genosida Myanmar bagi Gaza dan kasus-kasus serupa di masa depan",
+      "summary": "Putusan Mahkamah Internasional yang menyatakan Myanmar telah melakukan genosida terhadap kelompok minoritas Rohingya berpotensi membawa dampak bagi kasus-kasus genosida lainnya, termasuk gugatan yang diajukan Afrika Selatan terhadap Israel terkait perang di Gaza.",
+      "url": "https://www.bbc.com/indonesia/articles/cm62pk5wkl17o?at_medium=RSS&at_campaign=rss",
+      "imageUrl": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/1b40/live/df330190-e429-11f1-bdfb-a33543c4dc85.jpg",
+      "publishedAt": "2026-11-20T01:29:40.000Z",
+      "category": "Dunia"
+    },
+    {
+      "id": "6af8c1b6866a218c926e1a38",
+      "source": "BBC News Indonesia",
+      "title": "Enam hal soal petisi transparansi ijazah anggota DPR – 'Kenapa anggota DPR menutupi keabsahan ijazah sendiri?'",
+      "summary": "Mengapa desakan transparansi ijazah DPR mencuat? Apakah latar belakang pendidikan memengaruhi kualitas kerja anggota DPR? Dan, apa yang menjadi akar masalah atas diskursus publik ini?",
+      "url": "https://www.bbc.com/indonesia/articles/c6jre8gepp1vo?at_medium=RSS&at_campaign=rss",
+      "imageUrl": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/fe3e/live/3a16ac70-e3bb-11f1-97e4-f9de9c5c87db.jpg",
+      "publishedAt": "2026-11-19T23:47:29.000Z",
+      "category": "Pendidikan"
+    },
+    {
+      "id": "f4afd5443e4aa3aedc7c9404",
+      "source": "BBC News Indonesia",
+      "title": "Myanmar divonis melakukan genosida terhadap kelompok minoritas Rohingya",
+      "summary": "Putusan ini—yang diputuskan oleh panel hakim dari berbagai negara—menandai kali pertama sebuah negara dinyatakan bersalah melakukan genosida oleh Mahkamah Internasional.",
+      "url": "https://www.bbc.com/indonesia/articles/cmg465wk2ldeo?at_medium=RSS&at_campaign=rss",
+      "imageUrl": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/93ec/live/c5abec10-e419-11f1-99a1-253766e7ad8b.png",
+      "publishedAt": "2026-11-19T13:30:15.000Z",
+      "category": "Dunia"
+    },
+    {
+      "id": "84eb95c6fed31fe7509b8cd8",
+      "source": "BBC News Indonesia",
+      "title": "Kepsek daycare Little Aresha di Yogyakarta divonis lima tahun penjara – 'Anak-anak diikat, bahkan ada yang ditenggelamkan kepalanya'",
+      "summary": "Kepala sekolah daycare (tempat penitipan anak) Little Aresha di Yogyakarta, Anita Palupi Indahsari divonis lima tahun penjara terkait kasus kekerasan dan penelantaran anak.",
+      "url": "https://www.bbc.com/indonesia/articles/cn7n45863pro?at_medium=RSS&at_campaign=rss",
+      "imageUrl": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/335d/live/408aea80-e492-11f1-a094-5fdc692f3e33.jpg",
+      "publishedAt": "2026-11-19T09:16:47.000Z",
+      "category": "Pendidikan"
+    },
+    {
+      "id": "2dc546ef595f0b97101a1f5b",
+      "source": "ANTARA Teknologi",
+      "title": "Cara mudah ganti nomor WhatsApp tanpa kehilangan akun lama",
+      "summary": "Mengganti nomor telepon sering kali menjadi pilihan ketika seseorang berganti kartu SIM, kehilangan nomor lama, atau ...",
+      "url": "https://www.antaranews.com/berita/5855227/cara-mudah-ganti-nomor-whatsapp-tanpa-kehilangan-akun-lama",
+      "imageUrl": "https://img.antaranews.com/cache/800x533/2017/05/20170505admin.jpg",
+      "publishedAt": "2026-11-15T04:00:33.000Z",
+      "category": "Teknologi"
+    },
+    {
+      "id": "e7bedd3260971078a86fcb52",
+      "source": "ANTARA Teknologi",
+      "title": "Kacamata AI Meta resmi dijual di Indonesia, ini daftar harganya",
+      "summary": "Kacamata pintar berbasis kecerdasan buatan (artificial intelligence/AI) besutan Meta resmi dijual di Indonesia mulai 11 ...",
+      "url": "https://www.antaranews.com/berita/5855199/kacamata-ai-meta-resmi-dijual-di-indonesia-ini-daftar-harganya",
+      "imageUrl": "https://img.antaranews.com/cache/800x533/2026/03/28/IMG_8311.jpeg",
+      "publishedAt": "2026-11-15T03:48:43.000Z",
+      "category": "Teknologi"
+    },
+    {
+      "id": "36c1c7dbed27a3ecdc488350",
+      "source": "ANTARA Pendidikan",
+      "title": "Bolehkah muslim bembaca tarot? Ini penjelasan hukumnya dalam Islam",
+      "summary": "Pembacaan kartu tarot atau tarot reading kini semakin mudah ditemukan di media sosial. Praktik ini kerap digunakan ...",
+      "url": "https://www.antaranews.com/berita/5855191/bolehkah-muslim-bembaca-tarot-ini-penjelasan-hukumnya-dalam-islam",
+      "imageUrl": "https://img.antaranews.com/cache/800x533/2024/05/20/IMG_3236.jpg",
+      "publishedAt": "2026-11-15T03:46:32.000Z",
+      "category": "Pendidikan"
+    },
+    {
+      "id": "f264794c25f8ee2f8ae678ee",
+      "source": "ANTARA Teknologi",
+      "title": "Harga dan spesifikasi Mac mini M6 di Indonesia, mulai Rp17 juta",
+      "summary": "Apple menghadirkan komputer desktop terbarunya, Mac mini dengan chip M6, yang membawa peningkatan performa cukup ...",
+      "url": "https://www.antaranews.com/berita/5855155/harga-dan-spesifikasi-mac-mini-m6-di-indonesia-mulai-rp17-juta",
+      "imageUrl": "https://img.antaranews.com/cache/800x533/2026/11/15/Mac-mini-m6-m5.jpg",
+      "publishedAt": "2026-11-15T03:30:31.000Z",
+      "category": "Teknologi"
+    },
+    {
+      "id": "6b7236aeae1ef8a9848d247f",
+      "source": "ANTARA Pendidikan",
+      "title": "Hukum menunda shalat karena pekerjaan, apakah diperbolehkan?",
+      "summary": "Pekerjaan yang menumpuk, rapat berkepanjangan, hingga tuntutan menyelesaikan tugas sebelum tenggat waktu terkadang ...",
+      "url": "https://www.antaranews.com/berita/5855139/hukum-menunda-shalat-karena-pekerjaan-apakah-diperbolehkan",
+      "imageUrl": "https://img.antaranews.com/cache/800x533/2026/11/06/1001072545.jpg",
+      "publishedAt": "2026-11-15T03:19:42.000Z",
+      "category": "Pendidikan"
+    },
+    {
+      "id": "c96c9dc1fc9b0127ea0e4d1a",
+      "source": "ANTARA Teknologi",
+      "title": "Amazfit T-Rex Dual Solar resmi di Indonesia, harga Rp11,39 Juta",
+      "summary": "Amazfit kembali memperluas lini jam tangan pintarnya di pasar Indonesia melalui kehadiran Amazfit T-Rex Dual Solar. ...",
+      "url": "https://www.antaranews.com/berita/5855127/amazfit-t-rex-dual-solar-resmi-di-indonesia-harga-rp1139-juta",
+      "imageUrl": "https://img.antaranews.com/cache/800x533/2026/11/15/amazfit-t-rex-pro.jpg",
+      "publishedAt": "2026-11-15T03:13:51.000Z",
+      "category": "Teknologi"
+    },
+    {
+      "id": "6dd27fc33d5e10a0a9dfb53b",
+      "source": "ANTARA Teknologi",
+      "title": "Cara mengetahui HP disadap, kenali 5 ciri dan cara mengatasinya",
+      "summary": "Penggunaan ponsel pintar yang semakin masif di era ini membuat berbagai aktivitas pribadi tersimpan di dalam perangkat, ...",
+      "url": "https://www.antaranews.com/berita/5855075/cara-mengetahui-hp-disadap-kenali-5-ciri-dan-cara-mengatasinya",
+      "imageUrl": "https://img.antaranews.com/cache/800x533/2026/11/10/ilustrasi_penyadapan.jpg",
+      "publishedAt": "2026-11-15T02:49:11.000Z",
+      "category": "Teknologi"
+    },
+    {
+      "id": "dd03bfb64fc2575fb1a7623c",
+      "source": "ANTARA Hiburan",
+      "title": "Artis-artis ini ternyata dulunya pesepak bola",
+      "summary": "Dunia hiburan dan sepak bola ternyata punya hubungan yang cukup dekat. Sejumlah artis Hollywood hingga musisi ...",
+      "url": "https://www.antaranews.com/berita/5854315/artis-artis-ini-ternyata-dulunya-pesepak-bola",
+      "imageUrl": "https://img.antaranews.com/cache/800x533/2019/12/25/1566906999_071777_noticia_normal.jpg",
+      "publishedAt": "2026-11-14T11:09:42.000Z",
+      "category": "Hiburan"
+    },
+    {
+      "id": "932cf07f6ed797e168510d3d",
+      "source": "ANTARA Teknologi",
+      "title": "HP terendam air, apa yang sebaiknya dilakukan dan dihindari?",
+      "summary": "Ponsel yang tidak sengaja terjatuh ke dalam air menjadi salah satu kejadian yang cukup membuat panik. Situasi ini bisa ...",
+      "url": "https://www.antaranews.com/berita/5854111/hp-terendam-air-apa-yang-sebaiknya-dilakukan-dan-dihindari",
+      "imageUrl": "https://img.antaranews.com/cache/800x533/2026/08/18/photo_member-7-af.jpg",
+      "publishedAt": "2026-11-14T09:26:28.000Z",
+      "category": "Teknologi"
+    },
+    {
+      "id": "6bc49ba5c1298193b2c563ec",
+      "source": "ANTARA Teknologi",
+      "title": "Harga Ray-Ban Meta dan Oakley Meta di Indonesia, mulai Rp8,7 Juta",
+      "summary": "Kacamata pintar atau smart glasses semakin berkembang dengan menggabungkan fungsi kacamata konvensional dan teknologi ...",
+      "url": "https://www.antaranews.com/berita/5853931/harga-ray-ban-meta-dan-oakley-meta-di-indonesia-mulai-rp87-juta",
+      "imageUrl": "https://img.antaranews.com/cache/800x533/2025/10/13/InShot_20251013_180139974.jpg",
+      "publishedAt": "2026-11-14T07:57:40.000Z",
+      "category": "Teknologi"
+    },
+    {
+      "id": "427575f85483a75918076587",
+      "source": "ANTARA Teknologi",
+      "title": "Kenapa sinyal HP lemot di tempat aamai? Ini 5 penyebabnya",
+      "summary": "Pernah mengalami sinyal ponsel tiba-tiba melambat atau bahkan hilang ketika berada di konser, stadion, pusat ...",
+      "url": "https://www.antaranews.com/berita/5853423/kenapa-sinyal-hp-lemot-di-tempat-aamai-ini-5-penyebabnya",
+      "imageUrl": "https://img.antaranews.com/cache/800x533/2020/07/29/belajar-2.jpg",
+      "publishedAt": "2026-11-14T02:25:28.000Z",
+      "category": "Teknologi"
+    },
+    {
+      "id": "00dbbf1453067ab64195eb67",
+      "source": "ANTARA Hiburan",
+      "title": "Kenapa mayoritas film di Indonesia rilis hari Kamis? Ini alasannya",
+      "summary": "Pernahkah Anda memperhatikan bahwa banyak film Indonesia mulai tayang di bioskop pada hari Kamis? Mulai dari film ...",
+      "url": "https://www.antaranews.com/berita/5853267/kenapa-mayoritas-film-di-indonesia-rilis-hari-kamis-ini-alasannya",
+      "imageUrl": "https://img.antaranews.com/cache/800x533/2026/08/16/IMG_20260702_165952.jpg",
+      "publishedAt": "2026-11-14T00:16:36.000Z",
+      "category": "Hiburan"
+    },
+    {
+      "id": "1a58a3ce9db2f1dd0a60478c",
+      "source": "ANTARA Pendidikan",
+      "title": "Doa agar anak cepat sembuh dari sakit: Arab, latin, dan artinya",
+      "summary": "Saat anak jatuh sakit, orang tua tentu berharap buah hatinya segera pulih dan kembali beraktivitas seperti biasa. ...",
+      "url": "https://www.antaranews.com/berita/5853251/doa-agar-anak-cepat-sembuh-dari-sakit-arab-latin-dan-artinya",
+      "imageUrl": "https://img.antaranews.com/cache/800x533/2026/01/13/IMG_20260113_093533.jpg",
+      "publishedAt": "2026-11-14T00:07:03.000Z",
+      "category": "Pendidikan"
+    },
+    {
+      "id": "270bf30b8714556accd98f49",
+      "source": "ANTARA Pendidikan",
+      "title": "Inilah karakteristik negara maju beserta contohnya",
+      "summary": "Negara maju sering dikaitkan dengan kehidupan masyarakat yang sejahtera, teknologi canggih, dan perekonomian yang kuat. ...",
+      "url": "https://www.antaranews.com/berita/5853235/inilah-karakteristik-negara-maju-beserta-contohnya",
+      "imageUrl": "https://img.antaranews.com/cache/800x533/2021/12/31/IMG-20211231-WA0001_4.jpg",
+      "publishedAt": "2026-11-13T23:53:54.000Z",
+      "category": "Pendidikan"
+    },
+    {
+      "id": "15e64a240c717566dce88ed0",
+      "source": "ANTARA Teknologi",
+      "title": "Benarkah iPhone tidak bisa disadap? Ini faktanya",
+      "summary": "iPhone sering dianggap sebagai salah satu ponsel paling aman karena memiliki sistem keamanan yang ketat dan ekosistem ...",
+      "url": "https://www.antaranews.com/berita/5852807/benarkah-iphone-tidak-bisa-disadap-ini-faktanya",
+      "imageUrl": "https://img.antaranews.com/cache/800x533/2026/10/27/Apple-iPhone-18-Pro-2up-Geo-260909-lp.jpg.news_app_ed.jpg",
+      "publishedAt": "2026-11-13T14:47:01.000Z",
+      "category": "Teknologi"
+    },
+    {
+      "id": "fc2d500e52d05537772bd0d1",
+      "source": "ANTARA Pendidikan",
+      "title": "Cara cek penerima PKH Tahap 4 2026 lewat HP pakai NIK KTP",
+      "summary": "Cara mengecek penerima bantuan sosial (bansos) Program Keluarga Harapan (PKH) tahap 4 tahun 2026 dapat dilakukan secara ...",
+      "url": "https://www.antaranews.com/berita/5852715/cara-cek-penerima-pkh-tahap-4-2026-lewat-hp-pakai-nik-ktp",
+      "imageUrl": "https://img.antaranews.com/cache/800x533/2026/09/14/1000977841.jpg",
+      "publishedAt": "2026-11-13T14:20:41.000Z",
+      "category": "Pendidikan"
+    },
+    {
+      "id": "4dc667472a5edf8aa6ba16e1",
+      "source": "ANTARA Pendidikan",
+      "title": "Cara cek penerima bansos beras 30 kg, ini syarat dan dokumennya",
+      "summary": "Pemerintah melanjutkan penyaluran bantuan pangan berupa beras untuk periode Oktober hingga Desember 2026. Setiap ...",
+      "url": "https://www.antaranews.com/berita/5852691/cara-cek-penerima-bansos-beras-30-kg-ini-syarat-dan-dokumennya",
+      "imageUrl": "https://img.antaranews.com/cache/800x533/2026/07/14/IMG_8481.jpg",
+      "publishedAt": "2026-11-13T14:16:22.000Z",
+      "category": "Pendidikan"
+    },
+    {
+      "id": "127a453ea3c46556f200e89d",
+      "source": "ANTARA Pendidikan",
+      "title": "Iuran BPJS Kesehatan 2026 Kelas 1, 2, 3: Cek tarif dan cara bayar",
+      "summary": "Peserta mandiri BPJS Kesehatan perlu membayar iuran setiap bulan agar kepesertaan Jaminan Kesehatan Nasional (JKN) ...",
+      "url": "https://www.antaranews.com/berita/5852675/iuran-bpjs-kesehatan-2026-kelas-1-2-3-cek-tarif-dan-cara-bayar",
+      "imageUrl": "https://img.antaranews.com/cache/800x533/2026/07/03/Facebook_creation_22951BF4-FF64-4D31-8FC1-8C163D6E0C96.jpeg",
+      "publishedAt": "2026-11-13T14:11:46.000Z",
+      "category": "Pendidikan"
+    },
+    {
+      "id": "8c35b36dcc699abc7672d73d",
+      "source": "ANTARA Teknologi",
+      "title": "Garmin fēnix 9 resmi di Indonesia, ini varian, spesifikasi & harganya",
+      "summary": "Garmin resmi menghadirkan smartwatch multisport premium fnix 9 dan fnix 9 Pro di Indonesia pada 27 Oktober 2026. ...",
+      "url": "https://www.antaranews.com/berita/5852559/garmin-fnix-9-resmi-di-indonesia-ini-varian-spesifikasi-harganya",
+      "imageUrl": "https://img.antaranews.com/cache/800x533/2025/09/04/InShot_20250904_123432556.jpg",
+      "publishedAt": "2026-11-13T13:46:20.000Z",
+      "category": "Teknologi"
+    },
+    {
+      "id": "9ad48455eeb9a2bcc51989e7",
+      "source": "ANTARA Hiburan",
+      "title": "Ini segudang manfaat susu kedelai beserta kandungannya",
+      "summary": "Susu kedelai menjadi salah satu alternatif minuman nabati yang cukup populer di masyarakat. Selain memiliki rasa yang ...",
+      "url": "https://www.antaranews.com/berita/5852519/ini-segudang-manfaat-susu-kedelai-beserta-kandungannya",
+      "imageUrl": "https://img.antaranews.com/cache/800x533/2022/09/20/Produksi-Tempe-060918-Ak-3.jpg",
+      "publishedAt": "2026-11-13T13:36:23.000Z",
+      "category": "Hiburan"
+    },
+    {
+      "id": "39e4342ae2e6c3dcef849d70",
+      "source": "ANTARA Hiburan",
+      "title": "Sebelum jadi bintang pop, Dua Lipa ternyata pernah jadi pelayan resto",
+      "summary": "Dua Lipa bakal menjadi salah satu musisi yang paling ditunggu di Coachella 2027. Penyanyi asal Inggris tersebut resmi ...",
+      "url": "https://www.antaranews.com/berita/5851711/sebelum-jadi-bintang-pop-dua-lipa-ternyata-pernah-jadi-pelayan-resto",
+      "imageUrl": "https://img.antaranews.com/cache/800x533/2026/05/10/Untitled-design-41.jpg",
+      "publishedAt": "2026-11-13T09:14:37.000Z",
+      "category": "Hiburan"
+    },
+    {
+      "id": "3882fc42cec8781a0fa4b088",
+      "source": "ANTARA Hiburan",
+      "title": "Daftar lengkap line up Coachella 2027, ada no na hingga Dua Lipa",
+      "summary": "Coachella 2027 punya kejutan menarik buat penggemar musik Indonesia! Salah satu nama yang masuk dalam daftar penampil ...",
+      "url": "https://www.antaranews.com/berita/5851619/daftar-lengkap-line-up-coachella-2027-ada-no-na-hingga-dua-lipa",
+      "imageUrl": "https://img.antaranews.com/cache/800x533/2026/08/11/f8bdcb0b-a929-4b3c-9e9e-a0f5199b4700.jpeg",
+      "publishedAt": "2026-11-13T08:51:15.000Z",
+      "category": "Hiburan"
+    },
+    {
+      "id": "4cccea32385cbfd319f5859f",
+      "source": "ANTARA Pendidikan",
+      "title": "Marga Rajagukguk berasal dari mana? Ini sejarah dan silsilahnya",
+      "summary": "Marga menjadi salah satu identitas penting dalam kehidupan masyarakat Batak Toba. Bukan sekadar nama keluarga yang ...",
+      "url": "https://www.antaranews.com/berita/5850991/marga-rajagukguk-berasal-dari-mana-ini-sejarah-dan-silsilahnya",
+      "imageUrl": "https://img.antaranews.com/cache/800x533/2025/06/14/IMG20250614164808.jpg",
+      "publishedAt": "2026-11-13T03:51:46.000Z",
+      "category": "Pendidikan"
+    },
+    {
+      "id": "1db67b66e4fe882d8f4b66b8",
+      "source": "ANTARA Teknologi",
+      "title": "Kulkas tidak dingin tapi lampu menyala? Ini 7 penyebabnya",
+      "summary": "Kulkas yang lampunya menyala tetapi tidak lagi terasa dingin bisa membuat makanan dan minuman lebih cepat rusak. ...",
+      "url": "https://www.antaranews.com/berita/5850967/kulkas-tidak-dingin-tapi-lampu-menyala-ini-7-penyebabnya",
+      "imageUrl": "https://img.antaranews.com/cache/800x533/2025/02/11/Foto-3-Bosch-Serie-4-Botom-Freezer.jpg",
+      "publishedAt": "2026-11-13T03:42:02.000Z",
+      "category": "Teknologi"
+    },
+    {
+      "id": "d8e161a468da74fcc00fab04",
+      "source": "ANTARA Hiburan",
+      "title": "10 film Netflix terpopuler akhir Oktober, horor Indonesia mendominasi",
+      "summary": "Film horor Indonesia mendominasi daftar film yang tengah populer di Netflix Indonesia menjelang akhir Oktober 2026. ...",
+      "url": "https://www.antaranews.com/berita/5850927/10-film-netflix-terpopuler-akhir-oktober-horor-indonesia-mendominasi",
+      "imageUrl": "https://img.antaranews.com/cache/800x533/2024/11/27/Film-Lembayung-di-Kuala-Lumpur-261124-Rafi-1-1.jpg",
+      "publishedAt": "2026-11-13T03:26:26.000Z",
+      "category": "Hiburan"
+    },
+    {
+      "id": "116124a461c3d8a5f47417cc",
+      "source": "ANTARA Pendidikan",
+      "title": "Susah fokus saat shalat? Kenali penyebab dan cara melatihnya",
+      "summary": "Menjalankan shalat dengan khusyuk terkadang bukan perkara mudah. Saat sedang membaca surah atau melakukan gerakan ...",
+      "url": "https://www.antaranews.com/berita/5850783/susah-fokus-saat-shalat-kenali-penyebab-dan-cara-melatihnya",
+      "imageUrl": "https://img.antaranews.com/cache/800x533/2026/10/27/shalat-meminta-hujan-di-kota-madiun-2893979.jpg",
+      "publishedAt": "2026-11-13T01:14:46.000Z",
+      "category": "Pendidikan"
+    },
+    {
+      "id": "8a3494db83197baea74a84a7",
+      "source": "ANTARA Hiburan",
+      "title": "\"The Doll Ghawiah\": Sinopsis, daftar pemain, dan jadwal tayang",
+      "summary": "Film horor Indonesia kembali menghadirkan kisah teror boneka melalui \"The Doll Ghawiah\", film terbaru dari ...",
+      "url": "https://www.antaranews.com/berita/5850755/the-doll-ghawiah-sinopsis-daftar-pemain-dan-jadwal-tayang",
+      "imageUrl": "https://img.antaranews.com/cache/800x533/2026/11/13/the-doll-ghawiah.jpg",
+      "publishedAt": "2026-11-13T00:57:40.000Z",
+      "category": "Hiburan"
+    },
+    {
+      "id": "f1c790ca3029748e0f0d89dd",
+      "source": "ANTARA Hiburan",
+      "title": "7 film bioskop terbaru November 2026 yang tayang di bioskop",
+      "summary": "Bulan November menjadi waktu yang tepat untuk menikmati film-film terbaru di bioskop. Berbagai film dengan genre dan ...",
+      "url": "https://www.antaranews.com/berita/5840563/7-film-bioskop-terbaru-november-2026-yang-tayang-di-bioskop",
+      "imageUrl": "https://img.antaranews.com/cache/800x533/2026/11/05/IMG_20261103_191528.jpg",
+      "publishedAt": "2026-11-09T01:50:46.000Z",
+      "category": "Hiburan"
+    },
+    {
+      "id": "a5f1afc204d97b6769a5807e",
+      "source": "ANTARA Hiburan",
+      "title": "Shin Min Ah bintangi “The Remarried Empress”, ini sinopsisnya",
+      "summary": "Drama Korea &ldquo;The Remarried Empress&rdquo; diadaptasi dari novel populer dengan judul yang sama. Berlatar ...",
+      "url": "https://www.antaranews.com/berita/5840555/shin-min-ah-bintangi-the-remarried-empress-ini-sinopsisnya",
+      "imageUrl": "https://img.antaranews.com/cache/800x533/2023/06/26/IMG_4033.jpeg",
+      "publishedAt": "2026-11-09T01:48:37.000Z",
+      "category": "Hiburan"
+    },
+    {
+      "id": "99c2986ad1127b99ec879d8f",
+      "source": "ANTARA Hiburan",
+      "title": "Mengapa anak-anak meminta permen saat Halloween? Ini sejarahnya",
+      "summary": "Kita mungkin pernah melihat tayangan anak-anak yang memakai kostum unik ketika merayakan Halloween. Mereka berkeliling ...",
+      "url": "https://www.antaranews.com/berita/5839335/mengapa-anak-anak-meminta-permen-saat-halloween-ini-sejarahnya",
+      "imageUrl": "https://img.antaranews.com/cache/800x533/2025/10/25/Perayaan-Halloween-di-Kabupaten-Bandung-Barat-251025-DAN-05.jpg",
+      "publishedAt": "2026-11-08T02:12:41.000Z",
+      "category": "Hiburan"
+    },
+    {
+      "id": "f56805062d8a32ab55cf635a",
+      "source": "ANTARA Hiburan",
+      "title": "8 fakta unik Halloween yang jarang diketahui banyak orang",
+      "summary": "Halloween yang diperingati setiap 31 Oktober identik dengan kostum menyeramkan, labu berukir, rumah berhantu, dan ...",
+      "url": "https://www.antaranews.com/berita/5839331/8-fakta-unik-halloween-yang-jarang-diketahui-banyak-orang",
+      "imageUrl": "https://img.antaranews.com/cache/800x533/2025/10/27/IMG_8957.jpg",
+      "publishedAt": "2026-11-08T02:11:21.000Z",
+      "category": "Hiburan"
+    },
+    {
+      "id": "8631205f583629195d7b7966",
+      "source": "ANTARA Hiburan",
+      "title": "Ragam tradisi Halloween berbagai negara, tak melulu soal kostum seram",
+      "summary": "Halloween yang diperingati setiap 31 Oktober identik dengan kostum menyeramkan, labu berukir, dekorasi horor, dan ...",
+      "url": "https://www.antaranews.com/berita/5839323/ragam-tradisi-halloween-berbagai-negara-tak-melulu-soal-kostum-seram",
+      "imageUrl": "https://img.antaranews.com/cache/800x533/2026/10/24/lomba-busana-halloween-di-jakarta-2892387.jpg",
+      "publishedAt": "2026-11-08T02:09:48.000Z",
+      "category": "Hiburan"
+    },
+    {
+      "id": "45d73f10cf7353022b8cedec",
+      "source": "ANTARA Hiburan",
+      "title": "Mengapa orang memakai kostum seram saat Halloween?",
+      "summary": "Mengenakan kostum hantu, penyihir, vampir, hingga berbagai karakter menyeramkan menjadi salah satu tradisi yang identik ...",
+      "url": "https://www.antaranews.com/berita/5839319/mengapa-orang-memakai-kostum-seram-saat-halloween",
+      "imageUrl": "https://img.antaranews.com/cache/800x533/2026/10/24/lomba-busana-halloween-di-bekasi-2892451.jpg",
+      "publishedAt": "2026-11-08T02:08:29.000Z",
+      "category": "Hiburan"
+    },
+    {
+      "id": "8e033506ed0e2c2df6ec55d3",
+      "source": "ANTARA Hiburan",
+      "title": "Mengapa labu identik dengan Halloween? Ini sejarah Jack-o'-Lantern",
+      "summary": "Labu berukir dengan wajah menyeramkan menjadi salah satu simbol paling ikonik dalam perayaan Halloween yang diperingati ...",
+      "url": "https://www.antaranews.com/berita/5839315/mengapa-labu-identik-dengan-halloween-ini-sejarah-jack-o-lantern",
+      "imageUrl": "https://img.antaranews.com/cache/800x533/2026/10/31/Dekorasi-Halloween-Di-Toronto-311026-zz-2.jpg",
+      "publishedAt": "2026-11-08T02:06:44.000Z",
+      "category": "Hiburan"
+    },
+    {
+      "id": "1c899edc644305c98f2806bb",
+      "source": "ANTARA Hiburan",
+      "title": "Mengapa Halloween dirayakan setiap 31 Oktober? Ini sejarahnya",
+      "summary": "Halloween diperingati setiap 31 Oktober dengan berbagai tradisi yang identik dengan suasana menyeramkan, mulai dari ...",
+      "url": "https://www.antaranews.com/berita/5839311/mengapa-halloween-dirayakan-setiap-31-oktober-ini-sejarahnya",
+      "imageUrl": "https://img.antaranews.com/cache/800x533/2026/11/04/IMG_20261104_131525.jpg",
+      "publishedAt": "2026-11-08T02:05:40.000Z",
+      "category": "Hiburan"
+    },
+    {
+      "id": "8584198769aba1bee7729ab6",
+      "source": "ANTARA Hiburan",
+      "title": "6 rekomendasi film horor untuk ditonton pada momen Halloween",
+      "summary": "Halloween menjadi momen yang tepat untuk menghabiskan waktu menonton film horor di rumah. Perayaan ini bisa menjadi ...",
+      "url": "https://www.antaranews.com/berita/5839307/6-rekomendasi-film-horor-untuk-ditonton-pada-momen-halloween",
+      "imageUrl": "https://img.antaranews.com/cache/800x533/2021/10/18/halowen.jpg",
+      "publishedAt": "2026-11-08T02:04:22.000Z",
+      "category": "Hiburan"
+    },
+    {
+      "id": "47f7a71dd4ca20c56d75cafc",
+      "source": "ANTARA Pendidikan",
+      "title": "Cara melaporkan bansos tidak tepat sasaran lewat cek bansos",
+      "summary": "Penyaluran bantuan sosial (bansos) ditujukan untuk membantu masyarakat yang membutuhkan sesuai kriteria masing-masing ...",
+      "url": "https://www.antaranews.com/berita/5838499/cara-melaporkan-bansos-tidak-tepat-sasaran-lewat-cek-bansos",
+      "imageUrl": "https://img.antaranews.com/cache/800x533/2020/10/06/cek-bansos.jpg",
+      "publishedAt": "2026-11-07T09:08:42.000Z",
+      "category": "Pendidikan"
+    },
+    {
+      "id": "b4aeeb459e1ed9d8deb030dc",
+      "source": "ANTARA Pendidikan",
+      "title": "Cara cetak KK Online di rumah, ini syarat dan langkahnya",
+      "summary": "Kartu Keluarga (KK) merupakan dokumen kependudukan yang dibutuhkan untuk berbagai keperluan administrasi, mulai dari ...",
+      "url": "https://www.antaranews.com/berita/5838287/cara-cetak-kk-online-di-rumah-ini-syarat-dan-langkahnya",
+      "imageUrl": "https://img.antaranews.com/cache/800x533/2021/08/28/22.jpg",
+      "publishedAt": "2026-11-07T07:06:43.000Z",
+      "category": "Pendidikan"
+    },
+    {
+      "id": "733ea96ddc5b24ba6afa5422",
+      "source": "ANTARA Pendidikan",
+      "title": "Masuk desil 1-4? Ini 4 bansos yang bisa diterima masyarakat",
+      "summary": "Pemerintah menggunakan data kesejahteraan sosial untuk menentukan masyarakat yang menjadi prioritas penerima bantuan ...",
+      "url": "https://www.antaranews.com/berita/5838279/masuk-desil-1-4-ini-4-bansos-yang-bisa-diterima-masyarakat",
+      "imageUrl": "https://img.antaranews.com/cache/800x533/2026/09/02/penyaluran-bantuan-pangan-di-kota-sorong-2855032.jpg",
+      "publishedAt": "2026-11-07T07:02:20.000Z",
+      "category": "Pendidikan"
+    },
+    {
+      "id": "8b3c02b34307c632e7ff7b75",
+      "source": "ANTARA Pendidikan",
+      "title": "Nama tak muncul di cek bansos? Ini cara mengajukan usulan",
+      "summary": "Nama yang tidak muncul dalam daftar penerima bantuan sosial (bansos) bisa membuat masyarakat khawatir, terutama bagi ...",
+      "url": "https://www.antaranews.com/berita/5837891/nama-tak-muncul-di-cek-bansos-ini-cara-mengajukan-usulan",
+      "imageUrl": "https://img.antaranews.com/cache/800x533/2023/06/21/WhatsApp-Image-2023-06-20-at-20.58.14.jpg",
+      "publishedAt": "2026-11-07T01:19:58.000Z",
+      "category": "Pendidikan"
+    },
+    {
+      "id": "27d469967e24bc3d9bedbb13",
+      "source": "ANTARA Pendidikan",
+      "title": "Profil karier Letjen Kristomei, Kepala BNPB yang baru",
+      "summary": "Letnan Jenderal TNI Kristomei Sianturi resmi menjabat Kepala Badan Nasional Penanggulangan Bencana (BNPB) setelah ...",
+      "url": "https://www.antaranews.com/berita/5837887/profil-karier-letjen-kristomei-kepala-bnpb-yang-baru",
+      "imageUrl": "https://img.antaranews.com/cache/800x533/2026/11/05/FotoGrid_20261105_104117612_1.jpg",
+      "publishedAt": "2026-11-07T01:17:38.000Z",
+      "category": "Pendidikan"
+    },
+    {
+      "id": "8f1f984c35d52d8ef0868c87",
+      "source": "ANTARA Hiburan",
+      "title": "Mengapa lagu dan album baru sering dirilis pada Hari Jumat?",
+      "summary": "Pernahkah Anda memperhatikan bahwa banyak musisi merilis lagu atau album baru pada hari Jumat? Mulai dari musisi ...",
+      "url": "https://www.antaranews.com/berita/5835695/mengapa-lagu-dan-album-baru-sering-dirilis-pada-hari-jumat",
+      "imageUrl": "https://img.antaranews.com/cache/800x533/2025/10/06/Taylor.jpeg",
+      "publishedAt": "2026-11-06T01:28:38.000Z",
+      "category": "Hiburan"
+    },
+    {
+      "id": "35b64860d6f22565be391eb9",
+      "source": "ANTARA Dunia",
+      "title": "Para pemimpin dunia ini ternyata juga pernah disadap",
+      "summary": "Kasus dugaan penyadapan terhadap Presiden Prabowo Subianto oleh mantan Kapolri Jenderal Listyo Sigit Prabowo menjadi ...",
+      "url": "https://www.antaranews.com/berita/5832615/para-pemimpin-dunia-ini-ternyata-juga-pernah-disadap",
+      "imageUrl": "https://img.antaranews.com/cache/800x533/2026/11/04/1000466616.jpg",
+      "publishedAt": "2026-11-04T15:23:41.000Z",
+      "category": "Dunia"
+    },
+    {
+      "id": "24a71e97d54dcdabd9c127f4",
+      "source": "ANTARA Hiburan",
+      "title": "Profil Patrick Stewart, pemeran profesor X yang wafat di usia 86",
+      "summary": "Aktor asal Inggris, Sir Patrick Stewart, meninggal dunia pada usia 86 tahun. Aktor yang dikenal luas melalui perannya ...",
+      "url": "https://www.antaranews.com/berita/5830419/profil-patrick-stewart-pemeran-profesor-x-yang-wafat-di-usia-86",
+      "imageUrl": "https://img.antaranews.com/cache/800x533/2026/10/30/WhatsApp-Image-2026-10-30-at-07.39.46.jpeg",
+      "publishedAt": "2026-11-04T01:12:11.000Z",
+      "category": "Hiburan"
+    },
+    {
+      "id": "82826996ca3ba5d302d03961",
+      "source": "ANTARA Pendidikan",
+      "title": "Cara cek BPJS Kesehatan aktif atau tidak lewat HP, ini panduannya",
+      "summary": "Memastikan status kepesertaan BPJS Kesehatan tetap aktif menjadi salah satu hal yang perlu dilakukan sebelum berobat. ...",
+      "url": "https://www.antaranews.com/berita/5813251/cara-cek-bpjs-kesehatan-aktif-atau-tidak-lewat-hp-ini-panduannya",
+      "imageUrl": "https://img.antaranews.com/cache/800x533/2026/10/14/IMG_20261014_084549.jpg",
+      "publishedAt": "2026-10-26T14:59:51.000Z",
+      "category": "Pendidikan"
+    },
+    {
+      "id": "259caa2eff521acdca714d0d",
+      "source": "ANTARA Pendidikan",
+      "title": "BPJS Kesehatan PBI dan Non-PBI, ini perbedaan dan cara ceknya",
+      "summary": "Kepesertaan BPJS Kesehatan terbagi menjadi dua kelompok utama, yakni Penerima Bantuan Iuran (PBI) dan Bukan Penerima ...",
+      "url": "https://www.antaranews.com/berita/5813223/bpjs-kesehatan-pbi-dan-non-pbi-ini-perbedaan-dan-cara-ceknya",
+      "imageUrl": "https://img.antaranews.com/cache/800x533/2026/10/15/577143.jpg",
+      "publishedAt": "2026-10-26T14:50:08.000Z",
+      "category": "Pendidikan"
+    },
+    {
+      "id": "d03ab105868b1e9448822ff9",
+      "source": "ANTARA Dunia",
+      "title": "Prancis dilanda gelombang protes parah, apa yang jadi penyebabnya?",
+      "summary": "Prancis dilanda gelombang demonstrasi besar-besaran yang berujung kerusuhan di sejumlah kota pada pertengahan Oktober ...",
+      "url": "https://www.antaranews.com/berita/5803645/prancis-dilanda-gelombang-protes-parah-apa-yang-jadi-penyebabnya",
+      "imageUrl": "https://img.antaranews.com/cache/800x533/2026/10/18/Prancis-aksi-unjuk-rasa-ilustrasi_1.jpg",
+      "publishedAt": "2026-10-22T01:31:19.000Z",
+      "category": "Dunia"
+    },
+    {
+      "id": "3156707f4f6020be89711a22",
+      "source": "ANTARA Dunia",
+      "title": "Kerusuhan meluas ke Milan, ini yang jadi penyebabnya",
+      "summary": "Kerusuhan yang melanda sejumlah kota di Prancis pada pertengahan Oktober 2026 menjadi bagian dari gelombang demonstrasi ...",
+      "url": "https://www.antaranews.com/berita/5803633/kerusuhan-meluas-ke-milan-ini-yang-jadi-penyebabnya",
+      "imageUrl": "https://img.antaranews.com/cache/800x533/2026/10/20/AA-20261018-42796161-42796146-POLICE_DETAIN_160_AS_UNREST_CONTINUES_FOR_SECOND_DAY_IN_MILAN.jpg",
+      "publishedAt": "2026-10-22T01:27:34.000Z",
+      "category": "Dunia"
+    },
+    {
+      "id": "27eb8c53cb67e4f30bc823b8",
+      "source": "ANTARA Hiburan",
+      "title": "Sinopsis film \"Laut Bercerita\" beserta jadwal tayangnya",
+      "summary": "Film \"Laut Bercerita\" menjadi salah satu film Indonesia yang dinantikan pada Oktober 2026. Diadaptasi dari ...",
+      "url": "https://www.antaranews.com/berita/5792777/sinopsis-film-laut-bercerita-beserta-jadwal-tayangnya",
+      "imageUrl": "https://img.antaranews.com/cache/800x533/2026/10/02/THE-SEA_STILLS_01-OK_Credit-Pal-8-Pictures-2.jpg",
+      "publishedAt": "2026-10-17T01:48:11.000Z",
+      "category": "Hiburan"
+    },
+    {
+      "id": "8ea2404e25f9072c0fc8907b",
+      "source": "ANTARA Olahraga",
+      "title": "Apakah Lakers akan tetap garang sepeninggalan LeBron James?",
+      "summary": "Los Angeles Lakers memasuki musim NBA 2026/2027 dengan tantangan besar. Untuk pertama kalinya sejak musim 2018/2019, ...",
+      "url": "https://www.antaranews.com/berita/5789169/apakah-lakers-akan-tetap-garang-sepeninggalan-lebron-james",
+      "imageUrl": "https://img.antaranews.com/cache/800x533/2026/04/03/doncic-cedera1.jpg",
+      "publishedAt": "2026-10-15T11:57:25.000Z",
+      "category": "Olahraga"
+    },
+    {
+      "id": "6605824ea4ba6a2f5ae0b48d",
+      "source": "ANTARA Olahraga",
+      "title": "Sejauh mana langkah Oklahoma City Thunder di NBA musim 2026/2027",
+      "summary": "Oklahoma City Thunder memasuki musim NBA 2026/2027 dengan misi besar untuk kembali merebut gelar juara. Setelah menjadi ...",
+      "url": "https://www.antaranews.com/berita/5789149/sejauh-mana-langkah-oklahoma-city-thunder-di-nba-musim-2026-2027",
+      "imageUrl": "https://img.antaranews.com/cache/800x533/2026/04/26/sgaa.jpg",
+      "publishedAt": "2026-10-15T11:53:19.000Z",
+      "category": "Olahraga"
+    },
+    {
+      "id": "c6902297d364641c1d983db2",
+      "source": "ANTARA Olahraga",
+      "title": "Melihat peluang San Antonio Spurs di NBA musim 2026/2027",
+      "summary": "San Antonio Spurs bukan lagi sekadar tim muda yang sedang membangun masa depan. Setelah melaju hingga Final NBA 2026, ...",
+      "url": "https://www.antaranews.com/berita/5789125/melihat-peluang-san-antonio-spurs-di-nba-musim-2026-2027",
+      "imageUrl": "https://img.antaranews.com/cache/800x533/2026/04/22/wembby.jpg",
+      "publishedAt": "2026-10-15T11:49:39.000Z",
+      "category": "Olahraga"
+    },
+    {
+      "id": "48bd74185a030ed5f42a11f7",
+      "source": "ANTARA Olahraga",
+      "title": "Ini bedanya NBA dengan kompetisi basket lain",
+      "summary": "Bagi penonton yang baru mengikuti basket, NBA sering dianggap sebagai kompetisi basket paling berbeda dibandingkan ...",
+      "url": "https://www.antaranews.com/berita/5789053/ini-bedanya-nba-dengan-kompetisi-basket-lain",
+      "imageUrl": "https://img.antaranews.com/cache/800x533/2026/09/15/1000522096.jpg",
+      "publishedAt": "2026-10-15T11:39:15.000Z",
+      "category": "Olahraga"
+    },
+    {
+      "id": "db030bfd8d17d593341a0e77",
+      "source": "ANTARA Olahraga",
+      "title": "Peluang sang juara bertahan New York Knicks di NBA 2026/2027",
+      "summary": "New York Knicks akhirnya kembali ke puncak NBA setelah menunggu selama 53 tahun. Kini, Jalen Brunson dan kawan-kawan ...",
+      "url": "https://www.antaranews.com/berita/5788957/peluang-sang-juara-bertahan-new-york-knicks-di-nba-2026-2027",
+      "imageUrl": "https://img.antaranews.com/cache/800x533/2026/06/14/HKvoNXIX0AEF42j.jpg",
+      "publishedAt": "2026-10-15T11:16:53.000Z",
+      "category": "Olahraga"
+    },
+    {
+      "id": "57226abdf08873ae3ce6ba36",
+      "source": "ANTARA Olahraga",
+      "title": "Melihat potensi Golden State Warriors di NBA musim 2026/2027",
+      "summary": "Golden State Warriors akan memasuki NBA 2026/2027 dengan satu pekerjaan besar, yaitu membuktikan bahwa peluang juara ...",
+      "url": "https://www.antaranews.com/berita/5788937/melihat-potensi-golden-state-warriors-di-nba-musim-2026-2027",
+      "imageUrl": "https://img.antaranews.com/cache/800x533/2026/07/22/1000457794.jpg",
+      "publishedAt": "2026-10-15T11:13:33.000Z",
+      "category": "Olahraga"
+    },
+    {
+      "id": "f6435a25657ecdcd1031436f",
+      "source": "ANTARA Hiburan",
+      "title": "Profil Doddy Katamsi, penyanyi rock yang wafat pada usia 59 tahun",
+      "summary": "Dunia musik Indonesia kehilangan salah satu penyanyi rock senior, Doddy Katamsi, yang dikabarkan meninggal dunia pada ...",
+      "url": "https://www.antaranews.com/berita/5788909/profil-doddy-katamsi-penyanyi-rock-yang-wafat-pada-usia-59-tahun",
+      "imageUrl": "https://img.antaranews.com/cache/800x533/2014/03/2014031071.jpg",
+      "publishedAt": "2026-10-15T11:06:58.000Z",
+      "category": "Hiburan"
+    },
+    {
+      "id": "b56594c2978a72d50d53fc26",
+      "source": "ANTARA Olahraga",
+      "title": "Sejauh mana duet Ant & Ball membawa Timberwolves di NBA 2026/2027",
+      "summary": "Minnesota Timberwolves memasuki musim NBA 2026/2027 dengan wajah baru dan ambisi yang semakin besar. Kehadiran LaMelo ...",
+      "url": "https://www.antaranews.com/berita/5788877/sejauh-mana-duet-ant-ball-membawa-timberwolves-di-nba-2026-2027",
+      "imageUrl": "https://img.antaranews.com/cache/800x533/2026/05/05/ant-man.jpg",
+      "publishedAt": "2026-10-15T11:02:01.000Z",
+      "category": "Olahraga"
+    },
+    {
+      "id": "8f104909a51030590440b359",
+      "source": "ANTARA Olahraga",
+      "title": "Jadwal IBL All-Indonesian 2026 lengkap: Grup hingga final",
+      "summary": "IBL All-Indonesian 2026 siap menjadi panggung persaingan pemain lokal sebelum kompetisi Indonesian Basketball League ...",
+      "url": "https://www.antaranews.com/berita/5788845/jadwal-ibl-all-indonesian-2026-lengkap-grup-hingga-final",
+      "imageUrl": "https://img.antaranews.com/cache/800x533/2026/04/11/ibl-all-star-2026-2770713.jpg",
+      "publishedAt": "2026-10-15T10:55:16.000Z",
+      "category": "Olahraga"
+    },
+    {
+      "id": "b6cc5e98ae79ce85edaef40a",
+      "source": "ANTARA Dunia",
+      "title": "Siapa itu Houthi dan mengapa mereka menyerang Arab Saudi?",
+      "summary": "Kelompok Houthi kembali menjadi sorotan setelah melancarkan serangkaian serangan rudal dan drone ke wilayah Arab Saudi ...",
+      "url": "https://www.antaranews.com/berita/5788769/siapa-itu-houthi-dan-mengapa-mereka-menyerang-arab-saudi",
+      "imageUrl": "https://img.antaranews.com/cache/800x533/2026/10/11/Houthi-Yaman.jpg",
+      "publishedAt": "2026-10-15T10:37:24.000Z",
+      "category": "Dunia"
+    },
+    {
+      "id": "0bd5337ed0a99c4b20e12196",
+      "source": "ANTARA Olahraga",
+      "title": "Mengenal NBA Cup, kompetisi yang hadir di tengah musim",
+      "summary": "Bagi penggemar NBA, bulan November biasanya identik dengan satu fase musim yang masih cukup panjang. Regular season ...",
+      "url": "https://www.antaranews.com/berita/5787853/mengenal-nba-cup-kompetisi-yang-hadir-di-tengah-musim",
+      "imageUrl": "https://img.antaranews.com/cache/800x533/2025/11/29/G65F0g2W0AApY8O.jpg",
+      "publishedAt": "2026-10-15T06:24:08.000Z",
+      "category": "Olahraga"
+    },
+    {
+      "id": "b106938cc387aa82aa5a0113",
+      "source": "ANTARA Olahraga",
+      "title": "Belum paham NBA? Ini istilah basket yang sering muncul di Pertandingan",
+      "summary": "Buat Anda yang baru mulai mengikuti NBA, menonton satu pertandingan kadang terasa seperti masuk ke percakapan yang ...",
+      "url": "https://www.antaranews.com/berita/5787837/belum-paham-nba-ini-istilah-basket-yang-sering-muncul-di-pertandingan",
+      "imageUrl": "https://img.antaranews.com/cache/800x533/2026/09/24/1000531939.jpg",
+      "publishedAt": "2026-10-15T06:20:34.000Z",
+      "category": "Olahraga"
+    },
+    {
+      "id": "2ee10898ccbbbc25f9904177",
+      "source": "ANTARA Olahraga",
+      "title": "Peta persaingan NBA 2026/2027: Siapa kandidat juara musim ini?",
+      "summary": "Musim baru NBA 2026/2027 tinggal menghitung hari. Setelah New York Knicks mengakhiri penantian selama 53 tahun dengan ...",
+      "url": "https://www.antaranews.com/berita/5787669/peta-persaingan-nba-2026-2027-siapa-kandidat-juara-musim-ini",
+      "imageUrl": "https://img.antaranews.com/cache/800x533/2026/09/30/1000538228.jpg",
+      "publishedAt": "2026-10-15T05:23:45.000Z",
+      "category": "Olahraga"
+    },
+    {
+      "id": "84c7a653563b9fdd15c5e4ad",
+      "source": "ANTARA Olahraga",
+      "title": "Daftar lengkap juara Liga Basket Indonesia dari 1982 hingga 2026",
+      "summary": "Kompetisi basket profesional di Indonesia memiliki sejarah panjang sejak Kompetisi Bola Basket Utama (Kobatama) dimulai ...",
+      "url": "https://www.antaranews.com/berita/5787553/daftar-lengkap-juara-liga-basket-indonesia-dari-1982-hingga-2026",
+      "imageUrl": "https://img.antaranews.com/cache/800x533/2026/08/18/1000488722.jpg",
+      "publishedAt": "2026-10-15T04:09:19.000Z",
+      "category": "Olahraga"
+    },
+    {
+      "id": "acf97543496e92ceb4483fc7",
+      "source": "ANTARA Olahraga",
+      "title": "IBL 2027 mulai 9 Januari, kuota pemain asing dipangkas jadi 2",
+      "summary": "Indonesian Basketball League (IBL) mulai menyiapkan panggung untuk musim 2027. Kompetisi basket profesional tertinggi ...",
+      "url": "https://www.antaranews.com/berita/5787509/ibl-2027-mulai-9-januari-kuota-pemain-asing-dipangkas-jadi-2",
+      "imageUrl": "https://img.antaranews.com/cache/800x533/2026/09/25/1000531962.jpg",
+      "publishedAt": "2026-10-15T03:36:13.000Z",
+      "category": "Olahraga"
+    },
+    {
+      "id": "a4432d63f8d9e15ef1e7bfec",
+      "source": "ANTARA Dunia",
+      "title": "Benarkah di Arab Saudi libur hari Jumat? Begini fakta dan sejarahnya",
+      "summary": "Hari Jumat memiliki posisi yang istimewa bagi umat Islam. Tidak heran jika muncul anggapan bahwa negara-negara dengan ...",
+      "url": "https://www.antaranews.com/berita/5784853/benarkah-di-arab-saudi-libur-hari-jumat-begini-fakta-dan-sejarahnya",
+      "imageUrl": "https://img.antaranews.com/cache/800x533/2026/08/12/uin128262.jpeg",
+      "publishedAt": "2026-10-14T01:25:07.000Z",
+      "category": "Dunia"
+    },
+    {
+      "id": "c457a70948208d21d3c664a9",
+      "source": "ANTARA Olahraga",
+      "title": "Deretan bintang muda yang bisa bersinar di NBA 2026/2027",
+      "summary": "Musim NBA 2026/2027 tinggal beberapa hari lagi. Kompetisi resmi dimulai pada Selasa, 20 Oktober 2026 waktu Amerika ...",
+      "url": "https://www.antaranews.com/berita/5783181/deretan-bintang-muda-yang-bisa-bersinar-di-nba-2026-2027",
+      "imageUrl": "https://img.antaranews.com/cache/800x533/2026/07/30/james-philly.jpg",
+      "publishedAt": "2026-10-13T05:48:15.000Z",
+      "category": "Olahraga"
+    },
+    {
+      "id": "38af0fc8a09dfad05dc44629",
+      "source": "ANTARA Dunia",
+      "title": "Profil Siti Hasmah, istri Mahathir yang wafat di usia 100 tahun",
+      "summary": "Kabar duka datang dari Malaysia. Tun Dr Siti Hasmah Mohamad Ali, istri mantan Perdana Menteri Malaysia Tun Dr Mahathir ...",
+      "url": "https://www.antaranews.com/berita/5765403/profil-siti-hasmah-istri-mahathir-yang-wafat-di-usia-100-tahun",
+      "imageUrl": "https://img.antaranews.com/cache/800x533/2026/09/28/1001110716.jpg",
+      "publishedAt": "2026-09-30T14:02:25.000Z",
+      "category": "Dunia"
+    },
+    {
+      "id": "c21be4ebe088a451a2fa044e",
+      "source": "ANTARA Dunia",
+      "title": "Kerja sama bilateral: Pengertian, tujuan, dan contohnya",
+      "summary": "Kerja sama bilateral merupakan hubungan kerja sama yang dilakukan oleh dua negara untuk mencapai kepentingan bersama. ...",
+      "url": "https://www.antaranews.com/berita/5740309/kerja-sama-bilateral-pengertian-tujuan-dan-contohnya",
+      "imageUrl": "https://img.antaranews.com/cache/800x533/2026/09/03/komite-bersama-perdagangan-dan-investasi-indonesia-malaysia-2855932.jpg",
+      "publishedAt": "2026-09-14T11:09:40.000Z",
+      "category": "Dunia"
+    },
+    {
+      "id": "3ed08ac0c7020f2572f4a2c7",
+      "source": "ANTARA Olahraga",
+      "title": "Sejarah Hari Olahraga Nasional, berawal dari PON 1948",
+      "summary": "Hari Olahraga Nasional (Haornas) diperingati setiap 9 September. Peringatan ini berawal dari penyelenggaraan Pekan ...",
+      "url": "https://www.antaranews.com/berita/5730692/sejarah-hari-olahraga-nasional-berawal-dari-pon-1948",
+      "imageUrl": "https://img.antaranews.com/cache/800x533/2025/09/26/1000286838.jpg",
+      "publishedAt": "2026-09-08T00:04:48.000Z",
+      "category": "Olahraga"
+    },
+    {
+      "id": "799244553f84b4f988ee4751",
+      "source": "ANTARA Dunia",
+      "title": "8 negara Eropa yang mudah dikunjungi WNI tanpa visa Schengen",
+      "summary": "Sejumlah negara di kawasan Eropa dapat menjadi pilihan bagi warga negara Indonesia (WNI) yang ingin bepergian tanpa ...",
+      "url": "https://www.antaranews.com/berita/5721735/8-negara-eropa-yang-mudah-dikunjungi-wni-tanpa-visa-schengen",
+      "imageUrl": "https://img.antaranews.com/cache/800x533/2025/11/04/E43EB2CC-1F1D-4090-BBF0-F9FA924BA52D.jpeg",
+      "publishedAt": "2026-09-02T00:17:09.000Z",
+      "category": "Dunia"
+    },
+    {
+      "id": "6ff1f26e707e582073f82d13",
+      "source": "ANTARA Dunia",
+      "title": "Daftar 13 tokoh dunia yang masuk target balas dendam Iran",
+      "summary": "Media massa yang berafiliasi dengan pemerintah Iran, Hamshahri, memuat daftar 13 tokoh dunia yang disebut menjadi ...",
+      "url": "https://www.antaranews.com/berita/5653244/daftar-13-tokoh-dunia-yang-masuk-target-balas-dendam-iran",
+      "imageUrl": "https://img.antaranews.com/cache/800x533/2026/07/16/iran.jpg",
+      "publishedAt": "2026-07-17T00:50:36.000Z",
+      "category": "Dunia"
+    },
+    {
+      "id": "05252de71c2aff383f886557",
+      "source": "ANTARA Dunia",
+      "title": "Trump akan kenakan tarif 25 persen pada produk otomotif, kayu, dan farmasi Korsel",
+      "summary": "Presiden Amerika Serikat (AS) Donald Trump pada Senin (26/1) menyampaikan bahwa dirinya akan menaikkan tarif dari 15 ...",
+      "url": "https://www.antaranews.com/berita/5378358/trump-akan-kenakan-tarif-25-persen-pada-produk-otomotif-kayu-dan-farmasi-korsel",
+      "imageUrl": "https://img.antaranews.com/cache/800x533/2026/01/27/CjkinzN000002_20260127_CBMFN0A001.jpg",
+      "publishedAt": "2026-01-27T04:53:03.000Z",
+      "category": "Dunia"
+    },
+    {
+      "id": "536323badda9da9afc36b11c",
+      "source": "ANTARA Olahraga",
+      "title": "Harga tiket dan jadwal pertandingan AFC Futsal Asia Cup Indonesia 2026",
+      "summary": "Sebagai tuan rumah resmi AFC Futsal Asian Cup 2026, Indonesia akan menyambut tim-tim terbaik se-Asia dalam turnamen ...",
+      "url": "https://www.antaranews.com/berita/5350369/harga-tiket-dan-jadwal-pertandingan-afc-futsal-asia-cup-indonesia-2026",
+      "imageUrl": "https://img.antaranews.com/cache/800x533/2026/01/05/Latihan-Timnas-Futsal-Indonesia-050126-Ada-1.jpg",
+      "publishedAt": "2026-01-13T16:18:56.000Z",
+      "category": "Olahraga"
+    },
+    {
+      "id": "baf789f84d3e6298d8a6e762",
+      "source": "ANTARA Dunia",
+      "title": "Profil Sidharto Reza, Presiden Dewan HAM PBB perwakilan RI",
+      "summary": "Indonesia kembali mendapat kepercayaan di kancah internasional melalui terpilihnya diplomat senior Sidharto Reza ...",
+      "url": "https://www.antaranews.com/berita/5342817/profil-sidharto-reza-presiden-dewan-ham-pbb-perwakilan-ri",
+      "imageUrl": "https://img.antaranews.com/cache/800x533/2023/09/03/102.jpg",
+      "publishedAt": "2026-01-09T13:37:19.000Z",
+      "category": "Dunia"
+    },
+    {
+      "id": "bde9aafffdf53b1c89c639bb",
+      "source": "ANTARA Dunia",
+      "title": "Trump klaim Kuba tak akan bisa bertahan tanpa pasokan minyak Venezuela",
+      "summary": "Presiden Amerika Serikat Donald Trump&nbsp;pada Jumat mengatakan bahwa Kuba tidak akan mampu bertahan tanpa pasokan ...",
+      "url": "https://www.antaranews.com/berita/5342181/trump-klaim-kuba-tak-akan-bisa-bertahan-tanpa-pasokan-minyak-venezuela",
+      "imageUrl": "https://img.antaranews.com/cache/800x533/2025/10/10/Trump3.jpg",
+      "publishedAt": "2026-01-09T09:56:49.000Z",
+      "category": "Dunia"
+    },
+    {
+      "id": "ac1e2438756f5e94435229d5",
+      "source": "ANTARA Dunia",
+      "title": "Ketahui 6 fakta menarik terkait negara Venezuela",
+      "summary": "Negara Venezuela menjadi sorotan dunia setelah kabar penangkapan Presiden Nicolas Maduro oleh Presiden AS Donald ...",
+      "url": "https://www.antaranews.com/berita/5339693/ketahui-6-fakta-menarik-terkait-negara-venezuela",
+      "imageUrl": "https://img.antaranews.com/cache/800x533/2026/01/03/XxjpbeE000096_20260103_PEPFN0A001.jpg",
+      "publishedAt": "2026-01-08T09:08:53.000Z",
+      "category": "Dunia"
+    },
+    {
+      "id": "88dbd983dcbe4b160f2e9224",
+      "source": "ANTARA Dunia",
+      "title": "Mengenal Greenland, 10 fakta menarik pulau terbesar di dunia",
+      "summary": "Greenland adalah sebuah negara yang dikenal 80 persen wilayahnya tertutup oleh es abadi, bukan hamparan daratan hijau ...",
+      "url": "https://www.antaranews.com/berita/5339621/mengenal-greenland-10-fakta-menarik-pulau-terbesar-di-dunia",
+      "imageUrl": "https://img.antaranews.com/cache/800x533/2026/01/08/Daratan-Greenland.jpg",
+      "publishedAt": "2026-01-08T08:51:29.000Z",
+      "category": "Dunia"
+    },
+    {
+      "id": "9f966e4caabb721141a01172",
+      "source": "ANTARA Dunia",
+      "title": "Spanyol tolak intervensi yang langgar hukum internasional di Venezuela",
+      "summary": "Spanyol tidak akan mendukung intervensi eksternal apa pun di Venezuela yang melanggar hukum internasional dan berisiko ...",
+      "url": "https://www.antaranews.com/berita/5332804/spanyol-tolak-intervensi-yang-langgar-hukum-internasional-di-venezuela",
+      "imageUrl": "https://img.antaranews.com/cache/800x533/2026/01/04/pedro-sanchez-1.jpg",
+      "publishedAt": "2026-01-04T10:38:54.000Z",
+      "category": "Dunia"
+    },
+    {
+      "id": "189935e428e3b7e2cb31b0d0",
+      "source": "ANTARA Dunia",
+      "title": "Mengetahui apa itu Dewan HAM PBB, fungsi, dan tugasnya",
+      "summary": "Indonesia terpilih menjadi kandidat Ketua Dewan HAM PBB untuk masa jabatan 2026, setelah mendapatkan dukungan dari ...",
+      "url": "https://www.antaranews.com/berita/5323990/mengetahui-apa-itu-dewan-ham-pbb-fungsi-dan-tugasnya",
+      "imageUrl": "https://img.antaranews.com/cache/800x533/2024/08/01/Dewan-HAM.jpg",
+      "publishedAt": "2025-12-27T14:00:05.000Z",
+      "category": "Dunia"
+    },
+    {
+      "id": "2eb8b3b1cdf91902567c77fe",
+      "source": "ANTARA Olahraga",
+      "title": "Profil Basral Graito Hutomo, peraih emas skateboard SEA Games 2025",
+      "summary": "Nama Basral Graito Hutomo tengah menyita perhatian publik setelah sukses mempersembahkan medali emas bagi Indonesia ...",
+      "url": "https://www.antaranews.com/berita/5319445/profil-basral-graito-hutomo-peraih-emas-skateboard-sea-games-2025",
+      "imageUrl": "https://img.antaranews.com/cache/800x533/2025/12/15/WhatsApp-Image-2025-12-15-at-1.45.15-AM.jpeg",
+      "publishedAt": "2025-12-23T13:22:25.000Z",
+      "category": "Olahraga"
+    },
+    {
+      "id": "8f89a8548b07038ad6867e95",
+      "source": "ANTARA Dunia",
+      "title": "Selain Patung Liberty, Ini daftar landmark ikonik megah di dunia",
+      "summary": "Berbagai belahan dunia menyimpan bangunan megah yang bukan hanya menjadi saksi sejarah, tetapi juga simbol kemewahan ...",
+      "url": "https://www.antaranews.com/berita/5314822/selain-patung-liberty-ini-daftar-landmark-ikonik-megah-di-dunia",
+      "imageUrl": "https://img.antaranews.com/cache/800x533/2022/07/15/2022-07-14T223217Z_812204974_RC2YBV9F4HQF_RTRMADP_3_FRANCE-NATIONALDAY-FIREWORKS.jpg",
+      "publishedAt": "2025-12-20T08:52:29.000Z",
+      "category": "Dunia"
+    },
+    {
+      "id": "9f6a4ee7e47c927984685056",
+      "source": "ANTARA Dunia",
+      "title": "Sejarah dan makna Patung Liberty di balik video robohnya yang viral",
+      "summary": "Video robohnya replika Patung Liberty di Brasil yang belakangan viral di media sosial menjadi perbincangan dan ...",
+      "url": "https://www.antaranews.com/berita/5312446/sejarah-dan-makna-patung-liberty-di-balik-video-robohnya-yang-viral",
+      "imageUrl": "https://img.antaranews.com/cache/800x533/2025/12/18/unnamed.v1.jpg",
+      "publishedAt": "2025-12-18T23:37:14.000Z",
+      "category": "Dunia"
+    },
+    {
+      "id": "6435ad0c4901716891921e1d",
+      "source": "ANTARA Dunia",
+      "title": "Patung Liberty roboh? Ini fakta dan makna replikanya di Brasil",
+      "summary": "Patung Liberty selama ini dikenal sebagai simbol kebebasan dan persahabatan yang melekat kuat dengan kota New York dan ...",
+      "url": "https://www.antaranews.com/berita/5311354/patung-liberty-roboh-ini-fakta-dan-makna-replikanya-di-brasil",
+      "imageUrl": "https://img.antaranews.com/cache/800x533/2025/12/18/unnamed.v1.jpg",
+      "publishedAt": "2025-12-18T09:46:23.000Z",
+      "category": "Dunia"
+    },
+    {
+      "id": "92db9c055e039b7d5f3e01ca",
+      "source": "ANTARA Olahraga",
+      "title": "SEA Games: mempererat tali persaudaraan lewat olahraga",
+      "summary": "Southeast Asian Games (SEA Games) ke-33 mulai diselenggarakan pada 9 hingga 20 Desember dengan Thailand sebagai tuan ...",
+      "url": "https://www.antaranews.com/berita/5307148/sea-games-mempererat-tali-persaudaraan-lewat-olahraga",
+      "imageUrl": "https://img.antaranews.com/cache/800x533/2025/12/16/tim-dayung-quadruple-sculls-putra-indonesia-raih-medali-emas-2691082.jpg",
+      "publishedAt": "2025-12-16T06:59:32.000Z",
+      "category": "Olahraga"
+    },
+    {
+      "id": "13540b2502278692f4ac0481",
+      "source": "ANTARA Olahraga",
+      "title": "Mengenal olahraga Sepak Takraw: Aturan dan cara bermainnya",
+      "summary": "Pernahkah melihat pertandingan yang memadukan kelincahan voli dengan teknik tendangan akrobatik ala sepak bola, namun ...",
+      "url": "https://www.antaranews.com/berita/5300677/mengenal-olahraga-sepak-takraw-aturan-dan-cara-bermainnya",
+      "imageUrl": "https://img.antaranews.com/cache/800x533/2025/06/27/1000945174_1.jpg",
+      "publishedAt": "2025-12-12T00:13:19.000Z",
+      "category": "Olahraga"
+    },
+    {
+      "id": "3931b1cb1d87cba540cd04a1",
+      "source": "ANTARA Olahraga",
+      "title": "Simak tata cara dan aturan bermain olahraga Petanque",
+      "summary": "Petanque merupakan olahraga asal Prancis yang terlihat santai, karena hanya perlu melempar bola di lapangan pasir atau ...",
+      "url": "https://www.antaranews.com/berita/5300674/simak-tata-cara-dan-aturan-bermain-olahraga-petanque",
+      "imageUrl": "https://img.antaranews.com/cache/800x533/2023/05/22/pentaque.jpg",
+      "publishedAt": "2025-12-12T00:11:08.000Z",
+      "category": "Olahraga"
+    }
+  ]
 }
