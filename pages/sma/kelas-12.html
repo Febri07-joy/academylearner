@@ -1198,6 +1198,29 @@ body.grade-dark .lp-competition-label{background:#294435;border-color:#4c7058;co
         `;
     }
 
+    const SNBT_SUBTEST_LABELS = {
+        pu: 'Penalaran Umum', ppu: 'Pengetahuan dan Pemahaman Umum',
+        pbm: 'Pemahaman Bacaan dan Menulis', pk: 'Pengetahuan Kuantitatif',
+        lbi: 'Literasi Bahasa Indonesia', lbe: 'Literasi Bahasa Inggris',
+        pm: 'Penalaran Matematika'
+    };
+
+    function snbtTargetMarkup(model) {
+        if (!model) return '<div class="lp-callout"><b>Target latihan SNBT:</b> belum tersedia pada data prodi ini.</div>';
+        const target = model.targetScore !== null && model.targetScore !== undefined && Number.isFinite(Number(model.targetScore))
+            ? Number(model.targetScore).toLocaleString('id-ID', {minimumFractionDigits: 2, maximumFractionDigits: 2})
+            : 'Belum dihitung — data kursi atau peminat belum tersedia.';
+        const plan = model.practiceShares && Object.entries(model.practiceShares)
+            .map(([key, value]) => `<li><b>${esc(SNBT_SUBTEST_LABELS[key] || key)}:</b> ${esc(value)}% dari porsi latihan yang disarankan</li>`)
+            .join('');
+        return `<section class="lp-callout lp-snbt-target" aria-label="Target latihan SNBT">
+            <b>Target latihan model Connected · ${target}</b>
+            <p>Ini target latihan internal, <b>bukan rerata peserta diterima, passing grade, bobot seleksi, atau jaminan lolos</b>. Target dihitung dari peminat SNBT historis dan daya tampung yang tersedia. Tahun sumber: daya tampung ${esc(model.sourceYears?.capacity ?? '—')} · peminat ${esc(model.sourceYears?.applicants ?? '—')}.</p>
+            <p><b>Porsi latihan yang disarankan (bukan bobot resmi seleksi):</b></p>
+            ${plan ? `<ul>${plan}</ul>` : '<p>Belum ada rekomendasi latihan rumpun prodi.</p>'}
+            <small>Rumus model: 650 + 26 × ln(1 + peminat/kursi), dibatasi 650–790. Portal SNPMB tidak menerbitkan target rerata per prodi atau pembobotan subtes per prodi.</small>
+        </section>`;
+    }
     // Competition labels are derived only from the selected program's
     // published applicant/capacity counts. They are not personal odds.
     function competitionAssessment(applicantsPerSeat) {
@@ -1340,6 +1363,7 @@ body.grade-dark .lp-competition-label{background:#294435;border-color:#4c7058;co
                 ${metric('Peminat', applicants)}
                 ${metric('Jumlah diterima', accepted)}
             </div>
+            ${pathway === 'SNBT' ? snbtTargetMarkup(program.trainingModel) : ''}
 
             <div class="lp-callout lp-competition">
                 <span class="lp-competition-label">${esc(assessment.label)}</span>
