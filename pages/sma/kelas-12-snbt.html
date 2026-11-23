@@ -674,7 +674,7 @@ function analyze(){
      const subjectGap=weightGap===null?null:weightGap/(w[k]/100);
      const soloTarget=subjectGap===null?null:scores[k]+subjectGap;
      const thirtyPointImpact=(30*w[k]/100).toFixed(2);
-     const soloText=soloTarget===null?`Benchmark prodi belum ada; kenaikan 30 poin pada subtes ini menambah skor berbobot ${thirtyPointImpact}`:weightGap===0?'Skor berbobot sudah mencapai benchmark model':soloTarget<=1000?`Jika subtes ini saja yang naik: ${Math.ceil(soloTarget)} (+${Math.ceil(subjectGap)} poin); kenaikan 30 poin memberi +${thirtyPointImpact} skor berbobot`:'Tidak realistis ditutup oleh subtes ini saja; kenaikan 30 poin memberi +'+thirtyPointImpact+' skor berbobot, jadi gabungkan beberapa subtes';
+     const subjectTarget=benchmark===null?null:Math.min(1000,Math.ceil(scores[k]+Math.max(0,benchmark-weighted))); const soloText=subjectTarget===null?`Target subtes belum dihitung karena data prodi tidak lengkap; kenaikan 30 poin memberi +${thirtyPointImpact} skor berbobot`:`Target subtes untuk menyamai target prodi: ${subjectTarget.toFixed(2)}; ${subjectTarget<=scores[k]?'target sudah tercapai':`perlu +${(subjectTarget-scores[k]).toFixed(2)} poin`}`; /* previous conditional retained below only as inert text */ const oldSoloText=weightGap===0?'Skor berbobot sudah mencapai benchmark model':soloTarget<=1000?`Jika subtes ini saja yang naik: ${Math.ceil(soloTarget)} (+${Math.ceil(subjectGap)} poin); kenaikan 30 poin memberi +${thirtyPointImpact} skor berbobot`:'Tidak realistis ditutup oleh subtes ini saja; kenaikan 30 poin memberi +'+thirtyPointImpact+' skor berbobot, jadi gabungkan beberapa subtes';
      return `<div class="small">${SUBTEST_NAMES[k]}: ${scores[k].toFixed(2)} · porsi latihan ${(w[k]).toFixed(2)}% · ${soloText}</div>`;
    }).join('');
    return {...s,position:i+1,fieldKey,weighted,comp,uni,benchmark,index,chance,label,weightGap,studyPlan,subjectDetails,st};
@@ -690,7 +690,7 @@ function analyze(){
    const performance=weighted>=st.mean+40?'Skor berbobotmu sudah jauh di atas referensi skor internal FJIS jenjang ini, tetapi persaingan prodi tetap menentukan.':weighted>=st.mean?'Skor berbobotmu berada di sekitar atau di atas referensi skor internal FJIS jenjang ini; target tetap kompetitif bila rasio peminat tinggi.':'Skor berbobotmu masih di bawah referensi skor internal FJIS jenjang ini; fokus latihan pada subtes berbobot besar yang masih di bawah rata-rata pribadimu.';
    const dataNote=comp?(comp.quality==='official'?`${comp.accepted.toLocaleString('id-ID')} diterima dari ${comp.applicants.toLocaleString('id-ID')} peminat pada ${comp.year}; penerimaan historis ${(comp.rate).toFixed(2)}%.`:`${comp.applicants.toLocaleString('id-ID')} peminat pada ${comp.year} dan ${comp.capacity.toLocaleString('id-ID')} kursi SNBT 2026; rasio kursi/peminat ${(comp.rate).toFixed(2)}%. Ini proksi tekanan kursi, bukan jumlah diterima.`):'Data peminat dan kursi/diterima prodi ini belum tersedia pada katalog lokal. Persentase peluang tidak dihitung.';
    const benchmarkText=benchmark?`${benchmark.toFixed(2)} sebagai target latihan model Connected untuk jenjang ${degree}; bukan passing grade resmi.`:'Belum tersedia karena data kompetisi prodi belum ada.';
-   const targetStrong=benchmark?Math.min(1000,benchmark+30):null,targetVeryStrong=benchmark?Math.min(1000,benchmark+60):null;
+   const targetStrong=benchmark?Math.min(1000,benchmark+18):null,targetVeryStrong=benchmark?Math.min(1000,benchmark+38):null;
    const chanceText=chance===null?'Belum dihitung — data kompetisi belum tersedia':`${chance.toFixed(1)}% (estimasi model FJIS)`;
    const confidence=comp?(comp.quality==='official'?'Lebih kuat: memakai jumlah diterima historis':'Sedang: memakai daya tampung sebagai proksi'):'Rendah: belum ada data kompetisi prodi';
    const comparison=assessments.length>1?(()=>{const easier=assessments.filter(x=>x.position!==a.position&&x.comp&&a.comp&&x.comp.ratio<a.comp.ratio).sort((x,y)=>x.comp.ratio-y.comp.ratio)[0];return easier?`Dibanding pilihan ${easier.position} (${easier.comp.ratio.toFixed(1)} ${easier.comp.hasAccepted?'peminat per penerimaan':'peminat per kursi'}), rasio target ini ${a.comp.ratio.toFixed(1)}; angka lebih tinggi berarti tekanan persaingan lebih berat.`:'Perbandingan antar-pilihan belum lengkap karena setidaknya satu pilihan belum memiliki data peminat/kursi yang sebanding.';})():'Kamu memasukkan satu pilihan; belum ada target kedua/ketiga/keempat sebagai pembanding.';
@@ -707,13 +707,13 @@ function analyze(){
       </div>
       <div class="meter"><i style="width:${index}%"></i></div>
       <p class="small"><b>Benchmark / ambang model skor:</b> ${benchmarkText}</p>
-      <p class="small"><b>Target kuat model:</b> ${targetStrong===null?'—':targetStrong.toFixed(2)} · <b>Target sangat kuat:</b> ${targetVeryStrong===null?'—':targetVeryStrong.toFixed(2)}. Keduanya target model, bukan jaminan lolos.</p>
+      <p class="small"><b>Target aman latihan:</b> ${targetStrong===null?'—':targetStrong.toFixed(2)} · <b>Target unggul latihan:</b> ${targetVeryStrong===null?'—':targetVeryStrong.toFixed(2)}. Keduanya target model, bukan jaminan lolos.</p>
       <p class="small"><b>Keketatan prodi:</b> ${comp ? comp.level : 'Belum tersedia'}</p>
       <p class="small"><b>Data kompetisi:</b> ${dataNote}</p>
       <p class="small"><b>Tekanan kompetisi:</b> ${comp ? `${comp.ratio.toFixed(1)} peminat per ${comp.hasAccepted?'penerimaan historis':'kursi'}` : 'tidak dihitung'}. Semakin besar rasio, semakin ketat.</p>
       <p class="small"><b>Porsi latihan model per subtes (nonresmi):</b> PU ${WEIGHTS[fieldKey].pu}% · PPU ${WEIGHTS[fieldKey].ppu}% · PBM ${WEIGHTS[fieldKey].pbm}% · PK ${WEIGHTS[fieldKey].pk}% · LBI ${WEIGHTS[fieldKey].lbi}% · LBE ${WEIGHTS[fieldKey].lbe}% · PM ${WEIGHTS[fieldKey].pm}%. Rekomendasi latihan Connected, bukan bobot seleksi SNPMB.</p>
       <div class="note"><b>Rincian tiap subtes</b>${subjectDetails}</div>
-      <p class="small"><b>Rata-rata skor tryout internal:</b> ${raw.toFixed(2)} · <b>Skor berbobot untuk prodi ini:</b> ${weighted.toFixed(1)}. ${performance}</p>
+      <p class="small"><b>Rata-rata skor tryout internal:</b> ${raw.toFixed(2)} · <b>Skor berbobot untuk prodi ini:</b> ${weighted.toFixed(2)}. ${performance}</p>
       <p class="small"><b>Rencana peningkatan:</b> ${advice}</p>
       <p class="small"><b>Urutan pilihan:</b> ${choiceRankText}</p>
       <p class="small"><b>Perbandingan dengan pilihan lain:</b> ${comparison}</p>
