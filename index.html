@@ -2268,9 +2268,6 @@ html body .home-intro-video-player[hidden],html body .home-intro-video-empty[hid
                         Connected
                     </strong>
 
-                    <span>
-                        Student Learner
-                    </span>
                     <span>Your Apps</span>
 
                 </div>
@@ -3286,9 +3283,6 @@ html body .home-intro-video-player[hidden],html body .home-intro-video-empty[hid
                             FJIS Academy
                         </strong>
 
-                        <span>
-                            Student Learner
-                        </span>
                         <span>Your Apps</span>
 
                     </div>
@@ -3924,7 +3918,6 @@ html:not(.connected-dark) body main .hero-motivation-panel,html.connected-dark b
 html:not(.connected-dark) body main .hero-motivation-panel .fjis-live-time,html:not(.connected-dark) body main .hero-motivation-panel #fjisLiveTime,html:not(.connected-dark) body main .hero-motivation-panel .fjis-live-date,html:not(.connected-dark) body main .hero-motivation-panel #fjisLiveDate,html:not(.connected-dark) body main .hero-motivation-panel .quote-mark,html:not(.connected-dark) body main .hero-motivation-panel #motivationText,html:not(.connected-dark) body main .hero-motivation-panel p,html.connected-dark body main .hero-motivation-panel .fjis-live-time,html.connected-dark body main .hero-motivation-panel #fjisLiveTime,html.connected-dark body main .hero-motivation-panel .fjis-live-date,html.connected-dark body main .hero-motivation-panel #fjisLiveDate,html.connected-dark body main .hero-motivation-panel .quote-mark,html.connected-dark body main .hero-motivation-panel #motivationText,html.connected-dark body main .hero-motivation-panel p{color:#fff!important;-webkit-text-fill-color:#fff!important;opacity:1!important}
 /* The feature and program tiles stay white with genuinely black copy in either theme. */
 html:not(.connected-dark) body main .feature-grid .feature,html:not(.connected-dark) body main .programs .program,html.connected-dark body main .feature-grid .feature,html.connected-dark body main .programs .program{background:#fff!important;color:#080a08!important;border:1px solid #cfd5d0!important;box-shadow:0 10px 28px #0002!important;opacity:1!important}
-html:not(.connected-dark) body main .feature-grid .feature *,html:not(.connected-dark) body main .programs .program *,html.connected-dark body main .feature-grid .feature *,html.connected-dark body main .programs .program *{color:#080a08!important;-webkit-text-fill-color:#080a08!important;opacity:1!important}</style>
 html:not(.connected-dark) body main .feature-grid .feature *,html:not(.connected-dark) body main .programs .program *,html.connected-dark body main .feature-grid .feature *,html.connected-dark body main .programs .program *{color:#080a08!important;-webkit-text-fill-color:#080a08!important;opacity:1!important}/* Principles adapt cleanly: dark text on white in light mode, white on charcoal in dark mode. */
 html:not(.connected-dark) body main .principles .principle{background:#fff!important;color:#080a08!important;border:1px solid #cfd5d0!important;box-shadow:0 10px 28px #00000012!important}
 html:not(.connected-dark) body main .principles .principle :is(h3,p,.principle-number){color:#080a08!important;-webkit-text-fill-color:#080a08!important;opacity:1!important}
@@ -3939,6 +3932,24 @@ html.connected-dark body main .section-heading :is(.section-kicker,h2,p){color:#
  html:not(.connected-dark) body .mobile-menu-btn::before,html.connected-dark body .mobile-menu-btn::before{content:"";display:block;width:20px;height:15px;background:linear-gradient(#fff 0 0) 0 0/100% 2px no-repeat,linear-gradient(#fff 0 0) 0 50%/100% 2px no-repeat,linear-gradient(#fff 0 0) 0 100%/100% 2px no-repeat}
 }
 /* Keep each section at viewport width and prevent mobile side gutters caused by overflowing children. */
+/* Compact Android header: keep brand and controls on one row without leftover vertical space. */
+@media(max-width:620px){
+  html,body{width:100%;max-width:100%;overflow-x:hidden}
+  body{padding-top:0!important}
+  .site-header{left:0!important;right:0!important;width:100%!important;max-width:100vw!important;overflow:visible}
+  .site-header .header-inner{box-sizing:border-box!important;width:calc(100% - 20px)!important;max-width:100%!important;min-height:64px!important;height:64px!important;margin:0 auto!important;padding:6px 0!important;gap:8px!important;display:flex!important;align-items:center!important;justify-content:space-between!important}
+  .site-header .brand{flex:1 1 auto!important;min-width:0!important;max-width:calc(100% - 148px)!important;gap:8px!important}
+  .site-header .brand-logo,.site-header .brand-logo img{width:38px!important;height:38px!important;min-width:38px!important;flex:0 0 38px!important}
+  .site-header .brand-copy{min-width:0!important;overflow:hidden}
+  .site-header .brand-copy strong,.site-header .brand-copy span{display:block!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+  .site-header .header-actions{flex:0 0 auto!important;min-width:0!important;width:auto!important;gap:6px!important;display:flex!important;align-items:center!important;justify-content:flex-end!important}
+  .site-header .header-actions>a.btn{display:none!important}
+  .site-header .connected-theme-toggle,.site-header .mobile-menu-btn,.site-header .header-actions [aria-label*="notifikasi" i],.site-header .header-actions [title*="notifikasi" i]{box-sizing:border-box!important;width:38px!important;height:38px!important;min-width:38px!important;max-width:38px!important;flex:0 0 38px!important;margin:0!important;padding:0!important;border-radius:12px!important;display:grid!important;place-items:center!important}
+  .site-header .fjis-index-marquee{display:none!important}
+  main#home{width:100%!important;max-width:100%!important;min-width:0!important}
+  main#home>.hero{box-sizing:border-box!important;width:100%!important;max-width:100%!important;min-width:0!important;margin:0!important;padding-top:82px!important}
+  main#home>.hero .hero-inner{width:calc(100% - 32px)!important;max-width:100%!important;margin:0 auto!important}
+}
 html,body{width:100%;min-width:0;max-width:100%;overflow-x:hidden}
 body{margin:0}
 body>main,body>.site-header,body>header,body>footer,body>section{max-width:100%;min-width:0}
