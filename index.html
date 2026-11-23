@@ -3937,6 +3937,22 @@ html.connected-dark body main .section-heading :is(.section-kicker,h2,p){color:#
 @media(max-width:760px){
  html:not(.connected-dark) body .mobile-menu-btn,html.connected-dark body .mobile-menu-btn{display:grid!important;place-items:center!important;width:42px!important;height:42px!important;min-width:42px!important;padding:0!important;border:1px solid #626a63!important;border-radius:13px!important;background:#171b18!important;color:transparent!important;font-size:0!important;box-shadow:0 5px 14px #0003!important}
  html:not(.connected-dark) body .mobile-menu-btn::before,html.connected-dark body .mobile-menu-btn::before{content:"";display:block;width:20px;height:15px;background:linear-gradient(#fff 0 0) 0 0/100% 2px no-repeat,linear-gradient(#fff 0 0) 0 50%/100% 2px no-repeat,linear-gradient(#fff 0 0) 0 100%/100% 2px no-repeat}
+}
+/* Keep each section at viewport width and prevent mobile side gutters caused by overflowing children. */
+html,body{width:100%;min-width:0;max-width:100%;overflow-x:hidden}
+body{margin:0}
+body>main,body>.site-header,body>header,body>footer,body>section{max-width:100%;min-width:0}
+@media(max-width:900px){
+  html,body{width:100vw;max-width:100vw;overflow-x:hidden}
+  body main{width:100%;max-width:100%;min-width:0}
+  body main .hero,body main .home-intro-video-section,body main .section,body main .cta,body main .site-footer{width:100%;max-width:100%;min-width:0;margin-inline:0}
+  body main .hero-inner{width:calc(100% - 40px)!important;max-width:1120px!important;min-width:0!important;margin-inline:auto!important;grid-template-columns:minmax(0,1fr)!important}
+  body main .hero-copy,body main .hero-visual,body main .hero-book-motivation,body main .book-scene{width:100%!important;max-width:100%!important;min-width:0!important}
+  body main .section-inner,body main .home-intro-video-inner,body main .footer-inner{width:calc(100% - 40px)!important;max-width:1120px!important;min-width:0!important;margin-inline:auto!important}
+  body main .feature-grid,body main .program-grid{grid-template-columns:minmax(0,1fr)!important}
+}
+@media(max-width:480px){
+  body main .hero-inner,body main .section-inner,body main .home-intro-video-inner,body main .footer-inner{width:calc(100% - 32px)!important}
 }</style>
 
 </body>
