@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-23T12:11:59.065Z",
+  "generatedAt": "2026-11-23T12:20:50.315Z",
   "sources": [
     {
       "source": "ANTARA",
@@ -50,10 +50,100 @@
   "sourceErrors": [
     {
       "source": "Tribunnews",
-      "error": "HTTP 403"
+      "error": "RSS tidak berisi artikel yang dapat dibaca"
     }
   ],
   "items": [
+    {
+      "id": "c7a774129bf4b470f78233e5",
+      "source": "ANTARA",
+      "title": "Bank Aceh siapkan skema pembiayaan bagi petani lewat program SRG nilam",
+      "summary": "BUMD Bank Aceh Syariah (BAS) mulai menyiapkan skema pembiayaan kepada petani dan UMKM untuk program Sistem Resi Gudang ...",
+      "url": "https://www.antaranews.com/berita/5873199/bank-aceh-siapkan-skema-pembiayaan-bagi-petani-lewat-program-srg-nilam",
+      "imageUrl": "https://img.antaranews.com/cache/800x533/2026/11/23/292156.jpg",
+      "publishedAt": "2026-11-23T12:19:52.000Z",
+      "category": "Nasional"
+    },
+    {
+      "id": "87dce6bd2b872dee7193d3f5",
+      "source": "CNN Indonesia",
+      "title": "Rosan Pastikan Laporan Keuangan Danantara 2025 Rilis Rabu Ini",
+      "summary": "Rosan menjelaskan laporan keuangan Danantara akan segera dipaparkan ke publik setelah pihaknya menerima dokumen resmi dari BPK.",
+      "url": "https://www.cnnindonesia.com/ekonomi/20261123190017-92-1430540/rosan-pastikan-laporan-keuangan-danantara-2025-rilis-rabu-ini",
+      "imageUrl": "https://akcdn.detik.net.id/visual/2026/11/23/pemerintah-siapkan-ecotourism-di-taman-nasional-way-kambas-1795434533837_169.jpeg?w=360&q=90",
+      "publishedAt": "2026-11-23T12:18:20.000Z",
+      "category": "Nasional"
+    },
+    {
+      "id": "39502893cfb2b545ba332089",
+      "source": "CNN Indonesia",
+      "title": "Kecelakaan Beruntun di Sumedang, Korban Tewas Jadi 7 Orang",
+      "summary": "Kecelakaan beruntun di Jalan Cirebon-Bandung, Sumedang, Jawa Barat, menewaskan 7 orang.",
+      "url": "https://www.cnnindonesia.com/nasional/20261123164607-20-1430475/kecelakaan-beruntun-di-sumedang-korban-tewas-jadi-7-orang",
+      "imageUrl": "https://akcdn.detik.net.id/visual/2026/11/23/kecelakaan-beruntun-di-jalan-raya-cirebon-bandung-sumedang-6-orang-tewas-1795418273411_169.jpeg?w=360&q=90",
+      "publishedAt": "2026-11-23T12:18:02.000Z",
+      "category": "Nasional"
+    },
+    {
+      "id": "47ce4a70a2dac14e8aab8833",
+      "source": "CNN Indonesia",
+      "title": "Head to Head Man City vs Napoli: Perkasa di Era Guardiola",
+      "summary": "Duel Manchester City vs Napoli jadi salah satu yang paling disorot pada matchday kelima Liga Champions pekan ini. Berikut head to head Man City vs Napoli.",
+      "url": "https://www.cnnindonesia.com/olahraga/20261123171833-142-1430485/head-to-head-man-city-vs-napoli-perkasa-di-era-guardiola",
+      "imageUrl": "https://akcdn.detik.net.id/visual/2025/09/19/manchester-city-vs-napoli-1758236577950_169.jpeg?w=360&q=90",
+      "publishedAt": "2026-11-23T12:15:44.000Z",
+      "category": "Olahraga"
+    },
+    {
+      "id": "c0cb605e6b0fedcb296bb2a1",
+      "source": "CNN Indonesia",
+      "title": "6 Kalimat yang Sering Diucapkan Gen Z, Tapi Tanpa Sadar Menyakiti",
+      "summary": "Ungkapan yang dianggap lumrah di generasi Z belum tentu sama lumrahnya di hadapan generasi yang lain.",
+      "url": "https://www.cnnindonesia.com/gaya-hidup/20261110114802-284-1425320/6-kalimat-yang-sering-diucapkan-gen-z-tapi-tanpa-sadar-menyakiti",
+      "imageUrl": "https://akcdn.detik.net.id/visual/2022/10/11/ilustrasi-gen-z_169.jpeg?w=360&q=90",
+      "publishedAt": "2026-11-23T12:15:20.000Z",
+      "category": "Nasional"
+    },
+    {
+      "id": "d1ce7b5804d0fe6a201c9ea7",
+      "source": "ANTARA",
+      "title": "Bareskrim Polri ungkap jaringan narkoba internasional Indonesia-Malaysia",
+      "summary": "Dirtipidnarkoba Bareskrim Polri Brigjen Pol. Kristian Siagian (kedua kiri) bersama Karopenmas Divisi Humas Polri ...",
+      "url": "https://www.antaranews.com/foto/5873195/bareskrim-polri-ungkap-jaringan-narkoba-internasional-indonesia-malaysia",
+      "imageUrl": "https://img.antaranews.com/cache/800x533/2026/11/23/Bareskrim-Polri-ungkap-jaringan-narkoba-Internasional-231126-fah-1.jpg",
+      "publishedAt": "2026-11-23T12:15:13.000Z",
+      "category": "Dunia"
+    },
+    {
+      "id": "1c13afe1e9970d5ed0dd2650",
+      "source": "ANTARA",
+      "title": "Komisi VII DPR soroti 90 persen bahan baku EV di KEK JIIPE diekspor",
+      "summary": "ANTARA - Komisi VII DPR RI menyoroti ekspor sekitar 90 persen bahan baku utama baterai kendaraan listrik (EV) yang ...",
+      "url": "https://www.antaranews.com/video/5873019/komisi-vii-dpr-soroti-90-persen-bahan-baku-ev-di-kek-jiipe-diekspor",
+      "imageUrl": "https://img.antaranews.com/cache/800x533/2026/11/KOMISI-VII-DPR-SOROTI-90-PERSEN-BAHAN-BAKU-EV-DI-KEK-JIIPE-DIEKSPOR.jpg",
+      "publishedAt": "2026-11-23T12:14:45.000Z",
+      "category": "Nasional"
+    },
+    {
+      "id": "44d295ab12c2c9b633f837d5",
+      "source": "ANTARA",
+      "title": "PEMA dorong Danantara kaji pengolahan kondensat Andaman di Arun",
+      "summary": "PT Pembangunan Aceh (Perseroda) atau PEMA meminta Danantara dan Badan Pengaturan BUMN (BP BUMN) untuk menilai kelayakan ...",
+      "url": "https://www.antaranews.com/berita/5873191/pema-dorong-danantara-kaji-pengolahan-kondensat-andaman-di-arun",
+      "imageUrl": "https://img.antaranews.com/cache/800x533/2026/11/23/291839.jpg",
+      "publishedAt": "2026-11-23T12:14:40.000Z",
+      "category": "Nasional"
+    },
+    {
+      "id": "1128c8889eca9be7c4120236",
+      "source": "ANTARA",
+      "title": "Bintangi film \"Zona Merah\", Ben Nugroho kali pertama main adegan aksi",
+      "summary": "Aktor Ben Nugroho mengonfirmasi dirinya bergabung sebagai pemeran film \"Zona Merah\" yang dijadwalkan tayang ...",
+      "url": "https://www.antaranews.com/berita/5873187/bintangi-film-zona-merah-ben-nugroho-kali-pertama-main-adegan-aksi",
+      "imageUrl": "https://img.antaranews.com/cache/800x533/2026/11/23/IMG_20261123_174555.jpg",
+      "publishedAt": "2026-11-23T12:14:34.000Z",
+      "category": "Hiburan"
+    },
     {
       "id": "eb910eb073b7cc26a5dca371",
       "source": "ANTARA",
@@ -595,36 +685,6 @@
       "category": "Pendidikan"
     },
     {
-      "id": "df9c4a962716e8e816ed31cc",
-      "source": "ANTARA",
-      "title": "Cek fakta, foto penggeledahan rumah mantan Kapolri Listyo Sigit",
-      "summary": "Jakarta (ANTARA/JACX) &ndash; Sebuah unggahan di&nbsp;Facebook&nbsp;menampilkan foto sejumlah anggota TNI yang ...",
-      "url": "https://www.antaranews.com/berita/5873007/cek-fakta-foto-penggeledahan-rumah-mantan-kapolri-listyo-sigit",
-      "imageUrl": "https://img.antaranews.com/cache/800x533/2026/10/16/1000041519.jpg",
-      "publishedAt": "2026-11-23T11:22:47.000Z",
-      "category": "Nasional"
-    },
-    {
-      "id": "f2c1eca061bf4a482fbddbf6",
-      "source": "ANTARA",
-      "title": "Persija rotasi pemain antisipasi kekelahan hadapi laga beruntun",
-      "summary": "Persija Jakarta melakukan pergantian atau rotasi pemain inti yang diturunkan sebagai starting untuk mengantisipasi ...",
-      "url": "https://www.antaranews.com/berita/5872999/persija-rotasi-pemain-antisipasi-kekelahan-hadapi-laga-beruntun",
-      "imageUrl": "https://img.antaranews.com/cache/800x533/2026/10/26/persija-jakarta-kalahkan-persik-kediri-2893643.jpg",
-      "publishedAt": "2026-11-23T11:21:25.000Z",
-      "category": "Nasional"
-    },
-    {
-      "id": "7398479ef23e5a05af3af3dc",
-      "source": "ANTARA",
-      "title": "Berikut isi surat Presiden yang usulkan Amran-Sugiono jadi cawapres",
-      "summary": "Presiden Prabowo Subianto resmi menyerahkan surat ke MPR RI yang berisi dua nama calon wakil presiden (cawapres) yakni ...",
-      "url": "https://www.antaranews.com/berita/5872995/berikut-isi-surat-presiden-yang-usulkan-amran-sugiono-jadi-cawapres",
-      "imageUrl": "https://img.antaranews.com/cache/800x533/2026/11/23/ketua-mpr-umumkan-dua-nama-cawapres-2912647.jpg",
-      "publishedAt": "2026-11-23T11:21:23.000Z",
-      "category": "Nasional"
-    },
-    {
       "id": "6f6ff1b9f780992c8e8f7884",
       "source": "ANTARA",
       "title": "Wicky Olindo dan Luna Maya luncurkan trailer film \"Zona Merah\"",
@@ -633,66 +693,6 @@
       "imageUrl": "https://img.antaranews.com/cache/800x533/2026/11/23/IMG_20261123_170913.jpg",
       "publishedAt": "2026-11-23T11:21:16.000Z",
       "category": "Hiburan"
-    },
-    {
-      "id": "f35dc13a48838d9a055c9297",
-      "source": "ANTARA",
-      "title": "PKP pastikan belum ada perubahan bunga perumahan meski BI rate naik",
-      "summary": "Menteri Perumahan dan Kawasan Permukiman (PKP) Maruarar Sirait memastikan hingga saat ini belum ada kenaikan bunga ...",
-      "url": "https://www.antaranews.com/berita/5872987/pkp-pastikan-belum-ada-perubahan-bunga-perumahan-meski-bi-rate-naik",
-      "imageUrl": "https://img.antaranews.com/cache/800x533/2026/11/23/IMG_20261123_174726.jpg",
-      "publishedAt": "2026-11-23T11:21:05.000Z",
-      "category": "Nasional"
-    },
-    {
-      "id": "0082818bed9e327384bdba5b",
-      "source": "ANTARA",
-      "title": "Setahun pascabencana Sumatera, sejauh mana pemulihan lahan warga?",
-      "summary": "ANTARA - Bencana hidrometeorologi yang melanda Aceh, Sumatera Utara dan Sumatera Barat pada November 2025 lalu tak ...",
-      "url": "https://www.antaranews.com/video/5872907/setahun-pascabencana-sumatera-sejauh-mana-pemulihan-lahan-warga",
-      "imageUrl": "https://img.antaranews.com/cache/800x533/2026/11/Thumbnail-BENCANA-SUMATERA.jpg",
-      "publishedAt": "2026-11-23T11:18:33.000Z",
-      "category": "Nasional"
-    },
-    {
-      "id": "6b7dcb42634278223cb87398",
-      "source": "ANTARA",
-      "title": "DKI Jakarta pimpin raihan medali PON Pantai 2026",
-      "summary": "DKI Jakarta memimpin raihan medali Pekan Olahraga Nasional (PON) Pantai I 2026 hingga Senin pukul 14.30 WIB dengan ...",
-      "url": "https://www.antaranews.com/berita/5872983/dki-jakarta-pimpin-raihan-medali-pon-pantai-2026",
-      "imageUrl": "https://img.antaranews.com/cache/800x533/2026/11/23/f26ad0e7-a82c-4698-8b10-19cf2e251cad.jpeg",
-      "publishedAt": "2026-11-23T11:18:24.000Z",
-      "category": "Olahraga"
-    },
-    {
-      "id": "6b2f46b96a72de1299acfdff",
-      "source": "CNN Indonesia",
-      "title": "LPS Batal Bangun Gedung Rp400 M di IKN, Pilih Berkantor di Jakarta",
-      "summary": "Lembaga Penjamin Simpanan (LPS) membatalkan rencana pembangunan gedung kantor di Ibu Kota Nusantara (IKN).",
-      "url": "https://www.cnnindonesia.com/ekonomi/20261123175900-78-1430501/lps-batal-bangun-gedung-rp400-m-di-ikn-pilih-berkantor-di-jakarta",
-      "imageUrl": "https://akcdn.detik.net.id/visual/2023/02/02/mantan-kepala-bpkh-anggito-abimanyu-7_169.jpeg?w=360&q=90",
-      "publishedAt": "2026-11-23T11:15:18.000Z",
-      "category": "Nasional"
-    },
-    {
-      "id": "8e440678b2c6ccb67240ae09",
-      "source": "CNN Indonesia",
-      "title": "Sepak Terjang Calon Wapres Sugiono di Dua Kementerian",
-      "summary": "Sebelum menjabat sebagai Menko PMK, Sugiono sempat menjabat sebagai menteri luar negeri.",
-      "url": "https://www.cnnindonesia.com/nasional/20261123180859-32-1430507/sepak-terjang-calon-wapres-sugiono-di-dua-kementerian",
-      "imageUrl": "https://akcdn.detik.net.id/visual/2026/11/23/sugiono-1795422614133_169.jpeg?w=360&q=90",
-      "publishedAt": "2026-11-23T11:13:26.000Z",
-      "category": "Nasional"
-    },
-    {
-      "id": "06de4a925768b3ab35d6f16d",
-      "source": "ANTARA",
-      "title": "Kemendikdasmen: Kreativitas guru hadirkan kegiatan PAUD menyenangkan",
-      "summary": "Kementerian Pendidikan Dasar dan Menengah (Kemendikdasmen) menekankan pentingnya kreativitas guru dalam menghadirkan ...",
-      "url": "https://www.antaranews.com/berita/5872975/kemendikdasmen-kreativitas-guru-hadirkan-kegiatan-paud-menyenangkan",
-      "imageUrl": "https://img.antaranews.com/cache/800x533/2026/11/20/lomba-mewarnai-karakter-wayang-orang-di-semarang-2910399.jpg",
-      "publishedAt": "2026-11-23T11:04:36.000Z",
-      "category": "Pendidikan"
     },
     {
       "id": "13181b4f2ea4a5fa2aef27bf",
@@ -823,26 +823,6 @@
       "imageUrl": "https://akcdn.detik.net.id/visual/2026/11/12/moh-zaki-ubaidillah-1794457783837_169.jpeg?w=360&q=90",
       "publishedAt": "2026-11-23T06:54:43.000Z",
       "category": "Dunia"
-    },
-    {
-      "id": "eb5591f39c4af5f1b92b3200",
-      "source": "CNN Indonesia",
-      "title": "Elon Musk Diam-diam Bikin Dua Pulau di Negara Dekat RI",
-      "summary": "Taipan Amerika Serikat sekaligus CEO Tesla dan SpaceX Elon Musk disebut tengah mengembangkan hingga dua pulau di Filipina.",
-      "url": "https://www.cnnindonesia.com/internasional/20261123115901-106-1430337/elon-musk-diam-diam-bikin-dua-pulau-di-negara-dekat-ri",
-      "imageUrl": "https://akcdn.detik.net.id/visual/2025/11/29/elon-musk-1764412190190_169.jpeg?w=360&q=90",
-      "publishedAt": "2026-11-23T06:45:00.000Z",
-      "category": "Dunia"
-    },
-    {
-      "id": "9d10c09db00661eb605fde11",
-      "source": "CNN Indonesia",
-      "title": "Tak Cuma Bansos, Kopdes Merah Putih Juga Bakal Salurkan Beasiswa",
-      "summary": "Zulhas menyiapkan Kopdes Merah Putih untuk menyalurkan bantuan pendidikan, termasuk beasiswa. Pendataan akan dilakukan oleh manajer Kopdes masing-masing desa.",
-      "url": "https://www.cnnindonesia.com/ekonomi/20261123131202-92-1430362/tak-cuma-bansos-kopdes-merah-putih-juga-bakal-salurkan-beasiswa",
-      "imageUrl": "https://akcdn.detik.net.id/visual/2026/04/16/zulhas-beber-proyeksi-stok-beras-ri-saat-ancaman-krisis-pangan-mengintai-1776312812815_169.jpeg?w=360&q=90",
-      "publishedAt": "2026-11-23T06:43:44.000Z",
-      "category": "Pendidikan"
     },
     {
       "id": "ecde9f0ec3519b65e5a73047",
@@ -1452,6 +1432,26 @@
       "url": "https://www.antaranews.com/berita/5813223/bpjs-kesehatan-pbi-dan-non-pbi-ini-perbedaan-dan-cara-ceknya",
       "imageUrl": "https://img.antaranews.com/cache/800x533/2026/10/15/577143.jpg",
       "publishedAt": "2026-10-26T14:50:08.000Z",
+      "category": "Pendidikan"
+    },
+    {
+      "id": "65a78493bd6d626181722ec3",
+      "source": "ANTARA Pendidikan",
+      "title": "Gaji Rp8 juta, berapa yang diterima setelah potongan BPJS dan pajak?",
+      "summary": "Gaji yang diterima pekerja setiap bulan tidak selalu sama dengan nominal yang tercantum dalam perjanjian kerja. Hal ini ...",
+      "url": "https://www.antaranews.com/berita/5810179/gaji-rp8-juta-berapa-yang-diterima-setelah-potongan-bpjs-dan-pajak",
+      "imageUrl": "https://img.antaranews.com/cache/800x533/2026/10/14/IMG_20261014_084549.jpg",
+      "publishedAt": "2026-10-25T02:11:15.000Z",
+      "category": "Pendidikan"
+    },
+    {
+      "id": "94bd320293b9a62a56b4db9f",
+      "source": "ANTARA Pendidikan",
+      "title": "Doa setelah shalat dhuha, lengkap Arab, latin, dan artinya",
+      "summary": "Shalat dhuha merupakan salah satu ibadah sunah yang dapat dikerjakan umat Islam pada pagi hari. Selain melaksanakan ...",
+      "url": "https://www.antaranews.com/berita/5810091/doa-setelah-shalat-dhuha-lengkap-arab-latin-dan-artinya",
+      "imageUrl": "https://img.antaranews.com/cache/800x533/2026/02/24/Pembinaan-Keagamaan-Narapidana-Lapas-Gorontalo-240226-Aws-8.jpg",
+      "publishedAt": "2026-10-24T23:45:29.000Z",
       "category": "Pendidikan"
     },
     {
