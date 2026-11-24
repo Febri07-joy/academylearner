@@ -31,3 +31,12 @@
 @media(prefers-reduced-motion:reduce){.notes-rail{scroll-behavior:auto}}
 
 .feed-item .overlay-copy{max-width:82%;max-height:72%;white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;overflow:auto;line-height:1.12;}
+/* Story music picker and in-view soundtrack controls. */
+.story-audio-tools{display:grid;grid-template-columns:42px minmax(0,1fr) 42px;gap:8px;align-items:center;margin:12px 0;padding:12px;border:1px solid var(--line);border-radius:17px;background:linear-gradient(135deg,color-mix(in srgb,var(--paper) 84%,#d6a642 16%),var(--bg));color:var(--ink);box-shadow:0 8px 22px #102b1a12}
+.story-audio-icon{display:grid;place-items:center;width:40px;height:40px;border-radius:13px;background:linear-gradient(145deg,#f4d67b,#c67c38 65%,#682c3b);color:#fff;font-size:23px;font-weight:900;box-shadow:0 5px 14px #6b371d30}
+.story-audio-copy{display:grid;gap:3px;min-width:0}.story-audio-copy label{font-size:12px;font-weight:850;color:var(--ink)}.story-audio-copy small{font-size:10px;color:var(--muted);line-height:1.35}
+.story-audio-tools select{grid-column:2/3;width:100%;min-width:0;border:1px solid var(--line);border-radius:11px;padding:9px 10px;background:var(--paper);color:var(--ink);font:inherit;font-size:12px}
+.story-audio-tools>button{grid-column:3;grid-row:1/3;width:40px;height:40px;border:0;border-radius:50%;background:linear-gradient(145deg,#65d9a2,#187449);color:#fff;font-size:17px;font-weight:900;box-shadow:0 5px 14px #16764b35}
+.story-audio-tools audio{display:none}.story-audio-toggle{display:grid;place-items:center;flex:none;width:36px;height:36px;margin-left:auto;border:1px solid #ffffff45;border-radius:50%;background:#17231dcc;color:#fff;font-size:17px;box-shadow:0 4px 14px #0005}
+@media(max-width:480px){.story-audio-tools{grid-template-columns:38px minmax(0,1fr) 40px;padding:10px}.story-audio-icon,.story-audio-tools>button{width:36px;height:36px}}
+.story-music-credit{display:block;margin:0 0 7px;color:#f3d78b;font-size:11px;font-weight:800;letter-spacing:.02em;text-shadow:0 2px 8px #0008}
