@@ -156,7 +156,15 @@ body.connected-dark :is(.snbt-home-card,.snbt-choice-card,.snbt-practice-package
 body.connected-dark :is(.snbt-home-card,.snbt-choice-card,.snbt-practice-package,.snbt-example-card,.snbt-subtopic-detail[open],.snbt-practice-subtest,.snbt-video-item,.snbt-video-toggle,.snbt-tryout-package,.snbt-tryout-history-open,.snbt-tryout-choice,.snbt-tryout-number){background:#fff!important;color:#111!important;border-color:#d8ded9!important}
 body.connected-dark :is(.snbt-home-card,.snbt-choice-card,.snbt-practice-package,.snbt-example-card,.snbt-subtopic-detail[open],.snbt-practice-subtest,.snbt-video-item,.snbt-video-toggle,.snbt-tryout-package,.snbt-tryout-history-open,.snbt-tryout-choice,.snbt-tryout-number) :is(h1,h2,h3,h4,p,span,strong,b,small,label,li,td,th){color:#111!important}
 body.connected-dark :is(.snbt-home-card,.snbt-choice-card,.snbt-practice-package,.snbt-example-card,.snbt-subtopic-detail[open],.snbt-practice-subtest,.snbt-video-item,.snbt-video-toggle,.snbt-tryout-package,.snbt-tryout-history-open,.snbt-tryout-choice,.snbt-tryout-number) :is(.muted,.small,small){color:#424a45!important}
-</style></head>
+/* Contrast correction requested: white panels use black ink; dark subject tiles use white ink. */
+body :is(.hero,.snbt-home-intro,.snbt-home-card){background:#fff!important;color:#111!important}
+body :is(.hero,.snbt-home-intro,.snbt-home-card) :is(h1,h2,h3,h4,p,span,b,strong,label,small){color:#111!important}
+body :is(.snbt-home-subtests button,.snbt-subtest-tile){background:linear-gradient(155deg,#34483d,#102319)!important;color:#fff!important;border-color:#66806e!important}
+body :is(.snbt-home-subtests button,.snbt-subtest-tile) :is(span,b,strong,small){color:#fff!important}
+body.connected-dark :is(.hero,.snbt-home-intro,.snbt-home-card){background:#fff!important;color:#111!important}
+body.connected-dark :is(.hero,.snbt-home-intro,.snbt-home-card) :is(h1,h2,h3,h4,p,span,b,strong,label,small){color:#111!important}
+body.connected-dark :is(.snbt-home-subtests button,.snbt-subtest-tile){background:linear-gradient(155deg,#34483d,#102319)!important;color:#fff!important;border-color:#66806e!important}
+body.connected-dark :is(.snbt-home-subtests button,.snbt-subtest-tile) :is(span,b,strong,small){color:#fff!important}</style></head>
 <body class="snbt-home-view">
 
 <div class="fjis-snbt-backdrop" data-fjis-snbt-backdrop></div><aside class="snbt-side" id="fjisSnbtSidebar" aria-label="Navigasi SNBT">
