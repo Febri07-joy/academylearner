@@ -30,11 +30,13 @@ style.textContent = `
 .connected-update-item{display:block;width:100%;padding:12px;margin:0 0 8px;text-align:left;border:1px solid #e0e9e2;border-radius:14px;background:#f6faf7;color:inherit;cursor:pointer}.connected-update-item strong,.connected-update-item small{display:block}.connected-update-item small{margin-top:5px;color:#63766a;line-height:1.4}
 .connected-notify-optin{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 0 14px;border-bottom:1px solid #e3ebe5}.connected-notify-optin button{border:0;border-radius:12px;padding:10px 12px;background:#d8f2df;color:#17422b;font-weight:750}.connected-notify-optin p{width:100%;margin:0;color:#63766a;font:12px/1.4 system-ui}
 .connected-notify-section{margin:12px 0 7px;font:750 12px/1.4 system-ui;color:#627269;text-transform:uppercase;letter-spacing:.06em}.connected-message-item{display:flex;align-items:center;gap:10px}.connected-message-item .connected-message-copy{min-width:0;flex:1}.connected-message-item .connected-message-copy small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.connected-message-count{flex:none;border-radius:99px;background:#d8f2df;color:#17422b;padding:3px 8px;font:800 11px system-ui}
+.connected-social-item{display:flex;align-items:center;gap:10px}.connected-social-item.is-unread{border-color:#54a873;background:#eaf8ee}.connected-social-icon{display:grid;place-items:center;flex:none;width:36px;height:36px;border-radius:12px;background:#d8f2df;color:#1b6841;font-size:18px}.connected-social-copy{min-width:0;flex:1}.connected-social-copy strong,.connected-social-copy small{display:block}.connected-social-copy strong{font-size:12px}.connected-social-copy small{margin-top:4px;color:#63766a;font-size:10px}
 .connected-bottom-badge{position:absolute;top:2px;right:calc(50% - 30px);min-width:17px;height:17px;padding:0 4px;border-radius:99px;background:#c51f3a;color:#fff;font:700 10px/17px system-ui;box-shadow:0 1px 4px #0003}
 body.fjis-dark .connected-updates-button,body.dark .connected-updates-button,html.connected-dark .connected-updates-button{background:#1a2a20;color:#eef6ef;border-color:#39503f}
 body.fjis-dark .connected-updates-panel,body.dark .connected-updates-panel,html.connected-dark .connected-updates-panel{background:#132119;color:#edf4ee;border-color:#39503f}
 body.fjis-dark .connected-update-item,body.dark .connected-update-item,html.connected-dark .connected-update-item{background:#1b2a20;color:#edf4ee;border-color:#39503f}
 body.fjis-dark .connected-update-item small,body.dark .connected-update-item small,html.connected-dark .connected-update-item small{color:#b8c6bb}
+body.fjis-dark .connected-social-item.is-unread,body.dark .connected-social-item.is-unread,html.connected-dark .connected-social-item.is-unread{background:#203b2a;border-color:#4a9967}body.fjis-dark .connected-social-icon,body.dark .connected-social-icon,html.connected-dark .connected-social-icon{background:#294b35;color:#b8f5d0}body.fjis-dark .connected-social-copy small,body.dark .connected-social-copy small,html.connected-dark .connected-social-copy small{color:#b8c6bb}
 @media(max-width:600px){.connected-updates-panel{right:10px;top:66px;width:calc(100vw - 20px);max-height:74dvh}}
 `;
 document.head.append(style);
@@ -68,6 +70,7 @@ let stopChats = null;
 let uid = "";
 let updateReadMs = 0;
 let events = [];
+let socialEvents = [];
 let messageRows = [];
 let chatStops = new Map();
 let dashboardCounts = null;
@@ -80,8 +83,14 @@ function setAppBadge(count) {
 
 function render() {
   const unreadEvents = events.filter((item) => item.ownerUid !== uid && (item.createdAt?.toMillis?.() || 0) > updateReadMs);
+  const recentSocialEvents = socialEvents.filter((item) => {
+    const createdAt = item.createdAt?.toMillis?.() || 0;
+    const expiresAt = item.expiresAt?.toMillis?.() || 0;
+    return createdAt > 0 && createdAt > Date.now() - 24 * 60 * 60 * 1000 && expiresAt > Date.now();
+  });
+  const unreadSocialEvents = recentSocialEvents.filter((item) => (item.createdAt?.toMillis?.() || 0) > updateReadMs);
   const unreadMessages = dashboardCounts?.messages ?? messageRows.reduce((sum, row) => sum + row.count, 0);
-  const total = unreadMessages + unreadEvents.length;
+  const total = unreadMessages + unreadEvents.length + unreadSocialEvents.length;
   badge.hidden = total === 0;
   badge.textContent = total > 99 ? "99+" : String(total);
   setAppBadge(total);
@@ -92,9 +101,25 @@ function render() {
     return '<button type="button" class="connected-update-item connected-message-item" data-update-url="' + escapeHTML(url) + '"><span aria-hidden="true">💬</span><span class="connected-message-copy"><strong>' + escapeHTML(row.name || "Pesan baru") + '</strong><small>' + escapeHTML(row.preview || "Ada pesan yang belum dibaca.") + '</small></span><span class="connected-message-count">' + (row.count > 99 ? "99+" : row.count) + '</span></button>';
   }).join("");
   const eventHTML = unreadEvents.map((item) => '<button type="button" class="connected-update-item" data-update-url="' + escapeHTML(item.url || "/pages/reels.html") + '"><strong>▣ ' + escapeHTML(item.title || "Update Connected") + '</strong><small>' + escapeHTML(item.body || "Ada pembaruan baru.") + ' · ' + escapeHTML(item.createdAt?.toDate?.().toLocaleString("id-ID") || "Baru saja") + '</small></button>').join("");
+  const socialHTML = recentSocialEvents.map((item) => {
+    const actor = item.actorName || "Pengguna Connected";
+    const messages = {
+      video_like: ["Menyukai Reels Anda", "♥"],
+      video_comment: ["Mengomentari Reels Anda", "💬"],
+      video_share: ["Membagikan Reels Anda", "↗"],
+      story_like: ["Menyukai story Anda", "♥"],
+    };
+    const [verb, icon] = messages[item.kind] || ["Berinteraksi dengan postingan Anda", "✦"];
+    const target = item.storyId
+      ? "/pages/reels.html?story=" + encodeURIComponent(item.storyId)
+      : "/pages/reels.html?video=" + encodeURIComponent(item.videoId || "");
+    const unread = (item.createdAt?.toMillis?.() || 0) > updateReadMs;
+    return '<button type="button" class="connected-update-item connected-social-item' + (unread ? ' is-unread' : '') + '" data-update-url="' + escapeHTML(target) + '"><span class="connected-social-icon" aria-hidden="true">' + icon + '</span><span class="connected-social-copy"><strong>' + escapeHTML(actor) + ' ' + escapeHTML(verb) + '</strong><small>' + escapeHTML(item.createdAt?.toDate?.().toLocaleString("id-ID", { dateStyle: "short", timeStyle: "short" }) || "Baru saja") + ' · tersimpan 24 jam</small></span></button>';
+  }).join("");
   list.innerHTML = (chatHTML ? '<h3 class="connected-notify-section">Pesan belum dibaca</h3>' + chatHTML : "")
+    + (socialHTML ? '<h3 class="connected-notify-section">Aktivitas Reels · 24 jam</h3>' + socialHTML : "")
     + (eventHTML ? '<h3 class="connected-notify-section">Pembaruan</h3>' + eventHTML : "")
-    + (!chatHTML && !eventHTML ? "<p>Semua sudah dibaca. Belum ada notifikasi baru.</p>" : "");
+    + (!chatHTML && !eventHTML && !socialHTML ? "<p>Semua sudah dibaca. Belum ada notifikasi baru.</p>" : "");
 }
 
 function watchChat(chatId, chatData) {
@@ -161,15 +186,20 @@ function start(user) {
     list.innerHTML = "<p>Pembaruan belum dapat dimuat. Periksa Firestore Rules.</p>";
     console.warn("Connected update feed", error.code || "");
   });
+  stopSocialEvents = onSnapshot(query(collection(db, "connectedNotifications", uid, "items"), orderBy("createdAt", "desc"), limit(100)), (snapshot) => {
+    socialEvents = snapshot.docs.map((item) => ({ id: item.id, ...item.data() }));
+    render();
+  }, (error) => console.info("Connected social notification listener", error.code || ""));
   startMessages(user);
   if (window.connectedUnreadSnapshot?.uid === uid) dashboardCounts = window.connectedUnreadSnapshot;
 }
 
 function stop() {
   stopEvents?.(); stopEvents = null;
+  stopSocialEvents?.(); stopSocialEvents = null;
   stopChats?.(); stopChats = null;
   for (const stopChat of chatStops.values()) stopChat();
-  chatStops.clear(); events = []; messageRows = []; dashboardCounts = null; uid = ""; updateReadMs = 0;
+  chatStops.clear(); events = []; socialEvents = []; messageRows = []; dashboardCounts = null; uid = ""; updateReadMs = 0;
   render();
 }
 
