@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>FJIS Academy — Belajar dan Rasionalisasi SNBT</title>
-<style id="connected-snbt-styles">
+<style id="snbt-main-styles">
 *{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#f7f6f1;color:#202020}
 .topbar{display:flex;justify-content:space-between;align-items:center;padding:16px 7%;background:#fff;border-bottom:1px solid #e5e2da;position:sticky;top:0;z-index:5}
 .brand{display:flex;gap:10px;align-items:center;text-decoration:none;color:#222}.brand-icon{font-size:25px}.brand-name{display:block;font-weight:700;font-size:14px}.brand-motto{display:block;color:#777;font-size:11px;margin-top:2px}
@@ -108,7 +108,7 @@ body{background:var(--cx-bg)!important;color:var(--cx-ink)!important;transition:
 .connected-theme-toggle{font-size:16px}.connected-profile{position:relative;overflow:hidden;text-decoration:none;background:var(--cx-green);color:white;font-size:12px;font-weight:850}.connected-profile img{position:absolute;inset:0;width:100%;height:100%;border-radius:inherit;object-fit:cover}.connected-profile img[hidden],.connected-profile span[hidden]{display:none!important}
 .fjis-snbt-menu-toggle{display:none!important}
 .snbt-side{background:var(--cx-paper)!important;border-color:var(--cx-line)!important;color:var(--cx-ink)}
-.snbt-side-brand{display:flex;align-items:center;gap:9px}.snbt-side-brand:before{content:"";width:34px;height:34px;flex:0 0 34px;border:1px solid var(--cx-line);border-radius:10px;background:#5e071b url("../assets/connected-brand.jpg") center 38%/175% no-repeat;box-shadow:0 3px 10px rgba(94,7,27,.18)}
+.snbt-side-brand{display:flex;align-items:center;gap:9px}.snbt-side-brand:before{content:"";width:34px;height:34px;flex:0 0 34px;border:1px solid var(--cx-line);border-radius:10px;background:#5e071b url("../../assets/connected-icon-192.png") center 38%/175% no-repeat;box-shadow:0 3px 10px rgba(94,7,27,.18)}
 .snbt-side-brand b{color:var(--cx-ink)}.snbt-side-brand small{color:var(--cx-muted)!important}
 .snbt-home-intro,.snbt-home-card,.snbt-learning-head,.snbt-topic-card,.snbt-video-card,.snbt-quiz-card,.snbt-choice-card,.snbt-practice-package,.section,.choice,.result-choice,.metric,.snbt-mastery-card,.snbt-example,.snbt-video-item{background:var(--cx-paper)!important;border-color:var(--cx-line)!important;color:var(--cx-ink)!important}
 .snbt-home-intro{background:linear-gradient(135deg,var(--cx-paper),var(--cx-soft))!important}.snbt-home-card p,.snbt-home-intro p,.snbt-learning-head p,.snbt-topic-card p,.snbt-video-card p,.snbt-quiz-card p,.muted,.small{color:var(--cx-muted)}
@@ -150,13 +150,13 @@ body.connected-dark{background:#0b100d!important;color:#f4f7f4!important}body.co
 body.connected-dark{background:#0b100d!important;color:#f4f7f4!important}body.connected-dark :is(.topbar,.section,.choice,footer,.snbt-side,.snbt-learning-head,.snbt-topic-card,.snbt-video-card,.snbt-quiz-card,.result-choice,.metric,.note){background:#111916!important;color:#f4f7f4!important;border-color:#3b4b41!important}body.connected-dark :is(h1,h2,h3,h4,p,label,strong,b,li,.small,.muted,.hint,.metric span,.snbt-side-label,.snbt-group>summary,.snbt-nav-link,.snbt-sub-link){color:#edf3ee!important}body.connected-dark :is(input,select,textarea){background:#171f1a!important;color:#f4f7f4!important;border-color:#526157!important}body.connected-dark button{color:#f4f7f4}body.connected-dark .warning{background:#362b12!important;color:#ffe6a3!important}body.connected-dark :is(.snbt-example,.snbt-video-preview){background:#1a241e!important;color:#f4f7f4!important}body.connected-dark :is(.snbt-answer,.snbt-quiz-options button.correct){background:#193526!important;color:#eaffef!important}/* Readable ink on white cards in dark theme */
 body.connected-dark :is(.snbt-home-card,.snbt-choice-card,.snbt-practice-package,.snbt-example-card,.snbt-subtopic-detail[open],.snbt-practice-subtest,.snbt-video-item,.snbt-video-toggle,.snbt-tryout-package,.snbt-tryout-history-open,.snbt-tryout-choice,.snbt-tryout-number){background:#fff!important;color:#111!important;border-color:#d8ded9!important}
 body.connected-dark :is(.snbt-home-card,.snbt-choice-card,.snbt-practice-package,.snbt-example-card,.snbt-subtopic-detail[open],.snbt-practice-subtest,.snbt-video-item,.snbt-video-toggle,.snbt-tryout-package,.snbt-tryout-history-open,.snbt-tryout-choice,.snbt-tryout-number) :is(h1,h2,h3,h4,p,span,strong,b,small,label,li,td,th){color:#111!important}
-body.connected-dark :is(.snbt-home-card,.snbt-choice-card,.snbt-practice-package,.snbt-example-card,.snbt-subtopic-detail[open],.snbt-practice-subtest,.snbt-video-item,.snbt-video-toggle,.snbt-tryout-package,.snbt-tryout-history-open,.snbt-tryout-choice,.snbt-tryout-number) :is(.muted,.small,small){color:#424a45!important}</style>
+body.connected-dark :is(.snbt-home-card,.snbt-choice-card,.snbt-practice-package,.snbt-example-card,.snbt-subtopic-detail[open],.snbt-practice-subtest,.snbt-video-item,.snbt-video-toggle,.snbt-tryout-package,.snbt-tryout-history-open,.snbt-tryout-choice,.snbt-tryout-number) :is(.muted,.small,small){color:#424a45!important}
 
 /* Readable ink on white cards in dark theme */
 body.connected-dark :is(.snbt-home-card,.snbt-choice-card,.snbt-practice-package,.snbt-example-card,.snbt-subtopic-detail[open],.snbt-practice-subtest,.snbt-video-item,.snbt-video-toggle,.snbt-tryout-package,.snbt-tryout-history-open,.snbt-tryout-choice,.snbt-tryout-number){background:#fff!important;color:#111!important;border-color:#d8ded9!important}
 body.connected-dark :is(.snbt-home-card,.snbt-choice-card,.snbt-practice-package,.snbt-example-card,.snbt-subtopic-detail[open],.snbt-practice-subtest,.snbt-video-item,.snbt-video-toggle,.snbt-tryout-package,.snbt-tryout-history-open,.snbt-tryout-choice,.snbt-tryout-number) :is(h1,h2,h3,h4,p,span,strong,b,small,label,li,td,th){color:#111!important}
-body.connected-dark :is(.snbt-home-card,.snbt-choice-card,.snbt-practice-package,.snbt-example-card,.snbt-subtopic-detail[open],.snbt-practice-subtest,.snbt-video-item,.snbt-video-toggle,.snbt-tryout-package,.snbt-tryout-history-open,.snbt-tryout-choice,.snbt-tryout-number) :is(.muted,.small,small){color:#424a45!important}</style>
-</head>
+body.connected-dark :is(.snbt-home-card,.snbt-choice-card,.snbt-practice-package,.snbt-example-card,.snbt-subtopic-detail[open],.snbt-practice-subtest,.snbt-video-item,.snbt-video-toggle,.snbt-tryout-package,.snbt-tryout-history-open,.snbt-tryout-choice,.snbt-tryout-number) :is(.muted,.small,small){color:#424a45!important}
+</style></head>
 <body class="snbt-home-view">
 
 <div class="fjis-snbt-backdrop" data-fjis-snbt-backdrop></div><aside class="snbt-side" id="fjisSnbtSidebar" aria-label="Navigasi SNBT">
