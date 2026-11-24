@@ -229,3 +229,32 @@ exports.notifyNewConnectedReel = onDocumentCreated(
       "/pages/reels.html?video=" + event.params.videoId);
   }
 );
+
+// Deliver private Reels/Story activity to the recipient's opted-in devices.
+exports.notifyConnectedSocialActivity = onDocumentCreated(
+  { document: "connectedNotifications/{recipientUid}/items/{notificationId}", region: "us-central1" },
+  async (event) => {
+    if (!event.data) return;
+    const activity = event.data.data();
+    const recipientUid = event.params.recipientUid;
+    if (!recipientUid || !activity?.actorUid || activity.actorUid === recipientUid) return;
+    const labels = {
+      video_like: "menyukai Reels Anda",
+      video_comment: "mengomentari Reels Anda",
+      video_share: "membagikan Reels Anda",
+      story_like: "menyukai story Anda",
+    };
+    const verb = labels[activity.kind];
+    if (!verb) return;
+    const actorName = String(activity.actorName || "Pengguna Connected").slice(0, 70);
+    const targetUrl = activity.storyId
+      ? "/pages/reels.html?story=" + encodeURIComponent(activity.storyId)
+      : "/pages/reels.html?video=" + encodeURIComponent(activity.videoId || "");
+    await sendToUsers(
+      [recipientUid],
+      actorName + " " + verb,
+      "Buka Connected untuk melihat aktivitas terbaru.",
+      targetUrl
+    );
+  }
+);
