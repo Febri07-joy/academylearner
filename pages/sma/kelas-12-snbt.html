@@ -153,153 +153,6 @@ body.connected-dark{background:#0b100d!important;color:#f4f7f4!important}body.co
 </head>
 <body class="snbt-home-view">
 
-<style id="fjis-snbt-access-style">
-#fjisSnbtGate{
-  position:fixed;inset:0;z-index:99999;
-  background:#f7f6f2;
-  display:none;align-items:center;justify-content:center;
-  padding:24px;
-}
-.fjis-gate-card{
-  width:min(460px,100%);
-  background:#fff;
-  border:1px solid #e2dfd7;
-  border-radius:18px;
-  padding:30px;
-  box-shadow:0 18px 55px rgba(0,0,0,.07);
-}
-.fjis-gate-icon{
-  width:52px;height:52px;border-radius:14px;
-  background:#f0eee8;display:flex;align-items:center;
-  justify-content:center;font-size:25px;margin-bottom:18px;
-}
-.fjis-gate-card h2{font-size:24px;margin-bottom:8px}
-.fjis-gate-card p{font-size:13px;color:#777;line-height:1.65;margin-bottom:18px}
-.fjis-gate-label{display:block;font-size:12px;font-weight:700;margin-bottom:7px}
-.fjis-gate-input{
-  width:100%;padding:13px 14px;border:1px solid #d9d5cc;
-  border-radius:10px;background:#fafaf8;font-size:14px;
-  outline:none;
-}
-.fjis-gate-input:focus{border-color:#315c4b}
-.fjis-gate-button{
-  width:100%;margin-top:12px;border:0;border-radius:10px;
-  padding:13px 16px;background:#315c4b;color:#fff;
-  font-size:13px;font-weight:700;cursor:pointer;
-}
-.fjis-gate-error{display:none;color:#a33;font-size:12px;margin-top:10px}
-.fjis-gate-note{
-  margin-top:16px;padding:12px 13px;border-radius:10px;
-  background:#f7f6f2;color:#777;font-size:11px;line-height:1.6
-}
-body.fjis-snbt-locked{overflow:hidden}
-
-
-<div id="fjisSnbtGate" aria-modal="true" role="dialog" aria-labelledby="fjisSnbtGateTitle">
-  <div class="fjis-gate-card">
-    <div class="fjis-gate-icon">🔐</div>
-    <h2 id="fjisSnbtGateTitle">Akses Rasionalisasi SNBT</h2>
-    <p>
-      Masukkan kode akses untuk membuka engine Rasionalisasi SNBT FJIS Academy.
-    </p>
-
-    <label class="fjis-gate-label" for="fjisSnbtAccessCode">Kode akses</label>
-    <input
-      id="fjisSnbtAccessCode"
-      class="fjis-gate-input"
-      type="password"
-      autocomplete="off"
-      placeholder="Masukkan kode akses"
-    >
-
-    <button type="button" id="fjisSnbtAccessButton" class="fjis-gate-button">
-      Buka Rasionalisasi
-    </button>
-
-    <div id="fjisSnbtAccessError" class="fjis-gate-error">
-      Kode akses tidak sesuai. Silakan coba lagi.
-    </div>
-
-    <div class="fjis-gate-note">
-      Akses yang sudah berhasil dibuka akan tersimpan di browser ini,
-      sehingga kode tidak perlu dimasukkan kembali selama data akses lokal
-      belum dihapus.
-    </div>
-  </div>
-</div>
-<script>
-(function(){
-  "use strict";
-
-  const ACCESS_CODE = "FJIS-SNBT-2026";
-  const ACCESS_KEY = "fjis_snbt_rasionalisasi_authorized_v1";
-
-  const gate = document.getElementById("fjisSnbtGate");
-  const input = document.getElementById("fjisSnbtAccessCode");
-  const button = document.getElementById("fjisSnbtAccessButton");
-  const error = document.getElementById("fjisSnbtAccessError");
-
-  function normalize(value){
-    return String(value || "").trim().toUpperCase();
-  }
-
-  function unlock(){
-    gate.style.display = "none";
-    document.body.classList.remove("fjis-snbt-locked");
-    document.dispatchEvent(new CustomEvent("fjis:snbt-rationalization-unlocked"));
-  }
-
-  let authorized = false;
-  try {
-    authorized = localStorage.getItem(ACCESS_KEY) === "1";
-  } catch(e) {
-    authorized = false;
-  }
-
-  function openGate(){
-    gate.style.display = "flex";
-    document.body.classList.add("fjis-snbt-locked");
-    setTimeout(function(){ input.focus(); }, 50);
-  }
-
-  document.addEventListener("click", function(event){
-    const trigger = event.target.closest('[data-snbt-view="rationalization"]');
-    if (!trigger || authorized) return;
-    event.preventDefault();
-    event.stopPropagation();
-    event.stopImmediatePropagation();
-    openGate();
-  }, true);
-
-  function checkCode(){
-    const value = normalize(input.value);
-
-    if (value === ACCESS_CODE) {
-      try {
-        localStorage.setItem(ACCESS_KEY, "1");
-      } catch(e) {}
-
-      error.style.display = "none";
-      authorized = true;
-      unlock();
-    } else {
-      error.style.display = "block";
-      input.value = "";
-      input.focus();
-    }
-  }
-
-  button.addEventListener("click", checkCode);
-
-  input.addEventListener("keydown", function(event){
-    if(event.key === "Enter"){
-      event.preventDefault();
-      checkCode();
-    }
-  });
-})();
-</script>
-
 <div class="fjis-snbt-backdrop" data-fjis-snbt-backdrop></div><aside class="snbt-side" id="fjisSnbtSidebar" aria-label="Navigasi SNBT">
   <div class="snbt-side-brand"><b>Connected</b><small>Student Learner · SNBT</small></div><a class="fjis-side-profile" href="../../dashboard.html#profil-saya"><span class="fjis-side-avatar" aria-hidden="true">♙</span><span>Profil saya</span></a><div class="fjis-side-clock"><b data-fjis-clock>--:--:--</b><span data-fjis-date>Memuat tanggal…</span></div>
   <nav aria-label="Menu materi SNBT">
@@ -316,7 +169,7 @@ body.fjis-snbt-locked{overflow:hidden}
     <div class="snbt-side-label">FITUR</div>
     <button class="snbt-nav-link" type="button" data-snbt-view="practice">✎ Latihan 7 subtes</button>
     <button class="snbt-nav-link" type="button" data-snbt-view="evaluations">▤ Evaluasiku <span class="snbt-evaluation-count" data-evaluation-count>0</span></button>
-    <button class="snbt-nav-link" type="button" data-snbt-view="rationalization">◎ Rasionalisasi SNBT</button>
+    <button class="snbt-nav-link" type="button">◎ Rasionalisasi SNBT</button>
 <button class="snbt-nav-link" type="button" data-snbt-view="tryout">◷ Tryout SNBT</button>
   </nav>
 </aside>
@@ -339,7 +192,7 @@ body.fjis-snbt-locked{overflow:hidden}
       <button type="button" data-snbt-subtest="pu"><span class="snbt-tile-icon icon-pu" aria-hidden="true">🧭</span><span>Penalaran Umum</span></button><button type="button" data-snbt-subtest="ppu"><span class="snbt-tile-icon icon-ppu" aria-hidden="true">🔎</span><span>Pengetahuan &amp; Pemahaman Umum</span></button><button type="button" data-snbt-subtest="pbm"><span class="snbt-tile-icon icon-pbm" aria-hidden="true">✍️</span><span>Pemahaman Bacaan &amp; Menulis</span></button><button type="button" data-snbt-subtest="pk"><span class="snbt-tile-icon icon-pk" aria-hidden="true">∑</span><span>Pengetahuan Kuantitatif</span></button><button type="button" data-snbt-subtest="lbi"><span class="snbt-tile-icon icon-lbi" aria-hidden="true">📖</span><span>Literasi Bahasa Indonesia</span></button><button type="button" data-snbt-subtest="lbe"><span class="snbt-tile-icon icon-lbe" aria-hidden="true">🔤</span><span>Literasi Bahasa Inggris</span></button><button type="button" data-snbt-subtest="pm"><span class="snbt-tile-icon icon-pm" aria-hidden="true">📐</span><span>Penalaran Matematika</span></button>
     </div></section>
     <section class="snbt-home-card snbt-feature-practice"><span class="eyebrow">LATIHAN</span><span class="snbt-feature-icon" aria-hidden="true">✍️</span><h2>Latihan 7 subtes</h2><p>Kerjakan latihan ringkas dari seluruh subtes dan lihat pembahasannya.</p><button class="btn secondary" type="button" data-snbt-view="practice">Buka latihan</button></section>
-    <section class="snbt-home-card snbt-feature-rationalization"><span class="eyebrow">ANALISIS PILIHAN</span><span class="snbt-feature-icon" aria-hidden="true">🎯</span><h2>Rasionalisasi SNBT</h2><p>Masukkan skor tryout dan pilihan prodi untuk melihat analisis berdasarkan data yang tersedia.</p><button class="btn primary" type="button" data-snbt-view="rationalization">Buka rasionalisasi</button></section>
+    <section class="snbt-home-card snbt-feature-rationalization"><span class="eyebrow">ANALISIS PILIHAN</span><span class="snbt-feature-icon" aria-hidden="true">🎯</span><h2>Rasionalisasi SNBT</h2><p>Masukkan skor tryout dan pilihan prodi untuk melihat analisis berdasarkan data yang tersedia.</p><button class="btn primary" type="button">Buka rasionalisasi</button></section>
     <section class="snbt-home-card snbt-feature-tryout"><span class="eyebrow">SIMULASI WAKTU</span><span class="snbt-feature-icon" aria-hidden="true">⏱️</span><h2>Tryout SNBT</h2><p>Latihan dalam suasana ujian dengan navigasi soal dan evaluasi hasil.</p><button class="btn primary" type="button" data-snbt-view="tryout">Mulai tryout</button></section>
   </div>
 </main>
