@@ -176,7 +176,7 @@ body.connected-dark{background:#0b100d!important;color:#f4f7f4!important}body.co
 
 <header class="topbar">
 <button class="fjis-snbt-menu-toggle" type="button" aria-label="Buka menu" aria-controls="fjisSnbtSidebar" aria-expanded="false">☰</button>
-<a class="brand" href="kelas-12-snbt.html" aria-label="Connected"><div class="brand-icon"><img src="../../assets/connected-brand.jpg" alt="" width="38" height="38"></div><div><span class="brand-name">Connected</span><span class="brand-motto">STUDENT LEARNER</span></div></a>
+<a class="brand" href="kelas-12-snbt.html" aria-label="Connected"><div class="brand-icon"><img src="../../assets/connected-icon-192.png" alt="" width="38" height="38"></div><div><span class="brand-name">Connected</span><span class="brand-motto">STUDENT LEARNER</span></div></a>
 <span class="topbar-page-label">SNBT</span>
 <time class="topbar-clock" data-fjis-clock aria-label="Waktu WIB">--:--:--</time>
 <button class="connected-theme-toggle" id="connectedSnbtThemeToggle" type="button" aria-label="Aktifkan mode gelap" aria-pressed="false">🌙</button>
@@ -192,7 +192,7 @@ body.connected-dark{background:#0b100d!important;color:#f4f7f4!important}body.co
       <button type="button" data-snbt-subtest="pu"><span class="snbt-tile-icon icon-pu" aria-hidden="true">🧭</span><span>Penalaran Umum</span></button><button type="button" data-snbt-subtest="ppu"><span class="snbt-tile-icon icon-ppu" aria-hidden="true">🔎</span><span>Pengetahuan &amp; Pemahaman Umum</span></button><button type="button" data-snbt-subtest="pbm"><span class="snbt-tile-icon icon-pbm" aria-hidden="true">✍️</span><span>Pemahaman Bacaan &amp; Menulis</span></button><button type="button" data-snbt-subtest="pk"><span class="snbt-tile-icon icon-pk" aria-hidden="true">∑</span><span>Pengetahuan Kuantitatif</span></button><button type="button" data-snbt-subtest="lbi"><span class="snbt-tile-icon icon-lbi" aria-hidden="true">📖</span><span>Literasi Bahasa Indonesia</span></button><button type="button" data-snbt-subtest="lbe"><span class="snbt-tile-icon icon-lbe" aria-hidden="true">🔤</span><span>Literasi Bahasa Inggris</span></button><button type="button" data-snbt-subtest="pm"><span class="snbt-tile-icon icon-pm" aria-hidden="true">📐</span><span>Penalaran Matematika</span></button>
     </div></section>
     <section class="snbt-home-card snbt-feature-practice"><span class="eyebrow">LATIHAN</span><span class="snbt-feature-icon" aria-hidden="true">✍️</span><h2>Latihan 7 subtes</h2><p>Kerjakan latihan ringkas dari seluruh subtes dan lihat pembahasannya.</p><button class="btn secondary" type="button" data-snbt-view="practice">Buka latihan</button></section>
-    <section class="snbt-home-card snbt-feature-rationalization"><span class="eyebrow">ANALISIS PILIHAN</span><span class="snbt-feature-icon" aria-hidden="true">🎯</span><h2>Rasionalisasi SNBT</h2><p>Masukkan skor tryout dan pilihan prodi untuk melihat analisis berdasarkan data yang tersedia.</p><button class="btn primary" type="button">Buka rasionalisasi</button></section>
+    <section class="snbt-home-card snbt-feature-rationalization"><span class="eyebrow">ANALISIS PILIHAN</span><span class="snbt-feature-icon" aria-hidden="true">🎯</span><h2>Rasionalisasi SNBT</h2><p>Masukkan skor tryout dan pilihan prodi untuk melihat analisis berdasarkan data yang tersedia.</p><button class="btn primary" type="button" data-snbt-view="rationalization">Buka rasionalisasi</button></section>
     <section class="snbt-home-card snbt-feature-tryout"><span class="eyebrow">SIMULASI WAKTU</span><span class="snbt-feature-icon" aria-hidden="true">⏱️</span><h2>Tryout SNBT</h2><p>Latihan dalam suasana ujian dengan navigasi soal dan evaluasi hasil.</p><button class="btn primary" type="button" data-snbt-view="tryout">Mulai tryout</button></section>
   </div>
 </main>
@@ -632,16 +632,17 @@ hydrateSnbtCatalog();
 import {initializeApp,getApps} from "https://www.gstatic.com/firebasejs/12.4.0/firebase-app.js";
 import {getAuth,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/12.4.0/firebase-auth.js";
 import {getFirestore,collection,doc,getDoc,setDoc,addDoc,deleteDoc,query,where,onSnapshot,serverTimestamp} from "https://www.gstatic.com/firebasejs/12.4.0/firebase-firestore.js";
-import * as materiDataModule from "./snbt-materi-data.js";
-import * as latihanDataModule from "./snbt-latihan-data.js";
+const materiDataModule = {};
+const latihanDataModule = {};
 const findModuleValue=(mod,names,predicate)=>{for(const name of names){const value=mod[name];if(value&&typeof value==="object"&&predicate(value))return value}return Object.values(mod).find(value=>value&&typeof value==="object"&&predicate(value))||null};
 const SNBT_MATERIALS=findModuleValue(materiDataModule,["SNBT_MATERIALS","SNBT_MATERI","SNBT_MATERI_DATA","SNBT_MATERIAL_DATA","MATERI_SNBT","default"],value=>value.pu&&Array.isArray(value.pu.topics))||{};
 const SNBT_PRACTICE=findModuleValue(latihanDataModule,["SNBT_PRACTICE","SNBT_LATIHAN","SNBT_LATIHAN_DATA","LATIHAN_SNBT","default"],value=>value.pu&&Array.isArray(value.pu.sets))||{};
 if(!Object.keys(SNBT_MATERIALS).length)console.error("Ekspor materi SNBT tidak dikenali. Pastikan objek ekspor memiliki pu.topics.");
 if(!Object.keys(SNBT_PRACTICE).length)console.error("Ekspor latihan SNBT tidak dikenali. Pastikan objek ekspor memiliki pu.sets.");
+
+
+
 import {mountSnbtTryout} from "./snbt-tryout-engine.js";
-
-
 const firebaseConfig={apiKey:"AIzaSyDH4Gdhb1ICZ-vne842Gn5Xp-m0ZHOMkgw",authDomain:"academy-fjis.firebaseapp.com",projectId:"academy-fjis",storageBucket:"academy-fjis.firebasestorage.app",messagingSenderId:"176549388983",appId:"1:176549388983:web:e4145fe81c0d1d01b7a332",measurementId:"G-Y10GNJ9LNM"};
 const app=getApps().length?getApps()[0]:initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);
 const subtests={
