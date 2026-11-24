@@ -66,6 +66,7 @@ document.body.append(panel);
 const badge = document.getElementById("connectedUpdatesBadge");
 const list = document.getElementById("connectedUpdatesList");
 let stopEvents = null;
+let stopSocialEvents = null;
 let stopChats = null;
 let uid = "";
 let updateReadMs = 0;
