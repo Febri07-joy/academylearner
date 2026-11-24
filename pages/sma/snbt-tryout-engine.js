@@ -110,8 +110,3 @@ export function mountSnbtTryout(deps) {
   }
   renderLanding();
 }
-
-
-
-
-
