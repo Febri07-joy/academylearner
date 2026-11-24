@@ -1,4 +1,5 @@
 const { onDocumentCreated, onDocumentUpdated } = require("firebase-functions/v2/firestore");
+const { onSchedule } = require("firebase-functions/v2/scheduler");
 const { initializeApp } = require("firebase-admin/app");
 const { getFirestore, FieldValue } = require("firebase-admin/firestore");
 const { getMessaging } = require("firebase-admin/messaging");
@@ -256,5 +257,27 @@ exports.notifyConnectedSocialActivity = onDocumentCreated(
       "Buka Connected untuk melihat aktivitas terbaru.",
       targetUrl
     );
+  }
+);
+
+
+exports.purgeExpiredConnectedNotes = onSchedule(
+  { schedule: "every 60 minutes", timeZone: "Asia/Jakarta", region: "us-central1", maxInstances: 1 },
+  async () => {
+    const cutoff = new Date();
+    let removed = 0;
+    while (true) {
+      const expired = await db.collection("connectedNotes")
+        .where("expiresAt", "<=", cutoff)
+        .limit(400)
+        .get();
+      if (expired.empty) break;
+      const batch = db.batch();
+      expired.docs.forEach((snapshot) => batch.delete(snapshot.ref));
+      await batch.commit();
+      removed += expired.size;
+      if (expired.size < 400) break;
+    }
+    console.info("Purged expired Connected notes:", removed);
   }
 );
