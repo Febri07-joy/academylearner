@@ -475,8 +475,8 @@ function logistic(x){ return 1/(1+Math.exp(-x)); }
 function modelBenchmark(comp, degree, uni){
   const st=degreeStats(degree);
   if(!comp) return null;
-  if(Number.isFinite(comp.targetScore)) return comp.targetScore;
-  // Tekanan kompetisi menaikkan benchmark secara bertahap; bukan passing grade resmi.
+  if(Number.isFinite(comp.targetScore)) return Number(Math.max(705,comp.targetScore).toFixed(2));
+  // Fallback adalah target latihan menantang, bukan passing grade atau prediksi kelulusan.
   const pressure=Math.min(55,14*Math.log2(Math.max(1,comp.ratio)));
   let uniAdj=0;
   if(uni){
@@ -485,7 +485,8 @@ function modelBenchmark(comp, degree, uni){
     else if(uni.band<=1000) uniAdj=2;
     else uniAdj=1;
   }
-  return Math.max(500,Math.min(690,st.mean+pressure+uniAdj));
+  const stretchTarget=Math.max(705,Math.min(790,st.mean+165+pressure+uniAdj));
+  return Number(stretchTarget.toFixed(2));
 }
 
 function estimateChance(weighted, comp, benchmark){
@@ -560,10 +561,11 @@ function analyze(){
  const list=document.getElementById('resultList');list.innerHTML='';
  assessments.forEach((a,i)=>{
    const {ptn,degree,prodi,field,fieldKey,weighted,comp,uni,benchmark,index,chance,label,weightGap,studyPlan,subjectDetails,st}=a;
+    const w=comp?.practiceShares||WEIGHTS[fieldKey];
    const priorityText=studyPlan.map(x=>`${SUBTEST_NAMES[x.key]} ${x.score.toFixed(0)} → ${x.target} (+${(x.target-x.score).toFixed(0)}; dampak berbobot +${x.gain.toFixed(1)})`).join(' · ');
    const performance=weighted>=st.mean+40?'Skor berbobotmu sudah jauh di atas referensi skor internal FJIS jenjang ini, tetapi persaingan prodi tetap menentukan.':weighted>=st.mean?'Skor berbobotmu berada di sekitar atau di atas referensi skor internal FJIS jenjang ini; target tetap kompetitif bila rasio peminat tinggi.':'Skor berbobotmu masih di bawah referensi skor internal FJIS jenjang ini; fokus latihan pada subtes berbobot besar yang masih di bawah rata-rata pribadimu.';
    const dataNote=comp?(comp.quality==='official'?`${comp.accepted.toLocaleString('id-ID')} diterima dari ${comp.applicants.toLocaleString('id-ID')} peminat pada ${comp.year}; penerimaan historis ${(comp.rate).toFixed(2)}%.`:`${comp.applicants.toLocaleString('id-ID')} peminat pada ${comp.year} dan ${comp.capacity.toLocaleString('id-ID')} kursi SNBT 2026; rasio kursi/peminat ${(comp.rate).toFixed(2)}%. Ini proksi tekanan kursi, bukan jumlah diterima.`):'Data peminat dan kursi/diterima prodi ini belum tersedia pada katalog lokal. Persentase peluang tidak dihitung.';
-   const benchmarkText=benchmark?`${benchmark.toFixed(2)} skor berbobot target latihan Connected untuk ${ptn} · ${prodi} (${degree}); bukan passing grade resmi.`:'Belum tersedia karena data kompetisi prodi belum ada.';
+    const benchmarkText=benchmark?`${benchmark.toFixed(2)} skor berbobot sebagai target tantangan latihan Connected untuk ${ptn} · ${prodi} (${degree}); bukan ambang atau prediksi kelulusan.`:'Belum tersedia karena data kompetisi prodi belum ada.';
    const targetStrong=benchmark?Math.min(1000,benchmark+18):null,targetVeryStrong=benchmark?Math.min(1000,benchmark+38):null;
    const chanceText=chance===null?'Belum dihitung — data kompetisi belum tersedia':`${chance.toFixed(1)}% (estimasi model FJIS)`;
    const confidence=comp?(comp.quality==='official'?'Lebih kuat: memakai jumlah diterima historis':'Sedang: memakai daya tampung sebagai proksi'):'Rendah: belum ada data kompetisi prodi';
@@ -580,8 +582,8 @@ function analyze(){
         <div><span class="small">Interpretasi</span><br><b>${label}</b></div>
       </div>
       <div class="meter"><i style="width:${index}%"></i></div>
-      <p class="small"><b>Benchmark / ambang model skor:</b> ${benchmarkText}</p>
-      <p class="small"><b>Target aman latihan:</b> ${targetStrong===null?'—':targetStrong.toFixed(2)} · <b>Target unggul latihan:</b> ${targetVeryStrong===null?'—':targetVeryStrong.toFixed(2)}. Keduanya target model, bukan jaminan lolos.</p>
+       <p class="small"><b>Target tantangan latihan Connected:</b> ${benchmarkText}</p>
+       <p class="small"><b>Target latihan bertahap:</b> ${targetStrong===null?'—':targetStrong.toFixed(2)} · <b>Target latihan aspiratif:</b> ${targetVeryStrong===null?'—':targetVeryStrong.toFixed(2)}. Keduanya sasaran belajar internal, bukan jaminan atau syarat resmi untuk lolos.</p>
       <p class="small"><b>Keketatan prodi:</b> ${comp ? comp.level : 'Belum tersedia'}</p>
       <p class="small"><b>Data kompetisi:</b> ${dataNote}</p>
       <p class="small"><b>Tekanan kompetisi:</b> ${comp ? `${comp.ratio.toFixed(1)} peminat per ${comp.hasAccepted?'penerimaan historis':'kursi'}` : 'tidak dihitung'}. Semakin besar rasio, semakin ketat.</p>
@@ -646,16 +648,6 @@ hydrateSnbtCatalog();
 import {initializeApp,getApps} from "https://www.gstatic.com/firebasejs/12.4.0/firebase-app.js";
 import {getAuth,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/12.4.0/firebase-auth.js";
 import {getFirestore,collection,doc,getDoc,setDoc,addDoc,deleteDoc,query,where,onSnapshot,serverTimestamp} from "https://www.gstatic.com/firebasejs/12.4.0/firebase-firestore.js";
-const materiDataModule = {};
-const latihanDataModule = {};
-const findModuleValue=(mod,names,predicate)=>{for(const name of names){const value=mod[name];if(value&&typeof value==="object"&&predicate(value))return value}return Object.values(mod).find(value=>value&&typeof value==="object"&&predicate(value))||null};
-const SNBT_MATERIALS=findModuleValue(materiDataModule,["SNBT_MATERIALS","SNBT_MATERI","SNBT_MATERI_DATA","SNBT_MATERIAL_DATA","MATERI_SNBT","default"],value=>value.pu&&Array.isArray(value.pu.topics))||{};
-const SNBT_PRACTICE=findModuleValue(latihanDataModule,["SNBT_PRACTICE","SNBT_LATIHAN","SNBT_LATIHAN_DATA","LATIHAN_SNBT","default"],value=>value.pu&&Array.isArray(value.pu.sets))||{};
-if(!Object.keys(SNBT_MATERIALS).length)console.error("Ekspor materi SNBT tidak dikenali. Pastikan objek ekspor memiliki pu.topics.");
-if(!Object.keys(SNBT_PRACTICE).length)console.error("Ekspor latihan SNBT tidak dikenali. Pastikan objek ekspor memiliki pu.sets.");
-
-
-
 import {mountSnbtTryout} from "./snbt-tryout-engine.js";
 const firebaseConfig={apiKey:"AIzaSyDH4Gdhb1ICZ-vne842Gn5Xp-m0ZHOMkgw",authDomain:"academy-fjis.firebaseapp.com",projectId:"academy-fjis",storageBucket:"academy-fjis.firebasestorage.app",messagingSenderId:"176549388983",appId:"1:176549388983:web:e4145fe81c0d1d01b7a332",measurementId:"G-Y10GNJ9LNM"};
 const app=getApps().length?getApps()[0]:initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);
@@ -690,6 +682,15 @@ pm:{name:"Penalaran Matematika",group:"Tes Literasi",official:"Menggunakan matem
 {id:"employ",title:"Menggunakan konsep dan strategi",body:"Setelah model dibuat, pilih operasi, rumus, grafik, atau pendekatan perkiraan yang sesuai. Hitung secara efisien, tetapi tunjukkan alasan strategi dan jaga satuan.",points:["Gunakan tabel untuk membandingkan beberapa pilihan.","Sederhanakan rasio sebelum menghitung.","Periksa pembulatan dan satuan pada hasil."],q:"Sebuah mesin mengemas 18 kotak dalam 6 menit dengan laju tetap. Berapa kotak dikemas dalam 15 menit?",choices:["36","40","45","54"],answer:2,explain:"Laju mesin = 18÷6=3 kotak per menit. Dalam 15 menit: 3×15=45 kotak."},
 {id:"interpret",title:"Menafsirkan dan mengevaluasi hasil",body:"Kembalikan hasil hitungan ke konteks. Periksa apakah nilai mungkin terjadi, memenuhi batasan, dan menjawab pertanyaan; solusi numerik yang melanggar konteks harus ditolak.",points:["Cek kisaran hasil dan batas minimum/maksimum.","Gunakan satuan sesuai konteks.","Jelaskan apa arti angka, bukan hanya menuliskannya."],q:"Sebuah bus menampung paling banyak 40 penumpang. Ada 93 peserta yang harus diangkut dengan bus penuh. Jumlah bus minimum adalah …",choices:["2","2,3","3","4"],answer:2,explain:"93÷40=2,325. Karena jumlah bus harus bilangan bulat dan semua orang terangkut, hasil dibulatkan ke atas menjadi 3 bus."}]}
 };
+// Materi dan contoh soal di halaman menjadi sumber bawaan agar tidak bergantung
+// pada ekspor modul kosong yang tidak ikut ter-deploy.
+const SNBT_MATERIALS=subtests;
+const SNBT_PRACTICE=Object.fromEntries(Object.entries(subtests).map(([key,subject])=>{
+  const questions=(subject.topics||[])
+    .filter(topic=>typeof topic.q==="string"&&Array.isArray(topic.choices)&&(Number.isInteger(topic.answer)||Array.isArray(topic.answer)))
+    .map(topic=>({topic:topic.title,q:topic.q,choices:topic.choices,answer:topic.answer,explain:topic.explain||"Tinjau kembali materi pada topik ini.",stimulus:topic.stimulus||""}));
+  return [key,{name:subject.name,sets:questions.length?[{id:"latihan-1",title:"Latihan 1 · Contoh dari materi",questions}]:[]}];
+}).filter(([,subject])=>subject.sets.length));
 const esc=value=>String(value??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
 const view=document.getElementById("snbtLearningView"),authStatus={user:null};let activeSubtest="pu";
 
