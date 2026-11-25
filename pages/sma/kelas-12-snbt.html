@@ -164,7 +164,9 @@ body :is(.snbt-home-subtests button,.snbt-subtest-tile) :is(span,b,strong,small)
 body.connected-dark :is(.hero,.snbt-home-intro,.snbt-home-card){background:#fff!important;color:#111!important}
 body.connected-dark :is(.hero,.snbt-home-intro,.snbt-home-card) :is(h1,h2,h3,h4,p,span,b,strong,label,small){color:#111!important}
 body.connected-dark :is(.snbt-home-subtests button,.snbt-subtest-tile){background:linear-gradient(155deg,#34483d,#102319)!important;color:#fff!important;border-color:#66806e!important}
-body.connected-dark :is(.snbt-home-subtests button,.snbt-subtest-tile) :is(span,b,strong,small){color:#fff!important}</style></head>
+body.connected-dark :is(.snbt-home-subtests button,.snbt-subtest-tile) :is(span,b,strong,small){color:#fff!important}
+.search-select-wrap{position:relative;width:100%;min-width:0}.search-select-native{display:none!important}.search-select-input{width:100%;min-height:44px;padding:11px 38px 11px 12px;border:1px solid var(--cx-line,#d9d5cc);border-radius:10px;background:var(--cx-paper,#fff);color:var(--cx-ink,#202020);font:inherit;font-size:13px;outline:none}.search-select-input:focus{border-color:#39845b;box-shadow:0 0 0 3px rgba(57,132,91,.14)}.search-select-input:disabled{opacity:.65;cursor:not-allowed}.search-select-wrap:after{content:'⌕';position:absolute;right:13px;top:50%;transform:translateY(-53%);color:#607568;font-size:19px;pointer-events:none}.search-select-menu{position:absolute;z-index:40;top:calc(100% + 6px);left:0;right:0;display:none;max-height:min(320px,55vh);overflow:auto;padding:5px;border:1px solid var(--cx-line,#dfe7e0);border-radius:12px;background:var(--cx-paper,#fff);box-shadow:0 14px 34px rgba(16,35,23,.18)}.search-select-wrap.is-open .search-select-menu{display:block}.search-select-option{display:block;width:100%;padding:10px 11px;border:0;border-radius:8px;background:transparent;color:var(--cx-ink,#202020);text-align:left;font:inherit;font-size:13px;line-height:1.4;cursor:pointer}.search-select-option:hover,.search-select-option.is-active{background:var(--cx-soft,#eaf2ec);color:var(--cx-green,#285b43)}.search-select-empty,.search-select-hint{padding:10px 11px;color:var(--cx-muted,#66736a);font-size:12px;line-height:1.5}.search-select-hint{border-bottom:1px solid var(--cx-line,#dfe7e0)}body.connected-dark .search-select-input,body.connected-dark .search-select-menu{background:#17231c;color:#f5f7f5;border-color:#435448}body.connected-dark .search-select-wrap:after{color:#b3c8b8}body.connected-dark .search-select-option{color:#f5f7f5}body.connected-dark .search-select-option:hover,body.connected-dark .search-select-option.is-active{background:#294334;color:#fff}body.connected-dark .search-select-empty,body.connected-dark .search-select-hint{color:#c2cec5}
+</style></head>
 <body class="snbt-home-view">
 
 <div class="fjis-snbt-backdrop" data-fjis-snbt-backdrop></div><aside class="snbt-side" id="fjisSnbtSidebar" aria-label="Navigasi SNBT">
@@ -314,6 +316,93 @@ function ptnOptions(){
   return '<option value="">Pilih PTN</option>'+PTNS.map(x=>`<option value="${x.name}">${x.name} — ${x.province}</option>`).join('');
 }
 
+const PTN_SEARCH_ALIASES={
+  "Universitas Indonesia":["UI"],"Institut Teknologi Bandung":["ITB"],"Universitas Gadjah Mada":["UGM"],
+  "Institut Pertanian Bogor":["IPB","IPB University"],"Institut Teknologi Sepuluh Nopember":["ITS"],
+  "Universitas Airlangga":["UNAIR","UA"],"Universitas Padjadjaran":["UNPAD"],"Universitas Diponegoro":["UNDIP"],
+  "Universitas Brawijaya":["UB","UNIBRAW"],"Universitas Hasanuddin":["UNHAS"],"Universitas Sumatera Utara":["USU"],
+  "Universitas Sebelas Maret":["UNS"],"Universitas Negeri Jakarta":["UNJ"],"Universitas Pendidikan Indonesia":["UPI"],
+  "Universitas Negeri Yogyakarta":["UNY"],"Universitas Negeri Semarang":["UNNES"],"Universitas Negeri Malang":["UM"],
+  "Universitas Negeri Surabaya":["UNESA"],"Universitas Negeri Medan":["UNIMED"],"Universitas Riau":["UNRI"],
+  "Universitas Andalas":["UNAND"],"Universitas Sriwijaya":["UNSRI"],"Universitas Sultan Ageng Tirtayasa":["UNTIRTA"],
+  "Institut Teknologi Sumatera":["ITERA"],"Institut Teknologi Kalimantan":["ITK"],"Universitas Udayana":["UNUD"],
+  "Universitas Jenderal Soedirman":["UNSOED"],"Universitas Sam Ratulangi":["UNSRAT"],"Universitas Mulawarman":["UNMUL"],
+  "Universitas Jember":["UNEJ"],"Universitas Tanjungpura":["UNTAN"],"Universitas Mataram":["UNRAM"],
+  "Universitas Pattimura":["UNPATTI"],"Universitas Cenderawasih":["UNCEN"],"Universitas Papua":["UNIPA"]
+};
+function normalizeSearchText(value){return String(value??"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLocaleLowerCase("id-ID").replace(/[^a-z0-9]+/g," ").trim().replace(/\s+/g," ")}
+function campusAliases(name){
+  const words=normalizeSearchText(name).split(" ").filter(Boolean),acronym=words.map(word=>word[0]).join("");
+  return [...new Set([acronym,...(PTN_SEARCH_ALIASES[name]||[])])];
+}
+function searchOptionScore(label,query,kind,value){
+  const normalized=normalizeSearchText(label),q=normalizeSearchText(query);
+  if(!q)return 20;
+  if(normalized===q)return 0;
+  const aliases=kind==="ptn"?campusAliases(value).map(normalizeSearchText):[];
+  if(aliases.some(alias=>alias===q))return 1;
+  if(normalized.startsWith(q))return 2;
+  if(normalized.split(" ").some(word=>word.startsWith(q)))return 3;
+  if(q.split(" ").every(term=>normalized.split(" ").some(word=>word.startsWith(term))))return 3.5;
+  if(aliases.some(alias=>alias.startsWith(q)))return 4;
+  if(normalized.includes(q))return 5;
+  return Infinity;
+}
+function closeSearchMenu(wrap){if(!wrap)return;wrap.classList.remove("is-open");const input=wrap.querySelector(".search-select-input");if(input)input.setAttribute("aria-expanded","false")}
+function renderSearchMenu(select,query=""){
+  const wrap=select._searchWrap,menu=select._searchMenu;if(!wrap||!menu)return;
+  const kind=select._searchKind,options=Array.from(select.options).filter(option=>option.value!=="").map(option=>({value:option.value,label:option.textContent.trim(),name:option.value,score:searchOptionScore(option.textContent,query,kind,option.value)})).filter(option=>Number.isFinite(option.score)).sort((a,b)=>a.score-b.score||a.label.localeCompare(b.label,"id"));
+  menu.replaceChildren();
+  if(!normalizeSearchText(query)){
+    const hint=document.createElement("div");hint.className="search-select-hint";hint.textContent=kind==="ptn"?"Ketik nama kampus atau singkatan, misalnya UI, ITB, atau UGM.":"Ketik nama program studi untuk mencari.";menu.append(hint);
+  }
+  if(!options.length){const empty=document.createElement("div");empty.className="search-select-empty";empty.textContent=kind==="ptn"?"Kampus tidak ditemukan. Coba nama lengkap atau singkatan lain.":"Prodi tidak ditemukan. Coba nama prodi yang lebih lengkap.";menu.append(empty)}
+  options.slice(0,12).forEach((option,index)=>{
+    const button=document.createElement("button");button.type="button";button.className="search-select-option";button.setAttribute("role","option");button.setAttribute("aria-selected",String(select.value===option.value));button.dataset.value=option.value;button.dataset.index=String(index);button.textContent=kind==="ptn"?option.name:option.label;
+    button.addEventListener("pointerdown",event=>event.preventDefault());
+    button.addEventListener("click",()=>{
+      select.value=option.value;select._searchInput.value=button.textContent;select._searchActiveIndex=-1;closeSearchMenu(wrap);select.dispatchEvent(new Event("change",{bubbles:true}));select._searchInput.focus({preventScroll:true});
+    });
+    menu.append(button);
+  });
+  wrap.classList.add("is-open");select._searchInput.setAttribute("aria-expanded","true");select._searchActiveIndex=-1;
+}
+function refreshSearchableSelect(select){
+  if(!select||!select._searchInput)return;
+  const selected=select.selectedOptions&&select.selectedOptions[0];
+  select._searchInput.value=selected&&selected.value?((select._searchKind==="ptn")?selected.value:selected.textContent.trim()):"";
+  select._searchInput.disabled=select.disabled;
+  select._searchInput.placeholder=select.disabled?(select._searchKind==="prodi"?"Pilih kampus terlebih dahulu":"Kampus belum tersedia"):(select._searchKind==="ptn"?"Cari kampus atau singkatan…":"Cari nama program studi…");
+  select._searchInput.setAttribute("aria-disabled",String(select.disabled));
+}
+function attachSearchableSelect(select,kind){
+  if(select._searchInput)return;
+  const wrap=document.createElement("div"),input=document.createElement("input"),menu=document.createElement("div");
+  wrap.className="search-select-wrap";input.type="search";input.className="search-select-input";input.autocomplete="off";input.setAttribute("role","combobox");input.setAttribute("aria-autocomplete","list");input.setAttribute("aria-expanded","false");input.setAttribute("aria-label",kind==="ptn"?"Cari kampus berdasarkan nama atau singkatan":"Cari program studi berdasarkan nama");
+  menu.className="search-select-menu";menu.setAttribute("role","listbox");menu.id="snbt-search-"+kind+"-"+select.dataset.i;input.setAttribute("aria-controls",menu.id);
+  select.parentNode.insertBefore(wrap,select);wrap.append(input,menu,select);select.classList.add("search-select-native");select._searchKind=kind;select._searchWrap=wrap;select._searchInput=input;select._searchMenu=menu;
+  input.addEventListener("focus",()=>{input.select();renderSearchMenu(select,"")});
+  input.addEventListener("blur",()=>setTimeout(()=>{if(!wrap.contains(document.activeElement))closeSearchMenu(wrap)},0));
+  input.addEventListener("input",()=>{
+    const query=input.value;
+    if(select.value){select.value="";select.dispatchEvent(new Event("change",{bubbles:true}));input.value=query}
+    renderSearchMenu(select,query);
+  });
+  input.addEventListener("keydown",event=>{
+    let items=Array.from(menu.querySelectorAll(".search-select-option"));
+    if(event.key==="ArrowDown"||event.key==="ArrowUp"){
+      if(!wrap.classList.contains("is-open")){renderSearchMenu(select,input.value);items=Array.from(menu.querySelectorAll(".search-select-option"))}
+      const current=Number.isInteger(select._searchActiveIndex)?select._searchActiveIndex:-1;
+      select._searchActiveIndex=event.key==="ArrowDown"?Math.min(items.length-1,current+1):Math.max(0,current<0?items.length-1:current-1);
+      items.forEach((item,index)=>{item.classList.toggle("is-active",index===select._searchActiveIndex);if(index===select._searchActiveIndex)item.scrollIntoView({block:"nearest"})});event.preventDefault();
+    }else if(event.key==="Enter"&&wrap.classList.contains("is-open")){
+      const active=items[select._searchActiveIndex]||items[0];if(active){event.preventDefault();active.click()}
+    }else if(event.key==="Escape")closeSearchMenu(wrap);
+  });
+  refreshSearchableSelect(select);
+}
+document.addEventListener("pointerdown",event=>{if(event.target instanceof Element&&!event.target.closest(".search-select-wrap"))document.querySelectorAll(".search-select-wrap.is-open").forEach(closeSearchMenu)});
+
 function permutations(values){
   if(values.length<2)return [values];
   const out=[];
@@ -380,13 +469,15 @@ function renderChoices(){
         <div class="small catalog-status" id="status-${i}">Belum memilih PTN.</div>
       </div>`);
   }
-  document.querySelectorAll('.ptn').forEach(el=>el.addEventListener('change',()=>{
+  document.querySelectorAll('.ptn').forEach(el=>{el.addEventListener('change',()=>{
+    refreshSearchableSelect(el);
     const i=Number(el.dataset.i);const prodi=document.querySelector(`.prodi[data-i="${i}"]`);prodi.value='';
     updatePrograms(i,false);refreshFollowingChoices(i+1);
-  }));
-  document.querySelectorAll('.prodi').forEach(el=>el.addEventListener('change',()=>{
+  });attachSearchableSelect(el,'ptn')});
+  document.querySelectorAll('.prodi').forEach(el=>{el.addEventListener('change',()=>{
+    refreshSearchableSelect(el);
     const i=Number(el.dataset.i);syncDegree(i);refreshFollowingChoices(i+1);
-  }));
+  });attachSearchableSelect(el,'prodi')});
 }
 
 function updatePrograms(i,preserve=true){
@@ -397,12 +488,13 @@ function updatePrograms(i,preserve=true){
   const list=PROGRAMS[ptn]||[];
   const options=list.map((item,index)=>({item,index})).filter(x=>allowed.includes(x.item[0]));
   prodi.innerHTML='';
-  if(!ptn){prodi.disabled=true;prodi.innerHTML='<option value="">Pilih PTN terlebih dahulu</option>';syncDegree(i);status.textContent='Belum memilih PTN.';return;}
-  if(!list.length){prodi.disabled=true;prodi.innerHTML='<option value="">Data prodi belum dimuat</option>';syncDegree(i);status.textContent='PTN ini ada dalam daftar, tetapi program SNBT belum masuk katalog lokal. Pilihan tidak bisa dianalisis tanpa data prodi.';return;}
-  if(!options.length){prodi.disabled=true;prodi.innerHTML='<option value="">Tidak ada jenjang yang sesuai aturan pilihan</option>';syncDegree(i);status.textContent='Pilihan sebelumnya membatasi jenjang; ubah pilihan terdahulu untuk melanjutkan.';return;}
+  if(!ptn){prodi.disabled=true;prodi.innerHTML='<option value="">Pilih PTN terlebih dahulu</option>';syncDegree(i);refreshSearchableSelect(prodi);status.textContent='Belum memilih PTN.';return;}
+  if(!list.length){prodi.disabled=true;prodi.innerHTML='<option value="">Data prodi belum dimuat</option>';syncDegree(i);refreshSearchableSelect(prodi);status.textContent='PTN ini ada dalam daftar, tetapi program SNBT belum masuk katalog lokal. Pilihan tidak bisa dianalisis tanpa data prodi.';return;}
+  if(!options.length){prodi.disabled=true;prodi.innerHTML='<option value="">Tidak ada jenjang yang sesuai aturan pilihan</option>';syncDegree(i);refreshSearchableSelect(prodi);status.textContent='Pilihan sebelumnya membatasi jenjang; ubah pilihan terdahulu untuk melanjutkan.';return;}
   prodi.disabled=false;prodi.innerHTML='<option value="">Pilih program studi</option>'+options.map(({item,index})=>`<option value="${index}">${item[1]} · ${item[0]}</option>`).join('');
   if(oldValue&&options.some(x=>String(x.index)===oldValue))prodi.value=oldValue;
   syncDegree(i);
+  refreshSearchableSelect(prodi);
   const count=options.length,statCount=Object.keys(COMPETITION[ptn]||{}).length;status.textContent=`${count} program lokal tersedia untuk jenjang yang masih memenuhi aturan. Data peminat/kursi historis tertanam untuk ${statCount} nama prodi di kampus ini; jika prodi pilihanmu tidak punya data, persentase model tidak akan ditampilkan.`;
 }
 function syncDegree(i){
