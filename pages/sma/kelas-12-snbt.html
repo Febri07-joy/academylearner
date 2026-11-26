@@ -220,7 +220,7 @@ body.connected-dark :is(.snbt-home-subtests button,.snbt-subtest-tile) :is(span,
 <p>
 Versi ini memisahkan kemampuan UTBK, tekanan kompetisi prodi, konteks universitas, dan kualitas data.
 Analisis memisahkan profil UTBK, bidang studi, PTN, fakultas/prodi, jenjang,
-indikator kompetisi, dan kualitas data. Hasil adalah estimasi model internal FJIS. Sistem memisahkan indeks kecocokan dari estimasi peluang berbasis data historis. Tidak ada angka yang dianggap sebagai passing grade resmi.
+indikator kompetisi, dan kualitas data. Hasil adalah indikator model internal FJIS. Aplikasi tidak menghitung peluang lolos. Target latihan bukan passing grade resmi dan tidak menjamin penerimaan.
 </p>
 </section>
 
@@ -256,7 +256,7 @@ Pilih PTN lalu prodi untuk setiap urutan pilihan. Bobot subtes dihitung dari bid
 
 <section class="section result" id="result">
 <h2>4. Hasil Analisis FJIS</h2>
-<p class="muted">Setiap pilihan dianalisis sendiri. <b>Indeks FJIS</b> adalah skor kecocokan 0–100, sedangkan <b>estimasi peluang model</b> dihitung terpisah dari rasio diterima/peminat atau daya tampung/peminat. Angka tersebut bukan peluang resmi SNPMB/PTN.</p>
+<p class="muted">Setiap pilihan dianalisis sendiri. <b>Indeks FJIS</b> adalah skor kecocokan 0–100, sedangkan indikator tekanan kompetisi dihitung dari peminat per kursi/penerimaan historis. Sistem tidak mengubahnya menjadi peluang lolos.</p>
 <div class="result-top">
 <div class="metric"><span>Rata-rata 7 subtes</span><strong id="rawAvg">—</strong></div>
 <div class="metric"><span>Rata-rata skor berbobot semua target</span><strong id="weighted">—</strong></div>
@@ -278,7 +278,7 @@ data tersebut belum tersedia—bukan membuat angka.
 FJIS menggunakan dua jenis data: <b>data resmi pendaftar+diterima</b> bila tersedia, atau
 <b>daya tampung SNBT + peminat terbaru</b> sebagai indikator tekanan kursi bila angka diterima
 per prodi tidak tersedia. Sistem tidak mengubah data daya tampung menjadi "angka diterima".
-Jika data kompetisi prodi belum tersedia, sistem tidak membuat persentase peluang. Indeks juga dibatasi agar
+Jika data kompetisi prodi belum tersedia, sistem tidak membuat angka pengganti. Indeks juga dibatasi agar
 profil biasa tidak terlihat terlalu optimistis. Untuk prodi dengan data penerimaan historis, rasio diterima/peminat menjadi jangkar;
 untuk prodi tanpa jumlah diterima, sistem hanya memakai daya tampung sebagai proksi tekanan kursi dan menandainya secara eksplisit. Akreditasi tidak ditebak.
 </p>
@@ -564,30 +564,19 @@ function competitionMetrics(ptn, prodi, degree){
 
 function logistic(x){ return 1/(1+Math.exp(-x)); }
 
-function modelBenchmark(comp, degree, uni){
-  const st=degreeStats(degree);
-  if(!comp) return null;
-  if(Number.isFinite(comp.targetScore)) return Number(Math.max(705,comp.targetScore).toFixed(2));
-  // Fallback adalah target latihan menantang, bukan passing grade atau prediksi kelulusan.
-  const pressure=Math.min(55,14*Math.log2(Math.max(1,comp.ratio)));
-  let uniAdj=0;
-  if(uni){
-    if(uni.band<=300) uniAdj=7;
-    else if(uni.band<=700) uniAdj=4;
-    else if(uni.band<=1000) uniAdj=2;
-    else uniAdj=1;
-  }
-  const stretchTarget=Math.max(705,Math.min(790,st.mean+165+pressure+uniAdj));
-  return Number(stretchTarget.toFixed(2));
+function modelBenchmark(comp){
+  if(!comp)return null;
+  const score=Number(comp.targetScore),ratio=Number(comp.ratio);
+  if(!Number.isFinite(score)||score<=0||score>1000||!Number.isFinite(ratio)||ratio<0)return null;
+  // Pertahankan penyesuaian integer per baris prodi yang sudah ada; gunakan rasio aktual
+  // peminat/kursi tanpa pembulatan untuk menghindari offset fallback seragam.
+  const ratioBase=700+10*Math.log1p(ratio);
+  const programAdjustment=Math.round(score-ratioBase);
+  const preciseTarget=Math.max(700,Math.min(790,ratioBase+programAdjustment));
+  return Number(preciseTarget.toFixed(2));
 }
 
-function estimateChance(weighted, comp, benchmark){
-  if(!comp || !benchmark) return null;
-  const baseRate=comp.rate/100;
-  // Faktor skor dibuat konservatif: skor rendah tetap dibatasi oleh tingkat penerimaan historis.
-  const scoreFactor=0.2 + (1.6*logistic((weighted-benchmark)/35));
-  return Math.max(0.05,Math.min(20,baseRate*scoreFactor*100));
-}
+
 
 
 function analyze(){
@@ -625,7 +614,7 @@ function analyze(){
    const campusPenalty=uni?(uni.band<=300?2:uni.band<=700?1.5:1):0;
    const benchmarkPenalty=benchmark?Math.min(10,Math.max(0,(benchmark-weighted)/12)):0;
    const index=Math.max(18,Math.min(comp?(comp.quality==='official'?95:86):58,academicScore-competitionPenalty-campusPenalty-benchmarkPenalty));
-   const chance=estimateChance(weighted,comp,benchmark);
+   const chance=null;
    const label=index>=85?'Sangat kuat':index>=78?'Kuat':index>=70?'Cukup kompetitif':index>=62?'Perlu diperkuat':index>=55?'Menjadi tantangan tinggi':index>=45?'Masih jauh dari target kompetitif':'Target ini sangat berat dengan profil saat ini';
    const weightGap=benchmark===null?null:Math.max(0,benchmark-weighted);
    const priorities=keys.map(k=>({key:k,score:scores[k],weight:w[k],gap:Math.max(0,raw-scores[k]),priority:Math.max(0,raw-scores[k])*w[k]})).sort((a,b)=>b.priority-a.priority);
@@ -656,13 +645,12 @@ function analyze(){
     const w=comp?.practiceShares||WEIGHTS[fieldKey];
    const priorityText=studyPlan.map(x=>`${SUBTEST_NAMES[x.key]} ${x.score.toFixed(0)} → ${x.target} (+${(x.target-x.score).toFixed(0)}; dampak berbobot +${x.gain.toFixed(1)})`).join(' · ');
    const performance=weighted>=st.mean+40?'Skor berbobotmu sudah jauh di atas referensi skor internal FJIS jenjang ini, tetapi persaingan prodi tetap menentukan.':weighted>=st.mean?'Skor berbobotmu berada di sekitar atau di atas referensi skor internal FJIS jenjang ini; target tetap kompetitif bila rasio peminat tinggi.':'Skor berbobotmu masih di bawah referensi skor internal FJIS jenjang ini; fokus latihan pada subtes berbobot besar yang masih di bawah rata-rata pribadimu.';
-   const dataNote=comp?(comp.quality==='official'?`${comp.accepted.toLocaleString('id-ID')} diterima dari ${comp.applicants.toLocaleString('id-ID')} peminat pada ${comp.year}; penerimaan historis ${(comp.rate).toFixed(2)}%.`:`${comp.applicants.toLocaleString('id-ID')} peminat pada ${comp.year} dan ${comp.capacity.toLocaleString('id-ID')} kursi SNBT 2026; rasio kursi/peminat ${(comp.rate).toFixed(2)}%. Ini proksi tekanan kursi, bukan jumlah diterima.`):'Data peminat dan kursi/diterima prodi ini belum tersedia pada katalog lokal. Persentase peluang tidak dihitung.';
-    const benchmarkText=benchmark?`${benchmark.toFixed(2)} skor berbobot sebagai target tantangan latihan Connected untuk ${ptn} · ${prodi} (${degree}); bukan ambang atau prediksi kelulusan.`:'Belum tersedia karena data kompetisi prodi belum ada.';
-   const targetStrong=benchmark?Math.min(1000,benchmark+18):null,targetVeryStrong=benchmark?Math.min(1000,benchmark+38):null;
-   const chanceText=chance===null?'Belum dihitung — data kompetisi belum tersedia':`${chance.toFixed(1)}% (estimasi model FJIS)`;
+   const dataNote=comp?(comp.quality==='official'?`${comp.accepted.toLocaleString('id-ID')} diterima dari ${comp.applicants.toLocaleString('id-ID')} peminat pada ${comp.year}; penerimaan historis ${(comp.rate).toFixed(2)}%.`:`${comp.applicants.toLocaleString('id-ID')} peminat pada ${comp.year} dan ${comp.capacity.toLocaleString('id-ID')} kursi SNBT 2026; rasio kursi/peminat ${(comp.rate).toFixed(2)}%. Ini proksi tekanan kursi, bukan jumlah diterima.`):'Data peminat dan kursi/diterima prodi ini belum tersedia pada katalog lokal. Benchmark latihan dan tekanan kompetisi tidak dihitung.';
+    const benchmarkText=benchmark?`${benchmark.toFixed(2)} skor berbobot sebagai target tantangan latihan Connected untuk ${ptn} · ${prodi} (${degree}); bukan ambang atau prediksi kelulusan.`:'Belum tersedia: data target spesifik prodi belum cukup.';
+   const competitionText=comp?(Number(comp.ratio).toFixed(1)+" peminat per "+(comp.hasAccepted?"penerimaan historis":"kursi")+" · "+comp.level):"Belum ada data peminat/kursi per prodi";
    const confidence=comp?(comp.quality==='official'?'Lebih kuat: memakai jumlah diterima historis':'Sedang: memakai daya tampung sebagai proksi'):'Rendah: belum ada data kompetisi prodi';
    const comparison=assessments.length>1?(()=>{const easier=assessments.filter(x=>x.position!==a.position&&x.comp&&a.comp&&x.comp.ratio<a.comp.ratio).sort((x,y)=>x.comp.ratio-y.comp.ratio)[0];return easier?`Dibanding pilihan ${easier.position} (${easier.comp.ratio.toFixed(1)} ${easier.comp.hasAccepted?'peminat per penerimaan':'peminat per kursi'}), rasio target ini ${a.comp.ratio.toFixed(1)}; angka lebih tinggi berarti tekanan persaingan lebih berat.`:'Perbandingan antar-pilihan belum lengkap karena setidaknya satu pilihan belum memiliki data peminat/kursi yang sebanding.';})():'Kamu memasukkan satu pilihan; belum ada target kedua/ketiga/keempat sebagai pembanding.';
-   const advice=weightGap===null?`Saran: belum ada peminat/kursi prodi untuk menghitung persentase. Untuk target latihan berikutnya, dorong subtes yang paling tertinggal/berbobot: ${priorityText}. Kenaikan target 30 poin adalah sasaran latihan bertahap, bukan syarat masuk.`:weightGap>0?`Saran latihan: prioritaskan ${priorityText}. Angka kenaikan ini adalah target latihan internal untuk mendekati benchmark model, bukan syarat masuk resmi.`:`Skor berbobotmu sudah mencapai benchmark FJIS; pertahankan semua subtes dan cek prodi lain hanya bila memang lebih sesuai minat.`;
+   const advice=weightGap===null?`Saran: belum ada peminat/kursi prodi untuk menghitung persentase. Untuk target latihan berikutnya, dorong subtes yang paling tertinggal/berbobot: ${priorityText}. Benchmark belum tersedia, jadi sistem tidak membuat angka pengganti.`:weightGap>0?`Saran latihan: prioritaskan ${priorityText}. Angka kenaikan ini adalah target latihan internal untuk mendekati benchmark model, bukan syarat masuk resmi.`:`Skor berbobotmu sudah mencapai benchmark FJIS; pertahankan semua subtes dan cek prodi lain hanya bila memang lebih sesuai minat.`;
    const qsText=uni?`QS WUR 2026 kampus: ${uni.rank}; dipakai sebagai konteks kecil, bukan penentu keketatan prodi.`:'Peringkat QS kampus belum ada di katalog lokal dan tidak ditebak.';
    const choiceRankText=`Pilihan ${i+1} adalah urutan prioritas SNBT. ${i===0?'Pastikan target pertama memang yang paling kamu inginkan.':`SNPMB menempatkan urutan ini sebagai prioritas ke-${i+1}, bukan pilihan tanpa urutan.`}`;
    list.insertAdjacentHTML('beforeend',`
@@ -670,12 +658,12 @@ function analyze(){
       <div class="result-line">
         <div><b>Pilihan ${i+1} · ${prodi}</b><div class="small">${ptn} · ${degree} · ${FIELD_NAMES[fieldKey]}</div></div>
         <div><span class="small">Indeks FJIS</span><br><b>${index.toFixed(1)} / 100</b></div>
-        <div><span class="small">Estimasi model</span><br><b>${chanceText}</b></div>
+        <div><span class="small">Tekanan kompetisi</span><br><b>${competitionText}</b></div>
         <div><span class="small">Interpretasi</span><br><b>${label}</b></div>
       </div>
       <div class="meter"><i style="width:${index}%"></i></div>
        <p class="small"><b>Target tantangan latihan Connected:</b> ${benchmarkText}</p>
-       <p class="small"><b>Target latihan bertahap:</b> ${targetStrong===null?'—':targetStrong.toFixed(2)} · <b>Target latihan aspiratif:</b> ${targetVeryStrong===null?'—':targetVeryStrong.toFixed(2)}. Keduanya sasaran belajar internal, bukan jaminan atau syarat resmi untuk lolos.</p>
+       <p class="small"><b>Jarak ke target latihan:</b> ${weightGap===null?"Belum dihitung karena target prodi belum tersedia.":weightGap>0?"Perlu naik "+weightGap.toFixed(2)+" poin dari skor berbobot saat ini.":"Target latihan internal tercapai; tetap jaga konsistensi."} Ini bukan syarat atau jaminan kelulusan.</p>
       <p class="small"><b>Keketatan prodi:</b> ${comp ? comp.level : 'Belum tersedia'}</p>
       <p class="small"><b>Data kompetisi:</b> ${dataNote}</p>
       <p class="small"><b>Tekanan kompetisi:</b> ${comp ? `${comp.ratio.toFixed(1)} peminat per ${comp.hasAccepted?'penerimaan historis':'kursi'}` : 'tidak dihitung'}. Semakin besar rasio, semakin ketat.</p>
