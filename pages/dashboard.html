@@ -3171,7 +3171,10 @@ body.fjis-dark .fjis-music-theme-toggle,body.fjis-dark .fjis-music-close{backgro
   <div class="fjis-news-shell">
     <header class="fjis-news-header">
       <div><span class="fjis-news-kicker"><i></i> CONNECTED NEWS</span><h1>News</h1><p>Berita terbaru dari berbagai sumber. Suka dan balas bersama komunitas.</p></div>
-      <button type="button" id="fjisNewsRefresh" class="fjis-news-refresh" aria-label="Muat ulang berita" title="Muat ulang">↻</button>
+      <div class="fjis-news-header-actions">
+        <button type="button" id="fjisNewsThemeToggle" class="fjis-news-theme-toggle fjis-news-refresh" aria-label="Aktifkan mode gelap" title="Aktifkan mode gelap">🌙</button>
+        <button type="button" id="fjisNewsRefresh" class="fjis-news-refresh" aria-label="Muat ulang berita" title="Muat ulang">↻</button>
+      </div>
     </header>
     <div class="fjis-news-toolbar"><label class="fjis-news-search"><span aria-hidden="true">⌕</span><input type="search" id="fjisNewsSearch" placeholder="Cari berita atau topik…" autocomplete="off"></label><span id="fjisNewsUpdated" class="fjis-news-updated">Menghubungkan sumber berita…</span></div>
     <nav class="fjis-news-filters" id="fjisNewsFilters" aria-label="Filter berita"><button type="button" class="is-active" data-news-filter="Semua">Semua</button><button type="button" data-news-filter="Nasional">Nasional</button><button type="button" data-news-filter="Pendidikan">Pendidikan</button><button type="button" data-news-filter="Teknologi">Teknologi</button><button type="button" data-news-filter="Dunia">Dunia</button><button type="button" data-news-filter="Olahraga">Olahraga</button><button type="button" data-news-filter="Hiburan">Hiburan</button></nav>
@@ -3204,6 +3207,59 @@ body.fjis-dark .fjis-music-theme-toggle,body.fjis-dark .fjis-music-close{backgro
       </div>
     </details>
   </section>
+  <section class="fjis-feature-broadcast-section" aria-label="Jelajahi fitur Connected">
+    <header class="fjis-feature-broadcast-heading">
+      <span>CONNECTED · STUDENT LEARNER</span>
+      <h2>Explore Connected</h2>
+      <p>Temukan musik dan berita terbaru dalam satu aplikasi.</p>
+    </header>
+    <div class="fjis-feature-broadcast" id="fjisFeatureBroadcast" aria-roledescription="carousel" aria-label="Sorotan fitur Connected">
+      <div class="fjis-feature-broadcast-viewport" id="fjisFeatureBroadcastViewport" tabindex="0" aria-label="Geser untuk melihat banner">
+        <div class="fjis-feature-broadcast-track" id="fjisFeatureBroadcastTrack">
+          <button class="fjis-feature-broadcast-slide" type="button" data-feature-target="music" aria-label="Buka fitur Musik Connected">
+            <img src="/assets/connected-broadcast-music.jpg" alt="Dengarkan Musik — fitur musik Connected" loading="lazy" decoding="async">
+          </button>
+          <button class="fjis-feature-broadcast-slide" type="button" data-feature-target="news" aria-label="Buka fitur News Connected">
+            <img src="/assets/connected-broadcast-news.jpg" alt="Baca Berita dalam Satu Aplikasi — fitur News Connected" loading="lazy" decoding="async">
+          </button>
+        </div>
+      </div>
+      <button class="fjis-feature-broadcast-control fjis-feature-broadcast-prev" type="button" aria-label="Banner sebelumnya">‹</button>
+      <button class="fjis-feature-broadcast-control fjis-feature-broadcast-next" type="button" aria-label="Banner berikutnya">›</button>
+      <div class="fjis-feature-broadcast-dots" role="tablist" aria-label="Pilih banner">
+        <button type="button" data-feature-broadcast-index="0" aria-label="Banner Musik" aria-current="true"></button>
+        <button type="button" data-feature-broadcast-index="1" aria-label="Banner News" aria-current="false"></button>
+      </div>
+    </div>
+  </section>
+  <script>
+    (() => {
+      const root=document.getElementById("fjisFeatureBroadcast"),viewport=document.getElementById("fjisFeatureBroadcastViewport"),track=document.getElementById("fjisFeatureBroadcastTrack");
+      if(!root||!viewport||!track)return;
+      const originals=[...track.children],count=originals.length,dots=[...root.querySelectorAll("[data-feature-broadcast-index]")],reduceMotion=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const cloneSlide=(slide)=>{const clone=slide.cloneNode(true);clone.setAttribute("aria-hidden","true");clone.setAttribute("tabindex","-1");clone.dataset.loopClone="true";clone.inert=true;return clone};
+      track.prepend(cloneSlide(originals[count-1]));track.append(cloneSlide(originals[0]));
+      let index=1,pointerStart=null,skipClickUntil=0,hovered=false,focused=false;
+      const isPaused=()=>hovered||focused||document.hidden;
+      const selectedOriginal=()=>((index-1)%count+count)%count;
+      function updateState(){const selected=selectedOriginal();dots.forEach((dot,i)=>{const active=i===selected;dot.classList.toggle("is-active",active);dot.setAttribute("aria-current",String(active))});[...track.children].forEach((slide,i)=>{const active=i===index;slide.setAttribute("aria-hidden",String(!active));slide.inert=!active;slide.tabIndex=active?0:-1})}
+      function place(animate=true){track.style.transition=animate&&!reduceMotion?"":"none";track.style.transform="translate3d("+(-index*viewport.clientWidth)+"px,0,0)";updateState()}
+      function move(nextIndex){if(reduceMotion){index=((nextIndex-1)%count+count)%count+1;place(false);return}if(index===0||index===count+1)return;index=nextIndex;place(true)}
+      track.addEventListener("transitionend",(event)=>{if(event.propertyName!=="transform")return;if(index===count+1){index=1;place(false)}else if(index===0){index=count;place(false)}});
+      root.querySelector(".fjis-feature-broadcast-next")?.addEventListener("click",()=>move(index+1));
+      root.querySelector(".fjis-feature-broadcast-prev")?.addEventListener("click",()=>move(index-1));
+      dots.forEach((dot,i)=>dot.addEventListener("click",()=>move(i+1)));
+      root.addEventListener("click",(event)=>{if(Date.now()<skipClickUntil)return;const slide=event.target.closest("[data-feature-target]");if(!slide||!root.contains(slide))return;if(slide.dataset.featureTarget==="music")document.getElementById("fjisMusicOpen")?.click();else document.querySelector(".fjis-news-shortcut")?.click()});
+      viewport.addEventListener("pointerdown",(event)=>{if(event.pointerType==="mouse"&&event.button!==0)return;pointerStart={x:event.clientX,y:event.clientY}});
+      viewport.addEventListener("pointerup",(event)=>{if(!pointerStart)return;const dx=event.clientX-pointerStart.x,dy=event.clientY-pointerStart.y;pointerStart=null;if(Math.abs(dx)<42||Math.abs(dx)<Math.abs(dy)*1.2)return;skipClickUntil=Date.now()+500;move(index+(dx<0?1:-1))});
+      viewport.addEventListener("pointercancel",()=>{pointerStart=null});
+      viewport.addEventListener("keydown",(event)=>{if(event.key==="ArrowRight"){event.preventDefault();move(index+1)}if(event.key==="ArrowLeft"){event.preventDefault();move(index-1)}});
+      root.addEventListener("pointerenter",()=>{hovered=true});root.addEventListener("pointerleave",()=>{hovered=false});root.addEventListener("focusin",()=>{focused=true});root.addEventListener("focusout",(event)=>{if(!root.contains(event.relatedTarget))focused=false});
+      document.addEventListener("visibilitychange",()=>{if(!document.hidden)place(false)});
+      const resizeObserver=new ResizeObserver(()=>place(false));resizeObserver.observe(viewport);place(false);
+      if(!reduceMotion)window.setInterval(()=>{if(!isPaused())move(index+1)},2000);
+    })();
+  </script>
   <script>
     document.querySelectorAll("[data-fjis-click]").forEach((shortcut) => {
       shortcut.addEventListener("click", () => document.getElementById(shortcut.dataset.fjisClick)?.click());
@@ -7901,13 +7957,44 @@ body.fjis-dark .site-header.fjis-dashboard-header{background:linear-gradient(112
 .fjis-news-feature{display:none;box-sizing:border-box;width:100%;min-height:100%;padding:26px 20px 42px;background:#f1f5f2;color:#1b2920}.fjis-feature-page.open .fjis-news-feature{display:block}.fjis-news-shell{width:min(1040px,100%);margin:0 auto}.fjis-news-header{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:0 0 18px}.fjis-news-kicker{display:flex;align-items:center;gap:8px;color:#4c7558;font-size:10px;font-weight:900;letter-spacing:.14em}.fjis-news-kicker i{width:8px;height:8px;border-radius:50%;background:#30bf73;box-shadow:0 0 0 4px #30bf7320}.fjis-news-header h1{margin:8px 0 4px;color:#15251b;font-size:clamp(28px,4vw,40px);line-height:1.05;letter-spacing:-.04em}.fjis-news-header p{margin:0;color:#64746a;font-size:14px;line-height:1.55}.fjis-news-refresh{width:44px;height:44px;flex:0 0 44px;border:1px solid #d7e3da;border-radius:14px;background:#fff;color:#1c6a3b;font-size:25px;cursor:pointer;box-shadow:0 5px 16px #1834220b}.fjis-news-refresh:hover{transform:rotate(30deg);background:#e8f6ec}.fjis-news-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:18px 0 13px}.fjis-news-search{display:flex;align-items:center;gap:9px;width:min(440px,100%);padding:0 14px;border:1px solid #dce6de;border-radius:14px;background:#fff;color:#55715d}.fjis-news-search span{font-size:23px}.fjis-news-search input{width:100%;min-width:0;height:44px;border:0;outline:0;background:transparent;color:#1b2920;font:inherit}.fjis-news-updated{color:#758178;font-size:11px;text-align:right}.fjis-news-filters{display:flex;gap:8px;overflow:auto;padding:2px 0 10px;scrollbar-width:thin}.fjis-news-filters button{flex:0 0 auto;padding:9px 14px;border:1px solid #dce6de;border-radius:999px;background:#fff;color:#53665a;font-family:inherit;font-size:12px;line-height:1.2;font-weight:700;cursor:pointer}.fjis-news-filters button.is-active{border-color:#1b7542;background:#1b7542;color:#fff;box-shadow:0 5px 13px #1b754224}.fjis-news-status{min-height:18px;margin:7px 0 12px;color:#637269;font-size:12px}.fjis-news-feed{display:grid;gap:14px}.fjis-news-card{overflow:hidden;border:1px solid #dce6de;border-radius:19px;background:#fff;box-shadow:0 8px 24px rgba(22,43,28,.055)}.fjis-news-image{width:100%;aspect-ratio:16/9;overflow:hidden;background:linear-gradient(135deg,#183b29,#1b7140)}.fjis-news-image img{display:block;width:100%;height:100%;object-fit:cover}.fjis-news-card-main{padding:18px 19px 14px}.fjis-news-meta{display:flex;align-items:center;gap:8px;margin-bottom:9px;color:#77847a;font-size:11px}.fjis-news-source{padding:5px 9px;border-radius:999px;background:#e9f4ec;color:#226b3d;font-size:10px;font-weight:850}.fjis-news-card h2{margin:0 0 8px;color:#1b2920;font-size:clamp(17px,2.5vw,21px);line-height:1.36;letter-spacing:-.018em}.fjis-news-card p{margin:0;color:#55645a;font-size:14px;line-height:1.65}.fjis-news-read{display:inline-flex;margin-top:11px;color:#176b3b;font-size:12px;font-weight:800;text-decoration:none}.fjis-news-read:hover{text-decoration:underline}.fjis-news-actions{display:flex;align-items:center;gap:8px;padding:10px 16px;border-top:1px solid #edf1ed}.fjis-news-action{display:inline-flex;align-items:center;gap:7px;min-height:36px;padding:6px 11px;border:0;border-radius:999px;background:transparent;color:#637168;font-family:inherit;font-size:12px;line-height:1;font-weight:700;cursor:pointer}.fjis-news-action:hover{background:#eff6f0;color:#1c7141}.fjis-news-action svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.fjis-news-action.is-liked{color:#d74761;background:#fff0f3}.fjis-news-action:disabled{opacity:.55;cursor:not-allowed}.fjis-news-comments{padding:13px 16px 16px;border-top:1px solid #edf1ed;background:#fbfdfb}.fjis-news-comment-list{display:grid;gap:10px;max-height:300px;overflow:auto;margin:0 0 12px}.fjis-news-comment{padding:10px 12px;border-radius:13px;background:#f0f5f1}.fjis-news-comment strong{display:block;margin-bottom:3px;color:#203b29;font-size:12px}.fjis-news-comment p{margin:0;color:#4f5f54;font-size:13px;line-height:1.5;overflow-wrap:anywhere}.fjis-news-comment time{display:block;margin-top:4px;color:#829087;font-size:10px}.fjis-news-comment-form{display:flex;align-items:flex-end;gap:8px}.fjis-news-comment-form textarea{flex:1;min-height:42px;max-height:130px;resize:vertical;box-sizing:border-box;padding:10px 12px;border:1px solid #dce6de;border-radius:13px;background:#fff;color:#1b2920;font:inherit;font-size:13px}.fjis-news-comment-form button{min-height:40px;padding:0 15px;border:0;border-radius:12px;background:#1b7542;color:#fff;font-family:inherit;font-size:12px;font-weight:800;cursor:pointer}.fjis-news-comment-note{margin:7px 0 0;color:#748178;font-size:11px}.fjis-news-empty{padding:28px;border:1px dashed #cbd9cd;border-radius:18px;background:#fff;color:#65746a;text-align:center;font-size:13px;line-height:1.6}
 body.fjis-dark .fjis-news-feature{background:#141a16;color:#edf4ef}body.fjis-dark .fjis-news-header h1{color:#f2f7f3}body.fjis-dark .fjis-news-header p,body.fjis-dark .fjis-news-updated,body.fjis-dark .fjis-news-status{color:#b7c5bb}body.fjis-dark .fjis-news-kicker{color:#b1d4ba}body.fjis-dark .fjis-news-refresh,body.fjis-dark .fjis-news-search,body.fjis-dark .fjis-news-filters button,body.fjis-dark .fjis-news-card{background:#202923;color:#eaf1ec;border-color:#3b4a3f}body.fjis-dark .fjis-news-search input{color:#f1f6f2}body.fjis-dark .fjis-news-filters button{color:#c2d0c5}body.fjis-dark .fjis-news-filters button.is-active{background:#247447;color:#fff;border-color:#58a774}body.fjis-dark .fjis-news-source{background:#284634;color:#bde6c8}body.fjis-dark .fjis-news-card h2{color:#f1f6f2}body.fjis-dark .fjis-news-card p,body.fjis-dark .fjis-news-action{color:#c5d1c8}body.fjis-dark .fjis-news-actions,body.fjis-dark .fjis-news-comments{border-color:#36433a}body.fjis-dark .fjis-news-comments{background:#1a211c}body.fjis-dark .fjis-news-comment{background:#26322a}body.fjis-dark .fjis-news-comment strong{color:#d8efde}body.fjis-dark .fjis-news-comment p{color:#d0d9d2}body.fjis-dark .fjis-news-comment-form textarea{background:#202923;color:#f1f6f2;border-color:#45554a}body.fjis-dark .fjis-news-empty{background:#202923;color:#c5d1c8;border-color:#47584a}
 @media(max-width:700px){.connected-broadcast-heading{padding:0 10px;margin-bottom:11px}.connected-broadcast-heading h2{font-size:23px}.connected-broadcast-heading p{font-size:12px}.fjis-news-feature{padding:18px 12px 34px}.fjis-news-toolbar{align-items:stretch;flex-direction:column}.fjis-news-updated{text-align:left}.fjis-news-card-main{padding:15px}.fjis-news-actions{padding:8px 11px}.fjis-news-comment-form{align-items:stretch;flex-direction:column}.fjis-news-comment-form button{align-self:flex-end}}
-</style><script type="module" id="connected-news-script">
+</style><style id="fjis-feature-broadcast-style">
+.fjis-feature-broadcast-section{box-sizing:border-box;width:min(1160px,100%);margin:0 auto;padding:20px 20px 32px;color:#17281d}
+.fjis-feature-broadcast-heading{width:min(1120px,100%);margin:0 auto 14px}
+.fjis-feature-broadcast-heading>span{display:block;color:#53705b;font-size:10px;font-weight:850;letter-spacing:.16em}
+.fjis-feature-broadcast-heading h2{margin:6px 0 4px;color:#17281d;font-size:clamp(22px,3vw,30px);line-height:1.15}
+.fjis-feature-broadcast-heading p{margin:0;color:#63736a;font-size:13px;line-height:1.5}
+.fjis-feature-broadcast{position:relative;box-sizing:border-box;width:min(1120px,100%);margin:0 auto;padding:0 48px 28px}
+.fjis-feature-broadcast-viewport{width:100%;overflow:hidden;touch-action:pan-y;border:1px solid rgba(127,153,134,.3);border-radius:20px;background:#101813;box-shadow:0 14px 36px rgba(11,27,16,.14);outline:none}
+.fjis-feature-broadcast-viewport:focus-visible{outline:3px solid #45c77f;outline-offset:4px}
+.fjis-feature-broadcast-track{display:flex;width:100%;transform:translate3d(0,0,0);transition:transform .48s cubic-bezier(.22,.72,.25,1);will-change:transform}
+.fjis-feature-broadcast-slide{display:block;position:relative;flex:0 0 100%;width:100%;padding:0;overflow:hidden;aspect-ratio:16/9;border:0;background:#101813;cursor:pointer}
+.fjis-feature-broadcast-slide img{display:block;width:100%;height:100%;object-fit:cover}
+.fjis-feature-broadcast-slide:focus-visible{outline:3px solid #f7d987;outline-offset:-5px}
+.fjis-feature-broadcast-control{position:absolute;z-index:2;top:calc((100% - 28px)/2);display:grid;place-items:center;width:42px;height:42px;border:1px solid #cad8cd;border-radius:50%;background:#f5faf6;color:#14271b;font:700 28px/1 system-ui,sans-serif;box-shadow:0 5px 18px #07170d30;cursor:pointer;transform:translateY(-50%);transition:background .18s ease,transform .18s ease}
+.fjis-feature-broadcast-control:hover{background:#dff4e5;transform:translateY(-50%) scale(1.05)}
+.fjis-feature-broadcast-prev{left:0}.fjis-feature-broadcast-next{right:0}
+.fjis-feature-broadcast-dots{position:absolute;left:50%;bottom:0;display:flex;gap:8px;transform:translateX(-50%)}
+.fjis-feature-broadcast-dots button{width:9px;height:9px;padding:0;border:0;border-radius:50%;background:#aebbb1;cursor:pointer;transition:width .2s ease,background .2s ease}
+.fjis-feature-broadcast-dots button.is-active{width:24px;border-radius:999px;background:#19834b}
+.fjis-progress-number{display:flex!important;min-width:122px;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:14px 20px!important;border:1px solid #a8d0b2!important;border-radius:20px!important;background:#e8f7ec!important;color:#102519!important;box-shadow:0 8px 22px rgba(19,67,34,.12)!important}
+.fjis-progress-number #progressValue,.fjis-progress-number strong{color:#102519!important;-webkit-text-fill-color:#102519!important;opacity:1!important}
+.fjis-progress-number span{color:#254a31!important;-webkit-text-fill-color:#254a31!important;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;opacity:1!important}
+.fjis-news-header-actions{display:flex;flex:0 0 auto;align-items:center;gap:9px}
+.fjis-news-theme-toggle{display:grid;place-items:center;padding:0;font-size:20px}
+@media(max-width:700px){.fjis-feature-broadcast-section{padding:16px 12px 24px}.fjis-feature-broadcast-heading{margin-bottom:10px}.fjis-feature-broadcast-heading h2{font-size:23px}.fjis-feature-broadcast-heading p{font-size:12px}.fjis-feature-broadcast{padding:0 0 25px}.fjis-feature-broadcast-viewport{border-radius:15px}.fjis-feature-broadcast-control{top:calc((100% - 25px)/2);width:34px;height:34px;border-color:#fff9;background:#102419bb;color:#fff;font-size:23px;box-shadow:none}.fjis-feature-broadcast-prev{left:9px}.fjis-feature-broadcast-next{right:9px}.fjis-progress-number{min-width:96px;padding:11px 12px!important}.fjis-news-header{align-items:flex-start}.fjis-news-header-actions{gap:7px}.fjis-news-refresh{width:40px;height:40px;flex-basis:40px}}
+@media(prefers-reduced-motion:reduce){.fjis-feature-broadcast-track,.fjis-feature-broadcast-control,.fjis-feature-broadcast-dots button{transition:none!important}}
+</style>
+<script type="module" id="connected-news-script">
 import { getApps } from "https://www.gstatic.com/firebasejs/13.0.0/firebase-app.js";
 import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.0.0/firebase-auth.js";
 import { getFirestore, collection, doc, getDoc, setDoc, deleteDoc, addDoc, onSnapshot, query, orderBy, limit, serverTimestamp } from "https://www.gstatic.com/firebasejs/13.0.0/firebase-firestore.js";
 (()=>{
  const app=getApps()[0],db=app?getFirestore(app):null,auth=app?getAuth(app):null;
- const feature=document.getElementById("news"),feed=document.getElementById("fjisNewsFeed"),status=document.getElementById("fjisNewsStatus"),updated=document.getElementById("fjisNewsUpdated"),search=document.getElementById("fjisNewsSearch"),refresh=document.getElementById("fjisNewsRefresh"),filters=document.getElementById("fjisNewsFilters");
+ const feature=document.getElementById("news"),feed=document.getElementById("fjisNewsFeed"),status=document.getElementById("fjisNewsStatus"),updated=document.getElementById("fjisNewsUpdated"),search=document.getElementById("fjisNewsSearch"),refresh=document.getElementById("fjisNewsRefresh"),filters=document.getElementById("fjisNewsFilters"),newsThemeToggle=document.getElementById("fjisNewsThemeToggle");
+  const updateNewsThemeControl=()=>{if(!newsThemeToggle)return;const dark=document.body.classList.contains("fjis-dark");newsThemeToggle.textContent=dark?"☀️":"🌙";newsThemeToggle.setAttribute("aria-label",dark?"Aktifkan mode terang":"Aktifkan mode gelap");newsThemeToggle.title=dark?"Aktifkan mode terang":"Aktifkan mode gelap"};
+  newsThemeToggle?.addEventListener("click",()=>{const globalToggle=document.getElementById("fjisThemeToggle");if(globalToggle)globalToggle.click();else document.body.classList.toggle("fjis-dark");updateNewsThemeControl()});
+  if(newsThemeToggle){const newsThemeObserver=new MutationObserver(updateNewsThemeControl);newsThemeObserver.observe(document.body,{attributes:true,attributeFilter:["class"]})}
+  updateNewsThemeControl();
  if(!feature||!feed)return;
  let items=[],activeFilter="Semua",searchTerm="",activeUser=null,profile={name:"Pelajar Connected",photoURL:""},observer=null;const unsubs=new Set();
  const escDate=value=>{const d=value?new Date(value):null;return d&&!Number.isNaN(d.getTime())?new Intl.DateTimeFormat("id-ID",{dateStyle:"medium",timeStyle:"short"}).format(d):"Waktu tidak tersedia"};
