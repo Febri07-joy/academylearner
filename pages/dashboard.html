@@ -3011,6 +3011,46 @@ body.fjis-dark .fjis-music-persistent-actions a{background:#243229;color:#d6f2df
 body.fjis-dark .fjis-music-stop{background:#356448;color:#fff;border-color:#356448}
 body.fjis-dark .fjis-music-theme-toggle,body.fjis-dark .fjis-music-close{background:#26332a;color:#f0f6f1;border-color:#46574b}
 @media(max-width:700px){.fjis-music-persistent-bar{width:calc(100% - 18px);margin:6px auto 10px;padding:9px;border-radius:14px}.fjis-music-persistent-heading{gap:6px}.fjis-music-persistent-brand>span{width:30px;height:30px}.fjis-music-persistent-actions{gap:5px}.fjis-music-persistent-actions a,.fjis-music-stop{min-height:31px;padding:6px 8px;font-size:9px}.fjis-music-theme-toggle,.fjis-music-header-actions .fjis-music-close{width:34px;height:34px}}
+</style><style id="connected-music-global-player">
+/* Compact dashboard-wide music dock; remains available while dashboard sections change. */
+#fjisMusicPersistentBar{position:fixed;left:50%;top:auto;bottom:calc(76px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:740;box-sizing:border-box;width:min(560px,calc(100vw - 28px));max-height:min(36vh,220px);margin:0;padding:9px 11px;border:1px solid #d8e5da;border-radius:16px;background:linear-gradient(135deg,rgba(255,255,255,.98),rgba(239,248,241,.98));color:#20392a;box-shadow:0 12px 34px rgba(14,38,24,.2);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+#fjisMusicPersistentBar .fjis-music-persistent-heading{gap:10px;margin:0}
+#fjisMusicPersistentBar .fjis-music-persistent-brand{flex:1 1 auto;min-width:0}
+#fjisMusicPersistentBar .fjis-music-persistent-brand>span{width:34px;height:34px;border-radius:12px;background:linear-gradient(145deg,#47d99a,#087b50);color:#fff;box-shadow:inset 0 1px 0 #ffffff8a,0 4px 10px #087b5030}
+#fjisMusicPersistentBar .fjis-music-persistent-brand strong{color:#20392a;font-size:12px;line-height:1.25}
+#fjisMusicPersistentBar .fjis-music-persistent-brand small{max-width:min(52vw,400px);margin-top:3px;color:#5d7063;font-size:10px;line-height:1.35}
+#fjisMusicPersistentBar .fjis-music-persistent-actions{gap:6px}
+#fjisMusicPersistentBar .fjis-music-choose,#fjisMusicPersistentBar .fjis-music-persistent-actions a,#fjisMusicPersistentBar .fjis-music-stop{min-height:34px;display:inline-flex;align-items:center;justify-content:center;padding:7px 10px;border:1px solid #d8e4da;border-radius:11px;background:#fff;color:#315c49;font:700 10px/1.2 Inter,system-ui,sans-serif;text-decoration:none;white-space:nowrap;cursor:pointer}
+#fjisMusicPersistentBar .fjis-music-choose{border-color:#21885c;background:linear-gradient(135deg,#299b68,#16774d);color:#fff;box-shadow:0 4px 12px #16774d30}
+#fjisMusicPersistentBar .fjis-music-stop{border-color:#a83c45;background:#b63b46;color:#fff}
+#fjisMusicPersistentBar .fjis-music-persistent-actions [hidden]{display:none!important}
+#fjisMusicPersistentBar:not([data-playing="true"]) .fjis-music-embed{display:none}
+#fjisMusicPersistentBar[data-playing="true"] .fjis-music-embed{display:block;max-height:86px;min-height:80px;margin-top:8px;overflow:hidden;border:1px solid #dce7de;border-radius:12px;background:#fff}
+#fjisMusicPersistentBar .fjis-music-embed iframe{display:block;width:100%;height:80px;min-height:80px;border:0;border-radius:11px}
+#fjisMusicPersistentBar button:focus-visible,#fjisMusicPersistentBar a:focus-visible{outline:3px solid #278c5e;outline-offset:2px}
+body.fjis-music-ready{padding-bottom:calc(154px + env(safe-area-inset-bottom,0px))!important}
+body.fjis-music-playing{padding-bottom:calc(238px + env(safe-area-inset-bottom,0px))!important}
+body.fjis-dark #fjisMusicPersistentBar{border-color:#46594b;background:linear-gradient(135deg,rgba(29,38,32,.98),rgba(35,50,40,.98));color:#edf5ef;box-shadow:0 12px 34px rgba(0,0,0,.42)}
+body.fjis-dark #fjisMusicPersistentBar .fjis-music-persistent-brand strong{color:#f2f7f3}
+body.fjis-dark #fjisMusicPersistentBar .fjis-music-persistent-brand small{color:#c1d0c5}
+body.fjis-dark #fjisMusicPersistentBar .fjis-music-persistent-actions a{border-color:#506253;background:#26352b;color:#e6f3e9}
+body.fjis-dark #fjisMusicPersistentBar .fjis-music-embed{border-color:#46564a;background:#141a16}
+body.fjis-dark #fjisMusicPersistentBar button:focus-visible,body.fjis-dark #fjisMusicPersistentBar a:focus-visible{outline-color:#8be2ac}
+@media(max-width:640px){
+ #fjisMusicPersistentBar{bottom:calc(74px + env(safe-area-inset-bottom,0px));width:calc(100vw - 18px);max-height:min(34vh,190px);padding:8px 9px;border-radius:15px}
+ #fjisMusicPersistentBar .fjis-music-persistent-heading{gap:6px}
+ #fjisMusicPersistentBar .fjis-music-persistent-brand{gap:7px}
+ #fjisMusicPersistentBar .fjis-music-persistent-brand>span{width:30px;height:30px}
+ #fjisMusicPersistentBar .fjis-music-persistent-brand strong{font-size:11px}
+ #fjisMusicPersistentBar .fjis-music-persistent-brand small{max-width:38vw;font-size:9px}
+ #fjisMusicPersistentBar .fjis-music-persistent-actions{gap:4px}
+ #fjisMusicPersistentBar .fjis-music-choose,#fjisMusicPersistentBar .fjis-music-persistent-actions a,#fjisMusicPersistentBar .fjis-music-stop{min-height:32px;padding:6px 8px;font-size:9px}
+ #fjisMusicPersistentBar[data-playing="true"] .fjis-music-embed{min-height:80px;margin-top:7px}
+ body.fjis-music-ready{padding-bottom:calc(148px + env(safe-area-inset-bottom,0px))!important}
+ body.fjis-music-playing{padding-bottom:calc(224px + env(safe-area-inset-bottom,0px))!important}
+}
+@media(max-width:380px){#fjisMusicPersistentBar .fjis-music-persistent-actions a{display:none!important}}
+@media(prefers-reduced-motion:no-preference){#fjisMusicPersistentBar{transition:background .2s ease,border-color .2s ease,box-shadow .2s ease}}
 </style><style id="connected-callbar-style">#connectedCallBar{position:sticky;top:0;z-index:99990;min-height:58px;padding:8px max(14px,env(safe-area-inset-left)) 8px max(14px,env(safe-area-inset-right));display:flex;align-items:center;gap:12px;background:linear-gradient(105deg,#173c28f5,#10251bf5);color:#f3fff5;border-bottom:1px solid #9bdfaa55;box-shadow:0 8px 24px #0002;backdrop-filter:blur(14px);font:600 13px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif}#connectedCallBar[hidden]{display:none!important}#connectedCallBar .cc-live{width:9px;height:9px;border-radius:50%;background:#79e897;box-shadow:0 0 0 5px #79e89720;flex:none;animation:ccPulse 1.6s infinite}#connectedCallBar .cc-copy{min-width:0;flex:1}#connectedCallBar strong,#connectedCallBar small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#connectedCallBar small{font-size:11px;color:#c2dac8;font-weight:500}#connectedCallBar button{min-height:38px;padding:0 13px;border:1px solid #ffffff30;border-radius:12px;background:#ffffff13;color:#fff;font:700 12px system-ui;cursor:pointer}#connectedCallBar .cc-return{background:#9ee7ad;color:#13351e;border-color:#b7f0c3}#connectedCallBar .cc-end{width:38px;padding:0;border-radius:50%;background:#8b2634;border-color:#d95d68;font-size:17px}@keyframes ccPulse{50%{box-shadow:0 0 0 8px #79e89708}}@media(max-width:520px){#connectedCallBar{min-height:54px;gap:8px;padding:7px 10px}#connectedCallBar button{min-height:36px;padding:0 10px;font-size:11px}}@media(prefers-reduced-motion:reduce){#connectedCallBar .cc-live{animation:none}}</style>
 <style id="connected-call-overlay-style">#connectedCallOverlay{position:fixed;inset:0;z-index:100000;background:#07110beF;display:grid;grid-template-rows:auto minmax(0,1fr);padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}#connectedCallOverlay[hidden]{display:none!important}#connectedCallOverlay .cc-overlay-head{height:52px;display:flex;align-items:center;gap:10px;padding:0 14px;background:#12251a;border-bottom:1px solid #ffffff20;color:#f2fff4;font:700 13px system-ui}#connectedCallOverlay .cc-overlay-head strong{flex:1}#connectedCallOverlay .cc-overlay-head button{width:38px;height:36px;border:1px solid #ffffff2c;border-radius:12px;background:#ffffff12;color:#fff;font-size:18px;cursor:pointer}#connectedCallOverlay iframe{width:100%;height:100%;border:0;background:#0a120d}body.cc-call-open{overflow:hidden}@media(max-width:520px){#connectedCallOverlay .cc-overlay-head{height:48px}}</style>
 <style id="connected-dashboard-brand-fit">
@@ -3081,12 +3121,13 @@ body.fjis-dark .fjis-music-theme-toggle,body.fjis-dark .fjis-music-close{backgro
   </div>
   <div class="fjis-ticker" role="region" aria-label="Kata motivasi berjalan"><div class="fjis-ticker-viewport"><div class="fjis-ticker-track"><div class="fjis-ticker-group"><span class="fjis-ticker-item">Langkah kecil yang konsisten tetap membawamu maju.</span><span class="fjis-ticker-item">Kamu tidak harus sempurna untuk terus berkembang.</span><span class="fjis-ticker-item">Satu hal yang dipahami hari ini adalah kemajuan.</span><span class="fjis-ticker-item">Istirahat sebentar boleh; menyerah bukan satu-satunya pilihan.</span><span class="fjis-ticker-item">Belajar pelan-pelan tetap berarti kamu sedang bergerak.</span><span class="fjis-ticker-item">Kesalahan hari ini bisa menjadi petunjuk untuk esok.</span><span class="fjis-ticker-item">Fokus pada prosesmu; setiap usaha punya arti.</span></div><div class="fjis-ticker-group" aria-hidden="true"><span class="fjis-ticker-item">Langkah kecil yang konsisten tetap membawamu maju.</span><span class="fjis-ticker-item">Kamu tidak harus sempurna untuk terus berkembang.</span><span class="fjis-ticker-item">Satu hal yang dipahami hari ini adalah kemajuan.</span><span class="fjis-ticker-item">Istirahat sebentar boleh; menyerah bukan satu-satunya pilihan.</span><span class="fjis-ticker-item">Belajar pelan-pelan tetap berarti kamu sedang bergerak.</span><span class="fjis-ticker-item">Kesalahan hari ini bisa menjadi petunjuk untuk esok.</span><span class="fjis-ticker-item">Fokus pada prosesmu; setiap usaha punya arti.</span></div></div></div></div>
 </header>
-  <section class="fjis-music-persistent-bar container" id="fjisMusicPersistentBar" aria-label="Pemutar musik Connected" hidden>
+    <section class="fjis-music-persistent-bar container" id="fjisMusicPersistentBar" aria-label="Pemutar musik Connected" data-playing="false">
     <div class="fjis-music-persistent-heading">
-      <div class="fjis-music-persistent-brand"><span aria-hidden="true">♫</span><div><strong>Musik sedang diputar</strong><small id="fjisMusicPersistentTitle">Pilih koleksi musik</small></div></div>
+      <div class="fjis-music-persistent-brand"><span aria-hidden="true">♫</span><div><strong id="fjisMusicPersistentStatus">Musik Connected</strong><small id="fjisMusicPersistentTitle">Pilih koleksi untuk mulai memutar</small></div></div>
       <div class="fjis-music-persistent-actions">
-        <a class="fjis-music-open-spotify" id="fjisMusicOpenSpotify" href="https://open.spotify.com/" target="_blank" rel="noopener noreferrer">Spotify ↗</a>
-        <button type="button" id="fjisMusicStop" class="fjis-music-stop" aria-label="Hentikan musik">Hentikan</button>
+        <button type="button" class="fjis-music-choose" id="fjisMusicChoose" aria-haspopup="dialog" aria-controls="fjisMusicModal" aria-label="Buka koleksi musik">Pilih musik</button>
+        <a class="fjis-music-open-spotify" id="fjisMusicOpenSpotify" href="https://open.spotify.com/" target="_blank" rel="noopener noreferrer" hidden>Spotify ↗</a>
+        <button type="button" id="fjisMusicStop" class="fjis-music-stop" aria-label="Hentikan musik" hidden>Hentikan</button>
       </div>
     </div>
     <div class="fjis-music-embed" id="fjisMusicPersistentEmbed" aria-label="Pemutar musik Spotify"></div>
@@ -7643,6 +7684,7 @@ body.fjis-dark .fjis-side-link .fjis-unread{background:#d9534f!important;color:#
   const searchInput = $("fjisMusicPlaylistSearch"), searchForm = $("fjisMusicSearchForm");
   const playlistList = $("fjisMusicPlaylistList"), noResults = $("fjisMusicNoResults");
   const embedHost = $("fjisMusicPersistentEmbed"), openSpotify = $("fjisMusicOpenSpotify");
+  const persistentOpenButton = $("fjisMusicChoose"), persistentStatus = $("fjisMusicPersistentStatus");
   const persistentBar = $("fjisMusicPersistentBar"), persistentTitle = $("fjisMusicPersistentTitle"), stopButton = $("fjisMusicStop");
   const themeButton = $("fjisMusicThemeToggle");
   if (!modal || !openButton || !searchInput || !playlistList || !embedHost) return;
@@ -7678,6 +7720,18 @@ body.fjis-dark .fjis-side-link .fjis-unread{background:#d9534f!important;color:#
   function safeText(value) {
     return String(value).replace(/[&<>"']/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" }[ch]));
   }
+  function setPlayerState(isPlaying) {
+    if (persistentBar) {
+      persistentBar.hidden = false;
+      persistentBar.dataset.playing = String(isPlaying);
+    }
+    document.body.classList.add("fjis-music-ready");
+    document.body.classList.toggle("fjis-music-playing", isPlaying);
+    if (persistentStatus) persistentStatus.textContent = isPlaying ? "Musik sedang diputar" : "Musik Connected";
+    if (persistentOpenButton) persistentOpenButton.setAttribute("aria-label", isPlaying ? "Pilih koleksi musik lain" : "Buka koleksi musik");
+    if (openSpotify) openSpotify.hidden = !isPlaying;
+    if (stopButton) stopButton.hidden = !isPlaying;
+  }
   function playCollection(item) {
     const url = "https://open.spotify.com/embed/playlist/" + encodeURIComponent(item.id) + "?theme=" + (document.body.classList.contains("fjis-dark") ? "0" : "1");
     embedHost.innerHTML = "";
@@ -7692,7 +7746,7 @@ body.fjis-dark .fjis-side-link .fjis-unread{background:#d9534f!important;color:#
     iframe.loading = "lazy";
     iframe.setAttribute("allowfullscreen", "");
     embedHost.appendChild(iframe);
-    if (persistentBar) persistentBar.hidden = false;
+    setPlayerState(true);
     if (persistentTitle) persistentTitle.textContent = item.name + " · " + item.genre;
     $("fjisMusicPlayerTitle").textContent = item.name;
     openSpotify.href = "https://open.spotify.com/playlist/" + encodeURIComponent(item.id);
@@ -7761,10 +7815,11 @@ body.fjis-dark .fjis-side-link .fjis-unread{background:#d9534f!important;color:#
   }
   function stopMusic() {
     embedHost.innerHTML = "";
-    if (persistentBar) persistentBar.hidden = true;
-    if (persistentTitle) persistentTitle.textContent = "Pilih koleksi musik";
+    if (persistentTitle) persistentTitle.textContent = "Pilih koleksi untuk mulai memutar";
+    setPlayerState(false);
   }
   openButton.addEventListener("click", openModal);
+  persistentOpenButton?.addEventListener("click", openModal);
   closeButton?.addEventListener("click", closeModal);
   stopButton?.addEventListener("click", stopMusic);
   themeButton?.addEventListener("click", () => {
@@ -7784,6 +7839,7 @@ body.fjis-dark .fjis-side-link .fjis-unread{background:#d9534f!important;color:#
     if (!query) { searchInput.focus(); return; }
     window.open("https://open.spotify.com/search/" + encodeURIComponent(query), "_blank", "noopener,noreferrer");
   });
+  setPlayerState(false);
   renderCatalog();
 })();
 </script>
