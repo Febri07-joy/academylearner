@@ -540,6 +540,7 @@ function degreeStats(degree){
 }
 
 let COMPETITION = {};
+let CAMPUS_STATS = {};
 
 const QS_CONTEXT = {"Universitas Indonesia": {"rank": "189", "band": 189}, "Universitas Gadjah Mada": {"rank": "224", "band": 224}, "Institut Teknologi Bandung": {"rank": "255", "band": 255}, "Universitas Airlangga": {"rank": "287", "band": 287}, "Institut Pertanian Bogor": {"rank": "399", "band": 399}, "Universitas Padjadjaran": {"rank": "515", "band": 515}, "Universitas Diponegoro": {"rank": "624", "band": 624}, "Universitas Brawijaya": {"rank": "680", "band": 680}, "Universitas Hasanuddin": {"rank": "951–1000", "band": 975}, "Universitas Sumatera Utara": {"rank": "1001–1200", "band": 1100}, "Universitas Sebelas Maret": {"rank": "1001–1200", "band": 1100}, "Universitas Pendidikan Indonesia": {"rank": "1201–1400", "band": 1300}};
 
@@ -553,13 +554,14 @@ function competitionInfo(ptn, prodi, degree){
 function competitionMetrics(ptn, prodi, degree){
   const d=competitionInfo(ptn,prodi,degree);
   if(!d) return null;
-  const hasAccepted=d.quality==='official' && Number.isFinite(d.accepted);
+  const hasAccepted=d.quality==='official' && Number.isFinite(d.accepted) && Number(d.acceptedYear)===Number(d.year);
   const denominator=hasAccepted ? d.accepted : d.capacity;
   if(!Number.isFinite(d.applicants) || !Number.isFinite(denominator) || denominator<=0) return null;
   const rate=(denominator/d.applicants)*100;
   const ratio=d.applicants/denominator;
-  let level=rate<2?'Sangat ketat':rate<4?'Ketat':rate<7?'Cukup ketat':'Relatif lebih longgar';
-  return {...d,hasAccepted,rate,ratio,level};
+  const yearAligned=hasAccepted || Number(d.capacityYear)===Number(d.year);
+  let level=yearAligned?(rate<2?'Sangat ketat':rate<4?'Ketat':rate<7?'Cukup ketat':'Relatif lebih longgar'):'Indikator lintas tahun';
+  return {...d,hasAccepted,yearAligned,rate,ratio,level};
 }
 
 function logistic(x){ return 1/(1+Math.exp(-x)); }
@@ -591,7 +593,7 @@ function analyze(){
    const idx=prodiEl.value===''?-1:Number(prodiEl.value);
    if(!ptn||prodiEl.disabled||!PROGRAMS[ptn]||!PROGRAMS[ptn][idx]){err.textContent=`Pilihan ${i+1} belum memiliki PTN + prodi yang datanya tersedia.`;return;}
    const item=PROGRAMS[ptn][idx];
-   selections.push({ptn,degree:item[0],prodi:item[1],field:item[2]});
+   selections.push({ptn,degree:item[0],prodi:item[1],field:item[2],campusStats:CAMPUS_STATS[ptn]||null});
  }
  const degreeSequence=selections.map(s=>s.degree),patterns=DEGREE_PATTERNS[selections.length]||[];
  if(!patterns.some(pattern=>pattern.every((degree,index)=>degree===degreeSequence[index]))){err.textContent='Kombinasi jenjang pilihan tidak sesuai aturan SNBT 2026. Periksa komposisi Sarjana, D4, dan D3.';return;}
@@ -645,11 +647,11 @@ function analyze(){
     const w=comp?.practiceShares||WEIGHTS[fieldKey];
    const priorityText=studyPlan.map(x=>`${SUBTEST_NAMES[x.key]} ${x.score.toFixed(0)} → ${x.target} (+${(x.target-x.score).toFixed(0)}; dampak berbobot +${x.gain.toFixed(1)})`).join(' · ');
    const performance=weighted>=st.mean+40?'Skor berbobotmu sudah jauh di atas referensi skor internal FJIS jenjang ini, tetapi persaingan prodi tetap menentukan.':weighted>=st.mean?'Skor berbobotmu berada di sekitar atau di atas referensi skor internal FJIS jenjang ini; target tetap kompetitif bila rasio peminat tinggi.':'Skor berbobotmu masih di bawah referensi skor internal FJIS jenjang ini; fokus latihan pada subtes berbobot besar yang masih di bawah rata-rata pribadimu.';
-   const dataNote=comp?(comp.quality==='official'?`${comp.accepted.toLocaleString('id-ID')} diterima dari ${comp.applicants.toLocaleString('id-ID')} peminat pada ${comp.year}; penerimaan historis ${(comp.rate).toFixed(2)}%.`:`${comp.applicants.toLocaleString('id-ID')} peminat pada ${comp.year} dan ${comp.capacity.toLocaleString('id-ID')} kursi SNBT 2026; rasio kursi/peminat ${(comp.rate).toFixed(2)}%. Ini proksi tekanan kursi, bukan jumlah diterima.`):'Data peminat dan kursi/diterima prodi ini belum tersedia pada katalog lokal. Benchmark latihan dan tekanan kompetisi tidak dihitung.';
+   const dataNote=comp?(comp.hasAccepted?`${comp.accepted.toLocaleString('id-ID')} diterima dari ${comp.applicants.toLocaleString('id-ID')} peminat pada SNBT ${comp.year}; tingkat penerimaan historis ${(comp.rate).toFixed(2)}%.`:`${comp.applicants.toLocaleString('id-ID')} peminat SNBT ${comp.year} dan ${comp.capacity.toLocaleString('id-ID')} kursi SNBT ${comp.capacityYear}. ${comp.yearAligned?`Rasio tahun yang sama: ${comp.ratio.toFixed(2)} peminat per kursi.`:`Tahun data berbeda; ini indikator kasar, bukan rasio kompetisi tahun yang sama.`}`):'Data peminat dan kursi/diterima prodi ini belum tersedia pada katalog lokal. Benchmark latihan dan tekanan kompetisi tidak dihitung.';
     const benchmarkText=benchmark?`${benchmark.toFixed(2)} skor berbobot sebagai target tantangan latihan Connected untuk ${ptn} · ${prodi} (${degree}); bukan ambang atau prediksi kelulusan.`:'Belum tersedia: data target spesifik prodi belum cukup.';
-   const competitionText=comp?(Number(comp.ratio).toFixed(1)+" peminat per "+(comp.hasAccepted?"penerimaan historis":"kursi")+" · "+comp.level):"Belum ada data peminat/kursi per prodi";
-   const confidence=comp?(comp.quality==='official'?'Lebih kuat: memakai jumlah diterima historis':'Sedang: memakai daya tampung sebagai proksi'):'Rendah: belum ada data kompetisi prodi';
-   const comparison=assessments.length>1?(()=>{const easier=assessments.filter(x=>x.position!==a.position&&x.comp&&a.comp&&x.comp.ratio<a.comp.ratio).sort((x,y)=>x.comp.ratio-y.comp.ratio)[0];return easier?`Dibanding pilihan ${easier.position} (${easier.comp.ratio.toFixed(1)} ${easier.comp.hasAccepted?'peminat per penerimaan':'peminat per kursi'}), rasio target ini ${a.comp.ratio.toFixed(1)}; angka lebih tinggi berarti tekanan persaingan lebih berat.`:'Perbandingan antar-pilihan belum lengkap karena setidaknya satu pilihan belum memiliki data peminat/kursi yang sebanding.';})():'Kamu memasukkan satu pilihan; belum ada target kedua/ketiga/keempat sebagai pembanding.';
+   const competitionText=comp?(Number(comp.ratio).toFixed(1)+" peminat per "+(comp.hasAccepted?"penerimaan historis":comp.yearAligned?"kursi":"kursi (data beda tahun)")+" · "+comp.level):"Belum ada data peminat/kursi per prodi";
+   const confidence=comp?(comp.hasAccepted?'Lebih kuat: peminat dan diterima berasal dari tahun SNBT yang sama':comp.yearAligned?'Terbatas: memakai daya tampung sebagai pembagi, bukan jumlah diterima':'Terbatas: peminat dan daya tampung berasal dari tahun berbeda'):'Rendah: belum ada data kompetisi prodi';
+   const comparison=assessments.length>1?(()=>{const easier=assessments.filter(x=>x.position!==a.position&&x.comp&&a.comp&&x.comp.yearAligned===a.comp.yearAligned&&x.comp.year===a.comp.year&&x.comp.hasAccepted===a.comp.hasAccepted&&x.comp.ratio<a.comp.ratio).sort((x,y)=>x.comp.ratio-y.comp.ratio)[0];return easier?`Dibanding pilihan ${easier.position} (${easier.comp.ratio.toFixed(1)} ${easier.comp.hasAccepted?'peminat per penerimaan':'peminat per kursi'} pada metrik dan tahun yang sebanding), rasio target ini ${a.comp.ratio.toFixed(1)}; angka lebih tinggi berarti tekanan persaingan lebih berat.`:'Perbandingan antar-pilihan belum dibuat karena data tidak sebanding tahun atau jenis metriknya.';})():'Kamu memasukkan satu pilihan; belum ada target kedua/ketiga/keempat sebagai pembanding.';
    const advice=weightGap===null?`Saran: belum ada peminat/kursi prodi untuk menghitung persentase. Untuk target latihan berikutnya, dorong subtes yang paling tertinggal/berbobot: ${priorityText}. Benchmark belum tersedia, jadi sistem tidak membuat angka pengganti.`:weightGap>0?`Saran latihan: prioritaskan ${priorityText}. Angka kenaikan ini adalah target latihan internal untuk mendekati benchmark model, bukan syarat masuk resmi.`:`Skor berbobotmu sudah mencapai benchmark FJIS; pertahankan semua subtes dan cek prodi lain hanya bila memang lebih sesuai minat.`;
    const qsText=uni?`QS WUR 2026 kampus: ${uni.rank}; dipakai sebagai konteks kecil, bukan penentu keketatan prodi.`:'Peringkat QS kampus belum ada di katalog lokal dan tidak ditebak.';
    const choiceRankText=`Pilihan ${i+1} adalah urutan prioritas SNBT. ${i===0?'Pastikan target pertama memang yang paling kamu inginkan.':`SNPMB menempatkan urutan ini sebagai prioritas ke-${i+1}, bukan pilihan tanpa urutan.`}`;
@@ -665,7 +667,8 @@ function analyze(){
        <p class="small"><b>Target tantangan latihan Connected:</b> ${benchmarkText}</p>
        <p class="small"><b>Jarak ke target latihan:</b> ${weightGap===null?"Belum dihitung karena target prodi belum tersedia.":weightGap>0?"Perlu naik "+weightGap.toFixed(2)+" poin dari skor berbobot saat ini.":"Target latihan internal tercapai; tetap jaga konsistensi."} Ini bukan syarat atau jaminan kelulusan.</p>
       <p class="small"><b>Keketatan prodi:</b> ${comp ? comp.level : 'Belum tersedia'}</p>
-      <p class="small"><b>Data kompetisi:</b> ${dataNote}</p>
+      <p class="small"><b>Data kompetisi prodi:</b> ${dataNote}</p>
+      ${a.campusStats?`<p class="small"><b>Konteks tingkat kampus:</b> peringkat ${a.campusStats.rankAmongAcademicPTN} peminat di antara PTN akademik pada SNBT 2026 (${a.campusStats.applicants.toLocaleString('id-ID')} peminat seluruh kampus). Ini bukan jumlah peminat prodi yang dipilih. <a href="${a.campusStats.sourceUrl}" target="_blank" rel="noopener">Sumber resmi</a>.</p>`:''}
       <p class="small"><b>Tekanan kompetisi:</b> ${comp ? `${comp.ratio.toFixed(1)} peminat per ${comp.hasAccepted?'penerimaan historis':'kursi'}` : 'tidak dihitung'}. Semakin besar rasio, semakin ketat.</p>
       <p class="small"><b>Porsi latihan model per subtes (nonresmi):</b> PU ${w.pu}% · PPU ${w.ppu}% · PBM ${w.pbm}% · PK ${w.pk}% · LBI ${w.lbi}% · LBE ${w.lbe}% · PM ${w.pm}%. Rekomendasi latihan Connected, bukan bobot seleksi SNPMB.</p>
       <div class="note"><b>Rincian tiap subtes</b>${subjectDetails}</div>
@@ -675,7 +678,7 @@ function analyze(){
       <p class="small"><b>Perbandingan dengan pilihan lain:</b> ${comparison}</p>
       <p class="small"><b>Kepercayaan data:</b> ${confidence}</p>
       <p class="small"><b>Universitas:</b> ${qsText}</p>
-      <p class="small"><b>Metode & sumber:</b> Target latihan Connected dihitung dari kapasitas SNBT 2026 dan peminat SNBT 2025 pada katalog. SNPMB tidak menerbitkan rerata UTBK per prodi atau bobot subtes khusus prodi. Porsi di atas adalah rekomendasi model internal, bukan kebijakan resmi. <a href="https://snpmb.id/utbk-snbt/informasi-umum" target="_blank" rel="noopener">Informasi resmi UTBK-SNBT</a>.</p><p class="small"><b>Batas penting:</b> SNPMB tidak menerbitkan passing grade resmi per prodi. Estimasi model FJIS bukan probabilitas resmi diterima; seleksi dipengaruhi skor peserta lain, kuota, urutan pilihan, dan mekanisme seleksi tahun berjalan.</p>
+      <p class="small"><b>Metode & sumber:</b> Data terbaru dipilih per record. Untuk 10 prodi teratas, peminat dan jumlah diterima berasal dari hasil resmi SNBT 2026; baris lain menampilkan peminat historis yang tersedia serta daya tampung 2026 secara terpisah bila tahunnya berbeda. Target latihan dan porsi subtes adalah rekomendasi internal, bukan kebijakan seleksi resmi. <a href="https://files.snpmb.id/web2026/Paparan%20Konferensi%20Pers%20Hasil%20SNBT%202026.pdf" target="_blank" rel="noopener">Paparan hasil SNBT 2026</a> · <a href="https://snpmb.id/utbk-snbt/informasi-umum" target="_blank" rel="noopener">Informasi resmi UTBK-SNBT</a>.</p><p class="small"><b>Batas penting:</b> SNPMB tidak menerbitkan passing grade atau distribusi skor UTBK peserta diterima per prodi. Target model Connected bukan cutoff, nilai rata-rata diterima, atau jaminan kelulusan.</p>
     </div>`);
  });
  document.getElementById('result').style.display='block';
@@ -692,11 +695,12 @@ async function hydrateSnbtCatalog(){
     const catalog=await response.json();
     const institutions=new Map((catalog.institutions||[]).map(x=>[x.id,x]));
     const rows=(catalog.programs||[]).filter(x=>x.pathway==='SNBT');
-    const byInstitution=new Map(), competition={};
+    const byInstitution=new Map(), competition={}, campusStats={};
     rows.forEach(row=>{
       const campus=institutions.get(row.institutionId); if(!campus)return;
-      const cap=(row.capacity||[]).find(x=>x.pathway==='SNBT'&&Number(x.value)>0);
-      const applicants=(row.applicants||[]).find(x=>x.pathway==='SNBT'&&Number(x.value)>=0);
+      const cap=(row.capacity||[]).filter(x=>x.pathway==='SNBT'&&Number(x.value)>0).sort((a,b)=>Number(b.year)-Number(a.year))[0];
+      const applicants=(row.applicants||[]).filter(x=>x.pathway==='SNBT'&&Number.isFinite(Number(x.value))&&Number(x.value)>=0).sort((a,b)=>Number(b.year)-Number(a.year))[0];
+      const accepted=applicants?(row.accepted||[]).filter(x=>x.pathway==='SNBT'&&Number(x.year)===Number(applicants.year)&&Number.isFinite(Number(x.value))).sort((a,b)=>Number(b.year)-Number(a.year))[0]:null;
       const field=fieldKeyForProgram('',row.name), model=row.trainingModel||{};
       const item=[row.degree,row.name,FIELD_NAMES[field]||FIELD_NAMES.social,{...model,capacity:cap?.value??null,applicants:applicants?.value??null}];
       if(!byInstitution.has(campus.name))byInstitution.set(campus.name,[]);
@@ -705,17 +709,20 @@ async function hydrateSnbtCatalog(){
         if(!competition[campus.name])competition[campus.name]={};
         competition[campus.name][normalizeProgramKey(`${row.name} [${row.degree}]`)]= {
           capacity:Number(cap.value), applicants:Number(applicants.value), year:applicants.year,
-          quality:'capacity_based', ratio:Number(applicants.value)/Number(cap.value),
+          capacityYear:Number(cap.year), accepted:accepted?Number(accepted.value):null, acceptedYear:accepted?.year??null,
+          quality:accepted?'official':'capacity_based', ratio:Number(applicants.value)/Number(accepted?accepted.value:cap.value),
           targetScore:Number.isFinite(model.targetScore)?Number(model.targetScore):null,
           practiceShares:model.practiceShares||null, sourceYears:model.sourceYears||{capacity:cap.year,applicants:applicants.year}
         };
       }
+      if(campus.snbtCompetition2026)campusStats[campus.name]=campus.snbtCompetition2026;
     });
     PTNS=[...byInstitution.keys()].sort((a,b)=>a.localeCompare(b,'id')).map(name=>({name,province:'Indonesia'}));
     PROGRAMS=Object.fromEntries([...byInstitution.entries()].map(([name,list])=>[name,list]));
     COMPETITION=competition;
+    CAMPUS_STATS=campusStats;
     renderChoices();
-    if(status)status.textContent=`Katalog SNBT siap: ${rows.length.toLocaleString('id-ID')} program di ${PTNS.length} kampus. Target latihan ditampilkan bila data kursi dan peminat lengkap.`;
+    if(status)status.textContent=`Katalog SNBT siap: ${rows.length.toLocaleString('id-ID')} program di ${PTNS.length} kampus. Data hasil resmi 2026 tersedia untuk 10 prodi teratas; kampus lain memakai tahun data yang tercantum di tiap record. SNPMB tidak menerbitkan passing grade per prodi.`;
   }catch(error){
     console.error('Katalog SNBT gagal dimuat:',error);
     if(status)status.textContent='Katalog SNBT belum dapat dimuat. Pastikan data/lihat-peluang-data.json ikut tersimpan di GitHub.';
