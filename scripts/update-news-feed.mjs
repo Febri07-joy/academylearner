@@ -5,7 +5,19 @@ import { fileURLToPath } from 'node:url';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const output = resolve(root, 'data/news-feed.json');
-const LIMIT = 180;
+const LIMIT = 280;
+const SOCIAL_POST_LIMIT = 120;
+const SOCIAL_MAX_AGE_MS = 7 * 24 * 60 * 60 * 1000;
+const socialQueries = [
+  { query: 'UTBK', category: 'Pendidikan' },
+  { query: 'SNBT', category: 'Pendidikan' },
+  { query: 'SNBP', category: 'Pendidikan' },
+  { query: 'pendidikan Indonesia', category: 'Pendidikan' },
+  { query: 'politik Indonesia', category: 'Politik' },
+  { query: 'lingkungan Indonesia', category: 'Lingkungan' },
+  { query: 'sosial budaya Indonesia', category: 'Sosial & Budaya' },
+  { query: 'teknologi Indonesia', category: 'Teknologi' },
+];
 const feeds = [
   { name: 'ANTARA', url: 'https://www.antaranews.com/rss/terkini.xml' },
   { name: 'ANTARA Pendidikan', url: 'https://www.antaranews.com/rss/humaniora.xml', category: 'Pendidikan' },
@@ -51,14 +63,17 @@ function extractImage(block) {
   const value = match[1].replace(/&amp;/g, '&').trim();
   try { const u = new URL(value); return ['http:', 'https:'].includes(u.protocol) ? u.href : ''; } catch { return ''; }
 }
-function category(text) {
+function category(text, fallback = 'Nasional') {
   const s = text.toLowerCase();
+  if (/pemilu|politik|pemerintah|presiden|dpr|menteri|kebijakan|parlemen/.test(s)) return 'Politik';
+  if (/lingkungan|iklim|cuaca ekstrem|hutan|polusi|sampah|energi terbarukan|konservasi/.test(s)) return 'Lingkungan';
+  if (/budaya|sosial|masyarakat|komunitas|kesenian|tradisi/.test(s)) return 'Sosial & Budaya';
   if (/sekolah|siswa|kampus|universitas|pendidikan|belajar|ujian|snbp|snbt/.test(s)) return 'Pendidikan';
   if (/teknologi|digital|internet|kecerdasan buatan|\bai\b|gadget/.test(s)) return 'Teknologi';
   if (/sepak bola|olahraga|liga|timnas|atlet/.test(s)) return 'Olahraga';
   if (/film|musik|artis|hiburan|seleb/.test(s)) return 'Hiburan';
   if (/dunia|global|internasional|amerika|eropa|asia|timur tengah/.test(s)) return 'Dunia';
-  return 'Nasional';
+  return fallback;
 }
 function parse(xml, source, feedCategory) {
   const blocks = [...xml.matchAll(/<(item|entry)\b[^>]*>[\s\S]*?<\/\1\s*>/gi)].map(m => m[0]);
@@ -81,6 +96,187 @@ async function fetchFeed(feed) {
   if (!items.length) throw new Error('RSS tidak berisi artikel yang dapat dibaca');
   return items;
 }
+function safeHttpUrl(value) {
+  try {
+    const url = new URL(value);
+    return ['http:', 'https:'].includes(url.protocol) ? url.href : '';
+  } catch { return ''; }
+}
+function normalizeSocialPost({ platform, id, text, authorName, authorHandle, url, publishedAt, fallbackCategory, metrics, imageUrl }) {
+  const cleanText = String(text || '').trim().slice(0, 5000);
+  const safeUrl = safeHttpUrl(url);
+  const time = Date.parse(publishedAt || '');
+  if (!id || !cleanText || !safeUrl || !Number.isFinite(time)) return null;
+  if (time > Date.now() + 5 * 60 * 1000 || Date.now() - time > SOCIAL_MAX_AGE_MS) return null;
+  const displayName = String(authorName || authorHandle || platform).trim().slice(0, 120);
+  const handle = String(authorHandle || '').replace(/^@/, '').trim().slice(0, 120);
+  const normalizedMetrics = metrics && Object.values(metrics).some(value => Number.isFinite(Number(value)))
+    ? Object.fromEntries(Object.entries(metrics).map(([key, value]) => [key, Math.max(0, Number(value) || 0)]))
+    : undefined;
+  return {
+    id: createHash('sha256').update(platform + ':' + id).digest('hex').slice(0, 24),
+    kind: 'social',
+    platform,
+    source: platform,
+    authorName: displayName,
+    authorHandle: handle,
+    title: handle ? displayName + ' · @' + handle : displayName,
+    summary: cleanText,
+    url: safeUrl,
+    imageUrl: safeHttpUrl(imageUrl),
+    publishedAt: new Date(time).toISOString(),
+    category: category(cleanText, fallbackCategory || 'Nasional'),
+    ...(normalizedMetrics ? { externalMetrics: normalizedMetrics } : {}),
+  };
+}
+async function requestJson(url, options = {}, label = 'API') {
+  const response = await fetch(url, {
+    ...options,
+    headers: { accept: 'application/json', ...(options.headers || {}) },
+    signal: AbortSignal.timeout(18000),
+  });
+  if (!response.ok) throw new Error(label + ' HTTP ' + response.status);
+  return response.json();
+}
+async function fetchBlueskyPosts() {
+  const byUri = new Map();
+  const failures = [];
+  let successfulQueries = 0;
+  for (const topic of socialQueries) {
+    try {
+      const url = new URL('https://public.api.bsky.app/xrpc/app.bsky.feed.searchPosts');
+      url.searchParams.set('q', topic.query);
+      url.searchParams.set('limit', '50');
+      url.searchParams.set('sort', 'latest');
+      const data = await requestJson(url, {}, 'Bluesky');
+      successfulQueries++;
+      for (const post of data.posts || []) {
+        const record = post.record || {};
+        const uri = String(post.uri || '');
+        const rkey = uri.split('/').pop();
+        const handle = post.author && post.author.handle;
+        if (!uri || !rkey || !handle) continue;
+        const urlPost = 'https://bsky.app/profile/' + encodeURIComponent(handle) + '/post/' + encodeURIComponent(rkey);
+        const images = post.embed && (post.embed.images || (post.embed.media && post.embed.media.images));
+        const imageUrl = images && images[0] && (images[0].thumb || images[0].fullsize);
+        const item = normalizeSocialPost({
+          platform: 'Bluesky',
+          id: uri,
+          text: record.text,
+          authorName: post.author.displayName || handle,
+          authorHandle: handle,
+          url: urlPost,
+          publishedAt: record.createdAt || post.indexedAt,
+          fallbackCategory: topic.category,
+          imageUrl,
+          metrics: { likes: post.likeCount, replies: post.replyCount, reposts: post.repostCount },
+        });
+        if (item) byUri.set(uri, item);
+      }
+    } catch (error) {
+      failures.push(topic.query + ': ' + error.message);
+    }
+  }
+  return {
+    platform: 'Bluesky', endpoint: 'https://public.api.bsky.app',
+    configured: true, ok: successfulQueries > 0,
+    items: [...byUri.values()], error: successfulQueries ? '' : failures[0] || 'Tidak ada kueri Bluesky yang berhasil.',
+    partialFailures: failures.length,
+  };
+}
+async function fetchXPosts() {
+  const token = process.env.X_BEARER_TOKEN && process.env.X_BEARER_TOKEN.trim();
+  if (!token) return { platform: 'X', endpoint: 'https://api.x.com/2/tweets/search/recent', configured: false, ok: false, items: [] };
+  const topics = [
+    { query: '(UTBK OR SNBT OR SNBP) lang:id -is:retweet', category: 'Pendidikan' },
+    { query: '(pendidikan OR kampus OR siswa) lang:id -is:retweet', category: 'Pendidikan' },
+    { query: '(politik OR pemerintah OR kebijakan) lang:id -is:retweet', category: 'Politik' },
+    { query: '(lingkungan OR iklim OR polusi) lang:id -is:retweet', category: 'Lingkungan' },
+    { query: '(sosial OR budaya) lang:id -is:retweet', category: 'Sosial & Budaya' },
+  ];
+  const byId = new Map();
+  const failures = [];
+  let successfulQueries = 0;
+  for (const topic of topics) {
+    try {
+      const url = new URL('https://api.x.com/2/tweets/search/recent');
+      url.searchParams.set('query', topic.query);
+      url.searchParams.set('max_results', '100');
+      url.searchParams.set('tweet.fields', 'created_at,author_id,public_metrics,lang');
+      url.searchParams.set('expansions', 'author_id');
+      url.searchParams.set('user.fields', 'name,username');
+      const data = await requestJson(url, { headers: { authorization: 'Bearer ' + token } }, 'X');
+      successfulQueries++;
+      const users = new Map((data.includes && data.includes.users || []).map(user => [user.id, user]));
+      for (const post of data.data || []) {
+        const author = users.get(post.author_id) || {};
+        if (!author.username) continue;
+        const m = post.public_metrics || {};
+        const item = normalizeSocialPost({
+          platform: 'X',
+          id: post.id,
+          text: post.text,
+          authorName: author.name || author.username,
+          authorHandle: author.username,
+          url: 'https://x.com/' + encodeURIComponent(author.username) + '/status/' + encodeURIComponent(post.id),
+          publishedAt: post.created_at,
+          fallbackCategory: topic.category,
+          metrics: { likes: m.like_count, replies: m.reply_count, reposts: m.retweet_count, quotes: m.quote_count },
+        });
+        if (item) byId.set(post.id, item);
+      }
+    } catch (error) {
+      failures.push(error.message);
+    }
+  }
+  return {
+    platform: 'X', endpoint: 'https://api.x.com/2/tweets/search/recent',
+    configured: true, ok: successfulQueries > 0,
+    items: [...byId.values()], error: successfulQueries ? '' : failures[0] || 'Tidak ada kueri X yang berhasil.',
+    partialFailures: failures.length,
+  };
+}
+async function fetchThreadsPosts() {
+  const token = process.env.THREADS_ACCESS_TOKEN && process.env.THREADS_ACCESS_TOKEN.trim();
+  if (!token) return { platform: 'Threads', endpoint: 'https://graph.threads.com/v1.0/keyword_search', configured: false, ok: false, items: [] };
+  const topics = socialQueries.filter(topic => topic.category !== 'Teknologi').slice(0, 7);
+  const byId = new Map();
+  const failures = [];
+  let successfulQueries = 0;
+  for (const topic of topics) {
+    try {
+      const url = new URL('https://graph.threads.com/v1.0/keyword_search');
+      url.searchParams.set('q', topic.query);
+      url.searchParams.set('search_type', 'RECENT');
+      url.searchParams.set('search_mode', 'KEYWORD');
+      url.searchParams.set('fields', 'id,text,media_type,permalink,timestamp,username');
+      url.searchParams.set('access_token', token);
+      const data = await requestJson(url, {}, 'Threads');
+      successfulQueries++;
+      for (const post of data.data || []) {
+        const item = normalizeSocialPost({
+          platform: 'Threads',
+          id: post.id,
+          text: post.text,
+          authorName: post.username,
+          authorHandle: post.username,
+          url: post.permalink,
+          publishedAt: post.timestamp,
+          fallbackCategory: topic.category,
+        });
+        if (item) byId.set(post.id, item);
+      }
+    } catch (error) {
+      failures.push(error.message);
+    }
+  }
+  return {
+    platform: 'Threads', endpoint: 'https://graph.threads.com/v1.0/keyword_search',
+    configured: true, ok: successfulQueries > 0,
+    items: [...byId.values()], error: successfulQueries ? '' : failures[0] || 'Tidak ada kueri Threads yang berhasil.',
+    partialFailures: failures.length,
+  };
+}
 let old = { items: [] };
 try { old = JSON.parse(await readFile(output, 'utf8')); } catch {}
 const successful = [], failed = [];
@@ -88,20 +284,36 @@ for (const feed of feeds) {
   try { const items = await fetchFeed(feed); successful.push({ source: feed.name, url: feed.url, count: items.length }); old.items = [...items, ...(old.items || []).filter(item => item.source !== feed.name)]; console.log(`${feed.name}: ${items.length} berita`); }
   catch (error) { failed.push({ source: feed.name, error: error.message }); console.warn(`${feed.name}: ${error.message}`); }
 }
-if (!successful.length && !(old.items || []).length) throw new Error('Semua RSS gagal dan belum ada feed lama untuk dipertahankan.');
+for (const provider of await Promise.all([fetchBlueskyPosts(), fetchXPosts(), fetchThreadsPosts()])) {
+  if (!provider.configured) continue;
+  if (!provider.ok) {
+    failed.push({ source: provider.platform, error: provider.error || 'Pencarian publik tidak berhasil.' });
+    continue;
+  }
+  successful.push({ source: provider.platform, url: provider.endpoint, count: provider.items.length });
+  old.items = [...provider.items, ...(old.items || []).filter(item => item.platform !== provider.platform)];
+  if (provider.partialFailures) console.warn(provider.platform + ': ' + provider.partialFailures + ' kueri gagal; hasil yang berhasil tetap dipakai.');
+}
+if (!successful.length && !(old.items || []).length) throw new Error('Semua sumber gagal dan belum ada feed lama untuk dipertahankan.');
 const deduped = new Map();
 for (const item of old.items || []) {
   if (!item?.url || !item?.title) continue;
   const id = item.id || createHash('sha256').update(item.url).digest('hex').slice(0, 24);
   if (!deduped.has(id)) deduped.set(id, { ...item, id });
 }
-const byNewest = [...deduped.values()].sort((a, b) => Date.parse(b.publishedAt || 0) - Date.parse(a.publishedAt || 0));
-const categoryOrder = ['Nasional', 'Pendidikan', 'Teknologi', 'Dunia', 'Olahraga', 'Hiburan'];
+const cutoff = Date.now() - SOCIAL_MAX_AGE_MS;
+const byNewest = [...deduped.values()]
+  .filter(item => item.kind !== 'social' || Date.parse(item.publishedAt || 0) >= cutoff)
+  .sort((a, b) => Date.parse(b.publishedAt || 0) - Date.parse(a.publishedAt || 0));
+const recentSocial = byNewest.filter(item => item.kind === 'social').slice(0, SOCIAL_POST_LIMIT);
+const recentNews = byNewest.filter(item => item.kind !== 'social');
+const publishable = [...recentSocial, ...recentNews].sort((a, b) => Date.parse(b.publishedAt || 0) - Date.parse(a.publishedAt || 0));
+const categoryOrder = ['Pendidikan', 'Politik', 'Lingkungan', 'Sosial & Budaya', 'Nasional', 'Teknologi', 'Dunia', 'Olahraga', 'Hiburan'];
 const selected = new Map();
 for (const group of categoryOrder) {
-  for (const item of byNewest.filter(entry => entry.category === group).slice(0, 30)) selected.set(item.id, item);
+  for (const item of publishable.filter(entry => entry.category === group).slice(0, 30)) selected.set(item.id, item);
 }
-for (const item of byNewest) {
+for (const item of publishable) {
   if (selected.size >= LIMIT) break;
   if (!selected.has(item.id)) selected.set(item.id, item);
 }
