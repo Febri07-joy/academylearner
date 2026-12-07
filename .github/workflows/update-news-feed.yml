@@ -3,7 +3,7 @@ name: Update Connected news feed
 on:
   workflow_dispatch:
   schedule:
-    - cron: "0 */6 * * *"
+    - cron: "0 */2 * * *"
   push:
     branches: [main]
     paths:
@@ -20,7 +20,7 @@ concurrency:
 jobs:
   refresh:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
@@ -28,7 +28,10 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 20
-      - name: Fetch and merge RSS articles
+      - name: Fetch news and public social posts
+        env:
+          X_BEARER_TOKEN: ${{ secrets.X_BEARER_TOKEN }}
+          THREADS_ACCESS_TOKEN: ${{ secrets.THREADS_ACCESS_TOKEN }}
         run: node scripts/update-news-feed.mjs
       - name: Commit updated feed
         run: |
