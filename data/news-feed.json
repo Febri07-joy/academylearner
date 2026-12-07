@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-07T14:26:36.790Z",
+  "generatedAt": "2026-12-07T14:27:39.298Z",
   "sources": [
     {
       "source": "ANTARA",
@@ -62,6 +62,16 @@
     }
   ],
   "items": [
+    {
+      "id": "ae3ee911101df6045bf1473d",
+      "source": "ANTARA",
+      "title": "Presiden Prabowo canangkan pembangunan PSEL dilanjutkan lagi di 2027",
+      "summary": "Presiden Prabowo Subianto mencanangkan pembangunan Pengolahan Sampah Menjadi Energi Listrik (PSEL) dilanjutkan lagi di ...",
+      "url": "https://www.antaranews.com/berita/5905131/presiden-prabowo-canangkan-pembangunan-psel-dilanjutkan-lagi-di-2027",
+      "imageUrl": "https://img.antaranews.com/cache/800x533/2026/12/07/IMG-20261207-WA0153.jpg",
+      "publishedAt": "2026-12-07T14:25:29.000Z",
+      "category": "Politik"
+    },
     {
       "id": "711d9c853ab5e4dbd932538d",
       "source": "ANTARA",
@@ -840,16 +850,6 @@
       "url": "https://www.cnnindonesia.com/nasional/20261207192547-12-1436020/hotman-salah-satu-tersangka-perundungan-maut-silva-diduga-anak-tni",
       "imageUrl": "https://akcdn.detik.net.id/visual/2026/12/07/hotman-paris-dampingi-mistiani-di-polda-jawa-timur-1796636496656_169.jpeg?w=360&q=90",
       "publishedAt": "2026-12-07T12:53:37.000Z",
-      "category": "Nasional"
-    },
-    {
-      "id": "8101f9afa843b3bb77473ef9",
-      "source": "ANTARA",
-      "title": "Pertamax Turbo dukung performa mobil di Rallycross World Cup Indonesia",
-      "summary": "PT Pertamina Patra Niaga lewat produk Pertamax Turbo mendukung performa mobil di kelas RX-5 FIA Rallycross World Cup ...",
-      "url": "https://www.antaranews.com/berita/5904935/pertamax-turbo-dukung-performa-mobil-di-rallycross-world-cup-indonesia",
-      "imageUrl": "https://img.antaranews.com/cache/800x533/2026/08/28/1000499800.jpg",
-      "publishedAt": "2026-12-07T12:52:18.000Z",
       "category": "Nasional"
     },
     {
