@@ -3216,7 +3216,7 @@ body.fjis-dark #fjisDashboardSocial .fjis-clip-comment-form textarea,html.connec
 <section id="fjisDashboardSocial" class="fjis-dashboard-social-section" aria-labelledby="fjisDashboardSocialTitle">
   <div class="fjis-dashboard-social-shell">
     <header class="fjis-dashboard-social-heading">
-      <div><span class="fjis-dashboard-social-kicker">CONNECTED · KOMUNITAS</span><h2 id="fjisDashboardSocialTitle">Video &amp; Post Indonesia</h2><p>Video singkat dan cerita terbaru dari pengguna Connected.</p></div>
+      <div><span class="fjis-dashboard-social-kicker">CONNECTED · KOMUNITAS</span><h2 id="fjisDashboardSocialTitle">Video &amp; Post Indonesia</h2><p>Video komunitas, kabar pilihan dari sumber Indonesia, dan motivasi yang berganti berkala.</p></div>
       <a class="fjis-dashboard-social-open" href="/pages/reels.html">Buka Reels <span aria-hidden="true">↗</span></a>
     </header>
     <nav class="fjis-dashboard-social-filters" aria-label="Filter postingan">
@@ -8189,6 +8189,22 @@ body.fjis-dark #connectedBackToTop{background:#d7f3df;color:#14271b;border-color
 @media(prefers-reduced-motion:reduce){#connectedBackToTop{transition:none!important}}
 </style>
 <button type="button" id="connectedBackToTop" aria-label="Kembali ke atas" aria-hidden="true" title="Kembali ke atas">↑</button>
+<style id="fjis-dashboard-editorial-feed-style">
+.fjis-editorial-feed-post{--post-pad:clamp(14px,3vw,24px);width:100%;margin:4px 0 0;padding:24px var(--post-pad);color:var(--clip-ink);background:transparent;border:0;border-radius:0;box-shadow:none}
+.fjis-editorial-feed-meta{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;color:var(--clip-muted);font-size:11px}
+.fjis-editorial-feed-label{color:var(--clip-accent);font-size:10px;font-weight:850;letter-spacing:.11em;text-transform:uppercase}
+.fjis-editorial-feed-source{font-weight:750}
+.fjis-editorial-feed-title{margin:0 0 8px;color:var(--clip-ink);font-size:clamp(18px,2.5vw,23px);line-height:1.3;letter-spacing:-.025em}
+.fjis-editorial-feed-summary{max-width:760px;margin:0;color:var(--clip-muted);font-size:14px;line-height:1.7;white-space:pre-wrap}
+.fjis-editorial-feed-image{display:block;width:min(100%,760px);max-height:460px;margin:14px auto 0;object-fit:cover;border-radius:12px;background:#dfe7e1}
+.fjis-editorial-feed-link{display:inline-flex;margin-top:12px;color:var(--clip-accent);font-size:12px;font-weight:800;text-decoration:none}
+#fjisDashboardSocial .fjis-clip-media:has(> iframe[data-external-platform="instagram"]){display:block;width:min(100%,760px);height:min(112vw,580px);max-height:75vh;min-height:280px;background:#101612}
+#fjisDashboardSocial .fjis-clip-media:has(> iframe[data-external-platform="instagram"]) iframe{display:block;width:100%;height:100%;min-height:100%;max-height:none;background:#101612}
+.fjis-motivation-feed-quote{max-width:840px;margin:0;color:var(--clip-ink);font-family:Georgia,'Times New Roman',serif;font-size:clamp(19px,3vw,27px);font-weight:700;line-height:1.5;letter-spacing:-.02em}
+.fjis-motivation-feed-footer{margin:13px 0 0;color:var(--clip-muted);font-size:11px}
+@media(max-width:700px){#fjisDashboardSocial .fjis-clip-media:has(> iframe[data-external-platform="instagram"]){height:min(122vw,70vh);min-height:300px}}
+@media(max-width:600px){.fjis-editorial-feed-post{padding:20px 15px}.fjis-editorial-feed-summary{font-size:13px}.fjis-editorial-feed-image{max-height:360px;border-radius:8px}}
+</style>
 <script id="connected-back-to-top">(()=>{const button=document.getElementById("connectedBackToTop");if(!button)return;let previous=window.scrollY;const reduced=window.matchMedia("(prefers-reduced-motion: reduce)");const show=()=>{button.classList.add("is-visible");button.setAttribute("aria-hidden","false")};const hide=()=>{button.classList.remove("is-visible");button.setAttribute("aria-hidden","true")};window.addEventListener("scroll",()=>{const current=window.scrollY;if(current<140)hide();else if(current<previous-3)show();else if(current>previous+5)hide();previous=current},{passive:true});button.addEventListener("click",()=>window.scrollTo({top:0,behavior:reduced.matches?"auto":"smooth"}));})();</script>
 <script type="module" id="fjis-dashboard-social-feed-script">
 import {getApps} from "https://www.gstatic.com/firebasejs/13.0.0/firebase-app.js";
@@ -8198,7 +8214,7 @@ import {getFirestore,collection,doc,getDoc,setDoc,deleteDoc,addDoc,onSnapshot,qu
   const host=document.getElementById("fjisDashboardSocialFeed"),status=document.getElementById("fjisDashboardSocialStatus");
   if(!host)return;
   const app=getApps()[0],auth=app?getAuth(app):null,db=app?getFirestore(app):null;
-  let viewer=null,profile={},posts=[],activeFilter="all",feedStop=null,observer=null,authReady=false;
+  let viewer=null,profile={},posts=[],activeFilter="all",feedStop=null,observer=null,authReady=false,editorialNews=[],motivationQuotes=[],editorialRefreshing=false;
 
   const node=(tag,cls,text)=>{const el=document.createElement(tag);if(cls)el.className=cls;if(text!==undefined)el.textContent=String(text);return el};
   const safeUrl=value=>{try{const url=new URL(value,location.href);return ["https:","http:"].includes(url.protocol)?url.href:""}catch{return""}};
@@ -8273,15 +8289,22 @@ import {getFirestore,collection,doc,getDoc,setDoc,deleteDoc,addDoc,onSnapshot,qu
     post.__clipStop=()=>{likesStop?.();likesStop=null;commentsStop?.();commentsStop=null;const video=post.querySelector("video"),soundtrack=post.querySelector("audio");if(video)video.pause();if(soundtrack)soundtrack.pause();post.__clipTikTokSend?.("pause")};
     return post
   }
+  function editorialDate(value){const raw=String(value||"");const match=raw.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})(?:\s+(\d{1,2}):(\d{2})(?::(\d{2}))?)?$/);if(match){const parsed=new Date(Number(match[3]),Number(match[2])-1,Number(match[1]),Number(match[4]||0),Number(match[5]||0),Number(match[6]||0));return Number.isNaN(parsed.getTime())?null:parsed}const parsed=new Date(value);return Number.isNaN(parsed.getTime())?null:parsed}
+  function createEditorialNews(item){const article=node("article","fjis-editorial-feed-post fjis-editorial-news-post"),meta=node("div","fjis-editorial-feed-meta"),label=node("span","fjis-editorial-feed-label","Kabar Indonesia"),source=node("span","fjis-editorial-feed-source",String(item.source||item.publisher||"Sumber Indonesia")),category=String(item.category||"").trim(),when=editorialDate(item.publishedAt);meta.append(label,source);if(category)meta.append(node("span","","· "+category));if(when)meta.append(node("time","",new Intl.DateTimeFormat("id-ID",{dateStyle:"medium",timeStyle:"short"}).format(when)));const title=node("h3","fjis-editorial-feed-title",String(item.title||"Informasi terbaru"));article.append(meta,title);const summary=String(item.summary||item.description||"").replace(/&nbsp;/gi," ").replace(/&amp;/gi,"&").trim();if(summary)article.append(node("p","fjis-editorial-feed-summary",summary));const imageUrl=safeUrl(String(item.imageUrl||item.image||""));if(imageUrl){const image=document.createElement("img");image.className="fjis-editorial-feed-image";image.src=imageUrl;image.alt="Ilustrasi berita dari "+source.textContent;image.loading="lazy";image.decoding="async";image.referrerPolicy="no-referrer";image.addEventListener("error",()=>image.remove(),{once:true});article.append(image)}const href=safeUrl(String(item.url||""));if(href){const link=node("a","fjis-editorial-feed-link","Baca sumber ↗");link.href=href;link.target="_blank";link.rel="noopener noreferrer";article.append(link)}return article}
+  function createMotivationPost(item){const article=node("article","fjis-editorial-feed-post fjis-motivation-feed-post"),meta=node("div","fjis-editorial-feed-meta"),audience=String(item.audience||"Semua");meta.append(node("span","fjis-editorial-feed-label","Pengingat Connected"),node("span","fjis-editorial-feed-source","Untuk "+audience.toLocaleLowerCase("id-ID")));article.append(meta,node("blockquote","fjis-motivation-feed-quote",String(item.text||"")),node("p","fjis-motivation-feed-footer","Simpan tenaga untuk satu langkah baik berikutnya."));return article}
+  function makeMixedRows(videoRows){if(activeFilter!=="all")return videoRows.map(item=>({kind:"video",item}));const newsRows=editorialNews.slice(0,12),quoteCount=Math.min(8,motivationQuotes.length),hours=Math.max(1,Number(motivationQuotes.rotationHours)||8),seed=Math.floor(Date.now()/(hours*3600000)),quotes=Array.from({length:quoteCount},(_,index)=>motivationQuotes.quotes[((seed+index*13)%motivationQuotes.quotes.length)]).filter(Boolean);const mixed=[];let videoIndex=0,newsIndex=0,quoteIndex=0;const addVideo=()=>{if(videoIndex<videoRows.length)mixed.push({kind:"video",item:videoRows[videoIndex++]})};while(videoIndex<videoRows.length||newsIndex<newsRows.length||quoteIndex<quotes.length){for(let count=0;count<2&&videoIndex<videoRows.length;count++)addVideo();if(newsIndex<newsRows.length)mixed.push({kind:"news",item:newsRows[newsIndex++]});if(videoIndex<videoRows.length)addVideo();if(quoteIndex<quotes.length)mixed.push({kind:"motivation",item:quotes[quoteIndex++]});if(videoIndex>=videoRows.length&&newsIndex>=newsRows.length&&quoteIndex>=quotes.length)break}return mixed}
+  async function refreshEditorialFeed(){if(editorialRefreshing)return;editorialRefreshing=true;const fetchJson=async(path)=>{try{const url=new URL(path,document.baseURI);url.searchParams.set("v",String(Date.now()));const response=await fetch(url,{cache:"no-store"});if(!response.ok)throw Error("HTTP "+response.status);return await response.json()}catch(error){console.info("Dashboard editorial feed",path,error?.message||"");return null}};try{const [newsData,quoteData]=await Promise.all([fetchJson("../data/news-feed.json"),fetchJson("../data/motivation-feed.json")]);editorialNews=Array.isArray(newsData?.items)?newsData.items.filter(item=>item&&item.title&&item.url):[];motivationQuotes=quoteData&&Array.isArray(quoteData.quotes)?quoteData:{quotes:[],rotationHours:8};if(authReady)render()}finally{editorialRefreshing=false}}
+  refreshEditorialFeed();setInterval(refreshEditorialFeed,30*60*1000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)refreshEditorialFeed()});
   function render(){
     stopCardListeners();host.replaceChildren();
     if(!authReady){setStatus("Menghubungkan akun Connected…");return}
     if(!viewer){setStatus("Masuk untuk melihat video dan postingan komunitas.");host.append(node("p","fjis-clip-empty","Postingan Connected hanya ditampilkan untuk pengguna yang masuk."));return}
     const rows=filteredPosts();
-    if(!rows.length){setStatus("Belum ada postingan pada filter ini.");const empty=node("div","fjis-clip-empty");empty.append(node("p","",activeFilter==="all"?"Belum ada video atau post pengguna Connected. Posting dari Reels akan muncul di sini otomatis.":"Belum ada postingan pada filter ini."));const link=node("a","","Jadi yang pertama posting ↗");link.href="/pages/reels.html";empty.append(link);host.append(empty);return}
+    const mixed=makeMixedRows(rows);
+    if(!mixed.length){setStatus("Belum ada konten pada filter ini.");host.append(node("p","fjis-clip-empty","Belum ada konten untuk ditampilkan sekarang."));return}
     if("IntersectionObserver" in window)observer=new IntersectionObserver(entries=>entries.forEach(entry=>{const post=entry.target;if(entry.isIntersecting&&entry.intersectionRatio>=.35){host.querySelectorAll("video").forEach(video=>{if(!post.contains(video))video.pause()});post.__clipWatch?.()}else post.__clipStop?.()}),{threshold:[0,.35,.65],rootMargin:"120px 0px"});
-    const fragment=document.createDocumentFragment();for(const item of rows){const post=createPost(item);fragment.append(post);if(observer)observer.observe(post);else post.__clipWatch?.()}host.append(fragment);
-    setStatus(rows.length+" postingan Connected · suka dan komentar tersimpan langsung.");
+    const fragment=document.createDocumentFragment();let videoCount=0,newsCount=0,motivationCount=0;for(const entry of mixed){if(entry.kind==="video"){const post=createPost(entry.item);fragment.append(post);videoCount++;if(observer)observer.observe(post);else post.__clipWatch?.()}else if(entry.kind==="news"){fragment.append(createEditorialNews(entry.item));newsCount++}else{fragment.append(createMotivationPost(entry.item));motivationCount++}}host.append(fragment);
+    setStatus(videoCount+" video/post Connected · "+newsCount+" kabar Indonesia · "+motivationCount+" pengingat motivasi. Like dan komentar video tersimpan di Connected.");
   }
   function startFeed(){
     if(!db||!viewer){posts=[];render();return}
