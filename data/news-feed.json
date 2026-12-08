@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-08T02:25:06.002Z",
+  "generatedAt": "2026-12-08T03:21:32.460Z",
   "sources": [
     {
       "source": "ANTARA",
@@ -54,7 +54,7 @@
     {
       "source": "Hacker News",
       "url": "https://hacker-news.firebaseio.com/v0/topstories.json + newstories.json",
-      "count": 24
+      "count": 25
     }
   ],
   "sourceErrors": [
@@ -69,22 +69,604 @@
   ],
   "items": [
     {
-      "id": "84d817e2e526de14766076f4",
+      "id": "3733d539d0f810288e64eab6",
+      "source": "ANTARA",
+      "title": "Eks Dirjen KemenPU jalani sidang perdana kasus korupsi proyek hari ini",
+      "summary": "Mantan Direktur Jenderal Sumber Daya Air Kementerian Pekerjaan Umum (PU) Dwi Purwantoro menjalani sidang perdana kasus ...",
+      "url": "https://www.antaranews.com/berita/5905795/eks-dirjen-kemenpu-jalani-sidang-perdana-kasus-korupsi-proyek-hari-ini",
+      "imageUrl": "https://img.antaranews.com/cache/800x533/2024/11/13/1000133172.jpg",
+      "publishedAt": "2026-12-08T03:18:43.000Z",
+      "category": "Politik"
+    },
+    {
+      "id": "cef74cc90f18003fe39e11ba",
       "kind": "social",
       "platform": "Hacker News",
       "source": "Hacker News",
-      "authorName": "Eridanus2",
-      "authorHandle": "Eridanus2",
-      "title": "Eridanus2 · @Eridanus2",
-      "summary": "Fighting Dinos",
-      "url": "https://news.ycombinator.com/item?id=50803530",
+      "authorName": "flaburgana",
+      "authorHandle": "flaburgana",
+      "title": "flaburgana · @flaburgana",
+      "summary": "Neovim v0.12.7 Released",
+      "url": "https://news.ycombinator.com/item?id=50803835",
       "imageUrl": "",
-      "publishedAt": "2026-12-08T02:24:56.000Z",
+      "publishedAt": "2026-12-08T03:17:33.000Z",
+      "category": "Teknologi",
+      "externalMetrics": {
+        "points": 2,
+        "replies": 0
+      }
+    },
+    {
+      "id": "ef3f2899fd2b342dd2f80b5c",
+      "kind": "social",
+      "platform": "Hacker News",
+      "source": "Hacker News",
+      "authorName": "aragonite",
+      "authorHandle": "aragonite",
+      "title": "aragonite · @aragonite",
+      "summary": "Least Publishable Unit",
+      "url": "https://news.ycombinator.com/item?id=50803825",
+      "imageUrl": "",
+      "publishedAt": "2026-12-08T03:16:22.000Z",
       "category": "Teknologi",
       "externalMetrics": {
         "points": 1,
         "replies": 0
       }
+    },
+    {
+      "id": "fbb9a5a7f18938b1923d07c3",
+      "source": "CNN Indonesia",
+      "title": "Ini Formasi CPNS Kemenhut 2026, Butuh Puluhan Ribu Polisi Hutan",
+      "summary": "Tersedia 70 ribu formasi CPNS Kemenhut 2026, 60 ribu di antaranya disediakan untuk jabatan Polisi Kehutanan atau polhut.",
+      "url": "https://www.cnnindonesia.com/edukasi/20261207195026-561-1436031/ini-formasi-cpns-kemenhut-2026-butuh-puluhan-ribu-polisi-hutan",
+      "imageUrl": "https://akcdn.detik.net.id/visual/2026/10/16/polri-siapkan-70-ribu-polisi-kehutanan-untuk-perkuat-pengamanan-hutan-1792132339618_169.jpeg?w=360&q=90",
+      "publishedAt": "2026-12-08T03:15:35.000Z",
+      "category": "Lingkungan"
+    },
+    {
+      "id": "48ffa7b4505c3a47870aff89",
+      "source": "CNN Indonesia",
+      "title": "Jajal Mobil dan Motor Baru VinFast",
+      "summary": "Menghadiri V-Creator All Star Summit 2026 di Vinpearl, Nha Trang, Vietnam rasanya kurang lengkap bila tidak merasakan mobil dan motor listrik baru Vinfast.",
+      "url": "https://www.cnnindonesia.com/otomotif/20261126145216-607-1431889/jajal-mobil-dan-motor-baru-vinfast",
+      "imageUrl": "https://akcdn.detik.net.id/visual/2026/11/26/thumbnail-video-1795679720053_169.jpeg?w=360&q=90",
+      "publishedAt": "2026-12-08T03:15:09.000Z",
+      "category": "Nasional"
+    },
+    {
+      "id": "eca8ad769ac91067fcacdad0",
+      "source": "ANTARA",
+      "title": "Kemarin, penanganan ketegangan di Papua-peresmian RSMH Palembang",
+      "summary": "Beberapa peristiwa humaniora terjadi di Tanah Air di sepanjang hari Senin (7/12). Di antaranya, Kemenag koordinasikan ...",
+      "url": "https://www.antaranews.com/berita/5905791/kemarin-penanganan-ketegangan-di-papua-peresmian-rsmh-palembang",
+      "imageUrl": "https://img.antaranews.com/cache/800x533/2026/12/06/pengungsi-kerusuhan-wamena-ditampung-di-jayapura-2923627.jpg",
+      "publishedAt": "2026-12-08T03:14:25.000Z",
+      "category": "Nasional"
+    },
+    {
+      "id": "83d6cad62e4ade46196afe00",
+      "source": "CNN Indonesia",
+      "title": "Pakar Usul RUU Pemilu Atur Pembekuan-Pembubaran Parpol Politik Uang",
+      "summary": "Dalam rapat dengan Komisi II DPR, Guru Besar Hukum UII mengatakan UU Pemilu belum menyimpan sanksi yang tegas ditakuti parpol jika bermain politik uang.",
+      "url": "https://www.cnnindonesia.com/nasional/20261208092818-32-1436148/guru-besar-uii-usul-ruu-pemilu-atur-pembekuan-parpol-main-politik-uang",
+      "imageUrl": "https://akcdn.detik.net.id/visual/2024/07/07/penghitungan-ulang-surat-suara-pemilu-2024_169.jpeg?w=360&q=90",
+      "publishedAt": "2026-12-08T03:13:48.000Z",
+      "category": "Politik"
+    },
+    {
+      "id": "24b47e9f0ffb28d549ddbea2",
+      "kind": "social",
+      "platform": "Hacker News",
+      "source": "Hacker News",
+      "authorName": "mcxen",
+      "authorHandle": "mcxen",
+      "title": "mcxen · @mcxen",
+      "summary": "Show HN: Notes – a local-first Notion alternative in one small Go binary",
+      "url": "https://news.ycombinator.com/item?id=50803803",
+      "imageUrl": "",
+      "publishedAt": "2026-12-08T03:13:28.000Z",
+      "category": "Teknologi",
+      "externalMetrics": {
+        "points": 2,
+        "replies": 0
+      }
+    },
+    {
+      "id": "4d3c6620474f4d680c4ad656",
+      "source": "ANTARA",
+      "title": "Penjualan mobil XPeng ditargetkan lampaui 3.000 unit pada akhir 2026",
+      "summary": "Penjualan mobil listrik Xpeng di Indonesia pada akhir tahun 2026 ditargetkan bisa melampaui 3.000 unit, meningkat tiga ...",
+      "url": "https://otomotif.antaranews.com/berita/5905787/penjualan-mobil-xpeng-ditargetkan-lampaui-3000-unit-pada-akhir-2026",
+      "imageUrl": "https://img.antaranews.com/cache/800x533/2026/12/08/WhatsApp-Image-2026-12-08-at-10.02.12.jpeg",
+      "publishedAt": "2026-12-08T03:11:54.000Z",
+      "category": "Nasional"
+    },
+    {
+      "id": "b6e7c98f93e7122277a71716",
+      "source": "ANTARA",
+      "title": "MBG 2.0, inspirasi dari guru di Aceh hingga harapan bagi warga pesisir",
+      "summary": "Dua ompreng makanan habis disantap seorang siswa, sementara siswa lainnya bahkan mengaku telah menghabiskan tiga ...",
+      "url": "https://www.antaranews.com/berita/5905783/mbg-20-inspirasi-dari-guru-di-aceh-hingga-harapan-bagi-warga-pesisir",
+      "imageUrl": "https://img.antaranews.com/cache/800x533/2026/12/08/418870.jpg",
+      "publishedAt": "2026-12-08T03:11:27.000Z",
+      "category": "Pendidikan"
+    },
+    {
+      "id": "61312fb1c7b23dcc9777324b",
+      "kind": "social",
+      "platform": "Hacker News",
+      "source": "Hacker News",
+      "authorName": "gone35",
+      "authorHandle": "gone35",
+      "title": "gone35 · @gone35",
+      "summary": "P = NP?\n\n(No link: just a super early rumor?)",
+      "url": "https://news.ycombinator.com/item?id=50803792",
+      "imageUrl": "",
+      "publishedAt": "2026-12-08T03:11:10.000Z",
+      "category": "Teknologi",
+      "externalMetrics": {
+        "points": 1,
+        "replies": 0
+      }
+    },
+    {
+      "id": "040278f3fe4de691cc71c028",
+      "source": "ANTARA",
+      "title": "Pebemas sebut kegiatan wisata ramai sebelum libur Nataru",
+      "summary": "Perhimpunan Biro Perjalanan Wisata Banyumas (Pebemas) menyebut kegiatan perjalanan wisata di Kabupaten Banyumas, Jawa ...",
+      "url": "https://www.antaranews.com/berita/5905779/pebemas-sebut-kegiatan-wisata-ramai-sebelum-libur-nataru",
+      "imageUrl": "https://img.antaranews.com/cache/800x533/2026/12/08/1001373012.jpg",
+      "publishedAt": "2026-12-08T03:11:06.000Z",
+      "category": "Nasional"
+    },
+    {
+      "id": "64a75eaaad5ad07b40f7b8ef",
+      "kind": "social",
+      "platform": "Hacker News",
+      "source": "Hacker News",
+      "authorName": "rawgabbit",
+      "authorHandle": "rawgabbit",
+      "title": "rawgabbit · @rawgabbit",
+      "summary": "'We've got to nationalize SpaceX,' observers say",
+      "url": "https://news.ycombinator.com/item?id=50803787",
+      "imageUrl": "",
+      "publishedAt": "2026-12-08T03:10:32.000Z",
+      "category": "Teknologi",
+      "externalMetrics": {
+        "points": 1,
+        "replies": 0
+      }
+    },
+    {
+      "id": "f2c35d3b432fca7a9865d874",
+      "source": "CNN Indonesia",
+      "title": "Dentuman Keras Bikin Warga Panik, Langit Osaka Jepang Berubah Ungu",
+      "summary": "Kilatan cahaya ungu magenta menerangi langit Osaka, Jepang, pada Minggu (6/12) pukul 07.01 waktu setempat.",
+      "url": "https://www.cnnindonesia.com/internasional/20261207194002-113-1436023/dentuman-keras-bikin-warga-panik-langit-osaka-jepang-berubah-ungu",
+      "imageUrl": "https://akcdn.detik.net.id/visual/2023/04/11/ilustrasi-pemandangan-matahari-terbenam-di-laut_169.jpeg?w=360&q=90",
+      "publishedAt": "2026-12-08T03:10:05.000Z",
+      "category": "Nasional"
+    },
+    {
+      "id": "39e2e78aca27302b30e1808a",
+      "kind": "social",
+      "platform": "Hacker News",
+      "source": "Hacker News",
+      "authorName": "HuhPoper",
+      "authorHandle": "HuhPoper",
+      "title": "HuhPoper · @HuhPoper",
+      "summary": "3D Printing Guide",
+      "url": "https://news.ycombinator.com/item?id=50803780",
+      "imageUrl": "",
+      "publishedAt": "2026-12-08T03:09:58.000Z",
+      "category": "Teknologi",
+      "externalMetrics": {
+        "points": 1,
+        "replies": 0
+      }
+    },
+    {
+      "id": "c4a8e5111555838ec5eb19a4",
+      "kind": "social",
+      "platform": "Hacker News",
+      "source": "Hacker News",
+      "authorName": "Cyph0n",
+      "authorHandle": "Cyph0n",
+      "title": "Cyph0n · @Cyph0n",
+      "summary": "Migrating My Home Assistant Instance from HAOS to NixOS (On Proxmox)",
+      "url": "https://news.ycombinator.com/item?id=50803772",
+      "imageUrl": "",
+      "publishedAt": "2026-12-08T03:09:30.000Z",
+      "category": "Teknologi",
+      "externalMetrics": {
+        "points": 1,
+        "replies": 1
+      }
+    },
+    {
+      "id": "75112ee86595f824a64a97bb",
+      "source": "CNN Indonesia",
+      "title": "3 Pelatih Rindam Pattimura Diperiksa Pomdam Buntut Kematian Casis TNI",
+      "summary": "Danrindam XV/Pattimura akan serahkan tiga pelatih ke Polisi Militer terkait kematian Prada Sarif Albaar. Investigasi temukan kelalaian prosedur keamanan latihan",
+      "url": "https://www.cnnindonesia.com/nasional/20261208080443-20-1436124/3-pelatih-rindam-pattimura-diperiksa-pomdam-buntut-kematian-casis-tni",
+      "imageUrl": "https://akcdn.detik.net.id/visual/2021/09/27/apel-tni-di-merauke_169.jpeg?w=360&q=90",
+      "publishedAt": "2026-12-08T03:09:07.000Z",
+      "category": "Nasional"
+    },
+    {
+      "id": "84ea13669098eef38d5f0753",
+      "kind": "social",
+      "platform": "Hacker News",
+      "source": "Hacker News",
+      "authorName": "ur-whale",
+      "authorHandle": "ur-whale",
+      "title": "ur-whale · @ur-whale",
+      "summary": "Rosenpass: Open-source post-quantum preshared key exchange",
+      "url": "https://news.ycombinator.com/item?id=50803767",
+      "imageUrl": "",
+      "publishedAt": "2026-12-08T03:08:34.000Z",
+      "category": "Teknologi",
+      "externalMetrics": {
+        "points": 1,
+        "replies": 0
+      }
+    },
+    {
+      "id": "54a768be5e7afdb99a9b7193",
+      "kind": "social",
+      "platform": "Hacker News",
+      "source": "Hacker News",
+      "authorName": "gmays",
+      "authorHandle": "gmays",
+      "title": "gmays · @gmays",
+      "summary": "Pioneering 'infinitesimal computing' for microscopic robots",
+      "url": "https://news.ycombinator.com/item?id=50803759",
+      "imageUrl": "",
+      "publishedAt": "2026-12-08T03:06:50.000Z",
+      "category": "Teknologi",
+      "externalMetrics": {
+        "points": 1,
+        "replies": 0
+      }
+    },
+    {
+      "id": "0b2820b4f564e3082ea91fc8",
+      "kind": "social",
+      "platform": "Hacker News",
+      "source": "Hacker News",
+      "authorName": "dsubburam",
+      "authorHandle": "dsubburam",
+      "title": "dsubburam · @dsubburam",
+      "summary": "The Stock Market Is Open Late Now – Matt Levine",
+      "url": "https://news.ycombinator.com/item?id=50803757",
+      "imageUrl": "",
+      "publishedAt": "2026-12-08T03:06:35.000Z",
+      "category": "Teknologi",
+      "externalMetrics": {
+        "points": 3,
+        "replies": 0
+      }
+    },
+    {
+      "id": "0462e77a5e7eb28ac65baa06",
+      "source": "ANTARA",
+      "title": "BP: Ekonomi Batam tumbuh 7,97 persen ditopang investasi dan industri",
+      "summary": "Badan Pengusahaan (BP) Batam, Kepulauan Riau mencatat perekonomian Batam tumbuh sebesar 7,97 persen secara tahunan pada ...",
+      "url": "https://www.antaranews.com/berita/5905775/bp-ekonomi-batam-tumbuh-797-persen-ditopang-investasi-dan-industri",
+      "imageUrl": "https://img.antaranews.com/cache/800x533/2026/12/08/d16cde38-ade0-4824-b269-17ec7ca29879.jpeg",
+      "publishedAt": "2026-12-08T03:05:17.000Z",
+      "category": "Nasional"
+    },
+    {
+      "id": "94552b82f3735cb04772a94a",
+      "source": "CNN Indonesia",
+      "title": "Rossi Serang Marquez dan Agostini",
+      "summary": "Valentino Rossi menyerang Marc Marquez dan Giacomo Agostini dalam siniar, menilai Agostini berpihak pada Marquez dan memintanya tidak ikut campur.",
+      "url": "https://www.cnnindonesia.com/olahraga/20261208091646-156-1436143/rossi-serang-marquez-dan-agostini",
+      "imageUrl": "https://akcdn.detik.net.id/visual/2026/11/23/marc-marquez-1795392073252_169.jpeg?w=360&q=90",
+      "publishedAt": "2026-12-08T03:05:00.000Z",
+      "category": "Nasional"
+    },
+    {
+      "id": "1bf61f4439446133081515c6",
+      "source": "CNN Indonesia",
+      "title": "Kongres Perempuan 2026, Ahmad Luthfi Soroti Kekerasan dan Perundungan",
+      "summary": "Perempuan yang berperan penting dalam pembangunan didorong menjadi pionir dalam semua aspek bagi wilayahnya masing-masing.",
+      "url": "https://www.cnnindonesia.com/nasional/20261208095818-633-1436157/kongres-perempuan-2026-ahmad-luthfi-soroti-kekerasan-dan-perundungan",
+      "imageUrl": "https://akcdn.detik.net.id/visual/2026/12/08/pdip-1796698850332_169.jpeg?w=360&q=90",
+      "publishedAt": "2026-12-08T03:01:09.000Z",
+      "category": "Nasional"
+    },
+    {
+      "id": "bd2f41779e762710b2963336",
+      "source": "BBC News Indonesia",
+      "title": "Siapa Gadi Eisenkot, sosok yang berpeluang mengakhiri kekuasaan Netanyahu di Israel?",
+      "summary": "Gadi Eisenkot menyatakan kesiapannya membentuk pemerintahan, selangkah lagi untuk menggantikan Benjamin Netanyahu sebagai perdana menteri Israel. Mantan Kepala Staf Angkatan Bersenjata Israel yang kini memimpin Partai Yashar berhaluan tengah itu mengatakan dirinya \"tidak punya pilihan lain\" selain membentuk \"pemerintahan darurat\".",
+      "url": "https://www.bbc.com/indonesia/articles/cr0jx6d4xx97o?at_medium=RSS&at_campaign=rss",
+      "imageUrl": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/f5eb/live/f8c86150-db59-11f1-a701-fddedf244c16.png",
+      "publishedAt": "2026-12-08T03:00:03.000Z",
+      "category": "Politik"
+    },
+    {
+      "id": "5998d824f902399ed36f3737",
+      "source": "CNN Indonesia",
+      "title": "VIDEO: Kasus Makar, Bareskrim Sita Senjata Api dan Uang Miliaran",
+      "summary": "Penyidik Badan Reserse Kriminal Polri kembali menyita sejumlah barang bukti tambahan terkait kasus dugaan makar terhadap Presiden Prabowo Subianto.",
+      "url": "https://www.cnnindonesia.com/tv/20261208091858-400-1436145/video-kasus-makar-bareskrim-sita-senjata-api-dan-uang-miliaran",
+      "imageUrl": "https://akcdn.detik.net.id/visual/2026/12/08/thumbnail-video-1796696426735_169.jpeg?w=360&q=90",
+      "publishedAt": "2026-12-08T03:00:00.000Z",
+      "category": "Politik"
+    },
+    {
+      "id": "6c86d124d073a098bd862afb",
+      "source": "ANTARA",
+      "title": "Pengamat: DDT Bekasi-Cikarang atasi jalur padat, tambah perjalanan KRL",
+      "summary": "Pengamat transportasi menilai percepatan pembangunan Double-Double Track (DDT) Bekasi-Cikarang menjadi solusi mengurai ...",
+      "url": "https://www.antaranews.com/berita/5905771/pengamat-ddt-bekasi-cikarang-atasi-jalur-padat-tambah-perjalanan-krl",
+      "imageUrl": "https://img.antaranews.com/cache/800x533/2026/12/08/99734BEB-4751-44EA-B389-08800140B501.jpeg",
+      "publishedAt": "2026-12-08T02:59:14.000Z",
+      "category": "Nasional"
+    },
+    {
+      "id": "9eb89f234e8e7ec8011b2e9f",
+      "source": "CNN Indonesia",
+      "title": "DPR Beri Restu Suntik Rp11,47 T ke 4 BUMN, Ini Rinciannya",
+      "summary": "Pemerintah alokasikan PMN Rp11,47 triliun untuk 4 BUMN di APBN 2026. Fokus pada proyek siap dilaksanakan dan dampak langsung bagi ekonomi.",
+      "url": "https://www.cnnindonesia.com/ekonomi/20261208094634-92-1436154/dpr-beri-restu-suntik-rp1147-t-ke-4-bumn-ini-rinciannya",
+      "imageUrl": "https://akcdn.detik.net.id/visual/2014/09/25/6e9382b9-ad0a-44f5-aedd-fccee2863d4f_169.jpg?w=360&q=90",
+      "publishedAt": "2026-12-08T02:58:31.000Z",
+      "category": "Politik"
+    },
+    {
+      "id": "ea4717a902255cfdf947da4d",
+      "source": "ANTARA",
+      "title": "Hoaks! Video Teddy gunakan baju tahanan, jadi tersangka baru kasus penyadapan",
+      "summary": "Jakarta (ANTARA/JACX) &ndash; Sekretaris Kabinet (Seskab) Teddy Indra Wijaya, dalam video yang beredar di Facebook, ...",
+      "url": "https://www.antaranews.com/berita/5905767/hoaks-video-teddy-gunakan-baju-tahanan-jadi-tersangka-baru-kasus-penyadapan",
+      "imageUrl": "https://img.antaranews.com/cache/800x533/2026/09/07/Teddy-bukan-pencitraan.jpg",
+      "publishedAt": "2026-12-08T02:56:21.000Z",
+      "category": "Nasional"
+    },
+    {
+      "id": "982fe572e4d7b52dd862f381",
+      "source": "ANTARA",
+      "title": "Cek fakta, suporter Dortmund bentangkan koreografi mendiang Silva",
+      "summary": "Jakarta (ANTARA/JACX) &ndash; Sebuah unggahan di TikTok menampilkan rekaman yang memperlihatkan para suporter Borussia ...",
+      "url": "https://www.antaranews.com/berita/5905763/cek-fakta-suporter-dortmund-bentangkan-koreografi-mendiang-silva",
+      "imageUrl": "https://img.antaranews.com/cache/800x533/2026/12/01/4255.jpg",
+      "publishedAt": "2026-12-08T02:54:43.000Z",
+      "category": "Nasional"
+    },
+    {
+      "id": "da3a9f4cc4c96e217714be90",
+      "source": "ANTARA",
+      "title": "Kemenko Perekonomian: Produk halal dan pertumbuhan ekonomi beriringan",
+      "summary": "Kementerian Koordinator (Kemenko) Bidang Perekonomian menegaskan bahwa pemenuhan jaminan produk halal (JPH) dan upaya ...",
+      "url": "https://www.antaranews.com/berita/5905759/kemenko-perekonomian-produk-halal-dan-pertumbuhan-ekonomi-beriringan",
+      "imageUrl": "https://img.antaranews.com/cache/800x533/2026/12/08/IMG_3452.jpeg",
+      "publishedAt": "2026-12-08T02:53:25.000Z",
+      "category": "Politik"
+    },
+    {
+      "id": "6913a731e349c184f0cfa11e",
+      "source": "ANTARA",
+      "title": "Ahmad Suriansyah, dosen ULM masuk ilmuwan teratas terbaik dunia",
+      "summary": "Prof Ahmad Suriansyah, Ph.D atau yang akrab disapa Prof Sur, dosen Universitas Lambung Mangkurat (ULM) berhasil masuk 5 ...",
+      "url": "https://www.antaranews.com/berita/5905755/ahmad-suriansyah-dosen-ulm-masuk-ilmuwan-teratas-terbaik-dunia",
+      "imageUrl": "https://img.antaranews.com/cache/800x533/2026/12/08/467A5820-64F4-468A-B758-8385547AC955.jpeg",
+      "publishedAt": "2026-12-08T02:51:19.000Z",
+      "category": "Pendidikan"
+    },
+    {
+      "id": "b2da00861cdec14e779666fa",
+      "source": "CNN Indonesia",
+      "title": "Ramai-ramai Warga Luar Papua Tinggalkan Wamena",
+      "summary": "Ribuan warga dari luar Papua, beramai-ramai meninggalkan wilayah Wamena, Papua Pegunungan, buntut kerusuhan yang terjadi beberapa waktu lalu.",
+      "url": "https://www.cnnindonesia.com/nasional/20261208092326-20-1436147/ramai-ramai-warga-luar-papua-tinggalkan-wamena",
+      "imageUrl": "https://akcdn.detik.net.id/visual/2026/12/08/kepulangan-perantau-minang-dari-papua-1796688680791_169.jpeg?w=360&q=90",
+      "publishedAt": "2026-12-08T02:50:05.000Z",
+      "category": "Nasional"
+    },
+    {
+      "id": "1b0786a22e0a9d1d3df15346",
+      "source": "ANTARA",
+      "title": "Bapanas optimalkan delapan instrumen jaga pangan selama Nataru 2027",
+      "summary": "Badan Pangan Nasional (Bapanas) mengoptimalkan delapan instrumen stabilisasi untuk menjaga pasokan dan harga pangan ...",
+      "url": "https://www.antaranews.com/berita/5905751/bapanas-optimalkan-delapan-instrumen-jaga-pangan-selama-nataru-2027",
+      "imageUrl": "https://img.antaranews.com/cache/800x533/2026/12/08/E1042115-1B68-4617-8FA1-EA7A5B210EE2.jpeg",
+      "publishedAt": "2026-12-08T02:47:53.000Z",
+      "category": "Nasional"
+    },
+    {
+      "id": "382205b2dc2c89139099e064",
+      "source": "ANTARA",
+      "title": "DPR: Persoalan administratif jangan hambat bantuan ke Bener Meriah",
+      "summary": "Anggota Komisi VIII DPR RI Dini Rahmania mengingatkan kepada pemerintah melalui Badan Nasional Penanggulangan Bencana ...",
+      "url": "https://www.antaranews.com/berita/5905747/dpr-persoalan-administratif-jangan-hambat-bantuan-ke-bener-meriah",
+      "imageUrl": "https://img.antaranews.com/cache/800x533/2026/12/07/336443.jpg",
+      "publishedAt": "2026-12-08T02:46:54.000Z",
+      "category": "Politik"
+    },
+    {
+      "id": "d93049f61750176d0cb6fd62",
+      "source": "ANTARA",
+      "title": "PT PII investasikan Rp151,41 miliar untuk penerangan jalan di Batang",
+      "summary": "PT Penjaminan Infrastruktur Indonesia (Persero) atau PT PII mendukung investasi pembangunan 9.199 titik alat penerangan ...",
+      "url": "https://www.antaranews.com/berita/5905743/pt-pii-investasikan-rp15141-miliar-untuk-penerangan-jalan-di-batang",
+      "imageUrl": "https://img.antaranews.com/cache/800x533/2026/12/08/1000685906.jpg",
+      "publishedAt": "2026-12-08T02:45:26.000Z",
+      "category": "Nasional"
+    },
+    {
+      "id": "37fc5bac33d16632c7795694",
+      "source": "CNN Indonesia",
+      "title": "Jam Sarapan di Hotel dan Alasan Kenapa Waktunya Dibatasi",
+      "summary": "Fasilitas sarapan umumnya memiliki jadwal khusus dan dibatasi waktunya. Lantas, sarapan di hotel dari jam berapa sampai jam berapa?",
+      "url": "https://www.cnnindonesia.com/gaya-hidup/20261126101456-269-1431687/jam-sarapan-di-hotel-dan-alasan-kenapa-waktunya-dibatasi",
+      "imageUrl": "https://akcdn.detik.net.id/visual/2026/05/21/trans-luxury-hotel-surabaya-1779374722169_169.jpeg?w=360&q=90",
+      "publishedAt": "2026-12-08T02:45:20.000Z",
+      "category": "Nasional"
+    },
+    {
+      "id": "4ebf972f2da6b61f5b680102",
+      "source": "CNN Indonesia",
+      "title": "Trump Klaim Kembalinya Jensen Huang Hemat Anggaran hingga Triliunan",
+      "summary": "Presiden AS Donald Trump menyebut Huang berperan penting dalam mendorong kenaikan nilai pasar hingga triliunan dolar berkat teknologi chip Nvidia.",
+      "url": "https://www.cnnindonesia.com/teknologi/20261204105035-189-1434888/trump-klaim-kembalinya-jensen-huang-hemat-anggaran-hingga-triliunan",
+      "imageUrl": "https://akcdn.detik.net.id/visual/2026/12/04/trump-klaim-kembalinya-jensen-huang-hemat-anggaran-hingga-triliunan-1796355215459_169.jpeg?w=360&q=90",
+      "publishedAt": "2026-12-08T02:45:13.000Z",
+      "category": "Politik"
+    },
+    {
+      "id": "da23ba48a413cff73b145c24",
+      "source": "CNN Indonesia",
+      "title": "Barcelona vs Man City: Duel Raphinha vs Haaland dan Sepak Bola Indah",
+      "summary": "Barcelona dan Manchester City akan bertemu pada fase grup Liga Champions, dan ini akan pertandingan ini menjanjikan aksi indah.",
+      "url": "https://www.cnnindonesia.com/olahraga/20261208081109-142-1436125/barcelona-vs-man-city-duel-raphinha-vs-haaland-dan-sepak-bola-indah",
+      "imageUrl": "https://akcdn.detik.net.id/visual/2026/11/30/arsenal-imbang-lawan-man-city-2-2-1796007435724_169.jpeg?w=360&q=90",
+      "publishedAt": "2026-12-08T02:45:02.000Z",
+      "category": "Olahraga"
+    },
+    {
+      "id": "9ead3d8ce1f917000745c619",
+      "source": "CNN Indonesia",
+      "title": "Kinerja Keberlanjutan Pertamina Group Borong 17 Penghargaan ICSA 2026",
+      "summary": "Penghargaan itu terdiri atas 13 penghargaan kategori perusahaan dan program, yaitu 6 Gold, 5 Silver, dan 2 Bronze, serta 4 penghargaan kategori individu.",
+      "url": "https://www.cnnindonesia.com/ekonomi/20261208074313-625-1436112/kinerja-keberlanjutan-pertamina-group-borong-17-penghargaan-icsa-2026",
+      "imageUrl": "https://akcdn.detik.net.id/visual/2026/12/08/pertamina-1796690891949_169.jpeg?w=360&q=90",
+      "publishedAt": "2026-12-08T02:44:58.000Z",
+      "category": "Nasional"
+    },
+    {
+      "id": "225126695a4da678b9c03b14",
+      "source": "CNN Indonesia",
+      "title": "Puan Maharani: Perempuan Harus Ikut Menentukan Arah Masa Depan Bangsa",
+      "summary": "Puan berharap Kongres Perempuan Nasional 2026 dapat melahirkan pemikiran dan usulan kebijakan guna memperkuat posisi dan keberdayaan perempuan Indonesia.",
+      "url": "https://www.cnnindonesia.com/nasional/20261208094126-25-1436151/puan-maharani-perempuan-harus-ikut-menentukan-arah-masa-depan-bangsa",
+      "imageUrl": "https://akcdn.detik.net.id/visual/2026/12/08/pdip-1796697779469_169.jpeg?w=360&q=90",
+      "publishedAt": "2026-12-08T02:43:23.000Z",
+      "category": "Politik"
+    },
+    {
+      "id": "1d542cca6e376ff2e8f671dd",
+      "source": "ANTARA",
+      "title": "Menaker: Pelatihan vokasi pacu penyerapan lulusan ke industri",
+      "summary": "Menteri Ketenagakerjaan (Menaker) Yassierli berharap pelatihan vokasi terintegrasi dengan industri dapat mempercepat ...",
+      "url": "https://www.antaranews.com/berita/5905739/menaker-pelatihan-vokasi-pacu-penyerapan-lulusan-ke-industri",
+      "imageUrl": "https://img.antaranews.com/cache/800x533/2026/12/08/c64ed761-6fd0-4017-ab7a-1fd59a00b4df.jpeg",
+      "publishedAt": "2026-12-08T02:42:42.000Z",
+      "category": "Politik"
+    },
+    {
+      "id": "e99e6be0a1eeabf4bc17adb2",
+      "source": "CNN Indonesia",
+      "title": "3 Gunung Api Status Siaga Level III: Semeru, Merapi dan Awu",
+      "summary": "Gunung Awu jadi salah satu perhatian utama setelah mengalami peningkatan status ke Level III diiringi dengan potensi ancaman aktivitas vulkanik yang meningkat.",
+      "url": "https://www.cnnindonesia.com/nasional/20261208091335-20-1436140/3-gunung-api-status-siaga-level-iii-semeru-merapi-dan-awu",
+      "imageUrl": "https://akcdn.detik.net.id/visual/2026/12/05/semeru-7-kali-erupsi-sabtu-subuh-siang-1796455641918_169.jpeg?w=360&q=90",
+      "publishedAt": "2026-12-08T02:42:33.000Z",
+      "category": "Nasional"
+    },
+    {
+      "id": "3c2c6cab6a843b98c1d2a423",
+      "source": "ANTARA",
+      "title": "Eks Anggota Ombudsman jalani sidang perdana kasus korupsi hari ini",
+      "summary": "Mantan Anggota Ombudsman Yeka Hendra Fatika menjalani sidang perdana kasus dugaan perintangan perkara pada kasus ...",
+      "url": "https://www.antaranews.com/berita/5905735/eks-anggota-ombudsman-jalani-sidang-perdana-kasus-korupsi-hari-ini",
+      "imageUrl": "https://img.antaranews.com/cache/800x533/2026/05/26/kejagung-tahan-mantan-anggota-ombudsman-yeka-hendra-fatika-250526-dr-05.jpg",
+      "publishedAt": "2026-12-08T02:38:42.000Z",
+      "category": "Nasional"
+    },
+    {
+      "id": "fad3a0d2aa5fc88e478068c0",
+      "source": "CNN Indonesia",
+      "title": "Xi Jinping Makin Ketat Incar Pejabat Korup Jelang Kongres Partai",
+      "summary": "Xi Jinping tegaskan bakal memperketat disiplin partai terutama memberantas korupsi, menjelang perombakan kepemimpinan tahun depan.",
+      "url": "https://www.cnnindonesia.com/internasional/20261208081122-113-1436126/xi-jinping-makin-ketat-incar-pejabat-korup-jelang-kongres-partai",
+      "imageUrl": "https://akcdn.detik.net.id/visual/2022/10/16/xi-jinping-buka-kongres-ke-20-partai-komunis-china-1_169.jpeg?w=360&q=90",
+      "publishedAt": "2026-12-08T02:35:00.000Z",
+      "category": "Nasional"
+    },
+    {
+      "id": "9afec108be8e2e0bed9beecf",
+      "source": "ANTARA",
+      "title": "BRI umumkan 19 pemenang kompetisi fotografi BRI inFrame 2026",
+      "summary": "PT Bank Rakyat Indonesia (Persero) Tbk mengumumkan 19 pemenang kompetisi fotografi BRI inFrame 2026 setelah menerima ...",
+      "url": "https://www.antaranews.com/berita/5905731/bri-umumkan-19-pemenang-kompetisi-fotografi-bri-inframe-2026",
+      "imageUrl": "https://img.antaranews.com/cache/800x533/2026/12/08/WhatsApp-Image-2026-12-06-at-11.50.55.jpeg",
+      "publishedAt": "2026-12-08T02:34:23.000Z",
+      "category": "Nasional"
+    },
+    {
+      "id": "e1871abc4ce5cc5811ccaa0d",
+      "source": "ANTARA",
+      "title": "Garuda Indonesia Group siapkan 2,2 juta kursi periode libur Nataru",
+      "summary": "Garuda Indonesia Group menyiapkan sedikitnya 2,2 juta kursi penerbangan melalui layanan penerbangan full service Garuda ...",
+      "url": "https://www.antaranews.com/berita/5905727/garuda-indonesia-group-siapkan-22-juta-kursi-periode-libur-nataru",
+      "imageUrl": "https://img.antaranews.com/cache/800x533/2026/12/08/36560747-2598-4a4b-8ef1-435beeb01c95-1_all_1720.jpg",
+      "publishedAt": "2026-12-08T02:31:22.000Z",
+      "category": "Nasional"
+    },
+    {
+      "id": "5bfe76dc4f0889ea343a2ff4",
+      "source": "CNN Indonesia",
+      "title": "Pecah Rekor, Jaket Michael Jackson di Video Thriller Laku Rp244 Miliar",
+      "summary": "Jaket merah Michael Jackson dalam video Thriller memecahkan rekor sebagai pakaian yang dikenakan di video musik dengan harga jual tertinggi dalam lelang.",
+      "url": "https://www.cnnindonesia.com/hiburan/20261208091823-227-1436144/pecah-rekor-jaket-michael-jackson-di-video-thriller-laku-rp244-miliar",
+      "imageUrl": "https://akcdn.detik.net.id/visual/2026/12/08/michael-jackson-thriller-1983-1796696288985_169.png?w=360&q=90",
+      "publishedAt": "2026-12-08T02:30:24.000Z",
+      "category": "Hiburan"
+    },
+    {
+      "id": "bde6a11b21131f990dd1151f",
+      "source": "CNN Indonesia",
+      "title": "Rupiah Menguat ke Rp18.373 per Dolar AS Selasa Pagi",
+      "summary": "Analis memprediksi nilai tukar rupiah berpotensi menguat terhadap dolar AS di tengah pelemahan indeks dolar AS.",
+      "url": "https://www.cnnindonesia.com/ekonomi/20261208091623-78-1436141/rupiah-menguat-ke-rp18373-per-dolar-as-selasa-pagi",
+      "imageUrl": "https://akcdn.detik.net.id/visual/2018/09/05/99b993f1-a4f4-430a-a3d1-4425f19a3e17_169.jpeg?w=360&q=90",
+      "publishedAt": "2026-12-08T02:30:16.000Z",
+      "category": "Nasional"
+    },
+    {
+      "id": "cd66fb96ab95a6a610da26b6",
+      "source": "ANTARA",
+      "title": "Hukum kemarin, tersangka penyebar hoaks Papua hingga kasus makar",
+      "summary": "Beragam berita hukum telah diwartakan Kantor Berita ANTARA. Berikut kami rangkum lima berita hukum terpopuler kemarin ...",
+      "url": "https://www.antaranews.com/berita/5905723/hukum-kemarin-tersangka-penyebar-hoaks-papua-hingga-kasus-makar",
+      "imageUrl": "https://img.antaranews.com/cache/800x533/2026/12/07/1000097429.jpg",
+      "publishedAt": "2026-12-08T02:29:55.000Z",
+      "category": "Nasional"
+    },
+    {
+      "id": "d82aaae1d051e1a4a37ec736",
+      "source": "CNN Indonesia",
+      "title": "61 Warga Sulsel Minta Dipulangkan dari Jayapura Usai Bentrok Papua",
+      "summary": "Sebanyak 61 warga Kepulauan Selayar meminta pemulangan setelah kerusuhan di Papua. Pemprov Sulsel siapkan posko dan opsi pemulangan melalui jalur laut.",
+      "url": "https://www.cnnindonesia.com/nasional/20261208074137-20-1436110/61-warga-sulsel-minta-dipulangkan-dari-jayapura-usai-bentrok-papua",
+      "imageUrl": "https://akcdn.detik.net.id/visual/2026/12/08/perantau-minang-dari-papua-disambut-keluarga-1796688680854_169.jpeg?w=360&q=90",
+      "publishedAt": "2026-12-08T02:29:10.000Z",
+      "category": "Nasional"
+    },
+    {
+      "id": "c999ec8193cfc91ecbf778ff",
+      "source": "CNN Indonesia",
+      "title": "Jadwal Lengkap Wakil Indonesia di BWF World Tour Finals 2026",
+      "summary": "Indonesia meloloskan tiga wakil ke BWF World Tour Finals 2026. Berikut jadwal lengkap wakil Indonesia di BWF World Tour Finals.",
+      "url": "https://www.cnnindonesia.com/olahraga/20261208070427-170-1436096/jadwal-lengkap-wakil-indonesia-di-bwf-world-tour-finals-2026",
+      "imageUrl": "https://akcdn.detik.net.id/visual/2026/06/04/amallia-cahaya-pratiwisiti-fadia-silva-1780556805798_169.jpeg?w=360&q=90",
+      "publishedAt": "2026-12-08T02:25:00.000Z",
+      "category": "Nasional"
+    },
+    {
+      "id": "65eeb33c454caf689cbc2f2c",
+      "source": "ANTARA",
+      "title": "NATO: AI bisa bobol sistem enkripsi aliansi lebih cepat dari perkiraan",
+      "summary": "Sekretaris Jenderal Pakta Pertahanan Atlantik Utara (NATO) Mark Rutte memperingatkan bahwa kecerdasan buatan (AI) ...",
+      "url": "https://www.antaranews.com/berita/5905719/nato-ai-bisa-bobol-sistem-enkripsi-aliansi-lebih-cepat-dari-perkiraan",
+      "imageUrl": "https://img.antaranews.com/cache/800x533/2026/12/06/ilustrasi-negara-negara-NATO-Eropa.jpg",
+      "publishedAt": "2026-12-08T02:24:13.000Z",
+      "category": "Teknologi"
     },
     {
       "id": "fab0bcb3224c41134ae87dbe",
@@ -137,24 +719,6 @@
       "category": "Nasional"
     },
     {
-      "id": "0c69ec2f02dd9db16ce2fe84",
-      "kind": "social",
-      "platform": "Hacker News",
-      "source": "Hacker News",
-      "authorName": "docmechanic",
-      "authorHandle": "docmechanic",
-      "title": "docmechanic · @docmechanic",
-      "summary": "The same physics that holds matter together could be driving the universe apart",
-      "url": "https://news.ycombinator.com/item?id=50803508",
-      "imageUrl": "",
-      "publishedAt": "2026-12-08T02:20:44.000Z",
-      "category": "Teknologi",
-      "externalMetrics": {
-        "points": 1,
-        "replies": 0
-      }
-    },
-    {
       "id": "2564516dfc1f0fec8701026a",
       "source": "ANTARA",
       "title": "Akademisi dorong reformasi sistem perlindungan anak di Indonesia",
@@ -173,24 +737,6 @@
       "imageUrl": "https://akcdn.detik.net.id/visual/2026/12/08/thumbnail-video-1796696310010_169.jpeg?w=360&q=90",
       "publishedAt": "2026-12-08T02:18:46.000Z",
       "category": "Politik"
-    },
-    {
-      "id": "42549262a2a837668a78883e",
-      "kind": "social",
-      "platform": "Hacker News",
-      "source": "Hacker News",
-      "authorName": "michaeloblak",
-      "authorHandle": "michaeloblak",
-      "title": "michaeloblak · @michaeloblak",
-      "summary": "Show HN: Ooz – Run AI agents like Docker containers, fork them like Git commits",
-      "url": "https://news.ycombinator.com/item?id=50803496",
-      "imageUrl": "",
-      "publishedAt": "2026-12-08T02:17:42.000Z",
-      "category": "Teknologi",
-      "externalMetrics": {
-        "points": 1,
-        "replies": 1
-      }
     },
     {
       "id": "3095ff3e40622aaf6b1b8756",
@@ -213,32 +759,14 @@
       "category": "Nasional"
     },
     {
-      "id": "d979f7470a716ba02a92757b",
+      "id": "9207777cf666e9c08a5b0ccf",
       "source": "ANTARA",
-      "title": "Politik kemarin,skenario pemilihan wapres hingga situasi Papua",
+      "title": "Politik kemarin, skenario pemilihan wapres hingga situasi Papua",
       "summary": "Beragam berita politik telah diwartakan Kantor Berita ANTARA. Berikut kami rangkum lima berita politik terpopuler ...",
-      "url": "https://www.antaranews.com/berita/5905687/politik-kemarinskenario-pemilihan-wapres-hingga-situasi-papua",
+      "url": "https://www.antaranews.com/berita/5905687/politik-kemarin-skenario-pemilihan-wapres-hingga-situasi-papua",
       "imageUrl": "https://img.antaranews.com/cache/800x533/2026/12/07/6240.jpg",
       "publishedAt": "2026-12-08T02:13:25.000Z",
       "category": "Politik"
-    },
-    {
-      "id": "80c2656a42701d43a89c33f5",
-      "kind": "social",
-      "platform": "Hacker News",
-      "source": "Hacker News",
-      "authorName": "FactOne",
-      "authorHandle": "FactOne",
-      "title": "FactOne · @FactOne",
-      "summary": "FactOne: Free browser extension that catches AI hallucinations in real time",
-      "url": "https://news.ycombinator.com/item?id=50803468",
-      "imageUrl": "",
-      "publishedAt": "2026-12-08T02:13:16.000Z",
-      "category": "Teknologi",
-      "externalMetrics": {
-        "points": 1,
-        "replies": 0
-      }
     },
     {
       "id": "72a78cd11dc0489a39abda59",
@@ -281,24 +809,6 @@
       "category": "Teknologi"
     },
     {
-      "id": "3fd0c83780d20aae27aa5933",
-      "kind": "social",
-      "platform": "Hacker News",
-      "source": "Hacker News",
-      "authorName": "gwu78",
-      "authorHandle": "gwu78",
-      "title": "gwu78 · @gwu78",
-      "summary": "Nvidia Board Sued by Investor for Rehiring Huang After Affairs",
-      "url": "https://news.ycombinator.com/item?id=50803435",
-      "imageUrl": "",
-      "publishedAt": "2026-12-08T02:09:28.000Z",
-      "category": "Teknologi",
-      "externalMetrics": {
-        "points": 2,
-        "replies": 0
-      }
-    },
-    {
       "id": "5509e9670d4e14cf2b4620c4",
       "source": "ANTARA",
       "title": "IHSG Selasa dibuka menguat 8,02 poin ke posisi 5.366",
@@ -319,37 +829,19 @@
       "category": "Olahraga"
     },
     {
-      "id": "abaaac514012b83e535ef6d9",
-      "kind": "social",
-      "platform": "Hacker News",
-      "source": "Hacker News",
-      "authorName": "gmays",
-      "authorHandle": "gmays",
-      "title": "gmays · @gmays",
-      "summary": "OpenAI claims another maths breakthrough as Poincaré conjecture falls to AI",
-      "url": "https://news.ycombinator.com/item?id=50803412",
-      "imageUrl": "",
-      "publishedAt": "2026-12-08T02:07:08.000Z",
-      "category": "Teknologi",
-      "externalMetrics": {
-        "points": 5,
-        "replies": 0
-      }
-    },
-    {
       "id": "debf26b2958a3df37a1fe5d1",
       "source": "ANTARA",
       "title": "Mentan Amran dan importir sepakat jaga stabilitas harga kedelai",
       "summary": "Menteri Pertanian (Mentan) Andi Amran Sulaiman memastikan pemerintah dan importir bersepakat menjaga stabilitas harga ...",
       "url": "https://www.antaranews.com/berita/5905671/mentan-amran-dan-importir-sepakat-jaga-stabilitas-harga-kedelai",
-      "imageUrl": "https://img.antaranews.com/cache/800x533/2026/12/08/43BE14E8-B6E4-4912-8426-9035C4951554.jpeg",
+      "imageUrl": "https://img.antaranews.com/cache/800x533/2026/12/08/43BE14E8-B6E4-4912-8426-9035C4951554.jpg",
       "publishedAt": "2026-12-08T02:05:09.000Z",
       "category": "Politik"
     },
     {
       "id": "03b61e55984b00853af73af7",
       "source": "CNN Indonesia",
-      "title": "Babak Baru Kasus Makar: Skenario Pergantian Presiden Terungkap",
+      "title": "Polisi soal Kasus Makar: 2 Skenario Pergantian Presiden Dibahas 4 Juni",
       "summary": "Kasus dugaan tindak pidana makar terhadap Presiden RI Prabowo Subianto memasuki babak baru. Sejumlah temuan terbaru dari hasil penyidikan diungkap ke publik.",
       "url": "https://www.cnnindonesia.com/nasional/20261208081312-12-1436127/babak-baru-kasus-makar-skenario-pergantian-presiden-terungkap",
       "imageUrl": "https://akcdn.detik.net.id/visual/2025/09/01/presiden-jenguk-polisi-terluka-di-rs-polri-1756724483166_169.jpeg?w=360&q=90",
@@ -380,44 +872,8 @@
       "publishedAt": "2026-12-08T02:03:23.000Z",
       "category": "Teknologi",
       "externalMetrics": {
-        "points": 6,
-        "replies": 0
-      }
-    },
-    {
-      "id": "e5884abfc689c659c8cb266f",
-      "kind": "social",
-      "platform": "Hacker News",
-      "source": "Hacker News",
-      "authorName": "Curiositry",
-      "authorHandle": "Curiositry",
-      "title": "Curiositry · @Curiositry",
-      "summary": "The Tech Stack for My First Book",
-      "url": "https://news.ycombinator.com/item?id=50803381",
-      "imageUrl": "",
-      "publishedAt": "2026-12-08T02:01:41.000Z",
-      "category": "Teknologi",
-      "externalMetrics": {
-        "points": 2,
+        "points": 29,
         "replies": 1
-      }
-    },
-    {
-      "id": "0b8739736fa3c2243a7e1bb8",
-      "kind": "social",
-      "platform": "Hacker News",
-      "source": "Hacker News",
-      "authorName": "lexmedia",
-      "authorHandle": "lexmedia",
-      "title": "lexmedia · @lexmedia",
-      "summary": "Show HN: NBT CarPlay – Wireless CarPlay for 2013–2016 BMWs, no hardware needed",
-      "url": "https://news.ycombinator.com/item?id=50803378",
-      "imageUrl": "",
-      "publishedAt": "2026-12-08T02:01:04.000Z",
-      "category": "Teknologi",
-      "externalMetrics": {
-        "points": 1,
-        "replies": 0
       }
     },
     {
@@ -471,24 +927,6 @@
       "category": "Politik"
     },
     {
-      "id": "fdc868ba22a972d8d87cc313",
-      "kind": "social",
-      "platform": "Hacker News",
-      "source": "Hacker News",
-      "authorName": "gwu78",
-      "authorHandle": "gwu78",
-      "title": "gwu78 · @gwu78",
-      "summary": "Nvidia's top lawyer contradicts Commerce Dept, Huang on Megaspeed 'no-sell' list",
-      "url": "https://news.ycombinator.com/item?id=50803353",
-      "imageUrl": "",
-      "publishedAt": "2026-12-08T01:57:20.000Z",
-      "category": "Teknologi",
-      "externalMetrics": {
-        "points": 3,
-        "replies": 0
-      }
-    },
-    {
       "id": "000fe2134c10fea88995bace",
       "source": "ANTARA",
       "title": "Kadin Lampung: Kawasan Industri tingkatkan peluang bisnis daerah",
@@ -497,6 +935,24 @@
       "imageUrl": "https://img.antaranews.com/cache/800x533/2026/12/08/20261204_114013-1.jpg",
       "publishedAt": "2026-12-08T01:56:12.000Z",
       "category": "Nasional"
+    },
+    {
+      "id": "3dd96d7323bd51738dc77485",
+      "kind": "social",
+      "platform": "Hacker News",
+      "source": "Hacker News",
+      "authorName": "pavelevst",
+      "authorHandle": "pavelevst",
+      "title": "pavelevst · @pavelevst",
+      "summary": "Show HN: Postbird – Lightweight Postgres GUI for Mac, Linux and Windows",
+      "url": "https://news.ycombinator.com/item?id=50803342",
+      "imageUrl": "",
+      "publishedAt": "2026-12-08T01:55:52.000Z",
+      "category": "Teknologi",
+      "externalMetrics": {
+        "points": 14,
+        "replies": 3
+      }
     },
     {
       "id": "04d2d913f59d1b97a1bc0647",
@@ -517,6 +973,24 @@
       "imageUrl": "https://img.antaranews.com/cache/800x533/2026/07/29/harga-emas-antam-turun-2829991.jpg",
       "publishedAt": "2026-12-08T01:53:02.000Z",
       "category": "Nasional"
+    },
+    {
+      "id": "cea023e6be8263aa449a69a7",
+      "kind": "social",
+      "platform": "Hacker News",
+      "source": "Hacker News",
+      "authorName": "wglb",
+      "authorHandle": "wglb",
+      "title": "wglb · @wglb",
+      "summary": "Allstate CEO: widespread tech outage was 'necessary' and done 'intentionally'",
+      "url": "https://news.ycombinator.com/item?id=50803268",
+      "imageUrl": "",
+      "publishedAt": "2026-12-08T01:43:08.000Z",
+      "category": "Teknologi",
+      "externalMetrics": {
+        "points": 50,
+        "replies": 23
+      }
     },
     {
       "id": "3c406d0a1cc5a49d0c7da09f",
@@ -759,16 +1233,6 @@
       "category": "Nasional"
     },
     {
-      "id": "43bf1fc05c22ad6cbf194d46",
-      "source": "ANTARA",
-      "title": "PSEL ubah sampah jadi pasokan listrik untuk 100 ribu rumah tangga (2)",
-      "summary": "ANTARA -&nbsp;Pengolahan Sampah menjadi Energi Listrik (PSEL) menjadi salah satu inovasi untuk mengatasi ancaman ...",
-      "url": "https://www.antaranews.com/video/5902439/psel-ubah-sampah-jadi-pasokan-listrik-untuk-100-ribu-rumah-tangga-2",
-      "imageUrl": "https://img.antaranews.com/cache/800x533/2026/12/Thumbnail-closeup-SEG-2-Dari-sampah-jadi-listrik-untuk-100-ribu-rumah_1.jpg",
-      "publishedAt": "2026-12-08T00:59:00.000Z",
-      "category": "Lingkungan"
-    },
-    {
       "id": "00201c7288e69a0731ff4641",
       "source": "BBC News Indonesia",
       "title": "Menguji klaim-klaim pemerintah yang menyatakan Aceh telah pulih dari bencana",
@@ -777,36 +1241,6 @@
       "imageUrl": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/b878/live/77f769e0-f1d4-11f1-9eb8-f3a133b16703.jpg",
       "publishedAt": "2026-12-08T00:58:50.000Z",
       "category": "Politik"
-    },
-    {
-      "id": "d2de3c771245b5d62f41d6d6",
-      "source": "ANTARA",
-      "title": "Denera soroti tenaga kerja hijau hingga kerugian ekonomi dari sampah (3)",
-      "summary": "ANTARA -&nbsp;Danantara Indonesia melalui PT Daya Energi Bersih Nusantara (Denera) mendorong pengelolaan sampah menjadi ...",
-      "url": "https://www.antaranews.com/video/5902435/denera-soroti-tenaga-kerja-hijau-hingga-kerugian-ekonomi-dari-sampah-3",
-      "imageUrl": "https://img.antaranews.com/cache/800x533/2026/12/Thumbnail-closeup-SEG-3-PSEL-dorong-lahirnya-1500-greenjobs_1.jpg",
-      "publishedAt": "2026-12-08T00:58:00.000Z",
-      "category": "Lingkungan"
-    },
-    {
-      "id": "14194446099736e475bc64ef",
-      "source": "ANTARA",
-      "title": "Jadwal Liga Champions: Barca jumpa City, Arsenal hadapi Real Madrid",
-      "summary": "Pertandingan keenam fase liga Liga Champions dijadwalkan berlangsung pada Rabu (9/12) hingga Kamis (10/12) dini hari ...",
-      "url": "https://www.antaranews.com/berita/5905599/jadwal-liga-champions-barca-jumpa-city-arsenal-hadapi-real-madrid",
-      "imageUrl": "https://img.antaranews.com/cache/800x533/2026/02/26/Champions.jpg",
-      "publishedAt": "2026-12-08T00:52:56.000Z",
-      "category": "Olahraga"
-    },
-    {
-      "id": "326da6781d934ab65753a5f8",
-      "source": "ANTARA",
-      "title": "Speria dan Apelie Robotics Bermitra Untuk Menjajaki Penerapan Otomatisasi Cerdas Dalam Peternakan Unggas",
-      "summary": "- Speria dan Apelie Robotics, sebuah perusahaan penelitian dan pengembangan (R&D) sekaligus perusahaan induk ...",
-      "url": "https://www.antaranews.com/berita/5905595/speria-dan-apelie-robotics-bermitra-untuk-menjajaki-penerapan-otomatisasi-cerdas-dalam-peternakan-unggas",
-      "imageUrl": "https://img.antaranews.com/cache/800x533/2026/12/08/WhatsApp-Image-2026-12-08-at-08.41.03.jpg",
-      "publishedAt": "2026-12-08T00:51:29.000Z",
-      "category": "Nasional"
     },
     {
       "id": "d2cbd6da7ef0341ed6c90d20",
@@ -839,26 +1273,6 @@
       "category": "Nasional"
     },
     {
-      "id": "128f952d8c876481af58595d",
-      "source": "ANTARA",
-      "title": "Ekspor pelabuhan di Sulteng capai Rp393,77 triliun per Oktober 2026",
-      "summary": "Badan Pusat Statistik (BPS) Sulawesi Tengah mencatat nilai ekspor barang melalui pelabuhan di provinsi itu mencapai ...",
-      "url": "https://www.antaranews.com/berita/5905591/ekspor-pelabuhan-di-sulteng-capai-rp39377-triliun-per-oktober-2026",
-      "imageUrl": "https://img.antaranews.com/cache/800x533/2026/12/08/623120.jpg",
-      "publishedAt": "2026-12-08T00:39:34.000Z",
-      "category": "Nasional"
-    },
-    {
-      "id": "c2a3c7d6641f031a54ea962c",
-      "source": "ANTARA",
-      "title": "RI mulai perundingan CEPA dengan Uruguay untuk tembus Amerika latin",
-      "summary": "Indonesia dan Uruguay pada Senin (7/12), memulai perundingan Perjanjian Kemitraan Ekonomi Komprehensif kedua negara ...",
-      "url": "https://www.antaranews.com/berita/5905583/ri-mulai-perundingan-cepa-dengan-uruguay-untuk-tembus-amerika-latin",
-      "imageUrl": "https://img.antaranews.com/cache/800x533/2026/12/08/Kemendag.jpg",
-      "publishedAt": "2026-12-08T00:36:28.000Z",
-      "category": "Dunia"
-    },
-    {
       "id": "cfbcdaf9f2639b61e88503a6",
       "source": "CNN Indonesia",
       "title": "Spek Shiyan-33, Senjata Antariksa China yang Bikin Ketar-ketir AS",
@@ -867,26 +1281,6 @@
       "imageUrl": "https://akcdn.detik.net.id/visual/2026/05/13/thumbnail-video-1778646555639_169.jpeg?w=360&q=90",
       "publishedAt": "2026-12-08T00:35:46.000Z",
       "category": "Teknologi"
-    },
-    {
-      "id": "15cfbb4ab826823aa2f7b221",
-      "source": "ANTARA",
-      "title": "Simak lagi warta tentang film baru, anggaran wisata kelas menengah",
-      "summary": "Kanal hiburan, gaya hidup, teknologi, dan otomotif ANTARA pada Senin (7/12) antara lain menyajikan warta tentang film ...",
-      "url": "https://www.antaranews.com/berita/5905579/simak-lagi-warta-tentang-film-baru-anggaran-wisata-kelas-menengah",
-      "imageUrl": "https://img.antaranews.com/cache/800x533/2026/08/11/pasar-malam-sekaten-keraton-kasunanan-solo-2839199.jpg",
-      "publishedAt": "2026-12-08T00:32:17.000Z",
-      "category": "Teknologi"
-    },
-    {
-      "id": "5709bd01077c518fd836cded",
-      "source": "ANTARA",
-      "title": "Dinsos Sulsel siapkan penampungan dan dapur umum warga dari Papua",
-      "summary": "Dinas Sosial Sulawesi Selatan (Dinsos&nbsp;Sulsel) menyiapkan posko penanganan dan tempat penampungan sementara bagi ...",
-      "url": "https://www.antaranews.com/berita/5905575/dinsos-sulsel-siapkan-penampungan-dan-dapur-umum-warga-dari-papua",
-      "imageUrl": "https://img.antaranews.com/cache/800x533/2026/12/08/IMG-20261208-WA0002_1.jpg",
-      "publishedAt": "2026-12-08T00:32:11.000Z",
-      "category": "Sosial & Budaya"
     },
     {
       "id": "8271b20efa43c6460cc49d4d",
@@ -912,8 +1306,8 @@
       "publishedAt": "2026-12-08T00:30:19.000Z",
       "category": "Teknologi",
       "externalMetrics": {
-        "points": 27,
-        "replies": 7
+        "points": 37,
+        "replies": 15
       }
     },
     {
@@ -967,16 +1361,6 @@
       "category": "Nasional"
     },
     {
-      "id": "0521dd582e177b1d9c681da7",
-      "source": "ANTARA",
-      "title": "Pelindo siapkan Celukan Bawang urai kepadatan penyeberangan Jawa-Bali",
-      "summary": "PT Pelabuhan Indonesia (Persero) atau Pelindo menyiapkan Pelabuhan Celukan Bawang sebagai jalur alternatif untuk ...",
-      "url": "https://www.antaranews.com/berita/5905571/pelindo-siapkan-celukan-bawang-urai-kepadatan-penyeberangan-jawa-bali",
-      "imageUrl": "https://img.antaranews.com/cache/800x533/2026/12/08/5BB7CD51-3986-4043-8445-8D375AC07637.jpeg",
-      "publishedAt": "2026-12-08T00:14:19.000Z",
-      "category": "Nasional"
-    },
-    {
       "id": "3010a5a34e115103ffd11be7",
       "source": "CNN Indonesia",
       "title": "Berapa Besaran BSU, Rp600 Ribu atau Rp900 Ribu?",
@@ -984,16 +1368,6 @@
       "url": "https://www.cnnindonesia.com/ekonomi/20261207173723-92-1435977/berapa-besaran-bsu-rp600-ribu-atau-rp900-ribu",
       "imageUrl": "https://akcdn.detik.net.id/visual/2022/04/23/ilustrasi-dompet-berisi-uang-rupiah_169.jpeg?w=360&q=90",
       "publishedAt": "2026-12-08T00:10:40.000Z",
-      "category": "Nasional"
-    },
-    {
-      "id": "15f8f4d06cb88a20f947cf5f",
-      "source": "ANTARA",
-      "title": "Ekonomi kemarin, soal defisit APBN hingga ekspansi hulu migas",
-      "summary": "Berita soal isu ekonomi yang tayang kemarin, Senin (7/12) masih menarik untuk dibaca hari ini. Mulai dari defisit ...",
-      "url": "https://www.antaranews.com/berita/5905567/ekonomi-kemarin-soal-defisit-apbn-hingga-ekspansi-hulu-migas",
-      "imageUrl": "https://img.antaranews.com/cache/800x533/2026/12/08/Raker-Komisi-XI-DPR-dengan-Menteri-Keuangan-071226-Ada-4.jpg",
-      "publishedAt": "2026-12-08T00:09:31.000Z",
       "category": "Nasional"
     },
     {
@@ -1005,36 +1379,6 @@
       "imageUrl": "https://akcdn.detik.net.id/visual/2026/08/22/prabowo-tinjau-lokasi-kebakaran-hutan-dan-lahan-di-pontianak-1787385101132_169.jpeg?w=360&q=90",
       "publishedAt": "2026-12-08T00:07:39.000Z",
       "category": "Politik"
-    },
-    {
-      "id": "df49de20204365db24d8520c",
-      "source": "ANTARA",
-      "title": "ASDP perkuat Ketapang-Gilimanuk hadapi Nataru dengan tambah kapal",
-      "summary": "PT ASDP Indonesia Ferry (Persero) memperkuat layanan penyeberangan Ketapang-Gilimanuk pada angkutan Natal dan Tahun ...",
-      "url": "https://www.antaranews.com/berita/5905563/asdp-perkuat-ketapang-gilimanuk-hadapi-nataru-dengan-tambah-kapal",
-      "imageUrl": "https://img.antaranews.com/cache/800x533/2026/12/08/8ECE681A-80A0-4B4D-87EF-514D69EFDC90.jpeg",
-      "publishedAt": "2026-12-08T00:07:19.000Z",
-      "category": "Nasional"
-    },
-    {
-      "id": "9fa0d5f3152b5efdbadee154",
-      "source": "ANTARA",
-      "title": "Selasa, BMKG: Mayoritas kota besar hujan ringan-lebat disertai petir",
-      "summary": "Badan Meteorologi, Klimatologi, dan Geofisika (BMKG) mengeluarkan peringatan dini berupa potensi hujan ringan, sedang ...",
-      "url": "https://www.antaranews.com/berita/5905559/selasa-bmkg-mayoritas-kota-besar-hujan-ringan-lebat-disertai-petir",
-      "imageUrl": "https://img.antaranews.com/cache/800x533/2026/12/02/Prediksi-puncak-musim-hujan-di-Banten-25112024-pma-2.jpg",
-      "publishedAt": "2026-12-08T00:06:36.000Z",
-      "category": "Nasional"
-    },
-    {
-      "id": "22c40ba093ae361b14c5dec9",
-      "source": "ANTARA",
-      "title": "SIM Keliling tersedia di lima lokasi Jakarta pada Selasa",
-      "summary": "Direktorat Lalu Lintas Polda Metro Jaya menyediakan layanan surat izin mengemudi (SIM Keliling) di lima lokasi di ...",
-      "url": "https://www.antaranews.com/berita/5905555/sim-keliling-tersedia-di-lima-lokasi-jakarta-pada-selasa",
-      "imageUrl": "https://img.antaranews.com/cache/800x533/2026/12/08/SIM-Keliling-08122026.jpg",
-      "publishedAt": "2026-12-08T00:00:24.000Z",
-      "category": "Nasional"
     },
     {
       "id": "a41aec95561b0a8b62434fab",
@@ -1070,8 +1414,8 @@
       "publishedAt": "2026-12-07T23:56:19.000Z",
       "category": "Teknologi",
       "externalMetrics": {
-        "points": 49,
-        "replies": 14
+        "points": 62,
+        "replies": 15
       }
     },
     {
@@ -1083,16 +1427,6 @@
       "imageUrl": "https://akcdn.detik.net.id/visual/2026/12/06/sekjen-partai-kim-adakan-pertemuan-bahas-hoaks-dan-imbasnya-terhadap-gangguan-keamanan-di-papua-1796571085795_169.jpeg?w=360&q=90",
       "publishedAt": "2026-12-07T23:53:36.000Z",
       "category": "Politik"
-    },
-    {
-      "id": "93726832dafb491bf9fe02e5",
-      "source": "ANTARA",
-      "title": "Kedatangan 71 perantau Minang dari Wamena disambut haru",
-      "summary": "Suasana haru menyambut kedatangan perantau Minang yang diterbangkan dari Wamena, Papua Pegunungan pada Senin (7/12) ...",
-      "url": "https://www.antaranews.com/berita/5905551/kedatangan-71-perantau-minang-dari-wamena-disambut-haru",
-      "imageUrl": "https://img.antaranews.com/cache/800x533/2026/12/08/Perantau-minang-dari-Papua-disambut-keluarga-071226-Ief-1.jpg",
-      "publishedAt": "2026-12-07T23:48:09.000Z",
-      "category": "Nasional"
     },
     {
       "id": "03b4ed01135ec877c60c9253",
@@ -1113,16 +1447,6 @@
       "imageUrl": "https://akcdn.detik.net.id/visual/2026/12/06/barcelona-hancurkan-celta-vigo-4-1-1796529666386_169.jpeg?w=360&q=90",
       "publishedAt": "2026-12-07T23:45:00.000Z",
       "category": "Olahraga"
-    },
-    {
-      "id": "00d6164610ebf8088e7d5eb8",
-      "source": "ANTARA",
-      "title": "Selasa, gerai Samsat Keliling tersedia di 14 wilayah Jadetabek",
-      "summary": "Polda Metro Jaya menyediakan layanan Sistem Administrasi Manunggal Satu Atap (Samsat) Keliling untuk membantu para ...",
-      "url": "https://www.antaranews.com/berita/5905547/selasa-gerai-samsat-keliling-tersedia-di-14-wilayah-jadetabek",
-      "imageUrl": "https://img.antaranews.com/cache/800x533/2026/12/08/SAMSAT-Keliling-08122026.jpg",
-      "publishedAt": "2026-12-07T23:42:23.000Z",
-      "category": "Nasional"
     },
     {
       "id": "f804796ede18c8d0a13a3e2c",
@@ -1155,16 +1479,6 @@
       "category": "Nasional"
     },
     {
-      "id": "f0d15a4816dc6b962e5c071d",
-      "source": "ANTARA",
-      "title": "Sevilla berpesta gol ke gawang Malaga dengan skor 6-1",
-      "summary": "Sevilla berpesta gol dengan skor 6-1 ke gawang Malaga ketika kedua tim bertemu pada pekan ke-15 Liga Spanyol di Stadion ...",
-      "url": "https://www.antaranews.com/berita/5905543/sevilla-berpesta-gol-ke-gawang-malaga-dengan-skor-6-1",
-      "imageUrl": "https://img.antaranews.com/cache/800x533/2026/12/08/image-2026-12-08T061918.656.jpg",
-      "publishedAt": "2026-12-07T23:30:20.000Z",
-      "category": "Olahraga"
-    },
-    {
       "id": "60bd2a54e594a958c38a8fe3",
       "source": "CNN Indonesia",
       "title": "Denis Villeneuve Harap Dunesday Jadi Perayaan Sinema",
@@ -1172,26 +1486,6 @@
       "url": "https://www.cnnindonesia.com/hiburan/20261205165049-220-1435366/sutradara-berdamai-dune-3-tayang-bareng-avengers-doomsday",
       "imageUrl": "https://akcdn.detik.net.id/visual/2026/12/05/avengers-doomsday-dan-dune-part-three-1796464642256_169.jpeg?w=360&q=90",
       "publishedAt": "2026-12-07T23:30:06.000Z",
-      "category": "Nasional"
-    },
-    {
-      "id": "1caf5c1232ae5a65447ddd9a",
-      "source": "ANTARA",
-      "title": "Wagub Sumbar ajak warga jaga kerukunan saat sambut 71 perantau Papua",
-      "summary": "ANTARA - Wakil Gubernur Sumatera Barat Vasko Ruseimy mengajak seluruh elemen masyarakat menjaga kerukunan dan menahan ...",
-      "url": "https://www.antaranews.com/video/5905511/wagub-sumbar-ajak-warga-jaga-kerukunan-saat-sambut-71-perantau-papua",
-      "imageUrl": "https://img.antaranews.com/cache/800x533/2026/12/WAGUB-SUMBAR.jpg",
-      "publishedAt": "2026-12-07T23:28:34.000Z",
-      "category": "Sosial & Budaya"
-    },
-    {
-      "id": "475b4264fde55fc6fb98fbe8",
-      "source": "ANTARA",
-      "title": "Jakarta diperkirakan hujan ringan pada Selasa",
-      "summary": "Badan Meteorologi, Klimatologi, dan Geofisika (BMKG) memprakirakan&nbsp;seluruh wilayah Jakarta akan diguyur hujan ...",
-      "url": "https://www.antaranews.com/berita/5905539/jakarta-diperkirakan-hujan-ringan-pada-selasa",
-      "imageUrl": "https://img.antaranews.com/cache/800x533/2026/01/26/1000227626.jpg",
-      "publishedAt": "2026-12-07T23:27:51.000Z",
       "category": "Nasional"
     },
     {
@@ -1222,26 +1516,6 @@
       "url": "https://www.cnnindonesia.com/olahraga/20261208060957-178-1436086/boy-arnez-sudah-jadi-buah-bibir-di-liga-voli-korea-bikin-lawan-waswas",
       "imageUrl": "https://akcdn.detik.net.id/visual/2026/12/07/boy-arnez-arabi-bersama-kb-insurance-stars-1796621793710_169.png?w=360&q=90",
       "publishedAt": "2026-12-07T23:20:19.000Z",
-      "category": "Olahraga"
-    },
-    {
-      "id": "f67998f4f94e12faf1d5f4f0",
-      "source": "ANTARA",
-      "title": "DKI kemarin, stok pangan aman hingga gelar pasar murah",
-      "summary": "Peristiwa penting dan menarik terjadi di Jakarta pada Senin (7/12) di antaranya Pemprov DKI memastikan stok pangan aman ...",
-      "url": "https://www.antaranews.com/berita/5905535/dki-kemarin-stok-pangan-aman-hingga-gelar-pasar-murah",
-      "imageUrl": "https://img.antaranews.com/cache/800x533/2026/12/06/pasar-murah-saat-hbkb-di-jakarta-2923439.jpg",
-      "publishedAt": "2026-12-07T23:19:13.000Z",
-      "category": "Nasional"
-    },
-    {
-      "id": "ed243b018c8df3b953f4d660",
-      "source": "ANTARA",
-      "title": "Fiorentina amankan kemenangan 3-1 atas Cagliari",
-      "summary": "Fiorentina mengamankan kemenangan 3-1 atas Cagliari pada pekan ke-14 Liga Italia di Stadion Artemio Franchi, Florence, ...",
-      "url": "https://www.antaranews.com/berita/5905531/fiorentina-amankan-kemenangan-3-1-atas-cagliari",
-      "imageUrl": "https://img.antaranews.com/cache/800x533/2026/12/08/image-2026-12-08T060442.256.jpg",
-      "publishedAt": "2026-12-07T23:10:02.000Z",
       "category": "Olahraga"
     },
     {
@@ -1398,8 +1672,8 @@
       "publishedAt": "2026-12-07T21:20:41.000Z",
       "category": "Teknologi",
       "externalMetrics": {
-        "points": 165,
-        "replies": 43
+        "points": 179,
+        "replies": 52
       }
     },
     {
@@ -1426,8 +1700,8 @@
       "publishedAt": "2026-12-07T21:06:26.000Z",
       "category": "Teknologi",
       "externalMetrics": {
-        "points": 401,
-        "replies": 90
+        "points": 426,
+        "replies": 101
       }
     },
     {
@@ -1474,8 +1748,8 @@
       "publishedAt": "2026-12-07T19:49:54.000Z",
       "category": "Teknologi",
       "externalMetrics": {
-        "points": 260,
-        "replies": 90
+        "points": 275,
+        "replies": 94
       }
     },
     {
@@ -1497,24 +1771,6 @@
       "imageUrl": "https://akcdn.detik.net.id/visual/2026/10/27/persija-jakarta-kalahkan-persik-kediri-1793063467066_169.jpeg?w=360&q=90",
       "publishedAt": "2026-12-07T19:15:39.000Z",
       "category": "Nasional"
-    },
-    {
-      "id": "99f16a5c4ecb8a183a5a4f4f",
-      "kind": "social",
-      "platform": "Hacker News",
-      "source": "Hacker News",
-      "authorName": "blnkhz",
-      "authorHandle": "blnkhz",
-      "title": "blnkhz · @blnkhz",
-      "summary": "Show HN: I found a dead Microsoft URL on a $3 shirt and registered it",
-      "url": "https://news.ycombinator.com/item?id=50799160",
-      "imageUrl": "",
-      "publishedAt": "2026-12-07T19:11:24.000Z",
-      "category": "Teknologi",
-      "externalMetrics": {
-        "points": 143,
-        "replies": 36
-      }
     },
     {
       "id": "6f4f5879786a4501796b5953",
@@ -1540,8 +1796,8 @@
       "publishedAt": "2026-12-07T18:46:09.000Z",
       "category": "Teknologi",
       "externalMetrics": {
-        "points": 676,
-        "replies": 79
+        "points": 719,
+        "replies": 84
       }
     },
     {
@@ -1598,8 +1854,8 @@
       "publishedAt": "2026-12-07T17:37:36.000Z",
       "category": "Teknologi",
       "externalMetrics": {
-        "points": 360,
-        "replies": 344
+        "points": 405,
+        "replies": 372
       }
     },
     {
@@ -1626,8 +1882,8 @@
       "publishedAt": "2026-12-07T17:00:54.000Z",
       "category": "Teknologi",
       "externalMetrics": {
-        "points": 451,
-        "replies": 263
+        "points": 469,
+        "replies": 269
       }
     },
     {
@@ -1664,8 +1920,8 @@
       "publishedAt": "2026-12-07T16:44:34.000Z",
       "category": "Teknologi",
       "externalMetrics": {
-        "points": 289,
-        "replies": 180
+        "points": 297,
+        "replies": 182
       }
     },
     {
@@ -1729,16 +1985,6 @@
       "category": "Lingkungan"
     },
     {
-      "id": "d5859fc289e459714bb91ec6",
-      "source": "CNN Indonesia",
-      "title": "Gonzalez Negosiasi dengan Trackhouse, Raul Fernandez ke Ducati?",
-      "summary": "Juara dunia Moto2 2026, Manuel Gonzalez dilaporkan sedang dalam negosiasi dengan Trackhouse. Kondisi itu meningkatkan kans Raul Fernandez gabung Ducati.",
-      "url": "https://www.cnnindonesia.com/olahraga/20261207200045-156-1436033/gonzalez-negosiasi-dengan-trackhouse-raul-fernandez-ke-ducati",
-      "imageUrl": "https://akcdn.detik.net.id/visual/2026/12/07/manuel-gonzalez-1796648911856_169.jpeg?w=360&q=90",
-      "publishedAt": "2026-12-07T15:40:32.000Z",
-      "category": "Dunia"
-    },
-    {
       "id": "2bee5630f6f9e685895e83de",
       "kind": "social",
       "platform": "Hacker News",
@@ -1752,8 +1998,8 @@
       "publishedAt": "2026-12-07T15:39:06.000Z",
       "category": "Teknologi",
       "externalMetrics": {
-        "points": 189,
-        "replies": 170
+        "points": 204,
+        "replies": 196
       }
     },
     {
@@ -1771,50 +2017,10 @@
       "publishedAt": "2026-12-07T15:38:42.069Z",
       "category": "Pendidikan",
       "externalMetrics": {
-        "likes": 0,
-        "replies": 0,
+        "likes": 1,
+        "replies": 1,
         "reposts": 0
       }
-    },
-    {
-      "id": "f185696a6fb3898e149d1303",
-      "source": "CNN Indonesia",
-      "title": "VIDEO: Bareskrim Polri Tangkap 8 Tersangka Kasus Hoaks Papua",
-      "summary": "Polri menangkap 8 pemilik akun penyebar berita bohong di media sosial terkait isu penyerangan asrama mahasiswa Papua di Kendari, yang memicu kericuhan di Papua.",
-      "url": "https://www.cnnindonesia.com/tv/20261207215533-400-1436067/video-bareskrim-polri-tangkap-8-tersangka-kasus-hoaks-papua",
-      "imageUrl": "https://akcdn.detik.net.id/visual/2026/12/07/bareskrim-polri-tangkap-8-tersangka-kasus-hoaks-papua-1796655985565_169.png?w=360&q=90",
-      "publishedAt": "2026-12-07T15:38:39.000Z",
-      "category": "Sosial & Budaya"
-    },
-    {
-      "id": "2264442671b988cefcb9342f",
-      "source": "CNN Indonesia",
-      "title": "34 Pengungsi Asal Jawa Timur Dievakuasi dari Wamena",
-      "summary": "Sebanyak 34 warga Jawa Timur yang mengungsi akibat kerusuhan di Wamena berhasil dipulangkan dengan bantuan pesawat Hercules.",
-      "url": "https://www.cnnindonesia.com/nasional/20261207185650-20-1436011/34-pengungsi-asal-jawa-timur-dievakuasi-dari-wamena",
-      "imageUrl": "https://akcdn.detik.net.id/visual/2026/12/05/gelombang-eksodus-warga-pendatang-tinggalkan-wamena-1796466779113_169.jpeg?w=360&q=90",
-      "publishedAt": "2026-12-07T15:30:55.000Z",
-      "category": "Nasional"
-    },
-    {
-      "id": "a82bfb9369a82cfeefdafc83",
-      "source": "CNN Indonesia",
-      "title": "VIDEO: Bocah Pinggir Rel Jago Bahasa Inggris Diundang Gubernur Pramono",
-      "summary": "Gara-gara berbincang menggunakan bahasa Inggris dengan fasih, Fahri, bocah asal Jatinegara, Jakarta Timur, viral hingga diundang Gubernur Jakarta ke Balai Kota.",
-      "url": "https://www.cnnindonesia.com/tv/20261207215509-400-1436065/video-bocah-pinggir-rel-jago-bahasa-inggris-diundang-gubernur-pramono",
-      "imageUrl": "https://akcdn.detik.net.id/visual/2026/12/07/httpsyoutubeccxtmmw1km-1796655499251_169.png?w=360&q=90",
-      "publishedAt": "2026-12-07T15:11:10.000Z",
-      "category": "Nasional"
-    },
-    {
-      "id": "8e439c47a958817d07751dc4",
-      "source": "CNN Indonesia",
-      "title": "FOTO: Seruan Antikorupsi Menggema di Persimpangan Sarinah Jakarta",
-      "summary": "Seruan antikorupsi menggema di persimpangan Mal Sarinah, Jakarta, Senin (7/12).",
-      "url": "https://www.cnnindonesia.com/nasional/20261207180631-22-1435989/foto-seruan-antikorupsi-menggema-di-persimpangan-sarinah-jakarta",
-      "imageUrl": "https://akcdn.detik.net.id/visual/2026/12/07/aksi-hakordia-curi-perhatian-para-pengemudi-di-persimpangan-sarinah-1796641465769_169.jpeg?w=360&q=90",
-      "publishedAt": "2026-12-07T15:10:42.000Z",
-      "category": "Nasional"
     },
     {
       "id": "5680b6dfa3d742781d293d0b",
@@ -1834,184 +2040,6 @@
         "likes": 0,
         "replies": 0,
         "reposts": 1
-      }
-    },
-    {
-      "id": "ac3707cfbc905c02e99818f5",
-      "source": "CNN Indonesia",
-      "title": "Tiwi Rebut Penghargaan Busana Terbaik di BWF World Tour Finals 2026",
-      "summary": "Amallia Cahaya Pratiwi yang menggunakan busana Songket Silungkang terpilih sebagai atlet perempuan dengan busana wanita pada Gala Dinner BWF World Tour Finals.",
-      "url": "https://www.cnnindonesia.com/olahraga/20261207215938-170-1436066/tiwi-rebut-penghargaan-busana-terbaik-di-bwf-world-tour-finals-2026",
-      "imageUrl": "https://akcdn.detik.net.id/visual/2026/12/07/amallia-cahaya-pratiwi-1796655398317_169.jpeg?w=360&q=90",
-      "publishedAt": "2026-12-07T15:03:42.000Z",
-      "category": "Olahraga"
-    },
-    {
-      "id": "7f2f4d648f651b8ff3895a4d",
-      "source": "CNN Indonesia",
-      "title": "Polri Sita Rp3 M dan Uang Dolar AS-Singapura dari Kasus Makar Listyo Cs",
-      "summary": "Bareskrim Polri menyita uang sejumlah Rp3 miliar dan banyak uang asing terkait kasus dugaan makar yang melibatkan Listyo Sigit Cs.",
-      "url": "https://www.cnnindonesia.com/nasional/20261207202423-12-1436043/polri-sita-rp3-m-uang-dolar-as-singapura-dari-kasus-makar-listyo-cs",
-      "imageUrl": "https://akcdn.detik.net.id/visual/2026/11/03/kasus-penyadapan-prabowo-1793713936490_169.jpeg?w=360&q=90",
-      "publishedAt": "2026-12-07T15:00:45.000Z",
-      "category": "Nasional"
-    },
-    {
-      "id": "960854408b928fdb6c876928",
-      "source": "CNN Indonesia",
-      "title": "PM Jepang Dikritik Habiskan Rp214 Juta Buat Make Up saat Kampanye",
-      "summary": "PM Jepang Sanae Takaichi membela penggunaan dana politik untuk membayar jasa rias wajah dan penataan rambutnya selama kampanye pemilihan ketua Partai LDP 2025.",
-      "url": "https://www.cnnindonesia.com/internasional/20261207203534-113-1436055/pm-jepang-dikritik-habiskan-rp214-juta-buat-make-up-saat-kampanye",
-      "imageUrl": "https://akcdn.detik.net.id/visual/2026/02/09/japan-electionldp-1770598729874_169.jpeg?w=360&q=90",
-      "publishedAt": "2026-12-07T14:50:00.000Z",
-      "category": "Politik"
-    },
-    {
-      "id": "8d949aa6f7c6f0d1172b35d7",
-      "source": "CNN Indonesia",
-      "title": "VIDEO: TNI AU Bantu Proses Pengantaran Jenazah Korban Kerusuhan Wamena",
-      "summary": "TNI Angkatan Udara membantu proses pengantaran jenazah korban kerusuhan di Wamena, Papua Pegunungan, menuju Biak agar dapat kembali ke tengah keluarga.",
-      "url": "https://www.cnnindonesia.com/tv/20261207192334-400-1436027/video-tni-au-bantu-proses-pengantaran-jenazah-korban-kerusuhan-wamena",
-      "imageUrl": "https://akcdn.detik.net.id/visual/2026/12/07/tni-au-bantu-proses-pengantaran-jenazah-korban-kerusuhan-wamena-1796647625857_169.png?w=360&q=90",
-      "publishedAt": "2026-12-07T14:45:07.000Z",
-      "category": "Nasional"
-    },
-    {
-      "id": "31b5cad18d6b663848ab4322",
-      "source": "CNN Indonesia",
-      "title": "SBY Mau Tanya Listyo Sigit: Mengapa Menyadap Saya?",
-      "summary": "Susilo Bambang Yudhoyono mengungkap keheranannya menjadi korban penyadapan ilegal diduga oleh mantan Kapolri Listyo Sigit Cs.",
-      "url": "https://www.cnnindonesia.com/nasional/20261207213238-12-1436063/sby-mau-tanya-listyo-sigit-mengapa-menyadap-saya",
-      "imageUrl": "https://akcdn.detik.net.id/visual/2025/02/27/susilo-bambang-yudhoyono-di-akmil-magelang-1740658156806_169.jpeg?w=360&q=90",
-      "publishedAt": "2026-12-07T14:40:17.000Z",
-      "category": "Nasional"
-    },
-    {
-      "id": "fbd2c5572f61876f24fc73c5",
-      "source": "CNN Indonesia",
-      "title": "Kondisi Mbappe Jadi Sorotan Jelang Arsenal vs Madrid",
-      "summary": "Tim pelatih Real Madrid terus memonitor kondisi Kylian Mbappe jelang melawan Arsenal pada matchday keenam Liga Champions.",
-      "url": "https://www.cnnindonesia.com/olahraga/20261207184128-142-1436005/kondisi-mbappe-jadi-sorotan-jelang-arsenal-vs-madrid",
-      "imageUrl": "https://akcdn.detik.net.id/visual/2026/11/29/real-madrid-kalah-dari-alaves-1795930214479_169.jpeg?w=360&q=90",
-      "publishedAt": "2026-12-07T14:34:37.000Z",
-      "category": "Olahraga"
-    },
-    {
-      "id": "590b399b6d1323cf8a9ce5f6",
-      "source": "CNN Indonesia",
-      "title": "Polri Ungkap Kelompok Makar Listyo Cs Intai Prabowo dan Lingkar Istana",
-      "summary": "Polri ungkap dugaan makar dengan pengintaian terhadap Presiden Prabowo. Enam anggota polisi ditetapkan tersangka, termasuk Listyo Sigit.",
-      "url": "https://www.cnnindonesia.com/nasional/20261207205151-32-1436057/polri-ungkap-kelompok-makar-listyo-cs-intai-prabowo-dan-lingkar-istana",
-      "imageUrl": "https://akcdn.detik.net.id/visual/2026/11/03/ahrie-sonta-1793700508343_169.jpeg?w=360&q=90",
-      "publishedAt": "2026-12-07T14:31:37.000Z",
-      "category": "Politik"
-    },
-    {
-      "id": "004e32c1fa1473caf9ec7f86",
-      "source": "CNN Indonesia",
-      "title": "Inflasi Turun, Tito Minta Pemda Waspada Tekanan Harga Jelang Nataru",
-      "summary": "Mendagri Tito Karnavian ingatkan Pemda waspadai inflasi menjelang Nataru. Stabilitas harga perlu dijaga meski inflasi nasional turun menjadi 3,01%.",
-      "url": "https://www.cnnindonesia.com/nasional/20261207210225-20-1436060/inflasi-turun-tito-minta-pemda-waspada-tekanan-harga-jelang-nataru",
-      "imageUrl": "https://akcdn.detik.net.id/visual/2026/12/07/menteri-dalam-negeri-mendagri-muhammad-tito-karnavian-1796652123697_169.jpeg?w=360&q=90",
-      "publishedAt": "2026-12-07T14:20:33.000Z",
-      "category": "Nasional"
-    },
-    {
-      "id": "4f7b57c094b79889a2c53161",
-      "source": "CNN Indonesia",
-      "title": "Detik-detik Bus di Turki Tergelincir dan Terjun Menuruni Tebing",
-      "summary": "Dua orang mengalami luka ringan setelah sebuah bus tergelincir di Izmir, Turki pada Senin (7/12).",
-      "url": "https://www.cnnindonesia.com/internasional/20261207185023-139-1436009/detik-detik-bus-di-turki-tergelincir-dan-terjun-menuruni-tebing",
-      "imageUrl": "https://akcdn.detik.net.id/visual/2026/12/07/thumbnail-video-1796644318315_169.jpeg?w=360&q=90",
-      "publishedAt": "2026-12-07T14:20:00.000Z",
-      "category": "Nasional"
-    },
-    {
-      "id": "5e4026b79e2dfdac917321f1",
-      "source": "CNN Indonesia",
-      "title": "VIDEO: TNI AU di Balik Evakuasi Wamena",
-      "summary": "Konflik di Wamena Papua Pegunungan memaksa ribuan warga meninggalkan tempat tinggal mereka demi keselamatan.",
-      "url": "https://www.cnnindonesia.com/tv/20261207192323-400-1436025/video-tni-au-di-balik-evakuasi-wamena",
-      "imageUrl": "https://akcdn.detik.net.id/visual/2026/12/07/tni-au-di-balik-evakuasi-wamena-1796647507319_169.png?w=360&q=90",
-      "publishedAt": "2026-12-07T14:15:24.000Z",
-      "category": "Nasional"
-    },
-    {
-      "id": "7da34fedac0ebde2eb9c6abc",
-      "source": "CNN Indonesia",
-      "title": "MPR Putuskan Pemilihan Wapres Dilakukan Sesuai UU MD3",
-      "summary": "Panitia Ad Hoc MPR merampungkan rapat pleno untuk mekanisme pemilihan wakil presiden sisa masa jabatan 2024-2029, Senin (7/12). Ini dia hasilnya.",
-      "url": "https://www.cnnindonesia.com/nasional/20261207110539-32-1435780/mpr-putuskan-pemilihan-wapres-dilakukan-sesuai-uu-md3",
-      "imageUrl": "https://akcdn.detik.net.id/visual/2026/11/24/foto-kolase-amran-sulaiman-dan-sugiono-1795493318706_169.jpeg?w=360&q=90",
-      "publishedAt": "2026-12-07T14:13:07.000Z",
-      "category": "Politik"
-    },
-    {
-      "id": "01831acc31c451ecf235eb96",
-      "source": "CNN Indonesia",
-      "title": "Daftar Lengkap Nominasi Golden Globe Awards 2027",
-      "summary": "Hollywood Foreign Press Association (HFPA) resmi mengumumkan daftar lengkap nominasi Golden Globe Awards 2027 pada Senin (7/12) malam waktu Indonesia.",
-      "url": "https://www.cnnindonesia.com/hiburan/20261207205819-220-1436058/daftar-lengkap-nominasi-golden-globe-awards-2027",
-      "imageUrl": "https://akcdn.detik.net.id/visual/2025/01/03/ilustrasi-golden-globe-awards_169.jpeg?w=360&q=90",
-      "publishedAt": "2026-12-07T14:07:11.000Z",
-      "category": "Nasional"
-    },
-    {
-      "id": "a3212d8c4faa0dab2369a138",
-      "source": "CNN Indonesia",
-      "title": "Lelang Jersey Michael Jordan saat Bela Chicago Bulls Tembus Rp12,8 M",
-      "summary": "Sebuah koleksi memorabilia yang pernah dipakai legenda NBA, Michael Jordan akan dilelang di New York.",
-      "url": "https://www.cnnindonesia.com/olahraga/20261207135145-182-1435859/lelang-jersey-michael-jordan-saat-bela-chicago-bulls-tembus-rp128-m",
-      "imageUrl": "https://akcdn.detik.net.id/visual/2026/12/07/thumbnail-video-1796626272598_169.jpeg?w=360&q=90",
-      "publishedAt": "2026-12-07T14:02:50.000Z",
-      "category": "Nasional"
-    },
-    {
-      "id": "c0fb2f40b35e766383ea205e",
-      "source": "CNN Indonesia",
-      "title": "Jaga Pasokan, Wamentan Minta Perajin Tahu-Tempe Tak Mogok Produksi",
-      "summary": "Wakil Menteri Pertanian Alim Setiawan Slamet meminta perajin tahu dan tempe tidak menghentikan produksi meski terjadi kenaikan harga kedelai di pasaran.",
-      "url": "https://www.cnnindonesia.com/ekonomi/20261207175921-92-1435987/jaga-pasokan-wamentan-minta-perajin-tahu-tempe-tak-mogok-produksi",
-      "imageUrl": "https://akcdn.detik.net.id/visual/2026/10/19/alim-setiawan-siapkan-transisi-rektor-ipb-usai-jadi-wamentan-1792386189586_169.png?w=360&q=90",
-      "publishedAt": "2026-12-07T14:00:36.000Z",
-      "category": "Politik"
-    },
-    {
-      "id": "005e348eb809238186c21cec",
-      "source": "CNN Indonesia",
-      "title": "VIDEO: Pemerintah Bantu Pengungsi Kerusuhan Papua Lewati Masa Kritis",
-      "summary": "Menteri Sosial memastikan pemerintah terus mendampingi warga terdampak konflik sosial di Papua dan Kendari hingga kondisi mereka benar-benar pulih.",
-      "url": "https://www.cnnindonesia.com/tv/20261207192355-400-1436024/video-pemerintah-bantu-pengungsi-kerusuhan-papua-lewati-masa-kritis",
-      "imageUrl": "https://akcdn.detik.net.id/visual/2026/12/07/pemerintah-bantu-pengungsi-kerusuhan-papua-lewati-masa-kritis-1796647317061_169.png?w=360&q=90",
-      "publishedAt": "2026-12-07T14:00:30.000Z",
-      "category": "Politik"
-    },
-    {
-      "id": "53358f3ad363fbf69d8c0549",
-      "source": "CNN Indonesia",
-      "title": "Eisenkot Akan Beri Susunan Kabinet Baru ke Knesset Israel, Siapa Saja?",
-      "summary": "Kandidat PM Israel yang ditunjukbentuk pemerintahan baru, Gadi Eisenkot, kemungkinan akanajukan susunan pemerintahannyake parlemen Kamis-Minggu pekan ini.",
-      "url": "https://www.cnnindonesia.com/internasional/20261207202040-120-1436044/eisenkot-akan-beri-susunan-kabinet-baru-ke-knesset-israel-siapa-saja",
-      "imageUrl": "https://akcdn.detik.net.id/visual/2026/12/01/israel-politics-1796111117473_169.jpeg?w=360&q=90",
-      "publishedAt": "2026-12-07T13:50:00.000Z",
-      "category": "Politik"
-    },
-    {
-      "id": "2aa8d9399b5e02f4f8a5db51",
-      "kind": "social",
-      "platform": "Hacker News",
-      "source": "Hacker News",
-      "authorName": "gaybees",
-      "authorHandle": "gaybees",
-      "title": "gaybees · @gaybees",
-      "summary": "Critical Vulnerability Chain in TeamViewer Clients",
-      "url": "https://news.ycombinator.com/item?id=50793983",
-      "imageUrl": "",
-      "publishedAt": "2026-12-07T11:35:17.000Z",
-      "category": "Teknologi",
-      "externalMetrics": {
-        "points": 525,
-        "replies": 144
       }
     },
     {
@@ -2158,26 +2186,8 @@
       "publishedAt": "2026-12-06T01:50:05.000Z",
       "category": "Teknologi",
       "externalMetrics": {
-        "points": 43,
-        "replies": 12
-      }
-    },
-    {
-      "id": "22e043b55db03aa88bf58b96",
-      "kind": "social",
-      "platform": "Hacker News",
-      "source": "Hacker News",
-      "authorName": "luu",
-      "authorHandle": "luu",
-      "title": "luu · @luu",
-      "summary": "OpenRouter has GPT-4 and GPT-3.5 endpoints but they go to GPT-4.1 mini/4o",
-      "url": "https://news.ycombinator.com/item?id=50779738",
-      "imageUrl": "",
-      "publishedAt": "2026-12-06T00:55:53.000Z",
-      "category": "Teknologi",
-      "externalMetrics": {
-        "points": 103,
-        "replies": 47
+        "points": 50,
+        "replies": 13
       }
     },
     {
@@ -2291,6 +2301,24 @@
       "category": "Nasional"
     },
     {
+      "id": "ee114ca2364cebabccc1a9e8",
+      "kind": "social",
+      "platform": "Hacker News",
+      "source": "Hacker News",
+      "authorName": "nateb2022",
+      "authorHandle": "nateb2022",
+      "title": "nateb2022 · @nateb2022",
+      "summary": "Qwen 4 Is Looped, 18.3 pts on LiveCodeBench, 6.7 pts on AIME, Zero Regressions",
+      "url": "https://news.ycombinator.com/item?id=50770858",
+      "imageUrl": "",
+      "publishedAt": "2026-12-05T06:18:34.000Z",
+      "category": "Teknologi",
+      "externalMetrics": {
+        "points": 12,
+        "replies": 1
+      }
+    },
+    {
       "id": "b1f1e8c77fcba625c9e93063",
       "source": "BBC News Indonesia",
       "title": "Di tengah ekonomi sulit, tercatat ratusan kasus pembungkaman di bawah pemerintahan Prabowo – 'Memang itu kondisi kita alami, kenapa harus dibungkam?'",
@@ -2341,36 +2369,6 @@
       }
     },
     {
-      "id": "19d3b4acfa6a701d7065904a",
-      "kind": "social",
-      "platform": "Mastodon",
-      "source": "Mastodon",
-      "authorName": "SorteKanin@feddit.dk",
-      "authorHandle": "SorteKanin@feddit.dk",
-      "title": "SorteKanin@feddit.dk · @SorteKanin@feddit.dk",
-      "summary": "Nu kan du få dit sundhedskort i AltID https:// feddit.dk/post/26667936",
-      "url": "https://feddit.dk/post/26667936",
-      "imageUrl": "",
-      "avatarUrl": "https://files.mastodon.social/cache/accounts/avatars/110/480/523/312/763/772/original/ebe8c5f8773f3395.png",
-      "publishedAt": "2026-12-04T10:39:38.928Z",
-      "category": "Teknologi",
-      "externalMetrics": {
-        "likes": 0,
-        "replies": 4,
-        "reposts": 1
-      }
-    },
-    {
-      "id": "dd00db9cc5bcde3f392e7386",
-      "source": "BBC News Indonesia",
-      "title": "Israel dan Hizbullah diduga melakukan kejahatan perang dalam konflik Lebanon, kata PBB",
-      "summary": "Israel membantah laporan dari kantor hak asasi manusia PBB dan mengatakan pesan yang terkandung dalam laporan itu adalah \"terorisme menguntungkan\".",
-      "url": "https://www.bbc.com/indonesia/articles/ckyvdgmqgr0eo?at_medium=RSS&at_campaign=rss",
-      "imageUrl": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/1e1e/live/9ff28f20-eda0-11f1-a094-5fdc692f3e33.jpg",
-      "publishedAt": "2026-12-04T04:09:49.000Z",
-      "category": "Nasional"
-    },
-    {
       "id": "53cb738e33af4f985d777575",
       "source": "BBC News Indonesia",
       "title": "Menelisik pemantik kerusuhan setelah kematian siswi SMA di Malang - 'Ada luka komunitas yang dulu belum sembuh'",
@@ -2391,26 +2389,6 @@
       "category": "Pendidikan"
     },
     {
-      "id": "aaf831f2ea5bd9edeb86a656",
-      "kind": "social",
-      "platform": "Mastodon",
-      "source": "Mastodon",
-      "authorName": "Svenska Yle",
-      "authorHandle": "svenska_yle@ahlroos.me",
-      "title": "Svenska Yle · @svenska_yle@ahlroos.me",
-      "summary": "Nvidias chefsjurist motsäger vd:n Jensen Huang inför utfrågning i USA:s senat Skandalen kring teknikjätten Nvidia tätnar inför torsdagens offentliga förhör. https:// yle.fi/a/7-10109791 # Företag # Jensenhuang # Nvidia # Teknologi # Usa # Ekonomi # Utrikes",
-      "url": "https://social.ahlroos.me/@svenska_yle/117721126093017589",
-      "imageUrl": "",
-      "avatarUrl": "https://files.mastodon.social/cache/accounts/avatars/116/832/402/206/935/570/original/2044b17a9ef8e3e7.jpg",
-      "publishedAt": "2026-12-03T07:12:53.000Z",
-      "category": "Teknologi",
-      "externalMetrics": {
-        "likes": 0,
-        "replies": 0,
-        "reposts": 1
-      }
-    },
-    {
       "id": "60bd8e5d1b6ad83c80b61c92",
       "source": "ANTARA Pendidikan",
       "title": "9 ide kegiatan Natal di rumah bersama keluarga yang seru dan berkesan",
@@ -2419,26 +2397,6 @@
       "imageUrl": "https://img.antaranews.com/cache/800x533/2026/11/21/20261120_185413.jpg",
       "publishedAt": "2026-12-03T06:23:25.000Z",
       "category": "Pendidikan"
-    },
-    {
-      "id": "b0080be299e2e94edf79dddf",
-      "source": "ANTARA Ekonomi",
-      "title": "Mau beli motor listrik bekas? Periksa 8 hal ini sebelum deal",
-      "summary": "Membeli motor listrik bekas bisa menjadi alternatif bagi masyarakat yang ingin memiliki kendaraan ramah lingkungan ...",
-      "url": "https://otomotif.antaranews.com/berita/5895775/mau-beli-motor-listrik-bekas-periksa-8-hal-ini-sebelum-deal",
-      "imageUrl": "https://img.antaranews.com/cache/800x533/2026/11/13/Festival-kendaraan-listrik-di-Malang-131126-abs-3.jpg",
-      "publishedAt": "2026-12-03T06:02:06.000Z",
-      "category": "Nasional"
-    },
-    {
-      "id": "8898aa688298edccb69c5c0d",
-      "source": "BBC News Indonesia",
-      "title": "Dua perempuan yang pertemukan korban ke Bupati Kupang jadi tersangka kasus kekerasan seksual – Bagaimana kronologinya?",
-      "summary": "Peristiwa itu disebut terjadi di rumah jabatan Bupati Kupang pada Rabu (11/11) malam. Korban diajak oleh dua orang kenalannya ke rumah dinas bupati dengan iming-iming mendapatkan pekerjaan.",
-      "url": "https://www.bbc.com/indonesia/articles/c6742ldk9yyxo?at_medium=RSS&at_campaign=rss",
-      "imageUrl": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/3cf9/live/31e4e5e0-eed7-11f1-a64f-31cf57881c52.jpg",
-      "publishedAt": "2026-12-03T05:06:00.000Z",
-      "category": "Nasional"
     },
     {
       "id": "85fee50076df8aa033bffd71",
@@ -3149,6 +3107,36 @@
       "imageUrl": "https://img.antaranews.com/cache/800x533/2025/12/18/unnamed.v1.jpg",
       "publishedAt": "2025-12-18T09:46:23.000Z",
       "category": "Dunia"
+    },
+    {
+      "id": "92db9c055e039b7d5f3e01ca",
+      "source": "ANTARA Olahraga",
+      "title": "SEA Games: mempererat tali persaudaraan lewat olahraga",
+      "summary": "Southeast Asian Games (SEA Games) ke-33 mulai diselenggarakan pada 9 hingga 20 Desember dengan Thailand sebagai tuan ...",
+      "url": "https://www.antaranews.com/berita/5307148/sea-games-mempererat-tali-persaudaraan-lewat-olahraga",
+      "imageUrl": "https://img.antaranews.com/cache/800x533/2025/12/16/tim-dayung-quadruple-sculls-putra-indonesia-raih-medali-emas-2691082.jpg",
+      "publishedAt": "2025-12-16T06:59:32.000Z",
+      "category": "Olahraga"
+    },
+    {
+      "id": "13540b2502278692f4ac0481",
+      "source": "ANTARA Olahraga",
+      "title": "Mengenal olahraga Sepak Takraw: Aturan dan cara bermainnya",
+      "summary": "Pernahkah melihat pertandingan yang memadukan kelincahan voli dengan teknik tendangan akrobatik ala sepak bola, namun ...",
+      "url": "https://www.antaranews.com/berita/5300677/mengenal-olahraga-sepak-takraw-aturan-dan-cara-bermainnya",
+      "imageUrl": "https://img.antaranews.com/cache/800x533/2025/06/27/1000945174_1.jpg",
+      "publishedAt": "2025-12-12T00:13:19.000Z",
+      "category": "Olahraga"
+    },
+    {
+      "id": "3931b1cb1d87cba540cd04a1",
+      "source": "ANTARA Olahraga",
+      "title": "Simak tata cara dan aturan bermain olahraga Petanque",
+      "summary": "Petanque merupakan olahraga asal Prancis yang terlihat santai, karena hanya perlu melempar bola di lapangan pasir atau ...",
+      "url": "https://www.antaranews.com/berita/5300674/simak-tata-cara-dan-aturan-bermain-olahraga-petanque",
+      "imageUrl": "https://img.antaranews.com/cache/800x533/2023/05/22/pentaque.jpg",
+      "publishedAt": "2025-12-12T00:11:08.000Z",
+      "category": "Olahraga"
     },
     {
       "id": "ff570b980b0ebc5a448ddf3c",
