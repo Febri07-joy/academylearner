@@ -29,6 +29,14 @@ const feeds = [
   { name: 'CNN Indonesia', url: 'https://www.cnnindonesia.com/rss' },
   { name: 'BBC News Indonesia', url: 'https://feeds.bbci.co.uk/indonesia/rss.xml' },
   { name: 'Tribunnews', url: 'https://www.tribunnews.com/rss' },
+  { name: 'CNBC Indonesia', url: 'https://www.cnbcindonesia.com/news/rss', category: 'Nasional' },
+  { name: 'Bisnis.com', url: 'https://www.bisnis.com/index.php?format=feed&type=rss', category: 'Ekonomi' },
+  { name: 'Detik.com', url: 'https://news.detik.com/rss', category: 'Nasional' },
+  { name: 'Republika', url: 'https://www.republika.co.id/rss', category: 'Nasional' },
+  { name: 'Tempo', url: 'https://www.tempo.co/rss', category: 'Nasional' },
+  { name: 'Suara.com', url: 'https://www.suara.com/rss' },
+  { name: 'Merdeka.com', url: 'https://www.merdeka.com/feed/' },
+  { name: 'Kontan.co.id', url: 'https://rss.kontan.co.id/news/all', category: 'Ekonomi' },
 ];
 
 function decode(value = '') {
