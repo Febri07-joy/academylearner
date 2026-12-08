@@ -308,7 +308,6 @@
     {
       "category": "Matematika · Kalkulus",
       "title": "Turunan: laju perubahan dan garis singgung",
-      "glyph": "∂",
       "sourceName": "OpenStax · Calculus Volume 1",
       "url": "https://openstax.org/books/calculus-volume-1/pages/3-introduction",
       "text": "Turunan mengukur perubahan sesaat dan kemiringan garis singgung.",
@@ -341,12 +340,16 @@
       "publisherId": "ruang-bernalar",
       "publisherName": "Ruang Bernalar",
       "publisherUsername": "@ruang-bernalar.connected",
-      "publisherType": "editorial"
+      "publisherType": "editorial",
+      "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Derivative.svg?width=1280",
+      "imageAlt": "Grafik fungsi dengan garis singgung untuk menjelaskan turunan",
+      "imageCredit": "Olivier Cleynen · Wikimedia Commons · CC0",
+      "imageSourceUrl": "https://commons.wikimedia.org/wiki/File:Derivative.svg",
+      "imageFit": "contain"
     },
     {
       "category": "Matematika · Kalkulus",
       "title": "Optimasi dengan turunan: kandidat dan pembuktian",
-      "glyph": "⌒",
       "sourceName": "OpenStax · Calculus Volume 1",
       "url": "https://openstax.org/books/calculus-volume-1/pages/4-introduction",
       "text": "Titik kritis memberi kandidat maksimum atau minimum, bukan jawaban otomatis.",
@@ -379,12 +382,16 @@
       "publisherId": "catatan-kalkulus",
       "publisherName": "Catatan Kalkulus",
       "publisherUsername": "@catatan-kalkulus.connected",
-      "publisherType": "editorial"
+      "publisherType": "editorial",
+      "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Derivative%20with%20tangent.svg?width=1280",
+      "imageAlt": "Grafik turunan dan garis singgung pada kurva",
+      "imageCredit": "Olivier Cleynen · Wikimedia Commons · CC0",
+      "imageSourceUrl": "https://commons.wikimedia.org/wiki/File:Derivative_with_tangent.svg",
+      "imageFit": "contain"
     },
     {
       "category": "Matematika · Kalkulus",
       "title": "Integral tentu dan Teorema Dasar Kalkulus",
-      "glyph": "∫",
       "sourceName": "OpenStax · Calculus Volume 1",
       "url": "https://openstax.org/books/calculus-volume-1/pages/5-4-integration-formulas-and-the-net-change-theorem",
       "text": "Integral menjumlahkan kontribusi kecil; Teorema Dasar Kalkulus menghubungkan akumulasi dengan antiturunan.",
@@ -416,12 +423,16 @@
       "publisherId": "peta-pengetahuan",
       "publisherName": "Peta Pengetahuan",
       "publisherUsername": "@peta-pengetahuan.connected",
-      "publisherType": "editorial"
+      "publisherType": "editorial",
+      "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Integral-area-under-curve.svg?width=1280",
+      "imageAlt": "Diagram luas daerah di bawah kurva sebagai integral",
+      "imageCredit": "helix84 · Wikimedia Commons · Domain Publik",
+      "imageSourceUrl": "https://commons.wikimedia.org/wiki/File:Integral-area-under-curve.svg",
+      "imageFit": "contain"
     },
     {
       "category": "Matematika · Kalkulus",
       "title": "Aplikasi integral: jarak, volume, dan nilai rata-rata",
-      "glyph": "∫",
       "sourceName": "OpenStax · Calculus Volume 1",
       "url": "https://openstax.org/books/calculus-volume-1/pages/6-introduction",
       "text": "Integral mengubah laju menjadi total, menghitung volume benda putar, dan rata-rata kontinu.",
@@ -454,12 +465,16 @@
       "publisherId": "sains-terbuka",
       "publisherName": "Sains Terbuka",
       "publisherUsername": "@sains-terbuka.connected",
-      "publisherType": "editorial"
+      "publisherType": "editorial",
+      "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Integral%20as%20region%20under%20curve.png?width=1280",
+      "imageAlt": "Diagram integral sebagai luas daerah di bawah kurva",
+      "imageCredit": "Benjamin D. Esham · Wikimedia Commons · Domain Publik",
+      "imageSourceUrl": "https://commons.wikimedia.org/wiki/File:Integral_as_region_under_curve.png",
+      "imageFit": "contain"
     },
     {
       "category": "Matematika · Kalkulus Lanjut",
       "title": "Teknik integral: substitusi dan parsial",
-      "glyph": "∫",
       "sourceName": "OpenStax · Calculus Volume 2",
       "url": "https://openstax.org/books/calculus-volume-2/pages/1-introduction",
       "text": "Substitusi membalik aturan rantai; integrasi parsial membalik aturan hasil kali.",
@@ -491,12 +506,16 @@
       "publisherId": "laboratorium-ide",
       "publisherName": "Laboratorium Ide",
       "publisherUsername": "@laboratorium-ide.connected",
-      "publisherType": "editorial"
+      "publisherType": "editorial",
+      "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Integration%20by%20parts%20v1.jpg?width=1280",
+      "imageAlt": "Ilustrasi matematis integrasi parsial",
+      "imageCredit": "Igny · Wikimedia Commons · Domain Publik",
+      "imageSourceUrl": "https://commons.wikimedia.org/wiki/File:Integration_by_parts_v1.jpg",
+      "imageFit": "contain"
     },
     {
       "category": "Matematika · Kalkulus Lanjut",
       "title": "Persamaan diferensial untuk memodelkan perubahan",
-      "glyph": "dy/dx",
       "sourceName": "OpenStax · Calculus Volume 2",
       "url": "https://openstax.org/books/calculus-volume-2/pages/5-introduction",
       "text": "Persamaan diferensial menghubungkan fungsi dengan turunannya; dipakai untuk model pertumbuhan, gerak, dan pendinginan.",
@@ -526,12 +545,16 @@
       "publisherId": "ruang-riset",
       "publisherName": "Ruang Riset",
       "publisherUsername": "@ruang-riset.connected",
-      "publisherType": "editorial"
+      "publisherType": "editorial",
+      "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Slope%20Field.png?width=1280",
+      "imageAlt": "Diagram medan arah untuk persamaan diferensial",
+      "imageCredit": "Pbroks13 · Wikimedia Commons · Domain Publik",
+      "imageSourceUrl": "https://commons.wikimedia.org/wiki/File:Slope_Field.png",
+      "imageFit": "contain"
     },
     {
       "category": "Matematika · Statistika",
       "title": "Peluang bersyarat dan teorema Bayes",
-      "glyph": "P(A)",
       "sourceName": "OpenStax · Introductory Statistics 2e",
       "url": "https://openstax.org/details/books/introductory-statistics-2e",
       "text": "Peluang bersyarat memperbarui ruang kemungkinan setelah informasi baru diketahui.",
@@ -565,12 +588,16 @@
       "publisherId": "peta-pengetahuan",
       "publisherName": "Peta Pengetahuan",
       "publisherUsername": "@peta-pengetahuan.connected",
-      "publisherType": "editorial"
+      "publisherType": "editorial",
+      "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Bayes%20theorem%20tree%20diagrams.svg?width=1280",
+      "imageAlt": "Diagram pohon probabilitas untuk Teorema Bayes",
+      "imageCredit": "Gnathan87 · Wikimedia Commons · CC0",
+      "imageSourceUrl": "https://commons.wikimedia.org/wiki/File:Bayes_theorem_tree_diagrams.svg",
+      "imageFit": "contain"
     },
     {
       "category": "Fisika · Mekanika",
       "title": "Hukum Newton dan diagram gaya",
-      "glyph": "F=ma",
       "sourceName": "OpenStax · University Physics Volume 1",
       "url": "https://openstax.org/details/books/university-physics-volume-1",
       "text": "Analisis gerak dimulai dengan menggambar gaya luar, menguraikannya, lalu menerapkan hukum Newton.",
@@ -601,12 +628,16 @@
       "publisherId": "ruang-bernalar",
       "publisherName": "Ruang Bernalar",
       "publisherUsername": "@ruang-bernalar.connected",
-      "publisherType": "editorial"
+      "publisherType": "editorial",
+      "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Newton's%20Three%20Laws%20of%20Motion.svg?width=1280",
+      "imageAlt": "Diagram penerapan tiga hukum gerak Newton",
+      "imageCredit": "Stephanie Akhigbe · Wikimedia Commons · CC BY-SA 4.0",
+      "imageSourceUrl": "https://commons.wikimedia.org/wiki/File:Newton's_Three_Laws_of_Motion.svg",
+      "imageFit": "contain"
     },
     {
       "category": "Fisika · Energi",
       "title": "Usaha, energi kinetik, dan kekekalan",
-      "glyph": "E",
       "sourceName": "OpenStax · University Physics Volume 1",
       "url": "https://openstax.org/details/books/university-physics-volume-1",
       "text": "Energi memberi cara alternatif menyelesaikan gerak. Bedakan energi tersimpan, energi berpindah, dan energi yang berubah bentuk.",
@@ -637,12 +668,16 @@
       "publisherId": "jendela-ilmu",
       "publisherName": "Jendela Ilmu",
       "publisherUsername": "@jendela-ilmu.connected",
-      "publisherType": "editorial"
+      "publisherType": "editorial",
+      "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Roller%20coaster%20energy%20conservation.jpg?width=1280",
+      "imageAlt": "Diagram energi potensial dan kinetik pada roller coaster",
+      "imageCredit": "Guy vandegrift · Wikimedia Commons · CC BY-SA 3.0",
+      "imageSourceUrl": "https://commons.wikimedia.org/wiki/File:Roller_coaster_energy_conservation.jpg",
+      "imageFit": "contain"
     },
     {
       "category": "Kimia · Stoikiometri",
       "title": "Mol dan pereaksi pembatas",
-      "glyph": "n",
       "sourceName": "OpenStax · Chemistry 2e",
       "url": "https://openstax.org/details/books/chemistry-2e",
       "text": "Persamaan reaksi setara memberi rasio mol untuk menghitung jumlah produk teoretis.",
@@ -673,12 +708,16 @@
       "publisherId": "sains-terbuka",
       "publisherName": "Sains Terbuka",
       "publisherUsername": "@sains-terbuka.connected",
-      "publisherType": "editorial"
+      "publisherType": "editorial",
+      "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Chemistry-lab.JPG?width=1280",
+      "imageAlt": "Foto laboratorium kimia dengan peralatan praktikum",
+      "imageCredit": "ТимофейЛееСуда · Wikimedia Commons · CC0",
+      "imageSourceUrl": "https://commons.wikimedia.org/wiki/File:Chemistry-lab.JPG",
+      "imageFit": "cover"
     },
     {
       "category": "Kimia · Kesetimbangan",
       "title": "Kesetimbangan kimia dan pH",
-      "glyph": "⇌",
       "sourceName": "OpenStax · Chemistry 2e",
       "url": "https://openstax.org/details/books/chemistry-2e",
       "text": "Kesetimbangan dinamis terjadi saat laju reaksi maju dan balik sama, walau reaksi terus berlangsung.",
@@ -708,12 +747,16 @@
       "publisherId": "formula-harian",
       "publisherName": "Formula Harian",
       "publisherUsername": "@formula-harian.connected",
-      "publisherType": "editorial"
+      "publisherType": "editorial",
+      "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/PH%20scale%202.png?width=1280",
+      "imageAlt": "Diagram skala pH dari asam hingga basa",
+      "imageCredit": "Piercetheorganist · Wikimedia Commons · Domain Publik",
+      "imageSourceUrl": "https://commons.wikimedia.org/wiki/File:PH_scale_2.png",
+      "imageFit": "contain"
     },
     {
       "category": "Biologi · Genetika",
       "title": "DNA, RNA, dan ekspresi gen",
-      "glyph": "DNA",
       "sourceName": "OpenStax · Biology 2e",
       "url": "https://openstax.org/details/books/biology-2e",
       "text": "Pada banyak gen pengode protein, informasi DNA ditranskripsi menjadi RNA lalu diterjemahkan menjadi urutan asam amino.",
@@ -743,12 +786,16 @@
       "publisherId": "belajar-bertahap",
       "publisherName": "Belajar Bertahap",
       "publisherUsername": "@belajar-bertahap.connected",
-      "publisherType": "editorial"
+      "publisherType": "editorial",
+      "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/DNA%20Double%20Helix.png?width=1280",
+      "imageAlt": "Visualisasi struktur heliks ganda DNA",
+      "imageCredit": "Apers0n / NHGRI · Wikimedia Commons · Domain Publik",
+      "imageSourceUrl": "https://commons.wikimedia.org/wiki/File:DNA_Double_Helix.png",
+      "imageFit": "contain"
     },
     {
       "category": "Biologi · Evolusi",
       "title": "Seleksi alam, populasi, dan ekosistem",
-      "glyph": "↗",
       "sourceName": "OpenStax · Biology 2e",
       "url": "https://openstax.org/details/books/biology-2e",
       "text": "Seleksi alam mengubah frekuensi sifat yang diwariskan ketika variasi memengaruhi keberhasilan reproduksi.",
@@ -771,12 +818,16 @@
       "publisherId": "ruang-riset",
       "publisherName": "Ruang Riset",
       "publisherUsername": "@ruang-riset.connected",
-      "publisherType": "editorial"
+      "publisherType": "editorial",
+      "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Darwin's%20finches.jpeg?width=1280",
+      "imageAlt": "Ilustrasi historis burung finch Darwin dari Kepulauan Galápagos",
+      "imageCredit": "John Gould · Wikimedia Commons · Domain Publik",
+      "imageSourceUrl": "https://commons.wikimedia.org/wiki/File:Darwin's_finches.jpeg",
+      "imageFit": "contain"
     },
     {
       "category": "Teknologi · AI",
       "title": "Pembelajaran mesin dan overfitting",
-      "glyph": "AI",
       "sourceName": "NIST · AI Risk Management Framework",
       "url": "https://www.nist.gov/itl/ai-risk-management-framework",
       "text": "Akurasi tinggi pada data latihan saja tidak membuktikan bahwa model akan bekerja baik pada data baru.",
@@ -799,12 +850,16 @@
       "publisherId": "peta-pengetahuan",
       "publisherName": "Peta Pengetahuan",
       "publisherUsername": "@peta-pengetahuan.connected",
-      "publisherType": "editorial"
+      "publisherType": "editorial",
+      "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Student%20using%20Laptop.jpg?width=1280",
+      "imageAlt": "Foto seorang pelajar menggunakan komputer untuk belajar",
+      "imageCredit": "techsrc2371 · Wikimedia Commons · CC BY 2.0",
+      "imageSourceUrl": "https://commons.wikimedia.org/wiki/File:Student_using_Laptop.jpg",
+      "imageFit": "cover"
     },
     {
       "category": "Literasi Digital",
       "title": "Cara memeriksa klaim dan sumber informasi",
-      "glyph": "◎",
       "sourceName": "UNESCO · Media and Information Literacy",
       "url": "https://www.unesco.org/en/media-information-literacy",
       "text": "Telusuri sumber awal, tanggal, konteks, dan bukti sebelum membagikan klaim. Popularitas bukan verifikasi.",
@@ -827,12 +882,16 @@
       "publisherId": "jendela-ilmu",
       "publisherName": "Jendela Ilmu",
       "publisherUsername": "@jendela-ilmu.connected",
-      "publisherType": "editorial"
+      "publisherType": "editorial",
+      "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Reading%20a%20Newspaper.jpg?width=1280",
+      "imageAlt": "Foto seseorang membaca surat kabar",
+      "imageCredit": "Erlyndita Setyawardani · Wikimedia Commons · CC BY-SA 4.0",
+      "imageSourceUrl": "https://commons.wikimedia.org/wiki/File:Reading_a_Newspaper.jpg",
+      "imageFit": "cover"
     },
     {
       "category": "Bahasa Inggris · Vocabulary",
       "title": "Kosakata akademik bahasa Inggris dalam konteks",
-      "glyph": "Aa",
       "sourceName": "Cambridge Dictionary",
       "url": "https://dictionary.cambridge.org/",
       "text": "Pelajari arti, pasangan kata, dan contoh kalimat bersama-sama; terjemahan tunggal sering tidak cukup.",
@@ -865,12 +924,16 @@
       "publisherId": "bahasa-bertumbuh",
       "publisherName": "Bahasa Bertumbuh",
       "publisherUsername": "@bahasa-bertumbuh.connected",
-      "publisherType": "editorial"
+      "publisherType": "editorial",
+      "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/The%20Eiffel%20Tower%20in%20Paris.jpg?width=1280",
+      "imageAlt": "Foto Menara Eiffel di Paris",
+      "imageCredit": "Jeong seolah · Wikimedia Commons · CC0",
+      "imageSourceUrl": "https://commons.wikimedia.org/wiki/File:The_Eiffel_Tower_in_Paris.jpg",
+      "imageFit": "cover"
     },
     {
       "category": "Bahasa Prancis · Vocabulaire",
       "title": "Kosakata bahasa Prancis untuk percakapan",
-      "glyph": "é",
       "sourceName": "Larousse · Dictionnaire de français",
       "url": "https://www.larousse.fr/dictionnaires/francais",
       "text": "Pelajari kata benda bersama artikelnya. Tu akrab, sedangkan vous lebih formal atau jamak.",
@@ -901,12 +964,16 @@
       "publisherId": "akademi-connected",
       "publisherName": "Akademi Connected",
       "publisherUsername": "@akademi-connected.connected",
-      "publisherType": "editorial"
+      "publisherType": "editorial",
+      "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Induction%20experiment.png?width=1280",
+      "imageAlt": "Gambar eksperimen induksi elektromagnetik Michael Faraday",
+      "imageCredit": "Chetvorno · Wikimedia Commons · Domain Publik AS",
+      "imageSourceUrl": "https://commons.wikimedia.org/wiki/File:Induction_experiment.png",
+      "imageFit": "contain"
     },
     {
       "category": "Sejarah Sains",
       "title": "Faraday dan induksi elektromagnetik",
-      "glyph": "↻",
       "sourceName": "Royal Institution · Michael Faraday",
       "url": "https://www.rigb.org/explore-science/explore/person/michael-faraday-1791-1867",
       "text": "Eksperimen Faraday memperlihatkan bahwa perubahan fluks magnetik dapat menghasilkan gaya gerak listrik.",
@@ -935,12 +1002,16 @@
       "publisherId": "akademi-connected",
       "publisherName": "Akademi Connected",
       "publisherUsername": "@akademi-connected.connected",
-      "publisherType": "editorial"
+      "publisherType": "editorial",
+      "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Faraday.jpg?width=1280",
+      "imageAlt": "Potret historis Michael Faraday",
+      "imageCredit": "Wikimedia Commons · Domain Publik",
+      "imageSourceUrl": "https://commons.wikimedia.org/wiki/File:Faraday.jpg",
+      "imageFit": "cover"
     },
     {
       "category": "Sejarah Sains",
       "title": "Photo 51 dan bukti struktur DNA",
-      "glyph": "DNA",
       "sourceName": "King’s College London · Photograph 51",
       "url": "https://www.kcl.ac.uk/the-story-behind-photograph-51",
       "text": "Pola difraksi Photo 51 memberi bukti penting bahwa DNA memiliki struktur heliks.",
@@ -963,12 +1034,16 @@
       "publisherId": "kisah-penemu",
       "publisherName": "Kisah Penemu",
       "publisherUsername": "@kisah-penemu.connected",
-      "publisherType": "editorial"
+      "publisherType": "editorial",
+      "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Rosalind%20Franklin.jpg?width=1280",
+      "imageAlt": "Potret Rosalind Franklin di laboratorium pada 1955",
+      "imageCredit": "MRC Laboratory of Molecular Biology · Wikimedia Commons · CC BY-SA 4.0",
+      "imageSourceUrl": "https://commons.wikimedia.org/wiki/File:Rosalind_Franklin.jpg",
+      "imageFit": "cover"
     },
     {
       "category": "Matematika · Barisan dan Deret",
       "title": "Barisan aritmetika, geometri, dan jumlah deret",
-      "glyph": "Σ",
       "sourceName": "OpenStax · Precalculus 2e",
       "url": "https://openstax.org/details/books/precalculus-2e",
       "text": "Barisan adalah urutan bilangan; deret adalah penjumlahannya. Beda tetap menandai aritmetika, rasio tetap menandai geometri.",
@@ -1000,12 +1075,16 @@
       "publisherId": "kisah-penemu",
       "publisherName": "Kisah Penemu",
       "publisherUsername": "@kisah-penemu.connected",
-      "publisherType": "editorial"
+      "publisherType": "editorial",
+      "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Arithmetic%20sequence.svg?width=1280",
+      "imageAlt": "Diagram barisan aritmetika dengan titik-titik berurutan",
+      "imageCredit": "Sascha Lill · Wikimedia Commons · CC BY-SA 4.0",
+      "imageSourceUrl": "https://commons.wikimedia.org/wiki/File:Arithmetic_sequence.svg",
+      "imageFit": "contain"
     },
     {
       "category": "Sejarah Sains",
       "title": "Marie Curie dan penelitian radioaktivitas",
-      "glyph": "⚛",
       "sourceName": "Nobel Prize · Marie Curie",
       "url": "https://www.nobelprize.org/prizes/physics/1903/marie-curie/facts/",
       "text": "Penelitian Curie membantu membentuk radioaktivitas sebagai bidang ilmiah melalui pengukuran teliti dan kolaborasi.",
@@ -1028,7 +1107,12 @@
       "publisherId": "peta-pengetahuan",
       "publisherName": "Peta Pengetahuan",
       "publisherUsername": "@peta-pengetahuan.connected",
-      "publisherType": "editorial"
+      "publisherType": "editorial",
+      "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Marie%20Curie%201903.jpg?width=1280",
+      "imageAlt": "Potret Marie Skłodowska-Curie pada 1903",
+      "imageCredit": "Nobel Foundation · Wikimedia Commons · Domain Publik",
+      "imageSourceUrl": "https://commons.wikimedia.org/wiki/File:Marie_Curie_1903.jpg",
+      "imageFit": "cover"
     }
   ]
 }
