@@ -37,6 +37,7 @@ const feeds = [
   { name: 'Suara.com', url: 'https://www.suara.com/rss' },
   { name: 'Merdeka.com', url: 'https://www.merdeka.com/feed/' },
   { name: 'Kontan.co.id', url: 'https://rss.kontan.co.id/news/all', category: 'Ekonomi' },
+  { name: 'ScienceDaily', url: 'https://www.sciencedaily.com/rss/all.xml', category: 'Sains' },
 ];
 
 function decode(value = '') {
@@ -73,6 +74,7 @@ function extractImage(block) {
 }
 function category(text, fallback = 'Nasional') {
   const s = text.toLowerCase();
+  if (/sains|ilmiah|riset|penelitian|astronomi|planet|fisika|kimia|biologi|science|space|research/.test(s)) return 'Sains';
   if (/pemilu|politik|pemerintah|presiden|dpr|menteri|kebijakan|parlemen/.test(s)) return 'Politik';
   if (/lingkungan|iklim|cuaca ekstrem|hutan|polusi|sampah|energi terbarukan|konservasi/.test(s)) return 'Lingkungan';
   if (/budaya|sosial|masyarakat|komunitas|kesenian|tradisi/.test(s)) return 'Sosial & Budaya';
