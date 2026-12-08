@@ -184,6 +184,95 @@ async function fetchBlueskyPosts() {
     partialFailures: failures.length,
   };
 }
+async function fetchMastodonPosts() {
+  const instance = 'https://mastodon.social';
+  const topics = [
+    { tag: 'pendidikan', category: 'Pendidikan' },
+    { tag: 'snbt', category: 'Pendidikan' },
+    { tag: 'snbp', category: 'Pendidikan' },
+    { tag: 'utbk', category: 'Pendidikan' },
+    { tag: 'beasiswa', category: 'Pendidikan' },
+    { tag: 'teknologi', category: 'Teknologi' },
+  ];
+  const byUrl = new Map();
+  const failures = [];
+  let successfulQueries = 0;
+  for (const topic of topics) {
+    try {
+      const url = new URL('/api/v1/timelines/tag/' + encodeURIComponent(topic.tag), instance);
+      url.searchParams.set('limit', '30');
+      const statuses = await requestJson(url, { headers: { 'user-agent': 'ConnectedPublicFeed/1.0' } }, 'Mastodon');
+      successfulQueries++;
+      for (const status of Array.isArray(statuses) ? statuses : []) {
+        if (status.visibility && status.visibility !== 'public') continue;
+        const account = status.account || {};
+        const handle = account.acct || account.username || '';
+        const image = (status.media_attachments || []).find(media => media.type === 'image');
+        const item = normalizeSocialPost({
+          platform: 'Mastodon',
+          id: status.id,
+          text: decode(status.content || status.spoiler_text || ''),
+          authorName: account.display_name || handle || 'Mastodon user',
+          authorHandle: handle,
+          url: status.url,
+          publishedAt: status.created_at,
+          fallbackCategory: topic.category,
+          imageUrl: image && (image.preview_url || image.url),
+          metrics: { likes: status.favourites_count, replies: status.replies_count, reposts: status.reblogs_count },
+        });
+        if (item) byUrl.set(item.url, item);
+      }
+    } catch (error) {
+      failures.push('#' + topic.tag + ': ' + error.message);
+    }
+  }
+  return {
+    platform: 'Mastodon', endpoint: instance + '/api/v1/timelines/tag/:tag',
+    configured: true, ok: successfulQueries > 0,
+    items: [...byUrl.values()], error: successfulQueries ? '' : failures[0] || 'Timeline publik Mastodon tidak tersedia.',
+    partialFailures: failures.length,
+  };
+}
+async function fetchHackerNewsPosts() {
+  const base = 'https://hacker-news.firebaseio.com/v0/';
+  const failures = [];
+  try {
+    const [topIds, newIds] = await Promise.all([
+      requestJson(base + 'topstories.json', {}, 'Hacker News'),
+      requestJson(base + 'newstories.json', {}, 'Hacker News'),
+    ]);
+    const ids = [...new Set([...(topIds || []).slice(0, 15), ...(newIds || []).slice(0, 10)])];
+    const rows = await Promise.all(ids.map(async id => {
+      try { return await requestJson(base + 'item/' + encodeURIComponent(id) + '.json', {}, 'Hacker News'); }
+      catch (error) { failures.push(String(id) + ': ' + error.message); return null; }
+    }));
+    const items = rows.filter(row => row && ['story', 'poll'].includes(row.type) && row.title && row.time).map(row => {
+      const permalink = 'https://news.ycombinator.com/item?id=' + encodeURIComponent(row.id);
+      const item = normalizeSocialPost({
+        platform: 'Hacker News',
+        id: row.id,
+        text: [row.title, decode(row.text || '')].filter(Boolean).join('\n\n'),
+        authorName: row.by || 'Hacker News',
+        authorHandle: row.by || '',
+        url: permalink,
+        publishedAt: new Date(Number(row.time) * 1000).toISOString(),
+        fallbackCategory: 'Teknologi',
+        metrics: { points: row.score, replies: row.descendants },
+      });
+      return item;
+    }).filter(Boolean);
+    return {
+      platform: 'Hacker News', endpoint: base + 'topstories.json + newstories.json',
+      configured: true, ok: true, items,
+      partialFailures: failures.length,
+    };
+  } catch (error) {
+    return {
+      platform: 'Hacker News', endpoint: base + 'topstories.json',
+      configured: true, ok: false, items: [], error: error.message,
+    };
+  }
+}
 async function fetchXPosts() {
   const token = process.env.X_BEARER_TOKEN && process.env.X_BEARER_TOKEN.trim();
   if (!token) return { platform: 'X', endpoint: 'https://api.x.com/2/tweets/search/recent', configured: false, ok: false, items: [] };
@@ -284,7 +373,7 @@ for (const feed of feeds) {
   try { const items = await fetchFeed(feed); successful.push({ source: feed.name, url: feed.url, count: items.length }); old.items = [...items, ...(old.items || []).filter(item => item.source !== feed.name)]; console.log(`${feed.name}: ${items.length} berita`); }
   catch (error) { failed.push({ source: feed.name, error: error.message }); console.warn(`${feed.name}: ${error.message}`); }
 }
-for (const provider of await Promise.all([fetchBlueskyPosts(), fetchXPosts(), fetchThreadsPosts()])) {
+for (const provider of await Promise.all([fetchBlueskyPosts(), fetchMastodonPosts(), fetchHackerNewsPosts(), fetchXPosts(), fetchThreadsPosts()])) {
   if (!provider.configured) continue;
   if (!provider.ok) {
     failed.push({ source: provider.platform, error: provider.error || 'Pencarian publik tidak berhasil.' });
