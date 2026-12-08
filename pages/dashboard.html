@@ -8350,7 +8350,7 @@ post.append(author);
         const routeToReels=()=>{const destination=new URL("./reels.html",location.href);destination.searchParams.set("video",item.id);location.assign(destination.href);};
         media.tabIndex=0;media.setAttribute("role","link");media.setAttribute("aria-label","Buka video "+name+" di Reels");
         const paintPlaybackButton=()=>{if(!playPauseButton)return;const playing=Boolean(video&&!video.paused);playPauseButton.innerHTML=playing?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg>':'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5 12 7-12 7V5Z"/></svg>';playPauseButton.setAttribute("aria-label",playing?"Jeda video":"Putar video");playPauseButton.title=playing?"Jeda video":"Putar video";};
-        const startPlayback=async()=>{if(!video||manualPaused)return;if(soundtrack){video.muted=true;soundtrack.muted=false;seekSoundtrackStart();}else video.muted=false;const attempts=[];try{attempts.push(video.play());if(soundtrack)attempts.push(soundtrack.play());await Promise.all(attempts);}catch{if(soundtrack){soundtrack.pause();soundtrack.muted=false;}video.muted=true;try{await video.play();}catch{}}paintPlaybackButton();};
+        const startPlayback=async()=>{if(!video||manualPaused)return;if(soundtrack){video.muted=true;soundtrack.muted=false;seekSoundtrackStart();try{await video.play();}catch{}try{await soundtrack.play();}catch{soundtrack.pause();video.muted=false;try{await video.play();}catch{video.muted=true;try{await video.play();}catch{}}}}else{video.muted=false;try{await video.play();}catch{video.muted=true;try{await video.play();}catch{}}}paintPlaybackButton();};
         media.addEventListener("click",event=>{if(!event.target.closest("button"))routeToReels();});
         media.addEventListener("keydown",event=>{if(event.target===media&&event.key==="Enter"){event.preventDefault();routeToReels();}});
         playPauseButton=node("button","fjis-clip-play-toggle");playPauseButton.type="button";playPauseButton.addEventListener("click",event=>{event.preventDefault();event.stopPropagation();if(video.paused){manualPaused=false;startPlayback();}else{manualPaused=true;video.pause();soundtrack?.pause();paintPlaybackButton();}});
@@ -8470,16 +8470,21 @@ post.append(author);
     article.append(node("blockquote","fjis-motivation-feed-quote",String(item.text||"")),node("p","fjis-motivation-feed-footer","Satu langkah kecil yang kamu pilih hari ini tetap berarti."));
     mountEditorialActions(article,item,"motivation",authorId,followButton,followersCount,location.href);return article;
   }
+  function createKnowledgeImage(item,className){
+    const src=safeUrl(item.imageUrl||"");if(!src)return null;
+    const img=document.createElement("img");img.className=className;img.src=src;img.alt=String(item.imageAlt||item.title||"Foto atau diagram pembelajaran");img.loading="lazy";img.decoding="async";img.referrerPolicy="no-referrer";img.style.objectFit=item.imageFit==="cover"?"cover":"contain";
+    img.addEventListener("error",()=>{const figure=img.closest("figure");if(figure)figure.remove();else img.closest("button")?.remove();},{once:true});return img;
+  }
   function createKnowledgePost(item){
     const article=node("article","fjis-editorial-feed-post fjis-knowledge-feed-post fjis-feed-observed"),publisherName=String(item.publisherName||"Catatan Pengetahuan"),username=String(item.publisherUsername||"@catatan-pengetahuan.connected"),authorId=String(item.publisherId||publisherSlug(publisherName)),header=node("header","fjis-editorial-author"),avatar=node("div","fjis-editorial-avatar");
     article.id="knowledge-post-"+String(item.id||"");setAvatar(avatar,"",publisherName);const identity=node("div","fjis-editorial-identity");identity.append(node("strong","",publisherName),node("span","",username+" · Kanal edukasi Connected"));
     const followArea=node("div","fjis-editorial-follow-area"),followButton=node("button","fjis-editorial-follow","Ikuti"),followersCount=node("span","fjis-editorial-followers","0 pengikut");followButton.type="button";followArea.append(followButton,followersCount);header.append(avatar,identity,followArea);article.append(header);
-    const art=node("div","fjis-knowledge-art"),glyph=node("span","fjis-knowledge-art-glyph",String(item.glyph||"✦")),artLabel=node("span","fjis-knowledge-art-label",String(item.category||"Materi pilihan"));art.append(glyph,artLabel);article.append(art);
-    const meta=node("div","fjis-editorial-feed-meta");meta.append(node("span","fjis-editorial-feed-label",String(item.category||"Belajar")),node("span","fjis-editorial-feed-source",String(item.sourceName||"Sumber belajar")));article.append(meta,node("h3","fjis-editorial-feed-title",String(item.title||"Catatan belajar")),node("p","fjis-editorial-feed-summary",String(item.text||"")));
+    const imageFigure=document.createElement("figure");imageFigure.className="fjis-knowledge-media";const mainImage=createKnowledgeImage(item,"fjis-knowledge-photo");if(mainImage){imageFigure.append(mainImage);const sourceUrl=safeUrl(item.imageSourceUrl||"");if(sourceUrl){const caption=document.createElement("figcaption"),credit=node("a","fjis-knowledge-credit",String(item.imageCredit||"Sumber gambar"));credit.href=sourceUrl;credit.target="_blank";credit.rel="noopener noreferrer";caption.append(credit);imageFigure.append(caption);}article.append(imageFigure);}
+    const category=String(item.category||"Materi belajar"),sourceName=String(item.sourceName||"Sumber belajar"),meta=node("div","fjis-editorial-feed-meta fjis-knowledge-meta");meta.append(node("span","fjis-knowledge-category",category),node("span","fjis-knowledge-source",sourceName));article.append(meta,node("h3","fjis-editorial-feed-title",String(item.title||"Catatan belajar")),node("p","fjis-editorial-feed-summary",String(item.text||"")));
     const details=document.createElement("details");details.className="fjis-knowledge-details";const summary=node("summary","","Baca selengkapnya");details.append(summary);if(item.article)details.append(node("p","fjis-knowledge-article",String(item.article)));
     for(const section of Array.isArray(item.sections)?item.sections:[]){const block=node("section","fjis-knowledge-section");block.append(node("h4","",String(section.heading||"Bagian materi")));if(section.body)block.append(node("p","",String(section.body)));for(const formula of Array.isArray(section.formulas)?section.formulas:[])block.append(node("p","fjis-knowledge-formula",String(formula)));details.append(block);}
     if(item.formula)details.append(node("p","fjis-knowledge-formula",String(item.formula)));
-    const href=safeUrl(item.url||"");if(href){const link=node("a","fjis-editorial-feed-link","Buka sumber rujukan ↗");link.href=href;link.target="_blank";link.rel="noopener noreferrer";details.append(link);}article.append(details);
+    const href=safeUrl(item.url||"");if(href){const link=node("a","fjis-editorial-feed-link","Buka sumber belajar ↗");link.href=href;link.target="_blank";link.rel="noopener noreferrer";details.append(link);}article.append(details);
     mountEditorialActions(article,item,"learning",authorId,followButton,followersCount,href||location.href);return article;
   }
   function goToReels(videoId){const destination=new URL("./reels.html",location.href);if(videoId)destination.searchParams.set("video",videoId);location.assign(destination.href);}
@@ -8490,25 +8495,25 @@ post.append(author);
     return "";
   }
   function appendRailVideoPreview(card,item){const src=safeUrl(item.mediaUrl||"");if(!src){card.classList.add("has-no-cover");return;}const preview=document.createElement("video");preview.src=src;preview.poster=videoThumbnail(item);preview.muted=true;preview.playsInline=true;preview.preload="metadata";preview.setAttribute("aria-hidden","true");preview.addEventListener("loadedmetadata",()=>{try{preview.currentTime=Math.min(1,Math.max(0,(preview.duration||1)*.08))}catch{}},{once:true});preview.addEventListener("loadeddata",()=>card.classList.remove("has-no-cover"),{once:true});preview.addEventListener("error",()=>card.classList.add("has-no-cover"),{once:true});card.prepend(preview);preview.load();}
-  function createVideoRail(videoRows){
-    if(!videoRows.length)return null;const rail=node("section","fjis-feed-rail fjis-feed-video-rail"),head=node("div","fjis-feed-rail-head");head.append(node("h3","","Video terbaru"));const open=node("a","","Buka Reels →");open.href="./reels.html";head.append(open);
-    const track=node("div","fjis-feed-rail-track");track.setAttribute("aria-label","Video pendek terbaru");
-    for(const item of videoRows.slice(0,36)){const card=node("button","fjis-feed-video-thumb");card.type="button";card.addEventListener("click",()=>goToReels(item.id));const image=videoThumbnail(item);if(image){const img=document.createElement("img");img.src=image;img.alt="Pratinjau video oleh "+String(item.ownerName||"Connected");img.loading="lazy";img.decoding="async";img.referrerPolicy="no-referrer";img.addEventListener("error",()=>{img.remove();appendRailVideoPreview(card,item);},{once:true});card.append(img);}else appendRailVideoPreview(card,item);card.append(node("span","fjis-feed-video-play","▶"),node("span","fjis-feed-video-name",String(item.ownerName||"Connected")));track.append(card);}
+  function createVideoRail(videoRows,title){
+    if(!videoRows.length)return null;const rail=node("section","fjis-feed-rail fjis-feed-video-rail"),head=node("div","fjis-feed-rail-head");head.append(node("h3","",title||"Video terbaru"));const open=node("a","","Buka Reels →");open.href="./reels.html";head.append(open);
+    const track=node("div","fjis-feed-rail-track");track.setAttribute("aria-label",title||"Video pendek terbaru");
+    for(const item of videoRows.slice(0,7)){const card=node("button","fjis-feed-video-thumb");card.type="button";card.setAttribute("aria-label","Tonton video oleh "+String(item.ownerName||"Connected"));card.addEventListener("click",()=>goToReels(item.id));const image=videoThumbnail(item);if(image){const img=document.createElement("img");img.src=image;img.alt="Pratinjau video oleh "+String(item.ownerName||"Connected");img.loading="lazy";img.decoding="async";img.referrerPolicy="no-referrer";img.addEventListener("error",()=>{img.remove();appendRailVideoPreview(card,item);},{once:true});card.append(img);}else appendRailVideoPreview(card,item);card.append(node("span","fjis-feed-video-play","▶"),node("span","fjis-feed-video-name",String(item.ownerName||"Connected")));track.append(card);}
     rail.append(head,track);return rail;
   }
-  function createNewsRail(items){
-    if(!items.length)return null;const rail=node("section","fjis-feed-rail fjis-feed-news-rail"),head=node("div","fjis-feed-rail-head");head.append(node("h3","","Kabar terbaru"));const track=node("div","fjis-feed-rail-track");track.setAttribute("aria-label","Kabar terbaru dari berbagai sumber");
-    for(const item of items.slice(0,16)){const href=safeUrl(item.url||""),card=node(href?"a":"article","fjis-feed-news-thumb");if(href){card.href=href;card.target="_blank";card.rel="noopener noreferrer";}card.append(node("strong","",String(item.title||"Kabar terbaru")),node("span","fjis-feed-news-source",String(item.source||"Sumber Indonesia")));const image=safeUrl(item.imageUrl||item.image||"");if(image){const img=document.createElement("img");img.src=image;img.alt="Ilustrasi dari "+String(item.source||"sumber berita");img.loading="lazy";img.decoding="async";img.referrerPolicy="no-referrer";img.addEventListener("error",()=>img.remove(),{once:true});card.append(img);}track.append(card);}
+  function createNewsRail(items,title){
+    if(!items.length)return null;const rail=node("section","fjis-feed-rail fjis-feed-news-rail"),head=node("div","fjis-feed-rail-head");head.append(node("h3","",title||"Kabar terbaru"));const track=node("div","fjis-feed-rail-track");track.setAttribute("aria-label",title||"Kabar terbaru dari berbagai sumber");
+    for(const item of items.slice(0,7)){const href=safeUrl(item.url||""),card=node(href?"a":"article","fjis-feed-news-thumb");if(href){card.href=href;card.target="_blank";card.rel="noopener noreferrer";}const image=safeUrl(item.imageUrl||item.image||"");if(image){const img=document.createElement("img");img.src=image;img.alt="Foto berita dari "+String(item.source||"sumber berita");img.loading="lazy";img.decoding="async";img.referrerPolicy="no-referrer";img.addEventListener("error",()=>img.remove(),{once:true});card.append(img);}card.append(node("strong","",String(item.title||"Kabar terbaru")),node("span","fjis-feed-news-source",String(item.source||"Sumber Indonesia")));track.append(card);}
     rail.append(head,track);return rail;
   }
-  function createKnowledgeRail(items){
-    if(!items.length)return null;const rail=node("section","fjis-feed-rail fjis-feed-knowledge-rail"),head=node("div","fjis-feed-rail-head");head.append(node("h3","","Jelajahi ilmu & cerita"));const track=node("div","fjis-feed-rail-track");track.setAttribute("aria-label","Materi belajar, sains, bahasa, dan sejarah");
-    for(const item of items.slice(0,21)){const card=node("button","fjis-knowledge-rail-card"),glyph=node("span","fjis-knowledge-rail-glyph",String(item.glyph||"✦"));card.type="button";card.append(glyph,node("strong","",String(item.title||"Materi pilihan")),node("small","",String(item.category||"Belajar")));card.addEventListener("click",()=>document.getElementById("knowledge-post-"+String(item.id||""))?.scrollIntoView({behavior:"smooth",block:"center"}));track.append(card);}
+  function createKnowledgeRail(items,title){
+    if(!items.length)return null;const rail=node("section","fjis-feed-rail fjis-feed-knowledge-rail"),head=node("div","fjis-feed-rail-head");head.append(node("h3","",title||"Jelajahi ilmu & cerita"));const track=node("div","fjis-feed-rail-track");track.setAttribute("aria-label",title||"Materi belajar dan ilmu pengetahuan");
+    for(const item of items.slice(0,7)){const card=node("button","fjis-knowledge-rail-card");card.type="button";card.setAttribute("aria-label","Buka materi: "+String(item.title||"Materi"));const image=createKnowledgeImage(item,"fjis-knowledge-rail-image");if(image)card.append(image);card.append(node("strong","",String(item.title||"Materi belajar")));card.addEventListener("click",()=>document.getElementById("knowledge-post-"+String(item.id||""))?.scrollIntoView({behavior:"smooth",block:"center"}));track.append(card);}
     rail.append(head,track);return rail;
   }
   function makeMixedRows(videoRows){
     if(activeFilter!=="all")return videoRows.map(item=>({kind:"video",item}));
-    const hours=Math.max(1,Number(motivationQuotes.rotationHours)||8),seed=Math.floor(Date.now()/(hours*3600000)),newsRows=editorialNews.slice(0,24),learningCount=Math.min(12,learningFeed.length),learningRows=Array.from({length:learningCount},(_,index)=>learningFeed[((seed+index*5)%learningFeed.length)]).filter(Boolean),quoteCount=Math.min(30,motivationQuotes.quotes.length),quotes=Array.from({length:quoteCount},(_,index)=>motivationQuotes.quotes[((seed+index*13)%motivationQuotes.quotes.length)]).filter(Boolean);
+    const hours=Math.max(1,Number(motivationQuotes.rotationHours)||8),seed=Math.floor(Date.now()/(hours*3600000)),newsRows=editorialNews.slice(0,24),learningCount=Math.min(21,learningFeed.length),learningRows=Array.from({length:learningCount},(_,index)=>learningFeed[((seed+index*5)%learningFeed.length)]).filter(Boolean),quoteCount=Math.min(30,motivationQuotes.quotes.length),quotes=Array.from({length:quoteCount},(_,index)=>motivationQuotes.quotes[((seed+index*13)%motivationQuotes.quotes.length)]).filter(Boolean);
     const mixed=[];let videoIndex=0,newsIndex=0,quoteIndex=0,learningIndex=0;const addVideo=()=>{if(videoIndex<videoRows.length)mixed.push({kind:"video",item:videoRows[videoIndex++]});};
     while(videoIndex<videoRows.length||newsIndex<newsRows.length||quoteIndex<quotes.length||learningIndex<learningRows.length){for(let count=0;count<2&&videoIndex<videoRows.length;count++)addVideo();if(newsIndex<newsRows.length)mixed.push({kind:"news",item:newsRows[newsIndex++]});if(videoIndex<videoRows.length)addVideo();if(learningIndex<learningRows.length)mixed.push({kind:"learning",item:learningRows[learningIndex++]});if(quoteIndex<quotes.length)mixed.push({kind:"motivation",item:quotes[quoteIndex++]});if(videoIndex>=videoRows.length&&newsIndex>=newsRows.length&&quoteIndex>=quotes.length&&learningIndex>=learningRows.length)break;}
     return mixed;
@@ -8525,8 +8530,25 @@ post.append(author);
     const rows=filteredPosts(),mixed=makeMixedRows(rows);
     if(!mixed.length){setStatus("Belum ada konten pada filter ini.");host.append(node("p","fjis-clip-empty","Belum ada konten untuk ditampilkan sekarang."));return;}
     if("IntersectionObserver" in window)observer=new IntersectionObserver(entries=>entries.forEach(entry=>{const card=entry.target;if(entry.isIntersecting&&entry.intersectionRatio>=.35){host.querySelectorAll("video").forEach(video=>{if(!card.contains(video))video.pause();});card.__clipWatch?.();}else card.__clipStop?.();}),{threshold:[0,.35,.65],rootMargin:"120px 0px"});
-    const fragment=document.createDocumentFragment();let videoCount=0,newsCount=0,motivationCount=0,learningCount=0,videoRailAdded=false,newsRailAdded=false,knowledgeRailAdded=false;
-    for(const entry of mixed){if(entry.kind==="video"){fragment.append(createPost(entry.item));videoCount++;if(!videoRailAdded){const rail=createVideoRail(rows);if(rail)fragment.append(rail);videoRailAdded=true;}}else if(entry.kind==="news"){fragment.append(createEditorialNews(entry.item));newsCount++;if(!newsRailAdded){const rail=createNewsRail(editorialNews);if(rail)fragment.append(rail);newsRailAdded=true;}}else if(entry.kind==="learning"){fragment.append(createKnowledgePost(entry.item));learningCount++;if(!knowledgeRailAdded){const rail=createKnowledgeRail(learningFeed);if(rail)fragment.append(rail);knowledgeRailAdded=true;}}else{fragment.append(createMotivationPost(entry.item));motivationCount++;}}
+    const fragment=document.createDocumentFragment();let videoCount=0,newsCount=0,motivationCount=0,learningCount=0;
+    for(const entry of mixed){
+      if(entry.kind==="video"){
+        fragment.append(createPost(entry.item));videoCount++;
+        if(videoCount===1){const rail=createVideoRail(rows.slice(0,7),"Video terbaru");if(rail)fragment.append(rail);}
+        else if(videoCount===8){const rail=createVideoRail(rows.slice(7,14),"Video terbaru lainnya");if(rail)fragment.append(rail);}
+        else if(videoCount===15){const rail=createVideoRail(rows.slice(14,21),"Video pilihan");if(rail)fragment.append(rail);}
+      }else if(entry.kind==="news"){
+        fragment.append(createEditorialNews(entry.item));newsCount++;
+        if(newsCount===1){const rail=createNewsRail(editorialNews.slice(0,7),"Kabar terbaru · 1");if(rail)fragment.append(rail);}
+        else if(newsCount===8){const rail=createNewsRail(editorialNews.slice(7,14),"Kabar terbaru · 2");if(rail)fragment.append(rail);}
+        else if(newsCount===15){const rail=createNewsRail(editorialNews.slice(14,21),"Kabar terbaru · 3");if(rail)fragment.append(rail);}
+      }else if(entry.kind==="learning"){
+        fragment.append(createKnowledgePost(entry.item));learningCount++;
+        if(learningCount===1){const rail=createKnowledgeRail(learningFeed.slice(0,7),"Matematika & fisika");if(rail)fragment.append(rail);}
+        else if(learningCount===8){const rail=createKnowledgeRail(learningFeed.slice(7,14),"Kimia, biologi & teknologi");if(rail)fragment.append(rail);}
+        else if(learningCount===15){const rail=createKnowledgeRail(learningFeed.slice(14,21),"Literasi & sejarah sains");if(rail)fragment.append(rail);}
+      }else{fragment.append(createMotivationPost(entry.item));motivationCount++;}
+    }
     host.append(fragment);host.querySelectorAll(".fjis-feed-observed").forEach(card=>{if(observer)observer.observe(card);else card.__clipWatch?.();});
     setStatus(videoCount+" video Connected · "+newsCount+" kabar · "+learningCount+" materi belajar · "+motivationCount+" refleksi. Interaksi yang tampil berasal dari Firestore Connected.");
   }
@@ -8567,25 +8589,35 @@ body.fjis-dashboard-page .fjis-feature-page-header button,body.fjis-dark .fjis-f
 #fjisDashboardSocial .fjis-feed-news-thumb strong{order:0;padding:0;color:#202522;font-size:12px;line-height:1.32;-webkit-line-clamp:3}
 #fjisDashboardSocial .fjis-feed-news-source{order:1;padding:0}
 #fjisDashboardSocial .fjis-feed-news-thumb img{order:2;width:100%;height:86px;margin-top:3px;object-fit:cover;border-radius:7px}
-#fjisDashboardSocial .fjis-knowledge-formula{margin:9px 0 2px;padding:10px 12px;border-left:3px solid #4d9165;border-radius:0 9px 9px 0;background:#f2f7f3;color:#22382a;font:600 15px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;overflow-wrap:anywhere}
 #fjisDashboardSocial .fjis-knowledge-feed-post .fjis-editorial-feed-link{display:inline-flex;width:max-content;max-width:100%;margin-top:8px}
-#fjisDashboardSocial .fjis-knowledge-art{display:flex;min-height:126px;align-items:center;justify-content:space-between;gap:12px;margin:7px 0 10px;padding:18px 20px;border:1px solid #dce9df;border-radius:14px;background:radial-gradient(circle at 82% 24%,#d5eee0 0,transparent 32%),linear-gradient(125deg,#eff7f1,#e7efff 58%,#f7f0e1);color:#244d35;overflow:hidden}
-#fjisDashboardSocial .fjis-knowledge-art-glyph{display:grid;width:82px;height:82px;flex:0 0 82px;place-items:center;border:1px solid #ffffffb3;border-radius:24px;background:#ffffffa8;box-shadow:0 8px 24px #244d3515;color:#225a3b;font-size:clamp(25px,6vw,42px);font-weight:850;letter-spacing:-.06em}
-#fjisDashboardSocial .fjis-knowledge-art-label{max-width:70%;color:#385c46;font-size:12px;font-weight:800;letter-spacing:.1em;text-align:right;text-transform:uppercase}
-#fjisDashboardSocial .fjis-knowledge-details{margin:10px 0 2px;color:#354239}
-#fjisDashboardSocial .fjis-knowledge-details>summary{width:max-content;max-width:100%;padding:8px 12px;border:1px solid #dbe7dd;border-radius:999px;background:#f5f9f6;color:#266443;font-size:13px;font-weight:750;cursor:pointer;list-style:none}
+#fjisDashboardSocial .fjis-knowledge-media{width:100%;margin:8px 0 12px}
+#fjisDashboardSocial .fjis-knowledge-photo{display:block;width:100%;max-height:min(62vh,500px);object-position:center;background:transparent}
+#fjisDashboardSocial .fjis-knowledge-media figcaption{margin-top:5px;color:#717873;font-size:10px;line-height:1.4}
+#fjisDashboardSocial .fjis-knowledge-credit{color:inherit;text-decoration:underline;text-underline-offset:2px}
+#fjisDashboardSocial .fjis-knowledge-meta{gap:6px;margin:0 0 6px;color:#747a76;font-size:11px}
+#fjisDashboardSocial .fjis-knowledge-category,#fjisDashboardSocial .fjis-knowledge-source{color:#747a76!important;font-size:11px;font-weight:450;letter-spacing:0;text-transform:none}
+#fjisDashboardSocial .fjis-knowledge-category::after{content:"·";margin-left:6px}
+#fjisDashboardSocial .fjis-knowledge-details{margin:8px 0 2px;color:#354239}
+#fjisDashboardSocial .fjis-knowledge-details>summary{width:max-content;max-width:100%;padding:0;border:0;border-radius:0;background:transparent;color:#176b43;font-size:13px;font-weight:700;cursor:pointer;list-style:none;text-decoration:underline;text-underline-offset:3px}
 #fjisDashboardSocial .fjis-knowledge-details>summary::-webkit-details-marker{display:none}
-#fjisDashboardSocial .fjis-knowledge-details>summary::after{content:"  ＋"}
-#fjisDashboardSocial .fjis-knowledge-details[open]>summary::after{content:"  −"}
+#fjisDashboardSocial .fjis-knowledge-details>summary::after{content:""}
+#fjisDashboardSocial .fjis-knowledge-details[open]>summary::after{content:""}
 #fjisDashboardSocial .fjis-knowledge-article{margin:12px 0;color:#3c4940;font-size:14px;line-height:1.72}
 #fjisDashboardSocial .fjis-knowledge-section{margin:12px 0;padding:12px 0;border-top:1px solid #edf1ed}
 #fjisDashboardSocial .fjis-knowledge-section h4{margin:0 0 5px;color:#26372c;font-size:14px}
 #fjisDashboardSocial .fjis-knowledge-section p:not(.fjis-knowledge-formula){margin:5px 0;color:#49564d;font-size:13px;line-height:1.65}
-#fjisDashboardSocial .fjis-knowledge-rail .fjis-feed-rail-track{align-items:stretch}
-#fjisDashboardSocial .fjis-knowledge-rail-card{display:flex;flex:0 0 190px;min-height:158px;flex-direction:column;align-items:flex-start;gap:9px;padding:13px;border:1px solid #e1e9e2;border-radius:13px;background:linear-gradient(145deg,#f8fbf8,#edf4ef);color:#26382c;text-align:left;scroll-snap-align:start;cursor:pointer}
-#fjisDashboardSocial .fjis-knowledge-rail-glyph{display:grid;width:38px;height:38px;place-items:center;border-radius:12px;background:#dfefe3;color:#245c39;font-size:19px;font-weight:800}
-#fjisDashboardSocial .fjis-knowledge-rail-card strong{font-size:13px;line-height:1.35}
-#fjisDashboardSocial .fjis-knowledge-rail-card small{margin-top:auto;color:#637267;font-size:10px;line-height:1.35}
+#fjisDashboardSocial .fjis-knowledge-formula{margin:5px 0 8px;padding:0;border:0;border-radius:0;background:transparent;color:#202722;font:500 15px/1.6 ui-monospace,SFMono-Regular,Consolas,monospace;overflow-wrap:anywhere}
+#fjisDashboardSocial .fjis-knowledge-rail .fjis-feed-rail-track{align-items:flex-start;gap:12px}
+#fjisDashboardSocial .fjis-knowledge-rail-card{display:flex;flex:0 0 184px;min-height:0;flex-direction:column;align-items:stretch;gap:7px;padding:0;border:0;border-radius:0;background:transparent;color:#202522;text-align:left;scroll-snap-align:start;cursor:pointer}
+#fjisDashboardSocial .fjis-knowledge-rail-image{display:block;width:100%;height:116px;object-position:center;background:transparent;border-radius:7px}
+#fjisDashboardSocial .fjis-knowledge-rail-card strong{display:-webkit-box;overflow:hidden;color:#202522;font-size:12px;line-height:1.38;font-weight:650;-webkit-line-clamp:3;-webkit-box-orient:vertical}
+#fjisDashboardSocial .fjis-knowledge-rail-card:focus-visible{outline:2px solid #236b49;outline-offset:3px}
+#fjisDashboardSocial .fjis-feed-news-rail .fjis-feed-rail-track{align-items:stretch;gap:12px}
+#fjisDashboardSocial .fjis-feed-news-thumb{flex-basis:190px;min-height:0;gap:6px;padding:0 0 3px;border:0;border-radius:0;background:transparent}
+#fjisDashboardSocial .fjis-feed-news-thumb img{height:104px;border-radius:7px;background:#f2f2f2}
+#fjisDashboardSocial .fjis-feed-news-thumb strong{order:1;font-size:12px;line-height:1.4}
+#fjisDashboardSocial .fjis-feed-news-source{order:2;color:#747a76;font-size:10px}
+@media(max-width:640px){#fjisDashboardSocial .fjis-knowledge-media{margin:7px 0 10px}#fjisDashboardSocial .fjis-knowledge-photo{max-height:58vh}#fjisDashboardSocial .fjis-knowledge-rail-card{flex-basis:158px}#fjisDashboardSocial .fjis-knowledge-rail-image{height:102px}}
 #fjisDashboardSocial .fjis-editorial-feed-post,#fjisDashboardSocial .fjis-dashboard-social-post{background:#fff!important;color:#222722!important}
 #fjisDashboardSocial .fjis-editorial-feed-title,#fjisDashboardSocial .fjis-editorial-author,#fjisDashboardSocial .fjis-editorial-identity strong{color:#202522!important}
 @media(max-width:640px){#fjisDashboardSocial .fjis-clip-media{width:100%!important;max-width:700px;margin:6px auto 0!important;max-height:64dvh!important;border-radius:9px!important}#fjisDashboardSocial .fjis-feed-video-thumb{flex-basis:100px;width:100px;height:140px}#fjisDashboardSocial .fjis-feed-news-thumb{flex-basis:182px;min-height:156px}}
