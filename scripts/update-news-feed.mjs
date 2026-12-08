@@ -102,7 +102,7 @@ function safeHttpUrl(value) {
     return ['http:', 'https:'].includes(url.protocol) ? url.href : '';
   } catch { return ''; }
 }
-function normalizeSocialPost({ platform, id, text, authorName, authorHandle, url, publishedAt, fallbackCategory, metrics, imageUrl }) {
+function normalizeSocialPost({ platform, id, text, authorName, authorHandle, url, publishedAt, fallbackCategory, metrics, imageUrl, avatarUrl, videoUrl }) {
   const cleanText = String(text || '').trim().slice(0, 5000);
   const safeUrl = safeHttpUrl(url);
   const time = Date.parse(publishedAt || '');
@@ -124,6 +124,8 @@ function normalizeSocialPost({ platform, id, text, authorName, authorHandle, url
     summary: cleanText,
     url: safeUrl,
     imageUrl: safeHttpUrl(imageUrl),
+    ...(safeHttpUrl(avatarUrl) ? { avatarUrl: safeHttpUrl(avatarUrl) } : {}),
+    ...(safeHttpUrl(videoUrl) ? { videoUrl: safeHttpUrl(videoUrl) } : {}),
     publishedAt: new Date(time).toISOString(),
     category: category(cleanText, fallbackCategory || 'Nasional'),
     ...(normalizedMetrics ? { externalMetrics: normalizedMetrics } : {}),
@@ -165,6 +167,7 @@ async function fetchBlueskyPosts() {
           text: record.text,
           authorName: post.author.displayName || handle,
           authorHandle: handle,
+          avatarUrl: post.author.avatar,
           url: urlPost,
           publishedAt: record.createdAt || post.indexedAt,
           fallbackCategory: topic.category,
@@ -207,17 +210,21 @@ async function fetchMastodonPosts() {
         if (status.visibility && status.visibility !== 'public') continue;
         const account = status.account || {};
         const handle = account.acct || account.username || '';
-        const image = (status.media_attachments || []).find(media => media.type === 'image');
+        const attachments = status.media_attachments || [];
+        const image = attachments.find(media => media.type === 'image');
+        const video = attachments.find(media => media.type === 'video' || media.type === 'gifv');
         const item = normalizeSocialPost({
           platform: 'Mastodon',
           id: status.id,
           text: decode(status.content || status.spoiler_text || ''),
           authorName: account.display_name || handle || 'Mastodon user',
           authorHandle: handle,
+          avatarUrl: account.avatar_static || account.avatar,
           url: status.url,
           publishedAt: status.created_at,
           fallbackCategory: topic.category,
           imageUrl: image && (image.preview_url || image.url),
+          videoUrl: video && video.url,
           metrics: { likes: status.favourites_count, replies: status.replies_count, reposts: status.reblogs_count },
         });
         if (item) byUrl.set(item.url, item);
@@ -291,25 +298,32 @@ async function fetchXPosts() {
       const url = new URL('https://api.x.com/2/tweets/search/recent');
       url.searchParams.set('query', topic.query);
       url.searchParams.set('max_results', '100');
-      url.searchParams.set('tweet.fields', 'created_at,author_id,public_metrics,lang');
-      url.searchParams.set('expansions', 'author_id');
-      url.searchParams.set('user.fields', 'name,username');
+      url.searchParams.set('tweet.fields', 'created_at,author_id,public_metrics,lang,attachments');
+      url.searchParams.set('expansions', 'author_id,attachments.media_keys');
+      url.searchParams.set('user.fields', 'name,username,profile_image_url');
+      url.searchParams.set('media.fields', 'media_key,type,url,preview_image_url,variants,alt_text');
       const data = await requestJson(url, { headers: { authorization: 'Bearer ' + token } }, 'X');
       successfulQueries++;
       const users = new Map((data.includes && data.includes.users || []).map(user => [user.id, user]));
+      const mediaRows = new Map((data.includes && data.includes.media || []).map(media => [media.media_key, media]));
       for (const post of data.data || []) {
         const author = users.get(post.author_id) || {};
         if (!author.username) continue;
         const m = post.public_metrics || {};
+        const media = ((post.attachments && post.attachments.media_keys) || []).map(key => mediaRows.get(key)).find(Boolean);
+        const variants = media && Array.isArray(media.variants) ? media.variants.filter(variant => variant.content_type === 'video/mp4' && safeHttpUrl(variant.url)).sort((a,b) => (Number(b.bit_rate)||0) - (Number(a.bit_rate)||0)) : [];
         const item = normalizeSocialPost({
           platform: 'X',
           id: post.id,
           text: post.text,
           authorName: author.name || author.username,
           authorHandle: author.username,
+          avatarUrl: author.profile_image_url,
           url: 'https://x.com/' + encodeURIComponent(author.username) + '/status/' + encodeURIComponent(post.id),
           publishedAt: post.created_at,
           fallbackCategory: topic.category,
+          imageUrl: media && (media.url || media.preview_image_url),
+          videoUrl: variants.length ? variants[0].url : undefined,
           metrics: { likes: m.like_count, replies: m.reply_count, reposts: m.retweet_count, quotes: m.quote_count },
         });
         if (item) byId.set(post.id, item);
