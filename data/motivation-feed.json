@@ -5,403 +5,903 @@
   "quotes": [
     {
       "audience": "Pelajar",
-      "text": "Satu halaman yang benar-benar kamu pahami lebih berharga daripada sepuluh halaman yang hanya dilewati."
+      "text": "Satu halaman yang benar-benar kamu pahami lebih berharga daripada sepuluh halaman yang hanya dilewati. Coba tandai satu konsep yang masih membingungkan, lalu pecah menjadi pertanyaan yang bisa kamu jawab satu per satu. Malam ini cukup siapkan bahan untuk sesi berikutnya dan beri dirimu kesempatan memulai lagi dengan lebih tenang.",
+      "id": "motivation-001",
+      "publisherId": "your-motivation",
+      "publisherName": "Your Motivation",
+      "publisherUsername": "@yourmotivation.id",
+      "publisherType": "editorial"
     },
     {
       "audience": "Pekerja",
-      "text": "Pekerjaan besar terasa mungkin ketika kamu memecahnya menjadi keputusan yang jelas."
+      "text": "Pekerjaan besar terasa mungkin ketika kamu memecahnya menjadi keputusan yang jelas. Evaluasi cara kerja tanpa menghakimi diri; perbaikan proses biasanya lahir dari pengamatan yang tenang dan spesifik. Sediakan waktu untuk hidup di luar pekerjaan; pemulihan adalah bagian dari kemampuan bertahan dalam jangka panjang.",
+      "id": "motivation-002",
+      "publisherId": "teman-tumbuh",
+      "publisherName": "Teman Tumbuh",
+      "publisherUsername": "@temantumbuh",
+      "publisherType": "editorial"
     },
     {
       "audience": "Pelajar",
-      "text": "Nilai hari ini adalah catatan perjalanan, bukan ukuran seluruh kemampuanmu."
+      "text": "Nilai hari ini adalah catatan perjalanan, bukan ukuran seluruh kemampuanmu. Buat target yang bisa dikerjakan hari ini, seperti menyelesaikan satu set soal dengan teliti dan mengevaluasi jawabannya. Ukur kemajuan dari pemahaman dan konsistensi, bukan dari seberapa cepat orang lain menyelesaikan targetnya.",
+      "id": "motivation-003",
+      "publisherId": "besok-lebih-baik",
+      "publisherName": "Besok Lebih Baik",
+      "publisherUsername": "@besoklebihbaik",
+      "publisherType": "editorial"
     },
     {
       "audience": "Pekerja",
-      "text": "Produktif bukan berarti selalu sibuk; pastikan pekerjaanmu bergerak menuju hal penting."
+      "text": "Produktif bukan berarti selalu sibuk; pastikan pekerjaanmu bergerak menuju hal penting. Menyusun batas kerja yang sehat bukan tanda kurang peduli; itu membantu kamu hadir dengan tenaga yang lebih utuh. Nilai dirimu tidak ditentukan oleh daftar tugas yang belum selesai, melainkan juga oleh cara kamu menjaga diri.",
+      "id": "motivation-004",
+      "publisherId": "jurnal-fokus",
+      "publisherName": "Jurnal Fokus",
+      "publisherUsername": "@jurnalfokus",
+      "publisherType": "editorial"
     },
     {
       "audience": "Pelajar",
-      "text": "Kalau satu soal terasa buntu, ubah cara mendekatinya sebelum meragukan dirimu."
+      "text": "Kalau satu soal terasa buntu, ubah cara mendekatinya sebelum meragukan dirimu. Saat perhatian mulai terpecah, singkirkan satu gangguan dan kerjakan satu tugas sampai selesai sebelum berpindah. Satu latihan yang dibahas sampai mengerti dapat menjadi dasar kuat untuk menghadapi soal dengan bentuk berbeda.",
+      "id": "motivation-005",
+      "publisherId": "kata-yang-menjaga",
+      "publisherName": "Kata yang Menjaga",
+      "publisherUsername": "@katayangmenjaga",
+      "publisherType": "editorial"
     },
     {
       "audience": "Pekerja",
-      "text": "Satu batas yang sehat dapat menjaga kualitas kerja dan tenagamu."
+      "text": "Satu batas yang sehat dapat menjaga kualitas kerja dan tenagamu. Kamu tidak harus menyelesaikan semuanya hari ini; pilih hal yang memang menjadi tanggung jawab dan urutkan dengan jelas. Akhiri hari dengan menuliskan satu hal yang selesai dan satu hal yang memang perlu dilanjutkan besok.",
+      "id": "motivation-006",
+      "publisherId": "satu-langkah",
+      "publisherName": "Satu Langkah",
+      "publisherUsername": "@satulangkah",
+      "publisherType": "editorial"
     },
     {
       "audience": "Pelajar",
-      "text": "Istirahat yang cukup juga bagian dari strategi belajar yang matang."
+      "text": "Istirahat yang cukup juga bagian dari strategi belajar yang matang. Simpan catatan kecil tentang apa yang sudah kamu pahami agar kemajuanmu terlihat, bukan cuma terasa jauh. Mintalah bantuan pada bagian yang spesifik agar orang lain dapat mendukungmu tanpa mengambil alih proses belajarmu.",
+      "id": "motivation-007",
+      "publisherId": "ruang-pulih",
+      "publisherName": "Ruang Pulih",
+      "publisherUsername": "@ruangpulih",
+      "publisherType": "editorial"
     },
     {
       "audience": "Pekerja",
-      "text": "Mulai dengan tugas yang berdampak, bukan hanya yang paling mudah dicentang."
+      "text": "Mulai dengan tugas yang berdampak, bukan hanya yang paling mudah dicentang. Jika rencanamu berubah, susun ulang urutan tugas dan komunikasikan batas waktu yang realistis kepada pihak terkait. Keberhasilan tidak selalu terlihat sebagai lompatan besar; pekerjaan rapi yang konsisten juga membangun kepercayaan.",
+      "id": "motivation-008",
+      "publisherId": "ruang-bertumbuh",
+      "publisherName": "Ruang Bertumbuh",
+      "publisherUsername": "@ruangbertumbuh",
+      "publisherType": "editorial"
     },
     {
       "audience": "Pelajar",
-      "text": "Konsistensi kecil mengalahkan belajar semalam yang membuat pikiran kelelahan."
+      "text": "Konsistensi kecil mengalahkan belajar semalam yang membuat pikiran kelelahan. Tidak semua hari berjalan mulus; menjaga kebiasaan belajar yang sederhana tetap lebih berarti daripada menunggu suasana sempurna. Jangan lupa tidur dan makan dengan baik; tubuh yang terjaga ikut membantu kamu berpikir lebih jernih.",
+      "id": "motivation-009",
+      "publisherId": "proses-belajar",
+      "publisherName": "Proses Belajar",
+      "publisherUsername": "@prosesbelajar",
+      "publisherType": "editorial"
     },
     {
       "audience": "Pekerja",
-      "text": "Kamu boleh beristirahat tanpa harus membuktikan bahwa kamu sudah kehabisan tenaga."
+      "text": "Kamu boleh beristirahat tanpa harus membuktikan bahwa kamu sudah kehabisan tenaga. Jika tugas terasa terlalu besar, sepakati hasil paling kecil yang bisa diselesaikan terlebih dahulu dan mulai dari sana. Kamu berhak meminta kejelasan ketika prioritas bertabrakan agar waktu dan energimu digunakan dengan lebih sehat.",
+      "id": "motivation-010",
+      "publisherId": "back-the-soul",
+      "publisherName": "Back the Soul",
+      "publisherUsername": "@backthesoul",
+      "publisherType": "editorial"
     },
     {
       "audience": "Pelajar",
-      "text": "Membandingkan prosesmu dengan orang lain hanya mengaburkan langkah yang perlu kamu ambil."
+      "text": "Membandingkan prosesmu dengan orang lain hanya mengaburkan langkah yang perlu kamu ambil. Coba tandai satu konsep yang masih membingungkan, lalu pecah menjadi pertanyaan yang bisa kamu jawab satu per satu. Malam ini cukup siapkan bahan untuk sesi berikutnya dan beri dirimu kesempatan memulai lagi dengan lebih tenang.",
+      "id": "motivation-011",
+      "publisherId": "pagi-berani",
+      "publisherName": "Pagi Berani",
+      "publisherUsername": "@pagiberani",
+      "publisherType": "editorial"
     },
     {
       "audience": "Pekerja",
-      "text": "Kesalahan kerja dapat diperbaiki; komunikasi jujur membuat perbaikannya lebih cepat."
+      "text": "Kesalahan kerja dapat diperbaiki; komunikasi jujur membuat perbaikannya lebih cepat. Evaluasi cara kerja tanpa menghakimi diri; perbaikan proses biasanya lahir dari pengamatan yang tenang dan spesifik. Sediakan waktu untuk hidup di luar pekerjaan; pemulihan adalah bagian dari kemampuan bertahan dalam jangka panjang.",
+      "id": "motivation-012",
+      "publisherId": "not-today",
+      "publisherName": "Not Today",
+      "publisherUsername": "@nottoday.id",
+      "publisherType": "editorial"
     },
     {
       "audience": "Pelajar",
-      "text": "Catat kesalahan latihanmu; di sana sering tersembunyi pelajaran paling berguna."
+      "text": "Catat kesalahan latihanmu; di sana sering tersembunyi pelajaran paling berguna. Buat target yang bisa dikerjakan hari ini, seperti menyelesaikan satu set soal dengan teliti dan mengevaluasi jawabannya. Ukur kemajuan dari pemahaman dan konsistensi, bukan dari seberapa cepat orang lain menyelesaikan targetnya.",
+      "id": "motivation-013",
+      "publisherId": "lawan-ragu",
+      "publisherName": "Lawan Ragu",
+      "publisherUsername": "@lawanragu",
+      "publisherType": "editorial"
     },
     {
       "audience": "Pekerja",
-      "text": "Tidak setiap masalah perlu dijawab hari ini; bedakan yang mendesak dan yang penting."
+      "text": "Tidak setiap masalah perlu dijawab hari ini; bedakan yang mendesak dan yang penting. Menyusun batas kerja yang sehat bukan tanda kurang peduli; itu membantu kamu hadir dengan tenaga yang lebih utuh. Nilai dirimu tidak ditentukan oleh daftar tugas yang belum selesai, melainkan juga oleh cara kamu menjaga diri.",
+      "id": "motivation-014",
+      "publisherId": "strengthening",
+      "publisherName": "Strengthening",
+      "publisherUsername": "@strengthening.daily",
+      "publisherType": "editorial"
     },
     {
       "audience": "Pelajar",
-      "text": "Kamu boleh lambat memahami, selama tetap memberi dirimu kesempatan untuk mencoba."
+      "text": "Kamu boleh lambat memahami, selama tetap memberi dirimu kesempatan untuk mencoba. Saat perhatian mulai terpecah, singkirkan satu gangguan dan kerjakan satu tugas sampai selesai sebelum berpindah. Satu latihan yang dibahas sampai mengerti dapat menjadi dasar kuat untuk menghadapi soal dengan bentuk berbeda.",
+      "id": "motivation-015",
+      "publisherId": "batas-sehat",
+      "publisherName": "Batas Sehat",
+      "publisherUsername": "@batassehat",
+      "publisherType": "editorial"
     },
     {
       "audience": "Pekerja",
-      "text": "Pertumbuhan karier sering dimulai dengan keterampilan kecil yang diasah berulang."
+      "text": "Pertumbuhan karier sering dimulai dengan keterampilan kecil yang diasah berulang. Kamu tidak harus menyelesaikan semuanya hari ini; pilih hal yang memang menjadi tanggung jawab dan urutkan dengan jelas. Akhiri hari dengan menuliskan satu hal yang selesai dan satu hal yang memang perlu dilanjutkan besok.",
+      "id": "motivation-016",
+      "publisherId": "your-motivation",
+      "publisherName": "Your Motivation",
+      "publisherUsername": "@yourmotivation.id",
+      "publisherType": "editorial"
     },
     {
       "audience": "Pelajar",
-      "text": "Satu pertanyaan yang berani kamu ajukan bisa membuka banyak pemahaman baru."
+      "text": "Satu pertanyaan yang berani kamu ajukan bisa membuka banyak pemahaman baru. Simpan catatan kecil tentang apa yang sudah kamu pahami agar kemajuanmu terlihat, bukan cuma terasa jauh. Mintalah bantuan pada bagian yang spesifik agar orang lain dapat mendukungmu tanpa mengambil alih proses belajarmu.",
+      "id": "motivation-017",
+      "publisherId": "teman-tumbuh",
+      "publisherName": "Teman Tumbuh",
+      "publisherUsername": "@temantumbuh",
+      "publisherType": "editorial"
     },
     {
       "audience": "Pekerja",
-      "text": "Jangan ukur keberhasilan hanya dari seberapa lama kamu bekerja."
+      "text": "Jangan ukur keberhasilan hanya dari seberapa lama kamu bekerja. Jika rencanamu berubah, susun ulang urutan tugas dan komunikasikan batas waktu yang realistis kepada pihak terkait. Keberhasilan tidak selalu terlihat sebagai lompatan besar; pekerjaan rapi yang konsisten juga membangun kepercayaan.",
+      "id": "motivation-018",
+      "publisherId": "besok-lebih-baik",
+      "publisherName": "Besok Lebih Baik",
+      "publisherUsername": "@besoklebihbaik",
+      "publisherType": "editorial"
     },
     {
       "audience": "Pelajar",
-      "text": "Belajar bukan perlombaan cepat; yang penting kamu tahu alasan di balik jawaban."
+      "text": "Belajar bukan perlombaan cepat; yang penting kamu tahu alasan di balik jawaban. Tidak semua hari berjalan mulus; menjaga kebiasaan belajar yang sederhana tetap lebih berarti daripada menunggu suasana sempurna. Jangan lupa tidur dan makan dengan baik; tubuh yang terjaga ikut membantu kamu berpikir lebih jernih.",
+      "id": "motivation-019",
+      "publisherId": "jurnal-fokus",
+      "publisherName": "Jurnal Fokus",
+      "publisherUsername": "@jurnalfokus",
+      "publisherType": "editorial"
     },
     {
       "audience": "Pekerja",
-      "text": "Selesaikan satu percakapan dengan jelas sebelum membuka terlalu banyak pekerjaan baru."
+      "text": "Selesaikan satu percakapan dengan jelas sebelum membuka terlalu banyak pekerjaan baru. Jika tugas terasa terlalu besar, sepakati hasil paling kecil yang bisa diselesaikan terlebih dahulu dan mulai dari sana. Kamu berhak meminta kejelasan ketika prioritas bertabrakan agar waktu dan energimu digunakan dengan lebih sehat.",
+      "id": "motivation-020",
+      "publisherId": "kata-yang-menjaga",
+      "publisherName": "Kata yang Menjaga",
+      "publisherUsername": "@katayangmenjaga",
+      "publisherType": "editorial"
     },
     {
       "audience": "Pelajar",
-      "text": "Buat target yang bisa dikerjakan hari ini, lalu tepati dengan tenang."
+      "text": "Buat target yang bisa dikerjakan hari ini, lalu tepati dengan tenang. Coba tandai satu konsep yang masih membingungkan, lalu pecah menjadi pertanyaan yang bisa kamu jawab satu per satu. Malam ini cukup siapkan bahan untuk sesi berikutnya dan beri dirimu kesempatan memulai lagi dengan lebih tenang.",
+      "id": "motivation-021",
+      "publisherId": "satu-langkah",
+      "publisherName": "Satu Langkah",
+      "publisherUsername": "@satulangkah",
+      "publisherType": "editorial"
     },
     {
       "audience": "Pekerja",
-      "text": "Kamu bisa tegas pada prioritas tanpa kehilangan sikap baik kepada orang lain."
+      "text": "Kamu bisa tegas pada prioritas tanpa kehilangan sikap baik kepada orang lain. Evaluasi cara kerja tanpa menghakimi diri; perbaikan proses biasanya lahir dari pengamatan yang tenang dan spesifik. Sediakan waktu untuk hidup di luar pekerjaan; pemulihan adalah bagian dari kemampuan bertahan dalam jangka panjang.",
+      "id": "motivation-022",
+      "publisherId": "ruang-pulih",
+      "publisherName": "Ruang Pulih",
+      "publisherUsername": "@ruangpulih",
+      "publisherType": "editorial"
     },
     {
       "audience": "Pelajar",
-      "text": "Pikiran yang tenang membantu pengetahuan yang sudah kamu pelajari muncul kembali."
+      "text": "Pikiran yang tenang membantu pengetahuan yang sudah kamu pelajari muncul kembali. Buat target yang bisa dikerjakan hari ini, seperti menyelesaikan satu set soal dengan teliti dan mengevaluasi jawabannya. Ukur kemajuan dari pemahaman dan konsistensi, bukan dari seberapa cepat orang lain menyelesaikan targetnya.",
+      "id": "motivation-023",
+      "publisherId": "ruang-bertumbuh",
+      "publisherName": "Ruang Bertumbuh",
+      "publisherUsername": "@ruangbertumbuh",
+      "publisherType": "editorial"
     },
     {
       "audience": "Pekerja",
-      "text": "Menyampaikan kabar lebih awal sering lebih berguna daripada menunggu semuanya sempurna."
+      "text": "Menyampaikan kabar lebih awal sering lebih berguna daripada menunggu semuanya sempurna. Menyusun batas kerja yang sehat bukan tanda kurang peduli; itu membantu kamu hadir dengan tenaga yang lebih utuh. Nilai dirimu tidak ditentukan oleh daftar tugas yang belum selesai, melainkan juga oleh cara kamu menjaga diri.",
+      "id": "motivation-024",
+      "publisherId": "proses-belajar",
+      "publisherName": "Proses Belajar",
+      "publisherUsername": "@prosesbelajar",
+      "publisherType": "editorial"
     },
     {
       "audience": "Pelajar",
-      "text": "Sesi belajar singkat yang fokus lebih berguna daripada duduk lama tanpa arah."
+      "text": "Sesi belajar singkat yang fokus lebih berguna daripada duduk lama tanpa arah. Saat perhatian mulai terpecah, singkirkan satu gangguan dan kerjakan satu tugas sampai selesai sebelum berpindah. Satu latihan yang dibahas sampai mengerti dapat menjadi dasar kuat untuk menghadapi soal dengan bentuk berbeda.",
+      "id": "motivation-025",
+      "publisherId": "back-the-soul",
+      "publisherName": "Back the Soul",
+      "publisherUsername": "@backthesoul",
+      "publisherType": "editorial"
     },
     {
       "audience": "Pekerja",
-      "text": "Waktu fokus adalah sumber daya; lindungi sebagian darinya setiap hari."
+      "text": "Waktu fokus adalah sumber daya; lindungi sebagian darinya setiap hari. Kamu tidak harus menyelesaikan semuanya hari ini; pilih hal yang memang menjadi tanggung jawab dan urutkan dengan jelas. Akhiri hari dengan menuliskan satu hal yang selesai dan satu hal yang memang perlu dilanjutkan besok.",
+      "id": "motivation-026",
+      "publisherId": "pagi-berani",
+      "publisherName": "Pagi Berani",
+      "publisherUsername": "@pagiberani",
+      "publisherType": "editorial"
     },
     {
       "audience": "Pelajar",
-      "text": "Jangan menunggu suasana sempurna untuk mulai membuka buku."
+      "text": "Jangan menunggu suasana sempurna untuk mulai membuka buku. Simpan catatan kecil tentang apa yang sudah kamu pahami agar kemajuanmu terlihat, bukan cuma terasa jauh. Mintalah bantuan pada bagian yang spesifik agar orang lain dapat mendukungmu tanpa mengambil alih proses belajarmu.",
+      "id": "motivation-027",
+      "publisherId": "not-today",
+      "publisherName": "Not Today",
+      "publisherUsername": "@nottoday.id",
+      "publisherType": "editorial"
     },
     {
       "audience": "Pekerja",
-      "text": "Pekerjaan yang baik lahir dari pertanyaan tepat, bukan asumsi yang dibiarkan."
+      "text": "Pekerjaan yang baik lahir dari pertanyaan tepat, bukan asumsi yang dibiarkan. Jika rencanamu berubah, susun ulang urutan tugas dan komunikasikan batas waktu yang realistis kepada pihak terkait. Keberhasilan tidak selalu terlihat sebagai lompatan besar; pekerjaan rapi yang konsisten juga membangun kepercayaan.",
+      "id": "motivation-028",
+      "publisherId": "lawan-ragu",
+      "publisherName": "Lawan Ragu",
+      "publisherUsername": "@lawanragu",
+      "publisherType": "editorial"
     },
     {
       "audience": "Pelajar",
-      "text": "Kemajuan yang tidak terlihat hari ini tetap sedang dibangun oleh kebiasaanmu."
+      "text": "Kemajuan yang tidak terlihat hari ini tetap sedang dibangun oleh kebiasaanmu. Tidak semua hari berjalan mulus; menjaga kebiasaan belajar yang sederhana tetap lebih berarti daripada menunggu suasana sempurna. Jangan lupa tidur dan makan dengan baik; tubuh yang terjaga ikut membantu kamu berpikir lebih jernih.",
+      "id": "motivation-029",
+      "publisherId": "strengthening",
+      "publisherName": "Strengthening",
+      "publisherUsername": "@strengthening.daily",
+      "publisherType": "editorial"
     },
     {
       "audience": "Pekerja",
-      "text": "Kamu tidak perlu menyelesaikan seluruh perjalanan karier dalam satu pekan."
+      "text": "Kamu tidak perlu menyelesaikan seluruh perjalanan karier dalam satu pekan. Jika tugas terasa terlalu besar, sepakati hasil paling kecil yang bisa diselesaikan terlebih dahulu dan mulai dari sana. Kamu berhak meminta kejelasan ketika prioritas bertabrakan agar waktu dan energimu digunakan dengan lebih sehat.",
+      "id": "motivation-030",
+      "publisherId": "batas-sehat",
+      "publisherName": "Batas Sehat",
+      "publisherUsername": "@batassehat",
+      "publisherType": "editorial"
     },
     {
       "audience": "Pelajar",
-      "text": "Setiap latihan memberi petunjuk tentang hal yang sudah kuat dan yang perlu diperbaiki."
+      "text": "Setiap latihan memberi petunjuk tentang hal yang sudah kuat dan yang perlu diperbaiki. Coba tandai satu konsep yang masih membingungkan, lalu pecah menjadi pertanyaan yang bisa kamu jawab satu per satu. Malam ini cukup siapkan bahan untuk sesi berikutnya dan beri dirimu kesempatan memulai lagi dengan lebih tenang.",
+      "id": "motivation-031",
+      "publisherId": "your-motivation",
+      "publisherName": "Your Motivation",
+      "publisherUsername": "@yourmotivation.id",
+      "publisherType": "editorial"
     },
     {
       "audience": "Pekerja",
-      "text": "Jeda singkat dapat membuat keputusan berikutnya lebih jernih."
+      "text": "Jeda singkat dapat membuat keputusan berikutnya lebih jernih. Evaluasi cara kerja tanpa menghakimi diri; perbaikan proses biasanya lahir dari pengamatan yang tenang dan spesifik. Sediakan waktu untuk hidup di luar pekerjaan; pemulihan adalah bagian dari kemampuan bertahan dalam jangka panjang.",
+      "id": "motivation-032",
+      "publisherId": "teman-tumbuh",
+      "publisherName": "Teman Tumbuh",
+      "publisherUsername": "@temantumbuh",
+      "publisherType": "editorial"
     },
     {
       "audience": "Pelajar",
-      "text": "Kamu tidak harus menguasai semuanya sekaligus; pilih satu konsep untuk dituntaskan."
+      "text": "Kamu tidak harus menguasai semuanya sekaligus; pilih satu konsep untuk dituntaskan. Buat target yang bisa dikerjakan hari ini, seperti menyelesaikan satu set soal dengan teliti dan mengevaluasi jawabannya. Ukur kemajuan dari pemahaman dan konsistensi, bukan dari seberapa cepat orang lain menyelesaikan targetnya.",
+      "id": "motivation-033",
+      "publisherId": "besok-lebih-baik",
+      "publisherName": "Besok Lebih Baik",
+      "publisherUsername": "@besoklebihbaik",
+      "publisherType": "editorial"
     },
     {
       "audience": "Pekerja",
-      "text": "Bicarakan kapasitasmu sebelum beban kerja berubah menjadi kelelahan berkepanjangan."
+      "text": "Bicarakan kapasitasmu sebelum beban kerja berubah menjadi kelelahan berkepanjangan. Menyusun batas kerja yang sehat bukan tanda kurang peduli; itu membantu kamu hadir dengan tenaga yang lebih utuh. Nilai dirimu tidak ditentukan oleh daftar tugas yang belum selesai, melainkan juga oleh cara kamu menjaga diri.",
+      "id": "motivation-034",
+      "publisherId": "jurnal-fokus",
+      "publisherName": "Jurnal Fokus",
+      "publisherUsername": "@jurnalfokus",
+      "publisherType": "editorial"
     },
     {
       "audience": "Pelajar",
-      "text": "Saat motivasi turun, biarkan jadwal kecil membantumu tetap bergerak."
+      "text": "Saat motivasi turun, biarkan jadwal kecil membantumu tetap bergerak. Saat perhatian mulai terpecah, singkirkan satu gangguan dan kerjakan satu tugas sampai selesai sebelum berpindah. Satu latihan yang dibahas sampai mengerti dapat menjadi dasar kuat untuk menghadapi soal dengan bentuk berbeda.",
+      "id": "motivation-035",
+      "publisherId": "kata-yang-menjaga",
+      "publisherName": "Kata yang Menjaga",
+      "publisherUsername": "@katayangmenjaga",
+      "publisherType": "editorial"
     },
     {
       "audience": "Pekerja",
-      "text": "Satu hasil yang rapi dan dapat diandalkan lebih berarti daripada banyak janji."
+      "text": "Satu hasil yang rapi dan dapat diandalkan lebih berarti daripada banyak janji. Kamu tidak harus menyelesaikan semuanya hari ini; pilih hal yang memang menjadi tanggung jawab dan urutkan dengan jelas. Akhiri hari dengan menuliskan satu hal yang selesai dan satu hal yang memang perlu dilanjutkan besok.",
+      "id": "motivation-036",
+      "publisherId": "satu-langkah",
+      "publisherName": "Satu Langkah",
+      "publisherUsername": "@satulangkah",
+      "publisherType": "editorial"
     },
     {
       "audience": "Pelajar",
-      "text": "Kesalahan bukan bukti kamu tidak mampu; itu data untuk strategi berikutnya."
+      "text": "Kesalahan bukan bukti kamu tidak mampu; itu data untuk strategi berikutnya. Simpan catatan kecil tentang apa yang sudah kamu pahami agar kemajuanmu terlihat, bukan cuma terasa jauh. Mintalah bantuan pada bagian yang spesifik agar orang lain dapat mendukungmu tanpa mengambil alih proses belajarmu.",
+      "id": "motivation-037",
+      "publisherId": "ruang-pulih",
+      "publisherName": "Ruang Pulih",
+      "publisherUsername": "@ruangpulih",
+      "publisherType": "editorial"
     },
     {
       "audience": "Pekerja",
-      "text": "Keterampilan mendengarkan adalah bagian penting dari pekerjaan yang sering terlupakan."
+      "text": "Keterampilan mendengarkan adalah bagian penting dari pekerjaan yang sering terlupakan. Jika rencanamu berubah, susun ulang urutan tugas dan komunikasikan batas waktu yang realistis kepada pihak terkait. Keberhasilan tidak selalu terlihat sebagai lompatan besar; pekerjaan rapi yang konsisten juga membangun kepercayaan.",
+      "id": "motivation-038",
+      "publisherId": "ruang-bertumbuh",
+      "publisherName": "Ruang Bertumbuh",
+      "publisherUsername": "@ruangbertumbuh",
+      "publisherType": "editorial"
     },
     {
       "audience": "Pelajar",
-      "text": "Beri dirimu waktu memahami dasar sebelum mengejar soal yang lebih rumit."
+      "text": "Beri dirimu waktu memahami dasar sebelum mengejar soal yang lebih rumit. Tidak semua hari berjalan mulus; menjaga kebiasaan belajar yang sederhana tetap lebih berarti daripada menunggu suasana sempurna. Jangan lupa tidur dan makan dengan baik; tubuh yang terjaga ikut membantu kamu berpikir lebih jernih.",
+      "id": "motivation-039",
+      "publisherId": "proses-belajar",
+      "publisherName": "Proses Belajar",
+      "publisherUsername": "@prosesbelajar",
+      "publisherType": "editorial"
     },
     {
       "audience": "Pekerja",
-      "text": "Buat ruang untuk belajar di sela pekerjaan, bukan hanya menunggu waktu luang."
+      "text": "Buat ruang untuk belajar di sela pekerjaan, bukan hanya menunggu waktu luang. Jika tugas terasa terlalu besar, sepakati hasil paling kecil yang bisa diselesaikan terlebih dahulu dan mulai dari sana. Kamu berhak meminta kejelasan ketika prioritas bertabrakan agar waktu dan energimu digunakan dengan lebih sehat.",
+      "id": "motivation-040",
+      "publisherId": "back-the-soul",
+      "publisherName": "Back the Soul",
+      "publisherUsername": "@backthesoul",
+      "publisherType": "editorial"
     },
     {
       "audience": "Pelajar",
-      "text": "Membaca ulang dengan pertanyaan yang tepat membuat materi lebih mudah melekat."
+      "text": "Membaca ulang dengan pertanyaan yang tepat membuat materi lebih mudah melekat. Coba tandai satu konsep yang masih membingungkan, lalu pecah menjadi pertanyaan yang bisa kamu jawab satu per satu. Malam ini cukup siapkan bahan untuk sesi berikutnya dan beri dirimu kesempatan memulai lagi dengan lebih tenang.",
+      "id": "motivation-041",
+      "publisherId": "pagi-berani",
+      "publisherName": "Pagi Berani",
+      "publisherUsername": "@pagiberani",
+      "publisherType": "editorial"
     },
     {
       "audience": "Pekerja",
-      "text": "Jika target berubah, susun ulang cara kerja tanpa menghapus nilai dirimu."
+      "text": "Jika target berubah, susun ulang cara kerja tanpa menghapus nilai dirimu. Evaluasi cara kerja tanpa menghakimi diri; perbaikan proses biasanya lahir dari pengamatan yang tenang dan spesifik. Sediakan waktu untuk hidup di luar pekerjaan; pemulihan adalah bagian dari kemampuan bertahan dalam jangka panjang.",
+      "id": "motivation-042",
+      "publisherId": "not-today",
+      "publisherName": "Not Today",
+      "publisherUsername": "@nottoday.id",
+      "publisherType": "editorial"
     },
     {
       "audience": "Pelajar",
-      "text": "Kerapian catatan membantu, tetapi memahami hubungan antarkonsep jauh lebih penting."
+      "text": "Kerapian catatan membantu, tetapi memahami hubungan antarkonsep jauh lebih penting. Buat target yang bisa dikerjakan hari ini, seperti menyelesaikan satu set soal dengan teliti dan mengevaluasi jawabannya. Ukur kemajuan dari pemahaman dan konsistensi, bukan dari seberapa cepat orang lain menyelesaikan targetnya.",
+      "id": "motivation-043",
+      "publisherId": "lawan-ragu",
+      "publisherName": "Lawan Ragu",
+      "publisherUsername": "@lawanragu",
+      "publisherType": "editorial"
     },
     {
       "audience": "Pekerja",
-      "text": "Pekerjaan yang tertunda perlu rencana, bukan rasa bersalah yang berulang."
+      "text": "Pekerjaan yang tertunda perlu rencana, bukan rasa bersalah yang berulang. Menyusun batas kerja yang sehat bukan tanda kurang peduli; itu membantu kamu hadir dengan tenaga yang lebih utuh. Nilai dirimu tidak ditentukan oleh daftar tugas yang belum selesai, melainkan juga oleh cara kamu menjaga diri.",
+      "id": "motivation-044",
+      "publisherId": "strengthening",
+      "publisherName": "Strengthening",
+      "publisherUsername": "@strengthening.daily",
+      "publisherType": "editorial"
     },
     {
       "audience": "Pelajar",
-      "text": "Tutup satu sesi belajar dengan menuliskan hal yang berhasil kamu pahami."
+      "text": "Tutup satu sesi belajar dengan menuliskan hal yang berhasil kamu pahami. Saat perhatian mulai terpecah, singkirkan satu gangguan dan kerjakan satu tugas sampai selesai sebelum berpindah. Satu latihan yang dibahas sampai mengerti dapat menjadi dasar kuat untuk menghadapi soal dengan bentuk berbeda.",
+      "id": "motivation-045",
+      "publisherId": "batas-sehat",
+      "publisherName": "Batas Sehat",
+      "publisherUsername": "@batassehat",
+      "publisherType": "editorial"
     },
     {
       "audience": "Pekerja",
-      "text": "Kamu boleh meminta kejelasan sebelum menyetujui tanggung jawab baru."
+      "text": "Kamu boleh meminta kejelasan sebelum menyetujui tanggung jawab baru. Kamu tidak harus menyelesaikan semuanya hari ini; pilih hal yang memang menjadi tanggung jawab dan urutkan dengan jelas. Akhiri hari dengan menuliskan satu hal yang selesai dan satu hal yang memang perlu dilanjutkan besok.",
+      "id": "motivation-046",
+      "publisherId": "your-motivation",
+      "publisherName": "Your Motivation",
+      "publisherUsername": "@yourmotivation.id",
+      "publisherType": "editorial"
     },
     {
       "audience": "Pelajar",
-      "text": "Kelelahan bukan alasan untuk menyerah; itu tanda tubuh meminta ritme yang lebih sehat."
+      "text": "Kelelahan bukan alasan untuk menyerah; itu tanda tubuh meminta ritme yang lebih sehat. Simpan catatan kecil tentang apa yang sudah kamu pahami agar kemajuanmu terlihat, bukan cuma terasa jauh. Mintalah bantuan pada bagian yang spesifik agar orang lain dapat mendukungmu tanpa mengambil alih proses belajarmu.",
+      "id": "motivation-047",
+      "publisherId": "teman-tumbuh",
+      "publisherName": "Teman Tumbuh",
+      "publisherUsername": "@temantumbuh",
+      "publisherType": "editorial"
     },
     {
       "audience": "Pekerja",
-      "text": "Kemajuan tim tumbuh dari harapan yang dibicarakan secara terbuka."
+      "text": "Kemajuan tim tumbuh dari harapan yang dibicarakan secara terbuka. Jika rencanamu berubah, susun ulang urutan tugas dan komunikasikan batas waktu yang realistis kepada pihak terkait. Keberhasilan tidak selalu terlihat sebagai lompatan besar; pekerjaan rapi yang konsisten juga membangun kepercayaan.",
+      "id": "motivation-048",
+      "publisherId": "besok-lebih-baik",
+      "publisherName": "Besok Lebih Baik",
+      "publisherUsername": "@besoklebihbaik",
+      "publisherType": "editorial"
     },
     {
       "audience": "Pelajar",
-      "text": "Jadwal yang realistis memberi ruang untuk belajar, tidur, dan hidup dengan seimbang."
+      "text": "Jadwal yang realistis memberi ruang untuk belajar, tidur, dan hidup dengan seimbang. Tidak semua hari berjalan mulus; menjaga kebiasaan belajar yang sederhana tetap lebih berarti daripada menunggu suasana sempurna. Jangan lupa tidur dan makan dengan baik; tubuh yang terjaga ikut membantu kamu berpikir lebih jernih.",
+      "id": "motivation-049",
+      "publisherId": "jurnal-fokus",
+      "publisherName": "Jurnal Fokus",
+      "publisherUsername": "@jurnalfokus",
+      "publisherType": "editorial"
     },
     {
       "audience": "Pekerja",
-      "text": "Keahlianmu berkembang saat kamu menerima umpan balik tanpa menjadikannya serangan pribadi."
+      "text": "Keahlianmu berkembang saat kamu menerima umpan balik tanpa menjadikannya serangan pribadi. Jika tugas terasa terlalu besar, sepakati hasil paling kecil yang bisa diselesaikan terlebih dahulu dan mulai dari sana. Kamu berhak meminta kejelasan ketika prioritas bertabrakan agar waktu dan energimu digunakan dengan lebih sehat.",
+      "id": "motivation-050",
+      "publisherId": "kata-yang-menjaga",
+      "publisherName": "Kata yang Menjaga",
+      "publisherUsername": "@katayangmenjaga",
+      "publisherType": "editorial"
     },
     {
       "audience": "Pelajar",
-      "text": "Satu bab yang selesai dengan pemahaman lebih kuat daripada daftar panjang yang terburu-buru."
+      "text": "Satu bab yang selesai dengan pemahaman lebih kuat daripada daftar panjang yang terburu-buru. Coba tandai satu konsep yang masih membingungkan, lalu pecah menjadi pertanyaan yang bisa kamu jawab satu per satu. Malam ini cukup siapkan bahan untuk sesi berikutnya dan beri dirimu kesempatan memulai lagi dengan lebih tenang.",
+      "id": "motivation-051",
+      "publisherId": "satu-langkah",
+      "publisherName": "Satu Langkah",
+      "publisherUsername": "@satulangkah",
+      "publisherType": "editorial"
     },
     {
       "audience": "Pekerja",
-      "text": "Batas waktu membantu ketika disertai prioritas dan komunikasi yang realistis."
+      "text": "Batas waktu membantu ketika disertai prioritas dan komunikasi yang realistis. Evaluasi cara kerja tanpa menghakimi diri; perbaikan proses biasanya lahir dari pengamatan yang tenang dan spesifik. Sediakan waktu untuk hidup di luar pekerjaan; pemulihan adalah bagian dari kemampuan bertahan dalam jangka panjang.",
+      "id": "motivation-052",
+      "publisherId": "ruang-pulih",
+      "publisherName": "Ruang Pulih",
+      "publisherUsername": "@ruangpulih",
+      "publisherType": "editorial"
     },
     {
       "audience": "Pelajar",
-      "text": "Kamu berhak merasa bangga atas usaha yang tidak selalu dilihat orang lain."
+      "text": "Kamu berhak merasa bangga atas usaha yang tidak selalu dilihat orang lain. Buat target yang bisa dikerjakan hari ini, seperti menyelesaikan satu set soal dengan teliti dan mengevaluasi jawabannya. Ukur kemajuan dari pemahaman dan konsistensi, bukan dari seberapa cepat orang lain menyelesaikan targetnya.",
+      "id": "motivation-053",
+      "publisherId": "ruang-bertumbuh",
+      "publisherName": "Ruang Bertumbuh",
+      "publisherUsername": "@ruangbertumbuh",
+      "publisherType": "editorial"
     },
     {
       "audience": "Pekerja",
-      "text": "Membuat catatan keputusan hari ini bisa menghemat kebingungan esok pagi."
+      "text": "Membuat catatan keputusan hari ini bisa menghemat kebingungan esok pagi. Menyusun batas kerja yang sehat bukan tanda kurang peduli; itu membantu kamu hadir dengan tenaga yang lebih utuh. Nilai dirimu tidak ditentukan oleh daftar tugas yang belum selesai, melainkan juga oleh cara kamu menjaga diri.",
+      "id": "motivation-054",
+      "publisherId": "proses-belajar",
+      "publisherName": "Proses Belajar",
+      "publisherUsername": "@prosesbelajar",
+      "publisherType": "editorial"
     },
     {
       "audience": "Pelajar",
-      "text": "Mulailah dari materi yang paling membingungkan agar waktumu dipakai dengan sadar."
+      "text": "Mulailah dari materi yang paling membingungkan agar waktumu dipakai dengan sadar. Saat perhatian mulai terpecah, singkirkan satu gangguan dan kerjakan satu tugas sampai selesai sebelum berpindah. Satu latihan yang dibahas sampai mengerti dapat menjadi dasar kuat untuk menghadapi soal dengan bentuk berbeda.",
+      "id": "motivation-055",
+      "publisherId": "back-the-soul",
+      "publisherName": "Back the Soul",
+      "publisherUsername": "@backthesoul",
+      "publisherType": "editorial"
     },
     {
       "audience": "Pekerja",
-      "text": "Tidak semua peluang harus diambil; pilih yang sejalan dengan tujuanmu."
+      "text": "Tidak semua peluang harus diambil; pilih yang sejalan dengan tujuanmu. Kamu tidak harus menyelesaikan semuanya hari ini; pilih hal yang memang menjadi tanggung jawab dan urutkan dengan jelas. Akhiri hari dengan menuliskan satu hal yang selesai dan satu hal yang memang perlu dilanjutkan besok.",
+      "id": "motivation-056",
+      "publisherId": "pagi-berani",
+      "publisherName": "Pagi Berani",
+      "publisherUsername": "@pagiberani",
+      "publisherType": "editorial"
     },
     {
       "audience": "Pelajar",
-      "text": "Bertanya bukan tanda lemah; itu cara aktif mengisi bagian yang belum jelas."
+      "text": "Bertanya bukan tanda lemah; itu cara aktif mengisi bagian yang belum jelas. Simpan catatan kecil tentang apa yang sudah kamu pahami agar kemajuanmu terlihat, bukan cuma terasa jauh. Mintalah bantuan pada bagian yang spesifik agar orang lain dapat mendukungmu tanpa mengambil alih proses belajarmu.",
+      "id": "motivation-057",
+      "publisherId": "not-today",
+      "publisherName": "Not Today",
+      "publisherUsername": "@nottoday.id",
+      "publisherType": "editorial"
     },
     {
       "audience": "Pekerja",
-      "text": "Kualitas hidup di luar kantor juga bagian dari keberhasilan jangka panjang."
+      "text": "Kualitas hidup di luar kantor juga bagian dari keberhasilan jangka panjang. Jika rencanamu berubah, susun ulang urutan tugas dan komunikasikan batas waktu yang realistis kepada pihak terkait. Keberhasilan tidak selalu terlihat sebagai lompatan besar; pekerjaan rapi yang konsisten juga membangun kepercayaan.",
+      "id": "motivation-058",
+      "publisherId": "lawan-ragu",
+      "publisherName": "Lawan Ragu",
+      "publisherUsername": "@lawanragu",
+      "publisherType": "editorial"
     },
     {
       "audience": "Pelajar",
-      "text": "Ulangi materi sebelum lupa, bukan hanya ketika ujian sudah dekat."
+      "text": "Ulangi materi sebelum lupa, bukan hanya ketika ujian sudah dekat. Tidak semua hari berjalan mulus; menjaga kebiasaan belajar yang sederhana tetap lebih berarti daripada menunggu suasana sempurna. Jangan lupa tidur dan makan dengan baik; tubuh yang terjaga ikut membantu kamu berpikir lebih jernih.",
+      "id": "motivation-059",
+      "publisherId": "strengthening",
+      "publisherName": "Strengthening",
+      "publisherUsername": "@strengthening.daily",
+      "publisherType": "editorial"
     },
     {
       "audience": "Pekerja",
-      "text": "Hari yang baik kadang berarti pulang tepat waktu setelah menyelesaikan hal terpenting."
+      "text": "Hari yang baik kadang berarti pulang tepat waktu setelah menyelesaikan hal terpenting. Jika tugas terasa terlalu besar, sepakati hasil paling kecil yang bisa diselesaikan terlebih dahulu dan mulai dari sana. Kamu berhak meminta kejelasan ketika prioritas bertabrakan agar waktu dan energimu digunakan dengan lebih sehat.",
+      "id": "motivation-060",
+      "publisherId": "batas-sehat",
+      "publisherName": "Batas Sehat",
+      "publisherUsername": "@batassehat",
+      "publisherType": "editorial"
     },
     {
       "audience": "Pelajar",
-      "text": "Kesempatan belajar hari ini adalah bekal yang bisa kamu bawa ke banyak pilihan."
+      "text": "Kesempatan belajar hari ini adalah bekal yang bisa kamu bawa ke banyak pilihan. Coba tandai satu konsep yang masih membingungkan, lalu pecah menjadi pertanyaan yang bisa kamu jawab satu per satu. Malam ini cukup siapkan bahan untuk sesi berikutnya dan beri dirimu kesempatan memulai lagi dengan lebih tenang.",
+      "id": "motivation-061",
+      "publisherId": "your-motivation",
+      "publisherName": "Your Motivation",
+      "publisherUsername": "@yourmotivation.id",
+      "publisherType": "editorial"
     },
     {
       "audience": "Pekerja",
-      "text": "Rasa lelahmu pantas didengar, bukan selalu ditutupi dengan kesibukan baru."
+      "text": "Rasa lelahmu pantas didengar, bukan selalu ditutupi dengan kesibukan baru. Evaluasi cara kerja tanpa menghakimi diri; perbaikan proses biasanya lahir dari pengamatan yang tenang dan spesifik. Sediakan waktu untuk hidup di luar pekerjaan; pemulihan adalah bagian dari kemampuan bertahan dalam jangka panjang.",
+      "id": "motivation-062",
+      "publisherId": "teman-tumbuh",
+      "publisherName": "Teman Tumbuh",
+      "publisherUsername": "@temantumbuh",
+      "publisherType": "editorial"
     },
     {
       "audience": "Pelajar",
-      "text": "Jangan biarkan satu hasil latihan menentukan keyakinanmu sepanjang hari."
+      "text": "Jangan biarkan satu hasil latihan menentukan keyakinanmu sepanjang hari. Buat target yang bisa dikerjakan hari ini, seperti menyelesaikan satu set soal dengan teliti dan mengevaluasi jawabannya. Ukur kemajuan dari pemahaman dan konsistensi, bukan dari seberapa cepat orang lain menyelesaikan targetnya.",
+      "id": "motivation-063",
+      "publisherId": "besok-lebih-baik",
+      "publisherName": "Besok Lebih Baik",
+      "publisherUsername": "@besoklebihbaik",
+      "publisherType": "editorial"
     },
     {
       "audience": "Pekerja",
-      "text": "Kamu bisa memperbaiki cara kerja tanpa menganggap dirimu gagal."
+      "text": "Kamu bisa memperbaiki cara kerja tanpa menganggap dirimu gagal. Menyusun batas kerja yang sehat bukan tanda kurang peduli; itu membantu kamu hadir dengan tenaga yang lebih utuh. Nilai dirimu tidak ditentukan oleh daftar tugas yang belum selesai, melainkan juga oleh cara kamu menjaga diri.",
+      "id": "motivation-064",
+      "publisherId": "jurnal-fokus",
+      "publisherName": "Jurnal Fokus",
+      "publisherUsername": "@jurnalfokus",
+      "publisherType": "editorial"
     },
     {
       "audience": "Pelajar",
-      "text": "Atur jeda sebelum fokusmu habis; pikiran juga perlu ruang untuk pulih."
+      "text": "Atur jeda sebelum fokusmu habis; pikiran juga perlu ruang untuk pulih. Saat perhatian mulai terpecah, singkirkan satu gangguan dan kerjakan satu tugas sampai selesai sebelum berpindah. Satu latihan yang dibahas sampai mengerti dapat menjadi dasar kuat untuk menghadapi soal dengan bentuk berbeda.",
+      "id": "motivation-065",
+      "publisherId": "kata-yang-menjaga",
+      "publisherName": "Kata yang Menjaga",
+      "publisherUsername": "@katayangmenjaga",
+      "publisherType": "editorial"
     },
     {
       "audience": "Pekerja",
-      "text": "Jadwal yang manusiawi membuat komitmen lebih mudah dijaga."
+      "text": "Jadwal yang manusiawi membuat komitmen lebih mudah dijaga. Kamu tidak harus menyelesaikan semuanya hari ini; pilih hal yang memang menjadi tanggung jawab dan urutkan dengan jelas. Akhiri hari dengan menuliskan satu hal yang selesai dan satu hal yang memang perlu dilanjutkan besok.",
+      "id": "motivation-066",
+      "publisherId": "satu-langkah",
+      "publisherName": "Satu Langkah",
+      "publisherUsername": "@satulangkah",
+      "publisherType": "editorial"
     },
     {
       "audience": "Pelajar",
-      "text": "Kamu sedang membangun kemampuan, bukan sekadar mengejar angka di rapor."
+      "text": "Kamu sedang membangun kemampuan, bukan sekadar mengejar angka di rapor. Simpan catatan kecil tentang apa yang sudah kamu pahami agar kemajuanmu terlihat, bukan cuma terasa jauh. Mintalah bantuan pada bagian yang spesifik agar orang lain dapat mendukungmu tanpa mengambil alih proses belajarmu.",
+      "id": "motivation-067",
+      "publisherId": "ruang-pulih",
+      "publisherName": "Ruang Pulih",
+      "publisherUsername": "@ruangpulih",
+      "publisherType": "editorial"
     },
     {
       "audience": "Pekerja",
-      "text": "Menolak dengan sopan kadang diperlukan agar pekerjaan yang sudah dijanjikan tetap berkualitas."
+      "text": "Menolak dengan sopan kadang diperlukan agar pekerjaan yang sudah dijanjikan tetap berkualitas. Jika rencanamu berubah, susun ulang urutan tugas dan komunikasikan batas waktu yang realistis kepada pihak terkait. Keberhasilan tidak selalu terlihat sebagai lompatan besar; pekerjaan rapi yang konsisten juga membangun kepercayaan.",
+      "id": "motivation-068",
+      "publisherId": "ruang-bertumbuh",
+      "publisherName": "Ruang Bertumbuh",
+      "publisherUsername": "@ruangbertumbuh",
+      "publisherType": "editorial"
     },
     {
       "audience": "Pelajar",
-      "text": "Simpan ponsel sebentar dan beri perhatian penuh pada satu tugas."
+      "text": "Simpan ponsel sebentar dan beri perhatian penuh pada satu tugas. Tidak semua hari berjalan mulus; menjaga kebiasaan belajar yang sederhana tetap lebih berarti daripada menunggu suasana sempurna. Jangan lupa tidur dan makan dengan baik; tubuh yang terjaga ikut membantu kamu berpikir lebih jernih.",
+      "id": "motivation-069",
+      "publisherId": "proses-belajar",
+      "publisherName": "Proses Belajar",
+      "publisherUsername": "@prosesbelajar",
+      "publisherType": "editorial"
     },
     {
       "audience": "Pekerja",
-      "text": "Kepemimpinan terlihat dari kejelasan, konsistensi, dan perhatian pada orang lain."
+      "text": "Kepemimpinan terlihat dari kejelasan, konsistensi, dan perhatian pada orang lain. Jika tugas terasa terlalu besar, sepakati hasil paling kecil yang bisa diselesaikan terlebih dahulu dan mulai dari sana. Kamu berhak meminta kejelasan ketika prioritas bertabrakan agar waktu dan energimu digunakan dengan lebih sehat.",
+      "id": "motivation-070",
+      "publisherId": "back-the-soul",
+      "publisherName": "Back the Soul",
+      "publisherUsername": "@backthesoul",
+      "publisherType": "editorial"
     },
     {
       "audience": "Pelajar",
-      "text": "Progres sering terasa biasa saat dijalani, sampai suatu hari kamu melihat jaraknya."
+      "text": "Progres sering terasa biasa saat dijalani, sampai suatu hari kamu melihat jaraknya. Coba tandai satu konsep yang masih membingungkan, lalu pecah menjadi pertanyaan yang bisa kamu jawab satu per satu. Malam ini cukup siapkan bahan untuk sesi berikutnya dan beri dirimu kesempatan memulai lagi dengan lebih tenang.",
+      "id": "motivation-071",
+      "publisherId": "pagi-berani",
+      "publisherName": "Pagi Berani",
+      "publisherUsername": "@pagiberani",
+      "publisherType": "editorial"
     },
     {
       "audience": "Pekerja",
-      "text": "Beri dirimu waktu memahami masalah sebelum menawarkan solusi cepat."
+      "text": "Beri dirimu waktu memahami masalah sebelum menawarkan solusi cepat. Evaluasi cara kerja tanpa menghakimi diri; perbaikan proses biasanya lahir dari pengamatan yang tenang dan spesifik. Sediakan waktu untuk hidup di luar pekerjaan; pemulihan adalah bagian dari kemampuan bertahan dalam jangka panjang.",
+      "id": "motivation-072",
+      "publisherId": "not-today",
+      "publisherName": "Not Today",
+      "publisherUsername": "@nottoday.id",
+      "publisherType": "editorial"
     },
     {
       "audience": "Pelajar",
-      "text": "Kalau rencana belajar gagal, evaluasi waktunya dan buat langkah yang lebih sederhana."
+      "text": "Kalau rencana belajar gagal, evaluasi waktunya dan buat langkah yang lebih sederhana. Buat target yang bisa dikerjakan hari ini, seperti menyelesaikan satu set soal dengan teliti dan mengevaluasi jawabannya. Ukur kemajuan dari pemahaman dan konsistensi, bukan dari seberapa cepat orang lain menyelesaikan targetnya.",
+      "id": "motivation-073",
+      "publisherId": "lawan-ragu",
+      "publisherName": "Lawan Ragu",
+      "publisherUsername": "@lawanragu",
+      "publisherType": "editorial"
     },
     {
       "audience": "Pekerja",
-      "text": "Minta bantuan ketika dibutuhkan; kolaborasi bukan tanda kurang mampu."
+      "text": "Minta bantuan ketika dibutuhkan; kolaborasi bukan tanda kurang mampu. Menyusun batas kerja yang sehat bukan tanda kurang peduli; itu membantu kamu hadir dengan tenaga yang lebih utuh. Nilai dirimu tidak ditentukan oleh daftar tugas yang belum selesai, melainkan juga oleh cara kamu menjaga diri.",
+      "id": "motivation-074",
+      "publisherId": "strengthening",
+      "publisherName": "Strengthening",
+      "publisherUsername": "@strengthening.daily",
+      "publisherType": "editorial"
     },
     {
       "audience": "Pelajar",
-      "text": "Tidak semua orang belajar dengan kecepatan sama; temukan cara yang cocok untukmu."
+      "text": "Tidak semua orang belajar dengan kecepatan sama; temukan cara yang cocok untukmu. Saat perhatian mulai terpecah, singkirkan satu gangguan dan kerjakan satu tugas sampai selesai sebelum berpindah. Satu latihan yang dibahas sampai mengerti dapat menjadi dasar kuat untuk menghadapi soal dengan bentuk berbeda.",
+      "id": "motivation-075",
+      "publisherId": "batas-sehat",
+      "publisherName": "Batas Sehat",
+      "publisherUsername": "@batassehat",
+      "publisherType": "editorial"
     },
     {
       "audience": "Pekerja",
-      "text": "Kamu tidak harus tersedia setiap menit untuk menjadi rekan kerja yang dapat diandalkan."
+      "text": "Kamu tidak harus tersedia setiap menit untuk menjadi rekan kerja yang dapat diandalkan. Kamu tidak harus menyelesaikan semuanya hari ini; pilih hal yang memang menjadi tanggung jawab dan urutkan dengan jelas. Akhiri hari dengan menuliskan satu hal yang selesai dan satu hal yang memang perlu dilanjutkan besok.",
+      "id": "motivation-076",
+      "publisherId": "your-motivation",
+      "publisherName": "Your Motivation",
+      "publisherUsername": "@yourmotivation.id",
+      "publisherType": "editorial"
     },
     {
       "audience": "Pelajar",
-      "text": "Setiap menit fokus adalah investasi kecil untuk keputusan yang lebih luas."
+      "text": "Setiap menit fokus adalah investasi kecil untuk keputusan yang lebih luas. Simpan catatan kecil tentang apa yang sudah kamu pahami agar kemajuanmu terlihat, bukan cuma terasa jauh. Mintalah bantuan pada bagian yang spesifik agar orang lain dapat mendukungmu tanpa mengambil alih proses belajarmu.",
+      "id": "motivation-077",
+      "publisherId": "teman-tumbuh",
+      "publisherName": "Teman Tumbuh",
+      "publisherUsername": "@temantumbuh",
+      "publisherType": "editorial"
     },
     {
       "audience": "Pekerja",
-      "text": "Mulai rapat dengan tujuan yang jelas agar waktu semua orang dihargai."
+      "text": "Mulai rapat dengan tujuan yang jelas agar waktu semua orang dihargai. Jika rencanamu berubah, susun ulang urutan tugas dan komunikasikan batas waktu yang realistis kepada pihak terkait. Keberhasilan tidak selalu terlihat sebagai lompatan besar; pekerjaan rapi yang konsisten juga membangun kepercayaan.",
+      "id": "motivation-078",
+      "publisherId": "besok-lebih-baik",
+      "publisherName": "Besok Lebih Baik",
+      "publisherUsername": "@besoklebihbaik",
+      "publisherType": "editorial"
     },
     {
       "audience": "Pelajar",
-      "text": "Latihan yang jujur menunjukkan kemampuan sebenarnya dan memberi arah yang jelas."
+      "text": "Latihan yang jujur menunjukkan kemampuan sebenarnya dan memberi arah yang jelas. Tidak semua hari berjalan mulus; menjaga kebiasaan belajar yang sederhana tetap lebih berarti daripada menunggu suasana sempurna. Jangan lupa tidur dan makan dengan baik; tubuh yang terjaga ikut membantu kamu berpikir lebih jernih.",
+      "id": "motivation-079",
+      "publisherId": "jurnal-fokus",
+      "publisherName": "Jurnal Fokus",
+      "publisherUsername": "@jurnalfokus",
+      "publisherType": "editorial"
     },
     {
       "audience": "Pekerja",
-      "text": "Kemampuan terbaikmu muncul ketika fokus dan energi dijaga bersama."
+      "text": "Kemampuan terbaikmu muncul ketika fokus dan energi dijaga bersama. Jika tugas terasa terlalu besar, sepakati hasil paling kecil yang bisa diselesaikan terlebih dahulu dan mulai dari sana. Kamu berhak meminta kejelasan ketika prioritas bertabrakan agar waktu dan energimu digunakan dengan lebih sehat.",
+      "id": "motivation-080",
+      "publisherId": "kata-yang-menjaga",
+      "publisherName": "Kata yang Menjaga",
+      "publisherUsername": "@katayangmenjaga",
+      "publisherType": "editorial"
     },
     {
       "audience": "Pelajar",
-      "text": "Kamu boleh mengubah metode belajar ketika metode lama tidak lagi membantu."
+      "text": "Kamu boleh mengubah metode belajar ketika metode lama tidak lagi membantu. Coba tandai satu konsep yang masih membingungkan, lalu pecah menjadi pertanyaan yang bisa kamu jawab satu per satu. Malam ini cukup siapkan bahan untuk sesi berikutnya dan beri dirimu kesempatan memulai lagi dengan lebih tenang.",
+      "id": "motivation-081",
+      "publisherId": "satu-langkah",
+      "publisherName": "Satu Langkah",
+      "publisherUsername": "@satulangkah",
+      "publisherType": "editorial"
     },
     {
       "audience": "Pekerja",
-      "text": "Satu percakapan sulit yang dilakukan dengan hormat dapat mencegah banyak salah paham."
+      "text": "Satu percakapan sulit yang dilakukan dengan hormat dapat mencegah banyak salah paham. Evaluasi cara kerja tanpa menghakimi diri; perbaikan proses biasanya lahir dari pengamatan yang tenang dan spesifik. Sediakan waktu untuk hidup di luar pekerjaan; pemulihan adalah bagian dari kemampuan bertahan dalam jangka panjang.",
+      "id": "motivation-082",
+      "publisherId": "ruang-pulih",
+      "publisherName": "Ruang Pulih",
+      "publisherUsername": "@ruangpulih",
+      "publisherType": "editorial"
     },
     {
       "audience": "Pelajar",
-      "text": "Jangan menilai dirimu dari satu hari yang berat."
+      "text": "Jangan menilai dirimu dari satu hari yang berat. Buat target yang bisa dikerjakan hari ini, seperti menyelesaikan satu set soal dengan teliti dan mengevaluasi jawabannya. Ukur kemajuan dari pemahaman dan konsistensi, bukan dari seberapa cepat orang lain menyelesaikan targetnya.",
+      "id": "motivation-083",
+      "publisherId": "ruang-bertumbuh",
+      "publisherName": "Ruang Bertumbuh",
+      "publisherUsername": "@ruangbertumbuh",
+      "publisherType": "editorial"
     },
     {
       "audience": "Pekerja",
-      "text": "Berhenti sejenak sebelum membalas pesan bisa memperbaiki nada dan isi."
+      "text": "Berhenti sejenak sebelum membalas pesan bisa memperbaiki nada dan isi. Menyusun batas kerja yang sehat bukan tanda kurang peduli; itu membantu kamu hadir dengan tenaga yang lebih utuh. Nilai dirimu tidak ditentukan oleh daftar tugas yang belum selesai, melainkan juga oleh cara kamu menjaga diri.",
+      "id": "motivation-084",
+      "publisherId": "proses-belajar",
+      "publisherName": "Proses Belajar",
+      "publisherUsername": "@prosesbelajar",
+      "publisherType": "editorial"
     },
     {
       "audience": "Pelajar",
-      "text": "Mengingat kembali tanpa melihat catatan membantu otak memperkuat pemahaman."
+      "text": "Mengingat kembali tanpa melihat catatan membantu otak memperkuat pemahaman. Saat perhatian mulai terpecah, singkirkan satu gangguan dan kerjakan satu tugas sampai selesai sebelum berpindah. Satu latihan yang dibahas sampai mengerti dapat menjadi dasar kuat untuk menghadapi soal dengan bentuk berbeda.",
+      "id": "motivation-085",
+      "publisherId": "back-the-soul",
+      "publisherName": "Back the Soul",
+      "publisherUsername": "@backthesoul",
+      "publisherType": "editorial"
     },
     {
       "audience": "Pekerja",
-      "text": "Pekerjaanmu penting, tetapi kesehatanmu bukan sesuatu yang bisa ditukar terus-menerus."
+      "text": "Pekerjaanmu penting, tetapi kesehatanmu bukan sesuatu yang bisa ditukar terus-menerus. Kamu tidak harus menyelesaikan semuanya hari ini; pilih hal yang memang menjadi tanggung jawab dan urutkan dengan jelas. Akhiri hari dengan menuliskan satu hal yang selesai dan satu hal yang memang perlu dilanjutkan besok.",
+      "id": "motivation-086",
+      "publisherId": "pagi-berani",
+      "publisherName": "Pagi Berani",
+      "publisherUsername": "@pagiberani",
+      "publisherType": "editorial"
     },
     {
       "audience": "Pelajar",
-      "text": "Pilih satu prioritas belajar; terlalu banyak target sekaligus membuat semuanya tertunda."
+      "text": "Pilih satu prioritas belajar; terlalu banyak target sekaligus membuat semuanya tertunda. Simpan catatan kecil tentang apa yang sudah kamu pahami agar kemajuanmu terlihat, bukan cuma terasa jauh. Mintalah bantuan pada bagian yang spesifik agar orang lain dapat mendukungmu tanpa mengambil alih proses belajarmu.",
+      "id": "motivation-087",
+      "publisherId": "not-today",
+      "publisherName": "Not Today",
+      "publisherUsername": "@nottoday.id",
+      "publisherType": "editorial"
     },
     {
       "audience": "Pekerja",
-      "text": "Jika rencana tidak berjalan, ambil fakta yang ada lalu pilih penyesuaian berikutnya."
+      "text": "Jika rencana tidak berjalan, ambil fakta yang ada lalu pilih penyesuaian berikutnya. Jika rencanamu berubah, susun ulang urutan tugas dan komunikasikan batas waktu yang realistis kepada pihak terkait. Keberhasilan tidak selalu terlihat sebagai lompatan besar; pekerjaan rapi yang konsisten juga membangun kepercayaan.",
+      "id": "motivation-088",
+      "publisherId": "lawan-ragu",
+      "publisherName": "Lawan Ragu",
+      "publisherUsername": "@lawanragu",
+      "publisherType": "editorial"
     },
     {
       "audience": "Pelajar",
-      "text": "Sebelum menyebut dirimu gagal, periksa lagi seberapa jauh kamu sudah bertahan."
+      "text": "Sebelum menyebut dirimu gagal, periksa lagi seberapa jauh kamu sudah bertahan. Tidak semua hari berjalan mulus; menjaga kebiasaan belajar yang sederhana tetap lebih berarti daripada menunggu suasana sempurna. Jangan lupa tidur dan makan dengan baik; tubuh yang terjaga ikut membantu kamu berpikir lebih jernih.",
+      "id": "motivation-089",
+      "publisherId": "strengthening",
+      "publisherName": "Strengthening",
+      "publisherUsername": "@strengthening.daily",
+      "publisherType": "editorial"
     },
     {
       "audience": "Pekerja",
-      "text": "Kepercayaan profesional tumbuh dari komitmen yang jelas dan kabar yang tepat waktu."
+      "text": "Kepercayaan profesional tumbuh dari komitmen yang jelas dan kabar yang tepat waktu. Jika tugas terasa terlalu besar, sepakati hasil paling kecil yang bisa diselesaikan terlebih dahulu dan mulai dari sana. Kamu berhak meminta kejelasan ketika prioritas bertabrakan agar waktu dan energimu digunakan dengan lebih sehat.",
+      "id": "motivation-090",
+      "publisherId": "batas-sehat",
+      "publisherName": "Batas Sehat",
+      "publisherUsername": "@batassehat",
+      "publisherType": "editorial"
     },
     {
       "audience": "Pelajar",
-      "text": "Waktu istirahat yang terencana menjaga semangatmu tetap bisa dipakai besok."
+      "text": "Waktu istirahat yang terencana menjaga semangatmu tetap bisa dipakai besok. Coba tandai satu konsep yang masih membingungkan, lalu pecah menjadi pertanyaan yang bisa kamu jawab satu per satu. Malam ini cukup siapkan bahan untuk sesi berikutnya dan beri dirimu kesempatan memulai lagi dengan lebih tenang.",
+      "id": "motivation-091",
+      "publisherId": "your-motivation",
+      "publisherName": "Your Motivation",
+      "publisherUsername": "@yourmotivation.id",
+      "publisherType": "editorial"
     },
     {
       "audience": "Pekerja",
-      "text": "Berikan perhatian penuh pada tugas yang sedang kamu kerjakan, satu demi satu."
+      "text": "Berikan perhatian penuh pada tugas yang sedang kamu kerjakan, satu demi satu. Evaluasi cara kerja tanpa menghakimi diri; perbaikan proses biasanya lahir dari pengamatan yang tenang dan spesifik. Sediakan waktu untuk hidup di luar pekerjaan; pemulihan adalah bagian dari kemampuan bertahan dalam jangka panjang.",
+      "id": "motivation-092",
+      "publisherId": "teman-tumbuh",
+      "publisherName": "Teman Tumbuh",
+      "publisherUsername": "@temantumbuh",
+      "publisherType": "editorial"
     },
     {
       "audience": "Pelajar",
-      "text": "Belajar bersama teman akan kuat jika kalian saling menjelaskan, bukan sekadar berkumpul."
+      "text": "Belajar bersama teman akan kuat jika kalian saling menjelaskan, bukan sekadar berkumpul. Buat target yang bisa dikerjakan hari ini, seperti menyelesaikan satu set soal dengan teliti dan mengevaluasi jawabannya. Ukur kemajuan dari pemahaman dan konsistensi, bukan dari seberapa cepat orang lain menyelesaikan targetnya.",
+      "id": "motivation-093",
+      "publisherId": "besok-lebih-baik",
+      "publisherName": "Besok Lebih Baik",
+      "publisherUsername": "@besoklebihbaik",
+      "publisherType": "editorial"
     },
     {
       "audience": "Pekerja",
-      "text": "Perubahan kecil pada alur kerja dapat membebaskan waktu untuk pekerjaan yang lebih bernilai."
+      "text": "Perubahan kecil pada alur kerja dapat membebaskan waktu untuk pekerjaan yang lebih bernilai. Menyusun batas kerja yang sehat bukan tanda kurang peduli; itu membantu kamu hadir dengan tenaga yang lebih utuh. Nilai dirimu tidak ditentukan oleh daftar tugas yang belum selesai, melainkan juga oleh cara kamu menjaga diri.",
+      "id": "motivation-094",
+      "publisherId": "jurnal-fokus",
+      "publisherName": "Jurnal Fokus",
+      "publisherUsername": "@jurnalfokus",
+      "publisherType": "editorial"
     },
     {
       "audience": "Pelajar",
-      "text": "Jangan takut mengulang dasar; fondasi yang kuat membuat materi lanjut lebih ringan."
+      "text": "Jangan takut mengulang dasar; fondasi yang kuat membuat materi lanjut lebih ringan. Saat perhatian mulai terpecah, singkirkan satu gangguan dan kerjakan satu tugas sampai selesai sebelum berpindah. Satu latihan yang dibahas sampai mengerti dapat menjadi dasar kuat untuk menghadapi soal dengan bentuk berbeda.",
+      "id": "motivation-095",
+      "publisherId": "kata-yang-menjaga",
+      "publisherName": "Kata yang Menjaga",
+      "publisherUsername": "@katayangmenjaga",
+      "publisherType": "editorial"
     },
     {
       "audience": "Pekerja",
-      "text": "Tidak apa-apa belum mengetahui semuanya; penting untuk tahu cara mencari jawabannya."
+      "text": "Tidak apa-apa belum mengetahui semuanya; penting untuk tahu cara mencari jawabannya. Kamu tidak harus menyelesaikan semuanya hari ini; pilih hal yang memang menjadi tanggung jawab dan urutkan dengan jelas. Akhiri hari dengan menuliskan satu hal yang selesai dan satu hal yang memang perlu dilanjutkan besok.",
+      "id": "motivation-096",
+      "publisherId": "satu-langkah",
+      "publisherName": "Satu Langkah",
+      "publisherUsername": "@satulangkah",
+      "publisherType": "editorial"
     },
     {
       "audience": "Pelajar",
-      "text": "Fokus pada apa yang bisa kamu kendalikan: persiapan, perhatian, dan pilihan berikutnya."
+      "text": "Fokus pada apa yang bisa kamu kendalikan: persiapan, perhatian, dan pilihan berikutnya. Simpan catatan kecil tentang apa yang sudah kamu pahami agar kemajuanmu terlihat, bukan cuma terasa jauh. Mintalah bantuan pada bagian yang spesifik agar orang lain dapat mendukungmu tanpa mengambil alih proses belajarmu.",
+      "id": "motivation-097",
+      "publisherId": "ruang-pulih",
+      "publisherName": "Ruang Pulih",
+      "publisherUsername": "@ruangpulih",
+      "publisherType": "editorial"
     },
     {
       "audience": "Pekerja",
-      "text": "Karier bukan garis lurus; pengalaman yang berbeda tetap bisa menjadi bekal."
+      "text": "Karier bukan garis lurus; pengalaman yang berbeda tetap bisa menjadi bekal. Jika rencanamu berubah, susun ulang urutan tugas dan komunikasikan batas waktu yang realistis kepada pihak terkait. Keberhasilan tidak selalu terlihat sebagai lompatan besar; pekerjaan rapi yang konsisten juga membangun kepercayaan.",
+      "id": "motivation-098",
+      "publisherId": "ruang-bertumbuh",
+      "publisherName": "Ruang Bertumbuh",
+      "publisherUsername": "@ruangbertumbuh",
+      "publisherType": "editorial"
     },
     {
       "audience": "Pelajar",
-      "text": "Hari yang produktif tidak harus penuh; satu tugas penting yang selesai sudah berarti."
+      "text": "Hari yang produktif tidak harus penuh; satu tugas penting yang selesai sudah berarti. Tidak semua hari berjalan mulus; menjaga kebiasaan belajar yang sederhana tetap lebih berarti daripada menunggu suasana sempurna. Jangan lupa tidur dan makan dengan baik; tubuh yang terjaga ikut membantu kamu berpikir lebih jernih.",
+      "id": "motivation-099",
+      "publisherId": "proses-belajar",
+      "publisherName": "Proses Belajar",
+      "publisherUsername": "@prosesbelajar",
+      "publisherType": "editorial"
     },
     {
       "audience": "Pekerja",
-      "text": "Pekerjaanmu tidak harus sempurna untuk layak dibagikan dan mendapat masukan."
+      "text": "Pekerjaanmu tidak harus sempurna untuk layak dibagikan dan mendapat masukan. Jika tugas terasa terlalu besar, sepakati hasil paling kecil yang bisa diselesaikan terlebih dahulu dan mulai dari sana. Kamu berhak meminta kejelasan ketika prioritas bertabrakan agar waktu dan energimu digunakan dengan lebih sehat.",
+      "id": "motivation-100",
+      "publisherId": "back-the-soul",
+      "publisherName": "Back the Soul",
+      "publisherUsername": "@backthesoul",
+      "publisherType": "editorial"
     }
   ]
 }
