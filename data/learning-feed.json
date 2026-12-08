@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "updatedAt": "2026-12-08",
   "rotationHours": 6,
   "publishers": [
@@ -306,653 +306,728 @@
   ],
   "items": [
     {
+      "category": "Matematika · Kalkulus",
+      "title": "Turunan: laju perubahan dan garis singgung",
+      "glyph": "∂",
+      "sourceName": "OpenStax · Calculus Volume 1",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/3-introduction",
+      "text": "Turunan mengukur perubahan sesaat dan kemiringan garis singgung.",
+      "article": "Mulai dari laju rata-rata pada selang kecil. Saat selang menuju nol, kemiringan sekant mendekati garis singgung. Limit inilah definisi turunan. Gagasan ini dipakai untuk kecepatan sesaat, pertumbuhan, dan respons model.",
+      "sections": [
+        {
+          "heading": "Definisi",
+          "body": "Perubahan keluaran dibagi perubahan masukan memberi laju rata-rata. Limit saat perubahan masukan menuju nol menghasilkan turunan.",
+          "formulas": [
+            "f′(x)=lim(h→0)[f(x+h)−f(x)]/h"
+          ]
+        },
+        {
+          "heading": "Aturan rantai",
+          "body": "Untuk fungsi bertingkat, turunkan fungsi luar lalu kalikan turunan fungsi dalam.",
+          "formulas": [
+            "d/dx(xⁿ)=n xⁿ⁻¹",
+            "d/dx[f(g(x))]=f′(g(x))g′(x)"
+          ]
+        },
+        {
+          "heading": "Contoh",
+          "body": "Untuk f(x)=x³−4x, f′(x)=3x²−4 sehingga kemiringan di x=2 adalah 8.",
+          "formulas": [
+            "f′(2)=8"
+          ]
+        }
+      ],
       "id": "learning-001",
-      "category": "OpenStax",
-      "title": "Pecahan beda penyebut",
-      "text": "Samakan penyebut: 3/4 + 1/6 menjadi 9/12 + 2/12.",
-      "formula": "3/4 + 1/6 = 11/12",
-      "sourceName": "OpenStax · Precalculus 2e",
-      "url": "https://openstax.org/details/books/precalculus-2e",
-      "publisherId": "your-motivation",
-      "publisherName": "Your Motivation",
-      "publisherUsername": "@your-motivation.connected",
+      "publisherId": "ruang-bernalar",
+      "publisherName": "Ruang Bernalar",
+      "publisherUsername": "@ruang-bernalar.connected",
       "publisherType": "editorial"
     },
     {
+      "category": "Matematika · Kalkulus",
+      "title": "Optimasi dengan turunan: kandidat dan pembuktian",
+      "glyph": "⌒",
+      "sourceName": "OpenStax · Calculus Volume 1",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/4-introduction",
+      "text": "Titik kritis memberi kandidat maksimum atau minimum, bukan jawaban otomatis.",
+      "article": "Ubah situasi menjadi fungsi tujuan dengan variabel yang jelas. Tentukan domain, cari titik kritis, lalu bandingkan kandidat dan batas domain. Konteks serta satuan menentukan apakah hasil bermakna.",
+      "sections": [
+        {
+          "heading": "Kandidat ekstrem",
+          "body": "Titik interior ekstrem lokal biasanya memenuhi turunan nol atau tidak terdefinisi.",
+          "formulas": [
+            "f′(c)=0 atau f′(c) tidak ada"
+          ]
+        },
+        {
+          "heading": "Uji turunan kedua",
+          "body": "Turunan kedua positif berarti minimum lokal; negatif berarti maksimum lokal. Jika nol, gunakan uji lain.",
+          "formulas": [
+            "f′′(c)>0 → minimum",
+            "f′′(c)<0 → maksimum"
+          ]
+        },
+        {
+          "heading": "Contoh pagar",
+          "body": "Jika luas kandang A tetap dan lebar x, pagar tiga sisi P=2x+A/x. Titik minimum terjadi pada x=√(A/2).",
+          "formulas": [
+            "P′(x)=2−A/x²"
+          ]
+        }
+      ],
       "id": "learning-002",
-      "category": "OpenStax",
-      "title": "Rasio dan harga satuan",
-      "text": "Jika harga per buku tetap, 3 buku Rp18.000 berarti 5 buku Rp30.000.",
-      "formula": "18.000 ÷ 3 × 5",
-      "sourceName": "OpenStax · Precalculus 2e",
-      "url": "https://openstax.org/details/books/precalculus-2e",
-      "publisherId": "strengthening",
-      "publisherName": "Strengthening",
-      "publisherUsername": "@strengthening.connected",
+      "publisherId": "catatan-kalkulus",
+      "publisherName": "Catatan Kalkulus",
+      "publisherUsername": "@catatan-kalkulus.connected",
       "publisherType": "editorial"
     },
     {
+      "category": "Matematika · Kalkulus",
+      "title": "Integral tentu dan Teorema Dasar Kalkulus",
+      "glyph": "∫",
+      "sourceName": "OpenStax · Calculus Volume 1",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/5-4-integration-formulas-and-the-net-change-theorem",
+      "text": "Integral menjumlahkan kontribusi kecil; Teorema Dasar Kalkulus menghubungkan akumulasi dengan antiturunan.",
+      "article": "Bagi interval menjadi potongan kecil. Nilai fungsi dikalikan lebar menjadi pendekatan luas. Jumlah Riemann menuju integral saat lebar potongan menuju nol. Integral bertanda: bagian di bawah sumbu x berkontribusi negatif.",
+      "sections": [
+        {
+          "heading": "Jumlah Riemann",
+          "body": "Tiap persegi panjang memakai tinggi yang dipilih pada potongan. Membuat potongan makin kecil memperbaiki pendekatan.",
+          "formulas": [
+            "∫ₐᵇ f(x)dx=lim Σf(xᵢ*)Δx"
+          ]
+        },
+        {
+          "heading": "Teorema Dasar Kalkulus",
+          "body": "Jika F′=f pada interval, integral tentu sama dengan perubahan F dari batas awal ke batas akhir.",
+          "formulas": [
+            "∫ₐᵇ f(x)dx=F(b)−F(a)"
+          ]
+        },
+        {
+          "heading": "Contoh",
+          "body": "Untuk f(x)=2x dari 1 sampai 3, antiturunannya x² sehingga akumulasi bersihnya 8.",
+          "formulas": [
+            "3²−1²=8"
+          ]
+        }
+      ],
       "id": "learning-003",
-      "category": "OpenStax",
-      "title": "Persamaan linear",
-      "text": "Lakukan operasi yang sama pada kedua sisi agar persamaan tetap seimbang.",
-      "formula": "2x + 5 = 17 → x = 6",
-      "sourceName": "OpenStax · Precalculus 2e",
-      "url": "https://openstax.org/details/books/precalculus-2e",
-      "publisherId": "not-today",
-      "publisherName": "Not Today",
-      "publisherUsername": "@not-today.connected",
+      "publisherId": "peta-pengetahuan",
+      "publisherName": "Peta Pengetahuan",
+      "publisherUsername": "@peta-pengetahuan.connected",
       "publisherType": "editorial"
     },
     {
+      "category": "Matematika · Kalkulus",
+      "title": "Aplikasi integral: jarak, volume, dan nilai rata-rata",
+      "glyph": "∫",
+      "sourceName": "OpenStax · Calculus Volume 1",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/6-introduction",
+      "text": "Integral mengubah laju menjadi total, menghitung volume benda putar, dan rata-rata kontinu.",
+      "article": "Kecepatan bertanda yang diintegralkan memberi perpindahan; kelajuan memberi jarak. Penampang yang diputar membentuk volume. Integral dibagi panjang interval memberi nilai rata-rata fungsi.",
+      "sections": [
+        {
+          "heading": "Laju menjadi perubahan",
+          "body": "Jika kecepatan berubah tanda, pisahkan interval pada titik perubahan arah untuk menghitung jarak.",
+          "formulas": [
+            "Δs=∫ₐᵇv(t)dt",
+            "jarak=∫ₐᵇ|v(t)|dt"
+          ]
+        },
+        {
+          "heading": "Volume cakram",
+          "body": "Daerah y=f(x) diputar pada sumbu x membentuk cakram berjari-jari f(x).",
+          "formulas": [
+            "V=π∫ₐᵇ[f(x)]²dx"
+          ]
+        },
+        {
+          "heading": "Nilai rata-rata",
+          "body": "Total akumulasi dibagi panjang interval; ini bukan sekadar rata-rata beberapa titik.",
+          "formulas": [
+            "f rata-rata=(1/(b−a))∫ₐᵇf(x)dx"
+          ]
+        }
+      ],
       "id": "learning-004",
-      "category": "OpenStax",
-      "title": "Rumus kuadrat",
-      "text": "Diskriminan b²−4ac memberi tahu jenis akar real sebelum menghitung akarnya.",
-      "formula": "x = (−b ± √(b²−4ac)) / 2a",
-      "sourceName": "OpenStax · Precalculus 2e",
-      "url": "https://openstax.org/details/books/precalculus-2e",
-      "publisherId": "back-the-soul",
-      "publisherName": "Back the Soul",
-      "publisherUsername": "@back-the-soul.connected",
+      "publisherId": "sains-terbuka",
+      "publisherName": "Sains Terbuka",
+      "publisherUsername": "@sains-terbuka.connected",
       "publisherType": "editorial"
     },
     {
+      "category": "Matematika · Kalkulus Lanjut",
+      "title": "Teknik integral: substitusi dan parsial",
+      "glyph": "∫",
+      "sourceName": "OpenStax · Calculus Volume 2",
+      "url": "https://openstax.org/books/calculus-volume-2/pages/1-introduction",
+      "text": "Substitusi membalik aturan rantai; integrasi parsial membalik aturan hasil kali.",
+      "article": "Sederhanakan integran dan cari fungsi dalam beserta turunannya. Untuk hasil kali dua bentuk, integrasi parsial sering membantu. Turunkan jawaban untuk memastikan antiturunannya benar.",
+      "sections": [
+        {
+          "heading": "Substitusi u",
+          "body": "Tetapkan u sebagai fungsi dalam, ganti du, integralkan terhadap u, lalu kembalikan ke variabel asal.",
+          "formulas": [
+            "∫f(g(x))g′(x)dx=∫f(u)du"
+          ]
+        },
+        {
+          "heading": "Integrasi parsial",
+          "body": "Pilih u yang turunannya makin sederhana dan dv yang mudah diintegralkan.",
+          "formulas": [
+            "∫u dv=uv−∫v du"
+          ]
+        },
+        {
+          "heading": "Contoh",
+          "body": "Pada ∫x eˣdx, pilih u=x dan dv=eˣdx. Hasilnya x eˣ−eˣ+C.",
+          "formulas": [
+            "∫x eˣdx=eˣ(x−1)+C"
+          ]
+        }
+      ],
       "id": "learning-005",
-      "category": "OpenStax",
-      "title": "Pythagoras",
-      "text": "Rumus ini hanya untuk segitiga siku-siku; c adalah sisi di hadapan sudut 90°.",
-      "formula": "a² + b² = c²",
-      "sourceName": "OpenStax · Precalculus 2e",
-      "url": "https://openstax.org/details/books/precalculus-2e",
-      "publisherId": "ruang-bertumbuh",
-      "publisherName": "Ruang Bertumbuh",
-      "publisherUsername": "@ruang-bertumbuh.connected",
+      "publisherId": "laboratorium-ide",
+      "publisherName": "Laboratorium Ide",
+      "publisherUsername": "@laboratorium-ide.connected",
       "publisherType": "editorial"
     },
     {
+      "category": "Matematika · Kalkulus Lanjut",
+      "title": "Persamaan diferensial untuk memodelkan perubahan",
+      "glyph": "dy/dx",
+      "sourceName": "OpenStax · Calculus Volume 2",
+      "url": "https://openstax.org/books/calculus-volume-2/pages/5-introduction",
+      "text": "Persamaan diferensial menghubungkan fungsi dengan turunannya; dipakai untuk model pertumbuhan, gerak, dan pendinginan.",
+      "article": "Tentukan variabel terikat, variabel bebas, dan aturan perubahan. Solusi umum memuat konstanta; kondisi awal menentukannya. Model eksponensial cocok saat laju sebanding dengan nilai saat ini, selama asumsi itu berlaku.",
+      "sections": [
+        {
+          "heading": "Pertumbuhan proporsional",
+          "body": "Persamaan y′=ky menyatakan laju sebanding dengan nilai y. Tanda k membedakan pertumbuhan dan peluruhan.",
+          "formulas": [
+            "y′=ky",
+            "y(t)=C eᵏᵗ"
+          ]
+        },
+        {
+          "heading": "Kondisi awal",
+          "body": "Jika y(0)=y₀ maka C=y₀. Parameter k perlu ditaksir dari data atau mekanisme.",
+          "formulas": [
+            "y(t)=y₀eᵏᵗ"
+          ]
+        },
+        {
+          "heading": "Batas model",
+          "body": "Pertumbuhan eksponensial tanpa batas tidak cocok untuk sumber daya terbatas. Periksa asumsi dan kecocokan data."
+        }
+      ],
       "id": "learning-006",
-      "category": "OpenStax",
-      "title": "Barisan aritmetika",
-      "text": "Selisih antar suku tetap d; rumus langsung mencari suku ke-n.",
-      "formula": "Uₙ = a + (n−1)d",
-      "sourceName": "OpenStax · Precalculus 2e",
-      "url": "https://openstax.org/details/books/precalculus-2e",
-      "publisherId": "satu-langkah",
-      "publisherName": "Satu Langkah",
-      "publisherUsername": "@satu-langkah.connected",
+      "publisherId": "ruang-riset",
+      "publisherName": "Ruang Riset",
+      "publisherUsername": "@ruang-riset.connected",
       "publisherType": "editorial"
     },
     {
+      "category": "Matematika · Statistika",
+      "title": "Peluang bersyarat dan teorema Bayes",
+      "glyph": "P(A)",
+      "sourceName": "OpenStax · Introductory Statistics 2e",
+      "url": "https://openstax.org/details/books/introductory-statistics-2e",
+      "text": "Peluang bersyarat memperbarui ruang kemungkinan setelah informasi baru diketahui.",
+      "article": "Tentukan ruang sampel dan kejadian sebelum menghitung. Kejadian saling lepas tidak terjadi bersama; independen berarti informasi satu kejadian tidak mengubah peluang lainnya. Korelasi sendiri tidak membuktikan sebab-akibat.",
+      "sections": [
+        {
+          "heading": "Komplemen dan gabungan",
+          "body": "Aturan gabungan mengurangi irisan agar bagian yang sama tidak dihitung dua kali.",
+          "formulas": [
+            "P(Aᶜ)=1−P(A)",
+            "P(A∪B)=P(A)+P(B)−P(A∩B)"
+          ]
+        },
+        {
+          "heading": "Peluang bersyarat",
+          "body": "Peluang A dengan syarat B membatasi ruang sampel pada B. Untuk kejadian independen, peluang bersama adalah hasil kali peluangnya.",
+          "formulas": [
+            "P(A|B)=P(A∩B)/P(B)",
+            "P(A∩B)=P(A)P(B) jika independen"
+          ]
+        },
+        {
+          "heading": "Bayes",
+          "body": "Hasil tes perlu dibaca bersama peluang dasar dan tingkat salah positif, bukan hanya sensitivitas.",
+          "formulas": [
+            "P(A|B)=P(B|A)P(A)/P(B)"
+          ]
+        }
+      ],
       "id": "learning-007",
-      "category": "OpenStax",
-      "title": "Aturan pangkat",
-      "text": "Perkalian dengan basis sama dilakukan dengan menjumlahkan pangkatnya.",
-      "formula": "aᵐ × aⁿ = aᵐ⁺ⁿ",
-      "sourceName": "OpenStax · Precalculus 2e",
-      "url": "https://openstax.org/details/books/precalculus-2e",
-      "publisherId": "jurnal-fokus",
-      "publisherName": "Jurnal Fokus",
-      "publisherUsername": "@jurnal-fokus.connected",
+      "publisherId": "peta-pengetahuan",
+      "publisherName": "Peta Pengetahuan",
+      "publisherUsername": "@peta-pengetahuan.connected",
       "publisherType": "editorial"
     },
     {
+      "category": "Fisika · Mekanika",
+      "title": "Hukum Newton dan diagram gaya",
+      "glyph": "F=ma",
+      "sourceName": "OpenStax · University Physics Volume 1",
+      "url": "https://openstax.org/details/books/university-physics-volume-1",
+      "text": "Analisis gerak dimulai dengan menggambar gaya luar, menguraikannya, lalu menerapkan hukum Newton.",
+      "article": "Gaya adalah interaksi, bukan sifat gerak. Kecepatan konstan berarti resultan gaya nol. Massa mengukur inersia, sedangkan berat adalah gaya gravitasi pada benda.",
+      "sections": [
+        {
+          "heading": "Hukum kedua Newton",
+          "body": "Percepatan searah resultan gaya dan berbanding terbalik dengan massa. Gunakan komponen gaya per sumbu.",
+          "formulas": [
+            "ΣF=ma",
+            "w=mg"
+          ]
+        },
+        {
+          "heading": "Diagram benda bebas",
+          "body": "Gambar benda yang dikaji dan gaya nyata: berat, normal, tegangan, gesek, atau gaya terapan. Uraikan gaya miring sebelum menjumlahkan.",
+          "formulas": [
+            "Fₓ=F cosθ",
+            "Fᵧ=F sinθ"
+          ]
+        },
+        {
+          "heading": "Pemeriksaan",
+          "body": "Pada benda di lantai tanpa percepatan vertikal, gaya normal menyeimbangkan berat. Percepatan mendatar adalah resultan gaya dibagi massa."
+        }
+      ],
       "id": "learning-008",
-      "category": "OpenStax",
-      "title": "Logaritma hasil kali",
-      "text": "Untuk basis dan argumen yang memenuhi syarat, logaritma produk terurai menjadi jumlah.",
-      "formula": "log_b(xy)=log_b(x)+log_b(y)",
+      "publisherId": "ruang-bernalar",
+      "publisherName": "Ruang Bernalar",
+      "publisherUsername": "@ruang-bernalar.connected",
+      "publisherType": "editorial"
+    },
+    {
+      "category": "Fisika · Energi",
+      "title": "Usaha, energi kinetik, dan kekekalan",
+      "glyph": "E",
+      "sourceName": "OpenStax · University Physics Volume 1",
+      "url": "https://openstax.org/details/books/university-physics-volume-1",
+      "text": "Energi memberi cara alternatif menyelesaikan gerak. Bedakan energi tersimpan, energi berpindah, dan energi yang berubah bentuk.",
+      "article": "Usaha gaya konstan bergantung pada komponen gaya searah perpindahan. Energi kinetik terkait gerak; energi potensial gravitasi bergantung pada perubahan ketinggian. Gesekan dapat mengubah energi mekanik menjadi energi termal.",
+      "sections": [
+        {
+          "heading": "Usaha dan energi gerak",
+          "body": "Usaha total sama dengan perubahan energi kinetik. Tanda usaha menunjukkan apakah energi gerak bertambah atau berkurang.",
+          "formulas": [
+            "W=Fd cosθ",
+            "Wnet=ΔK",
+            "K=½mv²"
+          ]
+        },
+        {
+          "heading": "Energi potensial",
+          "body": "Dekat permukaan Bumi, perubahan energi potensial sebanding massa, gravitasi, dan perubahan tinggi.",
+          "formulas": [
+            "Ug=mgh"
+          ]
+        },
+        {
+          "heading": "Kekekalan",
+          "body": "Jika hanya gaya konservatif bekerja, energi mekanik tetap. Sertakan kerja nonkonservatif bila ada gesekan."
+        }
+      ],
+      "id": "learning-009",
+      "publisherId": "jendela-ilmu",
+      "publisherName": "Jendela Ilmu",
+      "publisherUsername": "@jendela-ilmu.connected",
+      "publisherType": "editorial"
+    },
+    {
+      "category": "Kimia · Stoikiometri",
+      "title": "Mol dan pereaksi pembatas",
+      "glyph": "n",
+      "sourceName": "OpenStax · Chemistry 2e",
+      "url": "https://openstax.org/details/books/chemistry-2e",
+      "text": "Persamaan reaksi setara memberi rasio mol untuk menghitung jumlah produk teoretis.",
+      "article": "Setarakan reaksi, ubah massa menjadi mol, lalu bandingkan jumlah aktual dengan koefisien reaksi. Pereaksi pembatas habis lebih dahulu dan menentukan hasil maksimum.",
+      "sections": [
+        {
+          "heading": "Konversi",
+          "body": "Mol menghubungkan jumlah partikel dan massa melalui massa molar.",
+          "formulas": [
+            "n=m/M",
+            "N=nNₐ"
+          ]
+        },
+        {
+          "heading": "Rasio reaksi",
+          "body": "Untuk aA+bB→cC, rasio mol mengikuti koefisien setelah persamaan setara.",
+          "formulas": [
+            "a mol A : b mol B : c mol C",
+            "% hasil=aktual/teoritis ×100%"
+          ]
+        },
+        {
+          "heading": "Langkah hitung",
+          "body": "Hitung produk teoritis dari tiap pereaksi. Hasil paling kecil menunjukkan pereaksi pembatas. Tulis satuan di setiap langkah."
+        }
+      ],
+      "id": "learning-010",
+      "publisherId": "sains-terbuka",
+      "publisherName": "Sains Terbuka",
+      "publisherUsername": "@sains-terbuka.connected",
+      "publisherType": "editorial"
+    },
+    {
+      "category": "Kimia · Kesetimbangan",
+      "title": "Kesetimbangan kimia dan pH",
+      "glyph": "⇌",
+      "sourceName": "OpenStax · Chemistry 2e",
+      "url": "https://openstax.org/details/books/chemistry-2e",
+      "text": "Kesetimbangan dinamis terjadi saat laju reaksi maju dan balik sama, walau reaksi terus berlangsung.",
+      "article": "Konstanta kesetimbangan merangkum rasio produk dan pereaksi. Perubahan konsentrasi, tekanan, atau suhu dapat menggeser komposisi. Katalis mempercepat tercapainya kesetimbangan, tetapi tidak mengubah konstanta pada suhu sama.",
+      "sections": [
+        {
+          "heading": "Konstanta kesetimbangan",
+          "body": "Untuk aA+bB⇌cC+dD, zat terlarut dipangkatkan koefisiennya. Padatan murni dan cairan murni tidak dimasukkan.",
+          "formulas": [
+            "Kc=[C]ᶜ[D]ᵈ/([A]ᵃ[B]ᵇ)"
+          ]
+        },
+        {
+          "heading": "Skala pH",
+          "body": "pH adalah skala logaritmik keasaman. Pada larutan encer, konsentrasi sering dipakai untuk mendekati aktivitas ion hidronium.",
+          "formulas": [
+            "pH=−log₁₀[H₃O⁺]",
+            "pH+pOH≈14 pada 25°C"
+          ]
+        },
+        {
+          "heading": "Pergeseran",
+          "body": "Arah pengaruh suhu bergantung pada apakah reaksi maju endotermik atau eksotermik. Analisis gangguan berdasarkan persamaan reaksi."
+        }
+      ],
+      "id": "learning-011",
+      "publisherId": "formula-harian",
+      "publisherName": "Formula Harian",
+      "publisherUsername": "@formula-harian.connected",
+      "publisherType": "editorial"
+    },
+    {
+      "category": "Biologi · Genetika",
+      "title": "DNA, RNA, dan ekspresi gen",
+      "glyph": "DNA",
+      "sourceName": "OpenStax · Biology 2e",
+      "url": "https://openstax.org/details/books/biology-2e",
+      "text": "Pada banyak gen pengode protein, informasi DNA ditranskripsi menjadi RNA lalu diterjemahkan menjadi urutan asam amino.",
+      "article": "RNA polimerase menggunakan DNA sebagai cetakan. Ribosom membaca kodon mRNA dan tRNA membawa asam amino. Regulasi gen menentukan kapan produk dibuat; alur ini tidak identik untuk semua organisme atau jenis RNA.",
+      "sections": [
+        {
+          "heading": "Transkripsi",
+          "body": "RNA memakai urasil menggantikan timin. Pemrosesan RNA pada eukariota dapat mencakup splicing sebelum mRNA digunakan.",
+          "formulas": [
+            "DNA A ↔ RNA U",
+            "DNA C ↔ RNA G"
+          ]
+        },
+        {
+          "heading": "Translasi",
+          "body": "Ribosom membaca mRNA dalam kelompok tiga nukleotida. Kodon awal dan stop menentukan batas; beberapa kodon mengode asam amino yang sama.",
+          "formulas": [
+            "1 kodon=3 nukleotida"
+          ]
+        },
+        {
+          "heading": "Mutasi",
+          "body": "Perubahan urutan dapat tidak berdampak, mengganti asam amino, atau mengubah kerangka baca. Efeknya bergantung pada lokasi dan konteks."
+        }
+      ],
+      "id": "learning-012",
+      "publisherId": "belajar-bertahap",
+      "publisherName": "Belajar Bertahap",
+      "publisherUsername": "@belajar-bertahap.connected",
+      "publisherType": "editorial"
+    },
+    {
+      "category": "Biologi · Evolusi",
+      "title": "Seleksi alam, populasi, dan ekosistem",
+      "glyph": "↗",
+      "sourceName": "OpenStax · Biology 2e",
+      "url": "https://openstax.org/details/books/biology-2e",
+      "text": "Seleksi alam mengubah frekuensi sifat yang diwariskan ketika variasi memengaruhi keberhasilan reproduksi.",
+      "article": "Individu tidak berevolusi karena membutuhkan perubahan. Populasi berubah lintas generasi ketika variasi yang diwariskan memiliki keberhasilan reproduksi berbeda. Perubahan lingkungan dapat mengubah keuntungan relatif sifat.",
+      "sections": [
+        {
+          "heading": "Syarat seleksi",
+          "body": "Seleksi memerlukan variasi, pewarisan, dan perbedaan keberhasilan reproduksi. Mutasi dan rekombinasi menyediakan variasi."
+        },
+        {
+          "heading": "Frekuensi alel",
+          "body": "Evolusi populasi dapat dijelaskan sebagai perubahan frekuensi alel antargenerasi. Seleksi, hanyutan genetik, aliran gen, dan mutasi berperan."
+        },
+        {
+          "heading": "Ekosistem",
+          "body": "Jaring makanan menghubungkan produsen, konsumen, pengurai, materi, dan energi. Dampak pada satu spesies dapat merambat melalui interaksi."
+        }
+      ],
+      "id": "learning-013",
+      "publisherId": "ruang-riset",
+      "publisherName": "Ruang Riset",
+      "publisherUsername": "@ruang-riset.connected",
+      "publisherType": "editorial"
+    },
+    {
+      "category": "Teknologi · AI",
+      "title": "Pembelajaran mesin dan overfitting",
+      "glyph": "AI",
+      "sourceName": "NIST · AI Risk Management Framework",
+      "url": "https://www.nist.gov/itl/ai-risk-management-framework",
+      "text": "Akurasi tinggi pada data latihan saja tidak membuktikan bahwa model akan bekerja baik pada data baru.",
+      "article": "Pisahkan data latihan, validasi, dan pengujian. Data uji yang tidak dipakai saat penyetelan memberi gambaran generalisasi lebih jujur. Periksa kebocoran data, kelas tidak seimbang, biaya kesalahan, serta perubahan distribusi.",
+      "sections": [
+        {
+          "heading": "Peran set data",
+          "body": "Parameter dipelajari dari data latihan. Validasi membantu pemilihan konfigurasi; data uji menjadi evaluasi akhir, bukan target penyetelan berulang."
+        },
+        {
+          "heading": "Overfitting",
+          "body": "Model bisa menghafal noise dalam data latihan sehingga performanya turun pada data baru. Evaluasi independen membantu mengungkapnya."
+        },
+        {
+          "heading": "Metrik",
+          "body": "Akurasi dapat menyesatkan untuk kelas langka. Precision, recall, F1, kalibrasi, dan matriks kebingungan mengukur sisi yang berbeda."
+        }
+      ],
+      "id": "learning-014",
+      "publisherId": "peta-pengetahuan",
+      "publisherName": "Peta Pengetahuan",
+      "publisherUsername": "@peta-pengetahuan.connected",
+      "publisherType": "editorial"
+    },
+    {
+      "category": "Literasi Digital",
+      "title": "Cara memeriksa klaim dan sumber informasi",
+      "glyph": "◎",
+      "sourceName": "UNESCO · Media and Information Literacy",
+      "url": "https://www.unesco.org/en/media-information-literacy",
+      "text": "Telusuri sumber awal, tanggal, konteks, dan bukti sebelum membagikan klaim. Popularitas bukan verifikasi.",
+      "article": "Bandingkan sumber independen dan cari dokumen primer bila tersedia. Periksa penggunaan gambar atau grafik di luar konteks. Pisahkan fakta, opini, dan inferensi; sampaikan ketidakpastian secara proporsional.",
+      "sections": [
+        {
+          "heading": "Cari sumber pertama",
+          "body": "Dokumen, dataset, pernyataan, atau riset asli memberi konteks yang sering hilang dari kutipan sekunder."
+        },
+        {
+          "heading": "Periksa konteks",
+          "body": "Klaim lama dapat dibagikan sebagai kejadian baru. Periksa waktu, lokasi, definisi istilah, metode pengukuran, serta siapa yang termasuk dalam data."
+        },
+        {
+          "heading": "Sampaikan dengan jujur",
+          "body": "Jika bukti belum cukup, katakan belum terverifikasi. Jangan mengubah korelasi menjadi sebab-akibat atau menyimpulkan di luar cakupan data."
+        }
+      ],
+      "id": "learning-015",
+      "publisherId": "jendela-ilmu",
+      "publisherName": "Jendela Ilmu",
+      "publisherUsername": "@jendela-ilmu.connected",
+      "publisherType": "editorial"
+    },
+    {
+      "category": "Bahasa Inggris · Vocabulary",
+      "title": "Kosakata akademik bahasa Inggris dalam konteks",
+      "glyph": "Aa",
+      "sourceName": "Cambridge Dictionary",
+      "url": "https://dictionary.cambridge.org/",
+      "text": "Pelajari arti, pasangan kata, dan contoh kalimat bersama-sama; terjemahan tunggal sering tidak cukup.",
+      "article": "Latih kosakata dengan jeda waktu dan buat kalimat sendiri. Perhatikan kelas kata dan kolokasi. Gunakan kamus tepercaya untuk pelafalan dan contoh pemakaian.",
+      "sections": [
+        {
+          "heading": "Argumen dan bukti",
+          "body": "evidence=bukti; claim=klaim; assess=menilai; indicate=menunjukkan; approach=pendekatan.",
+          "formulas": [
+            "The evidence supports the conclusion.",
+            "We assess the method before using it.",
+            "The results indicate a possible trend."
+          ]
+        },
+        {
+          "heading": "Hubungan ide",
+          "body": "significant=penting/bermakna sesuai konteks; consistent=konsisten; derive=memperoleh/menurunkan; whereas=sedangkan; therefore=oleh karena itu.",
+          "formulas": [
+            "We derive the formula from the definition.",
+            "One sample increased, whereas the other remained stable.",
+            "The assumptions fail; therefore, the model is revised."
+          ]
+        },
+        {
+          "heading": "Latihan aktif",
+          "body": "Tutup arti, tebak dari konteks, lalu buat kalimat baru. Ulangi kembali pada hari berikutnya agar ingatan lebih kuat."
+        }
+      ],
+      "id": "learning-016",
+      "publisherId": "bahasa-bertumbuh",
+      "publisherName": "Bahasa Bertumbuh",
+      "publisherUsername": "@bahasa-bertumbuh.connected",
+      "publisherType": "editorial"
+    },
+    {
+      "category": "Bahasa Prancis · Vocabulaire",
+      "title": "Kosakata bahasa Prancis untuk percakapan",
+      "glyph": "é",
+      "sourceName": "Larousse · Dictionnaire de français",
+      "url": "https://www.larousse.fr/dictionnaires/francais",
+      "text": "Pelajari kata benda bersama artikelnya. Tu akrab, sedangkan vous lebih formal atau jamak.",
+      "article": "Pilihan tu atau vous bergantung pada hubungan dan situasi. Saat belum yakin, gunakan bentuk sopan. Latih bunyi nasal, liaison, dan kalimat pendek melalui kamus audio.",
+      "sections": [
+        {
+          "heading": "Sapaan",
+          "body": "bonjour=selamat siang; bonsoir=selamat malam; merci=terima kasih; s’il vous plaît=tolong secara sopan; excusez-moi=permisi.",
+          "formulas": [
+            "Bonjour, comment allez-vous ? — Selamat siang, apa kabar?",
+            "Merci beaucoup. — Terima kasih banyak."
+          ]
+        },
+        {
+          "heading": "Kata sehari-hari",
+          "body": "aujourd’hui=hari ini; demain=besok; comprendre=memahami; apprendre=belajar; pourtant=namun.",
+          "formulas": [
+            "J’apprends le français. — Saya belajar bahasa Prancis.",
+            "Je comprends, pourtant je veux vérifier. — Saya paham, tetapi ingin memeriksa."
+          ]
+        },
+        {
+          "heading": "Strategi",
+          "body": "Dengarkan pelafalan, ulangi dalam kalimat, dan catat artikel kata benda. Cek bentuk jamak dan contoh di kamus."
+        }
+      ],
+      "id": "learning-017",
+      "publisherId": "akademi-connected",
+      "publisherName": "Akademi Connected",
+      "publisherUsername": "@akademi-connected.connected",
+      "publisherType": "editorial"
+    },
+    {
+      "category": "Sejarah Sains",
+      "title": "Faraday dan induksi elektromagnetik",
+      "glyph": "↻",
+      "sourceName": "Royal Institution · Michael Faraday",
+      "url": "https://www.rigb.org/explore-science/explore/person/michael-faraday-1791-1867",
+      "text": "Eksperimen Faraday memperlihatkan bahwa perubahan fluks magnetik dapat menghasilkan gaya gerak listrik.",
+      "article": "Pada 1831 Faraday mendemonstrasikan induksi elektromagnetik. Perubahan fluks pada rangkaian menghasilkan gaya gerak listrik; arah induksi menentang perubahan yang memicunya sesuai hukum Lenz.",
+      "sections": [
+        {
+          "heading": "Fluks magnetik",
+          "body": "Untuk medan seragam, fluks bergantung pada besar medan, luas permukaan, dan orientasi permukaan.",
+          "formulas": [
+            "ΦB=BA cosθ"
+          ]
+        },
+        {
+          "heading": "Hukum Faraday",
+          "body": "Gaya gerak listrik induksi sebanding dengan laju perubahan fluks dan jumlah lilitan.",
+          "formulas": [
+            "ε=−N dΦB/dt"
+          ]
+        },
+        {
+          "heading": "Penerapan",
+          "body": "Generator mengubah energi mekanik menjadi listrik melalui perubahan fluks. Transformator memakai perubahan arus untuk menginduksi tegangan pada kumparan lain."
+        }
+      ],
+      "id": "learning-018",
+      "publisherId": "akademi-connected",
+      "publisherName": "Akademi Connected",
+      "publisherUsername": "@akademi-connected.connected",
+      "publisherType": "editorial"
+    },
+    {
+      "category": "Sejarah Sains",
+      "title": "Photo 51 dan bukti struktur DNA",
+      "glyph": "DNA",
+      "sourceName": "King’s College London · Photograph 51",
+      "url": "https://www.kcl.ac.uk/the-story-behind-photograph-51",
+      "text": "Pola difraksi Photo 51 memberi bukti penting bahwa DNA memiliki struktur heliks.",
+      "article": "Rosalind Franklin dan Raymond Gosling menghasilkan citra difraksi sinar-X yang dikenal sebagai Photo 51 di King’s College London. Bukti difraksi, kimia DNA, dan pemodelan struktur berkontribusi pada pemahaman heliks. Sejarahnya juga membahas akses data dan atribusi.",
+      "sections": [
+        {
+          "heading": "Membaca pola",
+          "body": "Pola berbentuk silang konsisten dengan struktur heliks, tetapi perlu dibaca bersama bukti kimia dan pengukuran lain."
+        },
+        {
+          "heading": "Eksperimen dan kolaborasi",
+          "body": "Franklin dan Gosling melakukan eksperimen difraksi. Peneliti lain menyusun model berdasarkan bukti yang beredar saat itu."
+        },
+        {
+          "heading": "Membaca sejarah sains",
+          "body": "Temuan besar jarang berasal dari satu momen. Bedakan data, interpretasi, model, dan atribusi serta gunakan sumber sejarah institusional."
+        }
+      ],
+      "id": "learning-019",
+      "publisherId": "kisah-penemu",
+      "publisherName": "Kisah Penemu",
+      "publisherUsername": "@kisah-penemu.connected",
+      "publisherType": "editorial"
+    },
+    {
+      "category": "Matematika · Barisan dan Deret",
+      "title": "Barisan aritmetika, geometri, dan jumlah deret",
+      "glyph": "Σ",
       "sourceName": "OpenStax · Precalculus 2e",
       "url": "https://openstax.org/details/books/precalculus-2e",
-      "publisherId": "teman-tumbuh",
-      "publisherName": "Teman Tumbuh",
-      "publisherUsername": "@teman-tumbuh.connected",
-      "publisherType": "editorial"
-    },
-    {
-      "id": "learning-009",
-      "category": "OpenStax",
-      "title": "Turunan fungsi pangkat",
-      "text": "Turunan x³ adalah 3x²; turunan mengukur laju perubahan sesaat.",
-      "formula": "d(xⁿ)/dx = n xⁿ⁻¹",
-      "sourceName": "OpenStax · Calculus Volume 1",
-      "url": "https://openstax.org/details/books/calculus-volume-1",
-      "publisherId": "batas-sehat",
-      "publisherName": "Batas Sehat",
-      "publisherUsername": "@batas-sehat.connected",
-      "publisherType": "editorial"
-    },
-    {
-      "id": "learning-010",
-      "category": "OpenStax",
-      "title": "Integral tentu",
-      "text": "Integral menjumlahkan luas bertanda; kurva di bawah sumbu-x bernilai negatif.",
-      "formula": "∫ₐᵇ f(x) dx",
-      "sourceName": "OpenStax · Calculus Volume 1",
-      "url": "https://openstax.org/details/books/calculus-volume-1",
-      "publisherId": "lawan-ragu",
-      "publisherName": "Lawan Ragu",
-      "publisherUsername": "@lawan-ragu.connected",
-      "publisherType": "editorial"
-    },
-    {
-      "id": "learning-011",
-      "category": "OpenStax",
-      "title": "Hukum II Newton",
-      "text": "Untuk massa tetap, gaya resultan menentukan arah dan besar percepatan.",
-      "formula": "ΣF = ma",
-      "sourceName": "OpenStax · College Physics 2e",
-      "url": "https://openstax.org/details/books/college-physics-2e",
-      "publisherId": "pagi-berani",
-      "publisherName": "Pagi Berani",
-      "publisherUsername": "@pagi-berani.connected",
-      "publisherType": "editorial"
-    },
-    {
-      "id": "learning-012",
-      "category": "OpenStax",
-      "title": "Kekekalan energi",
-      "text": "Dalam sistem terisolasi, energi total tetap meskipun bentuknya berubah.",
-      "formula": "E_awal = E_akhir",
-      "sourceName": "OpenStax · College Physics 2e",
-      "url": "https://openstax.org/details/books/college-physics-2e",
-      "publisherId": "proses-belajar",
-      "publisherName": "Proses Belajar",
-      "publisherUsername": "@proses-belajar.connected",
-      "publisherType": "editorial"
-    },
-    {
-      "id": "learning-013",
-      "category": "OpenStax",
-      "title": "Momentum",
-      "text": "Momentum adalah massa dikali kecepatan; totalnya kekal pada sistem terisolasi.",
-      "formula": "p = mv",
-      "sourceName": "OpenStax · College Physics 2e",
-      "url": "https://openstax.org/details/books/college-physics-2e",
-      "publisherId": "ruang-pulih",
-      "publisherName": "Ruang Pulih",
-      "publisherUsername": "@ruang-pulih.connected",
-      "publisherType": "editorial"
-    },
-    {
-      "id": "learning-014",
-      "category": "OpenStax",
-      "title": "Hukum Ohm",
-      "text": "Hubungan linear berlaku pada komponen ohmik dalam kondisi fisik tetap.",
-      "formula": "V = IR",
-      "sourceName": "OpenStax · College Physics 2e",
-      "url": "https://openstax.org/details/books/college-physics-2e",
-      "publisherId": "kata-yang-menjaga",
-      "publisherName": "Kata yang Menjaga",
-      "publisherUsername": "@kata-yang-menjaga.connected",
-      "publisherType": "editorial"
-    },
-    {
-      "id": "learning-015",
-      "category": "OpenStax",
-      "title": "Gelombang",
-      "text": "Frekuensi dikali panjang gelombang menghasilkan cepat rambat.",
-      "formula": "v = fλ",
-      "sourceName": "OpenStax · College Physics 2e",
-      "url": "https://openstax.org/details/books/college-physics-2e",
-      "publisherId": "besok-lebih-baik",
-      "publisherName": "Besok Lebih Baik",
-      "publisherUsername": "@besok-lebih-baik.connected",
-      "publisherType": "editorial"
-    },
-    {
-      "id": "learning-016",
-      "category": "OpenStax",
-      "title": "Massa jenis",
-      "text": "Bandingkan massa per volume dengan satuan yang konsisten.",
-      "formula": "ρ = m/V",
-      "sourceName": "OpenStax · College Physics 2e",
-      "url": "https://openstax.org/details/books/college-physics-2e",
-      "publisherId": "matematika-dasar",
-      "publisherName": "Matematika Dasar",
-      "publisherUsername": "@matematika-dasar.connected",
-      "publisherType": "editorial"
-    },
-    {
-      "id": "learning-017",
-      "category": "OpenStax",
-      "title": "Tekanan",
-      "text": "Gaya tegak lurus yang sama memberi tekanan lebih besar pada area lebih kecil.",
-      "formula": "P = F/A",
-      "sourceName": "OpenStax · College Physics 2e",
-      "url": "https://openstax.org/details/books/college-physics-2e",
-      "publisherId": "algebra-menyenangkan",
-      "publisherName": "Algebra Menyenangkan",
-      "publisherUsername": "@algebra-menyenangkan.connected",
-      "publisherType": "editorial"
-    },
-    {
-      "id": "learning-018",
-      "category": "OpenStax",
-      "title": "Daya",
-      "text": "Daya membandingkan energi yang dipindahkan dengan waktu yang diperlukan.",
-      "formula": "P = ΔE/Δt",
-      "sourceName": "OpenStax · College Physics 2e",
-      "url": "https://openstax.org/details/books/college-physics-2e",
-      "publisherId": "kalkulus-terapan",
-      "publisherName": "Kalkulus Terapan",
-      "publisherUsername": "@kalkulus-terapan.connected",
-      "publisherType": "editorial"
-    },
-    {
-      "id": "learning-019",
-      "category": "OpenStax",
-      "title": "Nomor atom",
-      "text": "Identitas unsur ditentukan oleh banyaknya proton dalam inti.",
-      "formula": "Z = jumlah proton",
-      "sourceName": "OpenStax · Chemistry 2e",
-      "url": "https://openstax.org/details/books/chemistry-2e",
-      "publisherId": "probabilitas-harian",
-      "publisherName": "Probabilitas Harian",
-      "publisherUsername": "@probabilitas-harian.connected",
-      "publisherType": "editorial"
-    },
-    {
+      "text": "Barisan adalah urutan bilangan; deret adalah penjumlahannya. Beda tetap menandai aritmetika, rasio tetap menandai geometri.",
+      "article": "Rumus suku ke-n dan rumus jumlah menjawab pertanyaan berbeda. Deret geometri tak hingga hanya memiliki jumlah hingga jika nilai mutlak rasio kurang dari satu.",
+      "sections": [
+        {
+          "heading": "Aritmetika",
+          "body": "Jika beda d tetap, suku ke-n adalah suku pertama ditambah n−1 kali beda.",
+          "formulas": [
+            "aₙ=a₁+(n−1)d",
+            "Sₙ=n(a₁+aₙ)/2"
+          ]
+        },
+        {
+          "heading": "Geometri",
+          "body": "Jika rasio r tetap, tiap suku didapat dengan mengalikan suku sebelumnya oleh r.",
+          "formulas": [
+            "aₙ=a₁rⁿ⁻¹",
+            "Sₙ=a₁(1−rⁿ)/(1−r), r≠1",
+            "S∞=a₁/(1−r), |r|<1"
+          ]
+        },
+        {
+          "heading": "Uji pola",
+          "body": "Hitung beda atau rasio dari beberapa suku. Jika pola tidak konsisten, jangan memaksakan rumus."
+        }
+      ],
       "id": "learning-020",
-      "category": "OpenStax",
-      "title": "Isotop",
-      "text": "Isotop memiliki proton sama dan jumlah neutron berbeda.",
-      "formula": "nomor massa = proton + neutron",
-      "sourceName": "OpenStax · Chemistry 2e",
-      "url": "https://openstax.org/details/books/chemistry-2e",
-      "publisherId": "geometri-visual",
-      "publisherName": "Geometri Visual",
-      "publisherUsername": "@geometri-visual.connected",
+      "publisherId": "kisah-penemu",
+      "publisherName": "Kisah Penemu",
+      "publisherUsername": "@kisah-penemu.connected",
       "publisherType": "editorial"
     },
     {
+      "category": "Sejarah Sains",
+      "title": "Marie Curie dan penelitian radioaktivitas",
+      "glyph": "⚛",
+      "sourceName": "Nobel Prize · Marie Curie",
+      "url": "https://www.nobelprize.org/prizes/physics/1903/marie-curie/facts/",
+      "text": "Penelitian Curie membantu membentuk radioaktivitas sebagai bidang ilmiah melalui pengukuran teliti dan kolaborasi.",
+      "article": "Marie dan Pierre Curie mengumumkan polonium dan radium pada 1898 setelah mempelajari bahan radioaktif. Temuan berkembang lewat eksperimen, pengukuran, publikasi, dan pemeriksaan komunitas. Radiasi pengion berbahaya; ikuti standar keselamatan modern.",
+      "sections": [
+        {
+          "heading": "Mengukur fenomena",
+          "body": "Curie memperluas penelitian Henri Becquerel dengan pengukuran kuantitatif pada bahan yang memancarkan radiasi."
+        },
+        {
+          "heading": "Polonium dan radium",
+          "body": "Nama polonium mengacu pada Polandia, tanah asal Marie Curie. Penemuan ini lahir dari kerja bersama dan konteks laboratorium saat itu."
+        },
+        {
+          "heading": "Metode ilmiah",
+          "body": "Pengukuran berulang, catatan metode, dan pemeriksaan komunitas membuat hasil bisa diuji dan diperbaiki."
+        }
+      ],
       "id": "learning-021",
-      "category": "OpenStax",
-      "title": "Satu mol",
-      "text": "Mol menghitung sejumlah partikel; sebutkan apakah atom, molekul, atau ion.",
-      "formula": "6,02214076 × 10²³ entitas",
-      "sourceName": "OpenStax · Chemistry 2e",
-      "url": "https://openstax.org/details/books/chemistry-2e",
-      "publisherId": "fisika-ringkas",
-      "publisherName": "Fisika Ringkas",
-      "publisherUsername": "@fisika-ringkas.connected",
-      "publisherType": "editorial"
-    },
-    {
-      "id": "learning-022",
-      "category": "OpenStax",
-      "title": "Setarakan reaksi",
-      "text": "Ubah koefisien, bukan indeks rumus; jumlah atom unsur harus sama di kedua sisi.",
-      "formula": "atom kiri = atom kanan",
-      "sourceName": "OpenStax · Chemistry 2e",
-      "url": "https://openstax.org/details/books/chemistry-2e",
-      "publisherId": "gerak-dan-energi",
-      "publisherName": "Gerak dan Energi",
-      "publisherUsername": "@gerak-dan-energi.connected",
-      "publisherType": "editorial"
-    },
-    {
-      "id": "learning-023",
-      "category": "OpenStax",
-      "title": "pH larutan",
-      "text": "Pada pendekatan larutan encer, pH terkait logaritma konsentrasi hidronium.",
-      "formula": "pH ≈ −log₁₀[H₃O⁺]",
-      "sourceName": "OpenStax · Chemistry 2e",
-      "url": "https://openstax.org/details/books/chemistry-2e",
-      "publisherId": "gelombang-lab",
-      "publisherName": "Gelombang Lab",
-      "publisherUsername": "@gelombang-lab.connected",
-      "publisherType": "editorial"
-    },
-    {
-      "id": "learning-024",
-      "category": "OpenStax",
-      "title": "Ikatan kimia",
-      "text": "Ikatan ionik melibatkan tarikan ion; ikatan kovalen memakai pasangan elektron bersama.",
-      "formula": "ionik: transfer · kovalen: berbagi",
-      "sourceName": "OpenStax · Chemistry 2e",
-      "url": "https://openstax.org/details/books/chemistry-2e",
-      "publisherId": "listrik-sederhana",
-      "publisherName": "Listrik Sederhana",
-      "publisherUsername": "@listrik-sederhana.connected",
-      "publisherType": "editorial"
-    },
-    {
-      "id": "learning-025",
-      "category": "OpenStax",
-      "title": "Redoks",
-      "text": "Oksidasi melepas elektron dan reduksi menerima elektron; keduanya berpasangan.",
-      "formula": "OIL RIG",
-      "sourceName": "OpenStax · Chemistry 2e",
-      "url": "https://openstax.org/details/books/chemistry-2e",
-      "publisherId": "langit-fisika",
-      "publisherName": "Langit Fisika",
-      "publisherUsername": "@langit-fisika.connected",
-      "publisherType": "editorial"
-    },
-    {
-      "id": "learning-026",
-      "category": "OpenStax",
-      "title": "Kesetimbangan dinamis",
-      "text": "Pada kesetimbangan laju maju dan balik sama, tetapi reaksi tetap terjadi.",
-      "formula": "laju maju = laju balik",
-      "sourceName": "OpenStax · Chemistry 2e",
-      "url": "https://openstax.org/details/books/chemistry-2e",
-      "publisherId": "biologi-sel",
-      "publisherName": "Biologi Sel",
-      "publisherUsername": "@biologi-sel.connected",
-      "publisherType": "editorial"
-    },
-    {
-      "id": "learning-027",
-      "category": "OpenStax",
-      "title": "Pasangan basa DNA",
-      "text": "Pada DNA beruntai ganda, adenin berpasangan dengan timin dan sitosin dengan guanin.",
-      "formula": "A–T · C–G",
-      "sourceName": "OpenStax · Biology 2e",
-      "url": "https://openstax.org/details/books/biology-2e",
-      "publisherId": "dna-dan-kehidupan",
-      "publisherName": "DNA dan Kehidupan",
-      "publisherUsername": "@dna-dan-kehidupan.connected",
-      "publisherType": "editorial"
-    },
-    {
-      "id": "learning-028",
-      "category": "OpenStax",
-      "title": "Membran sel",
-      "text": "Bilayer fosfolipid menjadi batas sel; protein membantu perpindahan zat tertentu.",
-      "formula": "fosfolipid + protein",
-      "sourceName": "OpenStax · Biology 2e",
-      "url": "https://openstax.org/details/books/biology-2e",
-      "publisherId": "ekologi-hari-ini",
-      "publisherName": "Ekologi Hari Ini",
-      "publisherUsername": "@ekologi-hari-ini.connected",
-      "publisherType": "editorial"
-    },
-    {
-      "id": "learning-029",
-      "category": "OpenStax",
-      "title": "Fotosintesis",
-      "text": "Persamaan ringkas merangkum bahan awal dan produk utama dari proses bertahap.",
-      "formula": "6CO₂+6H₂O+cahaya → C₆H₁₂O₆+6O₂",
-      "sourceName": "OpenStax · Biology 2e",
-      "url": "https://openstax.org/details/books/biology-2e",
-      "publisherId": "tubuh-manusia",
-      "publisherName": "Tubuh Manusia",
-      "publisherUsername": "@tubuh-manusia.connected",
-      "publisherType": "editorial"
-    },
-    {
-      "id": "learning-030",
-      "category": "OpenStax",
-      "title": "Respirasi sel",
-      "text": "Sel memindahkan energi kimia dari molekul organik ke ATP melalui beberapa tahap.",
-      "formula": "glukosa + O₂ → CO₂ + H₂O + ATP",
-      "sourceName": "OpenStax · Biology 2e",
-      "url": "https://openstax.org/details/books/biology-2e",
-      "publisherId": "botani-cerdas",
-      "publisherName": "Botani Cerdas",
-      "publisherUsername": "@botani-cerdas.connected",
-      "publisherType": "editorial"
-    },
-    {
-      "id": "learning-031",
-      "category": "OpenStax",
-      "title": "Enzim",
-      "text": "Enzim menurunkan energi aktivasi dan tidak menggeser posisi kesetimbangan.",
-      "formula": "energi aktivasi ↓",
-      "sourceName": "OpenStax · Biology 2e",
-      "url": "https://openstax.org/details/books/biology-2e",
-      "publisherId": "kimia-dasar",
-      "publisherName": "Kimia Dasar",
-      "publisherUsername": "@kimia-dasar.connected",
-      "publisherType": "editorial"
-    },
-    {
-      "id": "learning-032",
-      "category": "OpenStax",
-      "title": "Mitosis",
-      "text": "Mitosis umumnya menghasilkan dua inti anak dengan informasi kromosom sangat mirip.",
-      "formula": "1 inti → 2 inti anak",
-      "sourceName": "OpenStax · Biology 2e",
-      "url": "https://openstax.org/details/books/biology-2e",
-      "publisherId": "ikatan-kimia",
-      "publisherName": "Ikatan Kimia",
-      "publisherUsername": "@ikatan-kimia.connected",
-      "publisherType": "editorial"
-    },
-    {
-      "id": "learning-033",
-      "category": "OpenStax",
-      "title": "Seleksi alam",
-      "text": "Sifat diwariskan bisa makin umum jika meningkatkan keberhasilan reproduksi pada lingkungan tertentu.",
-      "formula": "variasi + pewarisan + reproduksi berbeda",
-      "sourceName": "OpenStax · Biology 2e",
-      "url": "https://openstax.org/details/books/biology-2e",
-      "publisherId": "reaksi-terukur",
-      "publisherName": "Reaksi Terukur",
-      "publisherUsername": "@reaksi-terukur.connected",
-      "publisherType": "editorial"
-    },
-    {
-      "id": "learning-034",
-      "category": "OpenStax",
-      "title": "Homeostasis",
-      "text": "Organisme mengatur kondisi internal dalam rentang sesuai; kestabilannya bersifat dinamis.",
-      "formula": "contoh: suhu dan glukosa",
-      "sourceName": "OpenStax · Biology 2e",
-      "url": "https://openstax.org/details/books/biology-2e",
-      "publisherId": "laboratorium-aman",
-      "publisherName": "Laboratorium Aman",
-      "publisherUsername": "@laboratorium-aman.connected",
-      "publisherType": "editorial"
-    },
-    {
-      "id": "learning-035",
-      "category": "NIST",
-      "title": "Data latih, validasi, uji",
-      "text": "Data uji sebaiknya tidak dipakai menyetel model agar evaluasi akhir lebih jujur.",
-      "formula": "train → validation → test",
-      "sourceName": "NIST · AI Risk Management Framework",
-      "url": "https://www.nist.gov/itl/ai-risk-management-framework",
-      "publisherId": "molekul-dan-materi",
-      "publisherName": "Molekul dan Materi",
-      "publisherUsername": "@molekul-dan-materi.connected",
-      "publisherType": "editorial"
-    },
-    {
-      "id": "learning-036",
-      "category": "NIST",
-      "title": "Overfitting",
-      "text": "Model yang cocok pada latihan bisa gagal pada contoh baru; uji data terpisah penting.",
-      "formula": "latih tinggi ≠ generalisasi baik",
-      "sourceName": "NIST · AI Risk Management Framework",
-      "url": "https://www.nist.gov/itl/ai-risk-management-framework",
-      "publisherId": "ai-secara-jelas",
-      "publisherName": "AI Secara Jelas",
-      "publisherUsername": "@ai-secara-jelas.connected",
-      "publisherType": "editorial"
-    },
-    {
-      "id": "learning-037",
-      "category": "NIST",
-      "title": "Verifikasi jawaban AI",
-      "text": "AI generatif dapat keliru dengan yakin; cocokkan klaim penting dengan sumber primer.",
-      "formula": "klaim → sumber primer → konteks",
-      "sourceName": "NIST · AI Risk Management Framework",
-      "url": "https://www.nist.gov/itl/ai-risk-management-framework",
-      "publisherId": "data-dan-algoritma",
-      "publisherName": "Data dan Algoritma",
-      "publisherUsername": "@data-dan-algoritma.connected",
-      "publisherType": "editorial"
-    },
-    {
-      "id": "learning-038",
-      "category": "NIST",
-      "title": "Audit bias AI",
-      "text": "Data, label, evaluasi, dan konteks penggunaan memengaruhi hasil sistem.",
-      "formula": "uji kelompok + pantau dampak",
-      "sourceName": "NIST · AI Risk Management Framework",
-      "url": "https://www.nist.gov/itl/ai-risk-management-framework",
-      "publisherId": "teknologi-untuk-semua",
-      "publisherName": "Teknologi untuk Semua",
-      "publisherUsername": "@teknologi-untuk-semua.connected",
-      "publisherType": "editorial"
-    },
-    {
-      "id": "learning-039",
-      "category": "NIST",
-      "title": "Minimisasi data",
-      "text": "Kumpulkan hanya data yang diperlukan, batasi akses, dan tentukan masa penyimpanan.",
-      "formula": "tujuan → data minimum → akses",
-      "sourceName": "NIST · AI Risk Management Framework",
-      "url": "https://www.nist.gov/itl/ai-risk-management-framework",
-      "publisherId": "aman-digital",
-      "publisherName": "Aman Digital",
-      "publisherUsername": "@aman-digital.connected",
-      "publisherType": "editorial"
-    },
-    {
-      "id": "learning-040",
-      "category": "CISA",
-      "title": "Autentikasi multifaktor",
-      "text": "Faktor kedua menambah perlindungan akun selain kata sandi.",
-      "formula": "kata sandi + faktor kedua",
-      "sourceName": "CISA · Secure Our World",
-      "url": "https://www.cisa.gov/secure-our-world",
-      "publisherId": "etika-teknologi",
-      "publisherName": "Etika Teknologi",
-      "publisherUsername": "@etika-teknologi.connected",
-      "publisherType": "editorial"
-    },
-    {
-      "id": "learning-041",
-      "category": "CISA",
-      "title": "Periksa tautan login",
-      "text": "Buka alamat resmi secara mandiri dan periksa domain sebelum memasukkan kredensial.",
-      "formula": "pengirim + domain + konteks",
-      "sourceName": "CISA · Secure Our World",
-      "url": "https://www.cisa.gov/secure-our-world",
-      "publisherId": "nalar-sains",
-      "publisherName": "Nalar Sains",
-      "publisherUsername": "@nalar-sains.connected",
-      "publisherType": "editorial"
-    },
-    {
-      "id": "learning-042",
-      "category": "W3C",
-      "title": "Aksesibilitas sejak awal",
-      "text": "Teks alternatif, kontras, label kontrol, dan navigasi keyboard memperluas akses.",
-      "formula": "rancang untuk kebutuhan beragam",
-      "sourceName": "W3C · Accessibility fundamentals",
-      "url": "https://www.w3.org/WAI/fundamentals/accessibility-intro/",
-      "publisherId": "literasi-media",
-      "publisherName": "Literasi Media",
-      "publisherUsername": "@literasi-media.connected",
-      "publisherType": "editorial"
-    },
-    {
-      "id": "learning-043",
-      "category": "UNESCO",
-      "title": "Etika AI",
-      "text": "Penilaian AI mencakup privasi, transparansi, martabat manusia, dan dampak penggunaannya.",
-      "formula": "tata kelola + hak + evaluasi",
-      "sourceName": "UNESCO · Rekomendasi Etika AI",
-      "url": "https://www.unesco.org/en/artificial-intelligence/recommendation-ethics",
-      "publisherId": "ruang-budaya",
-      "publisherName": "Ruang Budaya",
-      "publisherUsername": "@ruang-budaya.connected",
-      "publisherType": "editorial"
-    },
-    {
-      "id": "learning-044",
-      "category": "UNESCO",
-      "title": "Warisan budaya hidup",
-      "text": "Praktik dan pengetahuan diwariskan sekaligus dibentuk oleh komunitas; hormati konteks dokumentasi.",
-      "formula": "praktik + pengetahuan + komunitas",
-      "sourceName": "UNESCO · Warisan budaya takbenda",
-      "url": "https://ich.unesco.org/en/home",
-      "publisherId": "peta-sosial",
-      "publisherName": "Peta Sosial",
-      "publisherUsername": "@peta-sosial.connected",
-      "publisherType": "editorial"
-    },
-    {
-      "id": "learning-045",
-      "category": "UNESCO",
-      "title": "Literasi media",
-      "text": "Sebelum membagikan klaim, cek penerbit, tanggal, bukti, dan laporan pembanding.",
-      "formula": "sumber → tanggal → bukti",
-      "sourceName": "UNESCO · Literasi media",
-      "url": "https://www.unesco.org/en/media-information-literacy",
-      "publisherId": "wawasan-nusantara",
-      "publisherName": "Wawasan Nusantara",
-      "publisherUsername": "@wawasan-nusantara.connected",
-      "publisherType": "editorial"
-    },
-    {
-      "id": "learning-046",
-      "category": "UNESCO",
-      "title": "Hindari generalisasi budaya",
-      "text": "Satu contoh tidak mewakili semua orang; cari konteks wilayah, generasi, dan suara komunitas.",
-      "formula": "satu contoh ≠ satu kelompok",
-      "sourceName": "UNESCO · Warisan budaya takbenda",
-      "url": "https://ich.unesco.org/en/home",
-      "publisherId": "olahraga-sehat",
-      "publisherName": "Olahraga Sehat",
-      "publisherUsername": "@olahraga-sehat.connected",
-      "publisherType": "editorial"
-    },
-    {
-      "id": "learning-047",
-      "category": "UNESCO",
-      "title": "Baca klaim dalam konteks",
-      "text": "Cari siapa yang berbicara, kapan, dan informasi apa yang hilang dari potongan konten.",
-      "formula": "peristiwa + konteks + perspektif",
-      "sourceName": "UNESCO · Literasi media",
-      "url": "https://www.unesco.org/en/media-information-literacy",
-      "publisherId": "gerak-aktif",
-      "publisherName": "Gerak Aktif",
-      "publisherUsername": "@gerak-aktif.connected",
-      "publisherType": "editorial"
-    },
-    {
-      "id": "learning-048",
-      "category": "WHO",
-      "title": "Aktivitas fisik orang dewasa",
-      "text": "WHO menyarankan 150–300 menit aktivitas aerobik sedang per minggu untuk orang dewasa, sesuai kondisi.",
-      "formula": "150–300 menit/minggu",
-      "sourceName": "WHO · Aktivitas fisik",
-      "url": "https://www.who.int/news-room/fact-sheets/detail/physical-activity",
-      "publisherId": "cara-belajar",
-      "publisherName": "Cara Belajar",
-      "publisherUsername": "@cara-belajar.connected",
-      "publisherType": "editorial"
-    },
-    {
-      "id": "learning-049",
-      "category": "The Learning Scientists",
-      "title": "Latihan mengingat",
-      "text": "Tutup materi, jelaskan ide utama dari ingatan, lalu buka sumber untuk mengoreksi bagian yang keliru.",
-      "formula": "ingat kembali → cek → perbaiki",
-      "sourceName": "The Learning Scientists · Strategi belajar",
-      "url": "https://www.learningscientists.org/learning-scientists-blog",
-      "publisherId": "konsistensi-belajar",
-      "publisherName": "Konsistensi Belajar",
-      "publisherUsername": "@konsistensi-belajar.connected",
-      "publisherType": "editorial"
-    },
-    {
-      "id": "learning-050",
-      "category": "The Learning Scientists",
-      "title": "Belajar dengan jeda",
-      "text": "Bagi tinjauan menjadi beberapa sesi berjeda agar pemanggilan kembali ikut dilatih.",
-      "formula": "belajar → jeda → panggil kembali",
-      "sourceName": "The Learning Scientists · Strategi belajar",
-      "url": "https://www.learningscientists.org/learning-scientists-blog",
-      "publisherId": "catatan-pengetahuan",
-      "publisherName": "Catatan Pengetahuan",
-      "publisherUsername": "@catatan-pengetahuan.connected",
+      "publisherId": "peta-pengetahuan",
+      "publisherName": "Peta Pengetahuan",
+      "publisherUsername": "@peta-pengetahuan.connected",
       "publisherType": "editorial"
     }
   ]
