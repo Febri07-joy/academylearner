@@ -1,0 +1,959 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-08",
+  "rotationHours": 6,
+  "publishers": [
+    {
+      "id": "your-motivation",
+      "name": "Your Motivation",
+      "username": "@your-motivation.connected",
+      "type": "editorial"
+    },
+    {
+      "id": "strengthening",
+      "name": "Strengthening",
+      "username": "@strengthening.connected",
+      "type": "editorial"
+    },
+    {
+      "id": "not-today",
+      "name": "Not Today",
+      "username": "@not-today.connected",
+      "type": "editorial"
+    },
+    {
+      "id": "back-the-soul",
+      "name": "Back the Soul",
+      "username": "@back-the-soul.connected",
+      "type": "editorial"
+    },
+    {
+      "id": "ruang-bertumbuh",
+      "name": "Ruang Bertumbuh",
+      "username": "@ruang-bertumbuh.connected",
+      "type": "editorial"
+    },
+    {
+      "id": "satu-langkah",
+      "name": "Satu Langkah",
+      "username": "@satu-langkah.connected",
+      "type": "editorial"
+    },
+    {
+      "id": "jurnal-fokus",
+      "name": "Jurnal Fokus",
+      "username": "@jurnal-fokus.connected",
+      "type": "editorial"
+    },
+    {
+      "id": "teman-tumbuh",
+      "name": "Teman Tumbuh",
+      "username": "@teman-tumbuh.connected",
+      "type": "editorial"
+    },
+    {
+      "id": "batas-sehat",
+      "name": "Batas Sehat",
+      "username": "@batas-sehat.connected",
+      "type": "editorial"
+    },
+    {
+      "id": "lawan-ragu",
+      "name": "Lawan Ragu",
+      "username": "@lawan-ragu.connected",
+      "type": "editorial"
+    },
+    {
+      "id": "pagi-berani",
+      "name": "Pagi Berani",
+      "username": "@pagi-berani.connected",
+      "type": "editorial"
+    },
+    {
+      "id": "proses-belajar",
+      "name": "Proses Belajar",
+      "username": "@proses-belajar.connected",
+      "type": "editorial"
+    },
+    {
+      "id": "ruang-pulih",
+      "name": "Ruang Pulih",
+      "username": "@ruang-pulih.connected",
+      "type": "editorial"
+    },
+    {
+      "id": "kata-yang-menjaga",
+      "name": "Kata yang Menjaga",
+      "username": "@kata-yang-menjaga.connected",
+      "type": "editorial"
+    },
+    {
+      "id": "besok-lebih-baik",
+      "name": "Besok Lebih Baik",
+      "username": "@besok-lebih-baik.connected",
+      "type": "editorial"
+    },
+    {
+      "id": "matematika-dasar",
+      "name": "Matematika Dasar",
+      "username": "@matematika-dasar.connected",
+      "type": "editorial"
+    },
+    {
+      "id": "algebra-menyenangkan",
+      "name": "Algebra Menyenangkan",
+      "username": "@algebra-menyenangkan.connected",
+      "type": "editorial"
+    },
+    {
+      "id": "kalkulus-terapan",
+      "name": "Kalkulus Terapan",
+      "username": "@kalkulus-terapan.connected",
+      "type": "editorial"
+    },
+    {
+      "id": "probabilitas-harian",
+      "name": "Probabilitas Harian",
+      "username": "@probabilitas-harian.connected",
+      "type": "editorial"
+    },
+    {
+      "id": "geometri-visual",
+      "name": "Geometri Visual",
+      "username": "@geometri-visual.connected",
+      "type": "editorial"
+    },
+    {
+      "id": "fisika-ringkas",
+      "name": "Fisika Ringkas",
+      "username": "@fisika-ringkas.connected",
+      "type": "editorial"
+    },
+    {
+      "id": "gerak-dan-energi",
+      "name": "Gerak dan Energi",
+      "username": "@gerak-dan-energi.connected",
+      "type": "editorial"
+    },
+    {
+      "id": "gelombang-lab",
+      "name": "Gelombang Lab",
+      "username": "@gelombang-lab.connected",
+      "type": "editorial"
+    },
+    {
+      "id": "listrik-sederhana",
+      "name": "Listrik Sederhana",
+      "username": "@listrik-sederhana.connected",
+      "type": "editorial"
+    },
+    {
+      "id": "langit-fisika",
+      "name": "Langit Fisika",
+      "username": "@langit-fisika.connected",
+      "type": "editorial"
+    },
+    {
+      "id": "biologi-sel",
+      "name": "Biologi Sel",
+      "username": "@biologi-sel.connected",
+      "type": "editorial"
+    },
+    {
+      "id": "dna-dan-kehidupan",
+      "name": "DNA dan Kehidupan",
+      "username": "@dna-dan-kehidupan.connected",
+      "type": "editorial"
+    },
+    {
+      "id": "ekologi-hari-ini",
+      "name": "Ekologi Hari Ini",
+      "username": "@ekologi-hari-ini.connected",
+      "type": "editorial"
+    },
+    {
+      "id": "tubuh-manusia",
+      "name": "Tubuh Manusia",
+      "username": "@tubuh-manusia.connected",
+      "type": "editorial"
+    },
+    {
+      "id": "botani-cerdas",
+      "name": "Botani Cerdas",
+      "username": "@botani-cerdas.connected",
+      "type": "editorial"
+    },
+    {
+      "id": "kimia-dasar",
+      "name": "Kimia Dasar",
+      "username": "@kimia-dasar.connected",
+      "type": "editorial"
+    },
+    {
+      "id": "ikatan-kimia",
+      "name": "Ikatan Kimia",
+      "username": "@ikatan-kimia.connected",
+      "type": "editorial"
+    },
+    {
+      "id": "reaksi-terukur",
+      "name": "Reaksi Terukur",
+      "username": "@reaksi-terukur.connected",
+      "type": "editorial"
+    },
+    {
+      "id": "laboratorium-aman",
+      "name": "Laboratorium Aman",
+      "username": "@laboratorium-aman.connected",
+      "type": "editorial"
+    },
+    {
+      "id": "molekul-dan-materi",
+      "name": "Molekul dan Materi",
+      "username": "@molekul-dan-materi.connected",
+      "type": "editorial"
+    },
+    {
+      "id": "ai-secara-jelas",
+      "name": "AI Secara Jelas",
+      "username": "@ai-secara-jelas.connected",
+      "type": "editorial"
+    },
+    {
+      "id": "data-dan-algoritma",
+      "name": "Data dan Algoritma",
+      "username": "@data-dan-algoritma.connected",
+      "type": "editorial"
+    },
+    {
+      "id": "teknologi-untuk-semua",
+      "name": "Teknologi untuk Semua",
+      "username": "@teknologi-untuk-semua.connected",
+      "type": "editorial"
+    },
+    {
+      "id": "aman-digital",
+      "name": "Aman Digital",
+      "username": "@aman-digital.connected",
+      "type": "editorial"
+    },
+    {
+      "id": "etika-teknologi",
+      "name": "Etika Teknologi",
+      "username": "@etika-teknologi.connected",
+      "type": "editorial"
+    },
+    {
+      "id": "nalar-sains",
+      "name": "Nalar Sains",
+      "username": "@nalar-sains.connected",
+      "type": "editorial"
+    },
+    {
+      "id": "literasi-media",
+      "name": "Literasi Media",
+      "username": "@literasi-media.connected",
+      "type": "editorial"
+    },
+    {
+      "id": "ruang-budaya",
+      "name": "Ruang Budaya",
+      "username": "@ruang-budaya.connected",
+      "type": "editorial"
+    },
+    {
+      "id": "peta-sosial",
+      "name": "Peta Sosial",
+      "username": "@peta-sosial.connected",
+      "type": "editorial"
+    },
+    {
+      "id": "wawasan-nusantara",
+      "name": "Wawasan Nusantara",
+      "username": "@wawasan-nusantara.connected",
+      "type": "editorial"
+    },
+    {
+      "id": "olahraga-sehat",
+      "name": "Olahraga Sehat",
+      "username": "@olahraga-sehat.connected",
+      "type": "editorial"
+    },
+    {
+      "id": "gerak-aktif",
+      "name": "Gerak Aktif",
+      "username": "@gerak-aktif.connected",
+      "type": "editorial"
+    },
+    {
+      "id": "cara-belajar",
+      "name": "Cara Belajar",
+      "username": "@cara-belajar.connected",
+      "type": "editorial"
+    },
+    {
+      "id": "konsistensi-belajar",
+      "name": "Konsistensi Belajar",
+      "username": "@konsistensi-belajar.connected",
+      "type": "editorial"
+    },
+    {
+      "id": "catatan-pengetahuan",
+      "name": "Catatan Pengetahuan",
+      "username": "@catatan-pengetahuan.connected",
+      "type": "editorial"
+    }
+  ],
+  "items": [
+    {
+      "id": "learning-001",
+      "category": "OpenStax",
+      "title": "Pecahan beda penyebut",
+      "text": "Samakan penyebut: 3/4 + 1/6 menjadi 9/12 + 2/12.",
+      "formula": "3/4 + 1/6 = 11/12",
+      "sourceName": "OpenStax · Precalculus 2e",
+      "url": "https://openstax.org/details/books/precalculus-2e",
+      "publisherId": "your-motivation",
+      "publisherName": "Your Motivation",
+      "publisherUsername": "@your-motivation.connected",
+      "publisherType": "editorial"
+    },
+    {
+      "id": "learning-002",
+      "category": "OpenStax",
+      "title": "Rasio dan harga satuan",
+      "text": "Jika harga per buku tetap, 3 buku Rp18.000 berarti 5 buku Rp30.000.",
+      "formula": "18.000 ÷ 3 × 5",
+      "sourceName": "OpenStax · Precalculus 2e",
+      "url": "https://openstax.org/details/books/precalculus-2e",
+      "publisherId": "strengthening",
+      "publisherName": "Strengthening",
+      "publisherUsername": "@strengthening.connected",
+      "publisherType": "editorial"
+    },
+    {
+      "id": "learning-003",
+      "category": "OpenStax",
+      "title": "Persamaan linear",
+      "text": "Lakukan operasi yang sama pada kedua sisi agar persamaan tetap seimbang.",
+      "formula": "2x + 5 = 17 → x = 6",
+      "sourceName": "OpenStax · Precalculus 2e",
+      "url": "https://openstax.org/details/books/precalculus-2e",
+      "publisherId": "not-today",
+      "publisherName": "Not Today",
+      "publisherUsername": "@not-today.connected",
+      "publisherType": "editorial"
+    },
+    {
+      "id": "learning-004",
+      "category": "OpenStax",
+      "title": "Rumus kuadrat",
+      "text": "Diskriminan b²−4ac memberi tahu jenis akar real sebelum menghitung akarnya.",
+      "formula": "x = (−b ± √(b²−4ac)) / 2a",
+      "sourceName": "OpenStax · Precalculus 2e",
+      "url": "https://openstax.org/details/books/precalculus-2e",
+      "publisherId": "back-the-soul",
+      "publisherName": "Back the Soul",
+      "publisherUsername": "@back-the-soul.connected",
+      "publisherType": "editorial"
+    },
+    {
+      "id": "learning-005",
+      "category": "OpenStax",
+      "title": "Pythagoras",
+      "text": "Rumus ini hanya untuk segitiga siku-siku; c adalah sisi di hadapan sudut 90°.",
+      "formula": "a² + b² = c²",
+      "sourceName": "OpenStax · Precalculus 2e",
+      "url": "https://openstax.org/details/books/precalculus-2e",
+      "publisherId": "ruang-bertumbuh",
+      "publisherName": "Ruang Bertumbuh",
+      "publisherUsername": "@ruang-bertumbuh.connected",
+      "publisherType": "editorial"
+    },
+    {
+      "id": "learning-006",
+      "category": "OpenStax",
+      "title": "Barisan aritmetika",
+      "text": "Selisih antar suku tetap d; rumus langsung mencari suku ke-n.",
+      "formula": "Uₙ = a + (n−1)d",
+      "sourceName": "OpenStax · Precalculus 2e",
+      "url": "https://openstax.org/details/books/precalculus-2e",
+      "publisherId": "satu-langkah",
+      "publisherName": "Satu Langkah",
+      "publisherUsername": "@satu-langkah.connected",
+      "publisherType": "editorial"
+    },
+    {
+      "id": "learning-007",
+      "category": "OpenStax",
+      "title": "Aturan pangkat",
+      "text": "Perkalian dengan basis sama dilakukan dengan menjumlahkan pangkatnya.",
+      "formula": "aᵐ × aⁿ = aᵐ⁺ⁿ",
+      "sourceName": "OpenStax · Precalculus 2e",
+      "url": "https://openstax.org/details/books/precalculus-2e",
+      "publisherId": "jurnal-fokus",
+      "publisherName": "Jurnal Fokus",
+      "publisherUsername": "@jurnal-fokus.connected",
+      "publisherType": "editorial"
+    },
+    {
+      "id": "learning-008",
+      "category": "OpenStax",
+      "title": "Logaritma hasil kali",
+      "text": "Untuk basis dan argumen yang memenuhi syarat, logaritma produk terurai menjadi jumlah.",
+      "formula": "log_b(xy)=log_b(x)+log_b(y)",
+      "sourceName": "OpenStax · Precalculus 2e",
+      "url": "https://openstax.org/details/books/precalculus-2e",
+      "publisherId": "teman-tumbuh",
+      "publisherName": "Teman Tumbuh",
+      "publisherUsername": "@teman-tumbuh.connected",
+      "publisherType": "editorial"
+    },
+    {
+      "id": "learning-009",
+      "category": "OpenStax",
+      "title": "Turunan fungsi pangkat",
+      "text": "Turunan x³ adalah 3x²; turunan mengukur laju perubahan sesaat.",
+      "formula": "d(xⁿ)/dx = n xⁿ⁻¹",
+      "sourceName": "OpenStax · Calculus Volume 1",
+      "url": "https://openstax.org/details/books/calculus-volume-1",
+      "publisherId": "batas-sehat",
+      "publisherName": "Batas Sehat",
+      "publisherUsername": "@batas-sehat.connected",
+      "publisherType": "editorial"
+    },
+    {
+      "id": "learning-010",
+      "category": "OpenStax",
+      "title": "Integral tentu",
+      "text": "Integral menjumlahkan luas bertanda; kurva di bawah sumbu-x bernilai negatif.",
+      "formula": "∫ₐᵇ f(x) dx",
+      "sourceName": "OpenStax · Calculus Volume 1",
+      "url": "https://openstax.org/details/books/calculus-volume-1",
+      "publisherId": "lawan-ragu",
+      "publisherName": "Lawan Ragu",
+      "publisherUsername": "@lawan-ragu.connected",
+      "publisherType": "editorial"
+    },
+    {
+      "id": "learning-011",
+      "category": "OpenStax",
+      "title": "Hukum II Newton",
+      "text": "Untuk massa tetap, gaya resultan menentukan arah dan besar percepatan.",
+      "formula": "ΣF = ma",
+      "sourceName": "OpenStax · College Physics 2e",
+      "url": "https://openstax.org/details/books/college-physics-2e",
+      "publisherId": "pagi-berani",
+      "publisherName": "Pagi Berani",
+      "publisherUsername": "@pagi-berani.connected",
+      "publisherType": "editorial"
+    },
+    {
+      "id": "learning-012",
+      "category": "OpenStax",
+      "title": "Kekekalan energi",
+      "text": "Dalam sistem terisolasi, energi total tetap meskipun bentuknya berubah.",
+      "formula": "E_awal = E_akhir",
+      "sourceName": "OpenStax · College Physics 2e",
+      "url": "https://openstax.org/details/books/college-physics-2e",
+      "publisherId": "proses-belajar",
+      "publisherName": "Proses Belajar",
+      "publisherUsername": "@proses-belajar.connected",
+      "publisherType": "editorial"
+    },
+    {
+      "id": "learning-013",
+      "category": "OpenStax",
+      "title": "Momentum",
+      "text": "Momentum adalah massa dikali kecepatan; totalnya kekal pada sistem terisolasi.",
+      "formula": "p = mv",
+      "sourceName": "OpenStax · College Physics 2e",
+      "url": "https://openstax.org/details/books/college-physics-2e",
+      "publisherId": "ruang-pulih",
+      "publisherName": "Ruang Pulih",
+      "publisherUsername": "@ruang-pulih.connected",
+      "publisherType": "editorial"
+    },
+    {
+      "id": "learning-014",
+      "category": "OpenStax",
+      "title": "Hukum Ohm",
+      "text": "Hubungan linear berlaku pada komponen ohmik dalam kondisi fisik tetap.",
+      "formula": "V = IR",
+      "sourceName": "OpenStax · College Physics 2e",
+      "url": "https://openstax.org/details/books/college-physics-2e",
+      "publisherId": "kata-yang-menjaga",
+      "publisherName": "Kata yang Menjaga",
+      "publisherUsername": "@kata-yang-menjaga.connected",
+      "publisherType": "editorial"
+    },
+    {
+      "id": "learning-015",
+      "category": "OpenStax",
+      "title": "Gelombang",
+      "text": "Frekuensi dikali panjang gelombang menghasilkan cepat rambat.",
+      "formula": "v = fλ",
+      "sourceName": "OpenStax · College Physics 2e",
+      "url": "https://openstax.org/details/books/college-physics-2e",
+      "publisherId": "besok-lebih-baik",
+      "publisherName": "Besok Lebih Baik",
+      "publisherUsername": "@besok-lebih-baik.connected",
+      "publisherType": "editorial"
+    },
+    {
+      "id": "learning-016",
+      "category": "OpenStax",
+      "title": "Massa jenis",
+      "text": "Bandingkan massa per volume dengan satuan yang konsisten.",
+      "formula": "ρ = m/V",
+      "sourceName": "OpenStax · College Physics 2e",
+      "url": "https://openstax.org/details/books/college-physics-2e",
+      "publisherId": "matematika-dasar",
+      "publisherName": "Matematika Dasar",
+      "publisherUsername": "@matematika-dasar.connected",
+      "publisherType": "editorial"
+    },
+    {
+      "id": "learning-017",
+      "category": "OpenStax",
+      "title": "Tekanan",
+      "text": "Gaya tegak lurus yang sama memberi tekanan lebih besar pada area lebih kecil.",
+      "formula": "P = F/A",
+      "sourceName": "OpenStax · College Physics 2e",
+      "url": "https://openstax.org/details/books/college-physics-2e",
+      "publisherId": "algebra-menyenangkan",
+      "publisherName": "Algebra Menyenangkan",
+      "publisherUsername": "@algebra-menyenangkan.connected",
+      "publisherType": "editorial"
+    },
+    {
+      "id": "learning-018",
+      "category": "OpenStax",
+      "title": "Daya",
+      "text": "Daya membandingkan energi yang dipindahkan dengan waktu yang diperlukan.",
+      "formula": "P = ΔE/Δt",
+      "sourceName": "OpenStax · College Physics 2e",
+      "url": "https://openstax.org/details/books/college-physics-2e",
+      "publisherId": "kalkulus-terapan",
+      "publisherName": "Kalkulus Terapan",
+      "publisherUsername": "@kalkulus-terapan.connected",
+      "publisherType": "editorial"
+    },
+    {
+      "id": "learning-019",
+      "category": "OpenStax",
+      "title": "Nomor atom",
+      "text": "Identitas unsur ditentukan oleh banyaknya proton dalam inti.",
+      "formula": "Z = jumlah proton",
+      "sourceName": "OpenStax · Chemistry 2e",
+      "url": "https://openstax.org/details/books/chemistry-2e",
+      "publisherId": "probabilitas-harian",
+      "publisherName": "Probabilitas Harian",
+      "publisherUsername": "@probabilitas-harian.connected",
+      "publisherType": "editorial"
+    },
+    {
+      "id": "learning-020",
+      "category": "OpenStax",
+      "title": "Isotop",
+      "text": "Isotop memiliki proton sama dan jumlah neutron berbeda.",
+      "formula": "nomor massa = proton + neutron",
+      "sourceName": "OpenStax · Chemistry 2e",
+      "url": "https://openstax.org/details/books/chemistry-2e",
+      "publisherId": "geometri-visual",
+      "publisherName": "Geometri Visual",
+      "publisherUsername": "@geometri-visual.connected",
+      "publisherType": "editorial"
+    },
+    {
+      "id": "learning-021",
+      "category": "OpenStax",
+      "title": "Satu mol",
+      "text": "Mol menghitung sejumlah partikel; sebutkan apakah atom, molekul, atau ion.",
+      "formula": "6,02214076 × 10²³ entitas",
+      "sourceName": "OpenStax · Chemistry 2e",
+      "url": "https://openstax.org/details/books/chemistry-2e",
+      "publisherId": "fisika-ringkas",
+      "publisherName": "Fisika Ringkas",
+      "publisherUsername": "@fisika-ringkas.connected",
+      "publisherType": "editorial"
+    },
+    {
+      "id": "learning-022",
+      "category": "OpenStax",
+      "title": "Setarakan reaksi",
+      "text": "Ubah koefisien, bukan indeks rumus; jumlah atom unsur harus sama di kedua sisi.",
+      "formula": "atom kiri = atom kanan",
+      "sourceName": "OpenStax · Chemistry 2e",
+      "url": "https://openstax.org/details/books/chemistry-2e",
+      "publisherId": "gerak-dan-energi",
+      "publisherName": "Gerak dan Energi",
+      "publisherUsername": "@gerak-dan-energi.connected",
+      "publisherType": "editorial"
+    },
+    {
+      "id": "learning-023",
+      "category": "OpenStax",
+      "title": "pH larutan",
+      "text": "Pada pendekatan larutan encer, pH terkait logaritma konsentrasi hidronium.",
+      "formula": "pH ≈ −log₁₀[H₃O⁺]",
+      "sourceName": "OpenStax · Chemistry 2e",
+      "url": "https://openstax.org/details/books/chemistry-2e",
+      "publisherId": "gelombang-lab",
+      "publisherName": "Gelombang Lab",
+      "publisherUsername": "@gelombang-lab.connected",
+      "publisherType": "editorial"
+    },
+    {
+      "id": "learning-024",
+      "category": "OpenStax",
+      "title": "Ikatan kimia",
+      "text": "Ikatan ionik melibatkan tarikan ion; ikatan kovalen memakai pasangan elektron bersama.",
+      "formula": "ionik: transfer · kovalen: berbagi",
+      "sourceName": "OpenStax · Chemistry 2e",
+      "url": "https://openstax.org/details/books/chemistry-2e",
+      "publisherId": "listrik-sederhana",
+      "publisherName": "Listrik Sederhana",
+      "publisherUsername": "@listrik-sederhana.connected",
+      "publisherType": "editorial"
+    },
+    {
+      "id": "learning-025",
+      "category": "OpenStax",
+      "title": "Redoks",
+      "text": "Oksidasi melepas elektron dan reduksi menerima elektron; keduanya berpasangan.",
+      "formula": "OIL RIG",
+      "sourceName": "OpenStax · Chemistry 2e",
+      "url": "https://openstax.org/details/books/chemistry-2e",
+      "publisherId": "langit-fisika",
+      "publisherName": "Langit Fisika",
+      "publisherUsername": "@langit-fisika.connected",
+      "publisherType": "editorial"
+    },
+    {
+      "id": "learning-026",
+      "category": "OpenStax",
+      "title": "Kesetimbangan dinamis",
+      "text": "Pada kesetimbangan laju maju dan balik sama, tetapi reaksi tetap terjadi.",
+      "formula": "laju maju = laju balik",
+      "sourceName": "OpenStax · Chemistry 2e",
+      "url": "https://openstax.org/details/books/chemistry-2e",
+      "publisherId": "biologi-sel",
+      "publisherName": "Biologi Sel",
+      "publisherUsername": "@biologi-sel.connected",
+      "publisherType": "editorial"
+    },
+    {
+      "id": "learning-027",
+      "category": "OpenStax",
+      "title": "Pasangan basa DNA",
+      "text": "Pada DNA beruntai ganda, adenin berpasangan dengan timin dan sitosin dengan guanin.",
+      "formula": "A–T · C–G",
+      "sourceName": "OpenStax · Biology 2e",
+      "url": "https://openstax.org/details/books/biology-2e",
+      "publisherId": "dna-dan-kehidupan",
+      "publisherName": "DNA dan Kehidupan",
+      "publisherUsername": "@dna-dan-kehidupan.connected",
+      "publisherType": "editorial"
+    },
+    {
+      "id": "learning-028",
+      "category": "OpenStax",
+      "title": "Membran sel",
+      "text": "Bilayer fosfolipid menjadi batas sel; protein membantu perpindahan zat tertentu.",
+      "formula": "fosfolipid + protein",
+      "sourceName": "OpenStax · Biology 2e",
+      "url": "https://openstax.org/details/books/biology-2e",
+      "publisherId": "ekologi-hari-ini",
+      "publisherName": "Ekologi Hari Ini",
+      "publisherUsername": "@ekologi-hari-ini.connected",
+      "publisherType": "editorial"
+    },
+    {
+      "id": "learning-029",
+      "category": "OpenStax",
+      "title": "Fotosintesis",
+      "text": "Persamaan ringkas merangkum bahan awal dan produk utama dari proses bertahap.",
+      "formula": "6CO₂+6H₂O+cahaya → C₆H₁₂O₆+6O₂",
+      "sourceName": "OpenStax · Biology 2e",
+      "url": "https://openstax.org/details/books/biology-2e",
+      "publisherId": "tubuh-manusia",
+      "publisherName": "Tubuh Manusia",
+      "publisherUsername": "@tubuh-manusia.connected",
+      "publisherType": "editorial"
+    },
+    {
+      "id": "learning-030",
+      "category": "OpenStax",
+      "title": "Respirasi sel",
+      "text": "Sel memindahkan energi kimia dari molekul organik ke ATP melalui beberapa tahap.",
+      "formula": "glukosa + O₂ → CO₂ + H₂O + ATP",
+      "sourceName": "OpenStax · Biology 2e",
+      "url": "https://openstax.org/details/books/biology-2e",
+      "publisherId": "botani-cerdas",
+      "publisherName": "Botani Cerdas",
+      "publisherUsername": "@botani-cerdas.connected",
+      "publisherType": "editorial"
+    },
+    {
+      "id": "learning-031",
+      "category": "OpenStax",
+      "title": "Enzim",
+      "text": "Enzim menurunkan energi aktivasi dan tidak menggeser posisi kesetimbangan.",
+      "formula": "energi aktivasi ↓",
+      "sourceName": "OpenStax · Biology 2e",
+      "url": "https://openstax.org/details/books/biology-2e",
+      "publisherId": "kimia-dasar",
+      "publisherName": "Kimia Dasar",
+      "publisherUsername": "@kimia-dasar.connected",
+      "publisherType": "editorial"
+    },
+    {
+      "id": "learning-032",
+      "category": "OpenStax",
+      "title": "Mitosis",
+      "text": "Mitosis umumnya menghasilkan dua inti anak dengan informasi kromosom sangat mirip.",
+      "formula": "1 inti → 2 inti anak",
+      "sourceName": "OpenStax · Biology 2e",
+      "url": "https://openstax.org/details/books/biology-2e",
+      "publisherId": "ikatan-kimia",
+      "publisherName": "Ikatan Kimia",
+      "publisherUsername": "@ikatan-kimia.connected",
+      "publisherType": "editorial"
+    },
+    {
+      "id": "learning-033",
+      "category": "OpenStax",
+      "title": "Seleksi alam",
+      "text": "Sifat diwariskan bisa makin umum jika meningkatkan keberhasilan reproduksi pada lingkungan tertentu.",
+      "formula": "variasi + pewarisan + reproduksi berbeda",
+      "sourceName": "OpenStax · Biology 2e",
+      "url": "https://openstax.org/details/books/biology-2e",
+      "publisherId": "reaksi-terukur",
+      "publisherName": "Reaksi Terukur",
+      "publisherUsername": "@reaksi-terukur.connected",
+      "publisherType": "editorial"
+    },
+    {
+      "id": "learning-034",
+      "category": "OpenStax",
+      "title": "Homeostasis",
+      "text": "Organisme mengatur kondisi internal dalam rentang sesuai; kestabilannya bersifat dinamis.",
+      "formula": "contoh: suhu dan glukosa",
+      "sourceName": "OpenStax · Biology 2e",
+      "url": "https://openstax.org/details/books/biology-2e",
+      "publisherId": "laboratorium-aman",
+      "publisherName": "Laboratorium Aman",
+      "publisherUsername": "@laboratorium-aman.connected",
+      "publisherType": "editorial"
+    },
+    {
+      "id": "learning-035",
+      "category": "NIST",
+      "title": "Data latih, validasi, uji",
+      "text": "Data uji sebaiknya tidak dipakai menyetel model agar evaluasi akhir lebih jujur.",
+      "formula": "train → validation → test",
+      "sourceName": "NIST · AI Risk Management Framework",
+      "url": "https://www.nist.gov/itl/ai-risk-management-framework",
+      "publisherId": "molekul-dan-materi",
+      "publisherName": "Molekul dan Materi",
+      "publisherUsername": "@molekul-dan-materi.connected",
+      "publisherType": "editorial"
+    },
+    {
+      "id": "learning-036",
+      "category": "NIST",
+      "title": "Overfitting",
+      "text": "Model yang cocok pada latihan bisa gagal pada contoh baru; uji data terpisah penting.",
+      "formula": "latih tinggi ≠ generalisasi baik",
+      "sourceName": "NIST · AI Risk Management Framework",
+      "url": "https://www.nist.gov/itl/ai-risk-management-framework",
+      "publisherId": "ai-secara-jelas",
+      "publisherName": "AI Secara Jelas",
+      "publisherUsername": "@ai-secara-jelas.connected",
+      "publisherType": "editorial"
+    },
+    {
+      "id": "learning-037",
+      "category": "NIST",
+      "title": "Verifikasi jawaban AI",
+      "text": "AI generatif dapat keliru dengan yakin; cocokkan klaim penting dengan sumber primer.",
+      "formula": "klaim → sumber primer → konteks",
+      "sourceName": "NIST · AI Risk Management Framework",
+      "url": "https://www.nist.gov/itl/ai-risk-management-framework",
+      "publisherId": "data-dan-algoritma",
+      "publisherName": "Data dan Algoritma",
+      "publisherUsername": "@data-dan-algoritma.connected",
+      "publisherType": "editorial"
+    },
+    {
+      "id": "learning-038",
+      "category": "NIST",
+      "title": "Audit bias AI",
+      "text": "Data, label, evaluasi, dan konteks penggunaan memengaruhi hasil sistem.",
+      "formula": "uji kelompok + pantau dampak",
+      "sourceName": "NIST · AI Risk Management Framework",
+      "url": "https://www.nist.gov/itl/ai-risk-management-framework",
+      "publisherId": "teknologi-untuk-semua",
+      "publisherName": "Teknologi untuk Semua",
+      "publisherUsername": "@teknologi-untuk-semua.connected",
+      "publisherType": "editorial"
+    },
+    {
+      "id": "learning-039",
+      "category": "NIST",
+      "title": "Minimisasi data",
+      "text": "Kumpulkan hanya data yang diperlukan, batasi akses, dan tentukan masa penyimpanan.",
+      "formula": "tujuan → data minimum → akses",
+      "sourceName": "NIST · AI Risk Management Framework",
+      "url": "https://www.nist.gov/itl/ai-risk-management-framework",
+      "publisherId": "aman-digital",
+      "publisherName": "Aman Digital",
+      "publisherUsername": "@aman-digital.connected",
+      "publisherType": "editorial"
+    },
+    {
+      "id": "learning-040",
+      "category": "CISA",
+      "title": "Autentikasi multifaktor",
+      "text": "Faktor kedua menambah perlindungan akun selain kata sandi.",
+      "formula": "kata sandi + faktor kedua",
+      "sourceName": "CISA · Secure Our World",
+      "url": "https://www.cisa.gov/secure-our-world",
+      "publisherId": "etika-teknologi",
+      "publisherName": "Etika Teknologi",
+      "publisherUsername": "@etika-teknologi.connected",
+      "publisherType": "editorial"
+    },
+    {
+      "id": "learning-041",
+      "category": "CISA",
+      "title": "Periksa tautan login",
+      "text": "Buka alamat resmi secara mandiri dan periksa domain sebelum memasukkan kredensial.",
+      "formula": "pengirim + domain + konteks",
+      "sourceName": "CISA · Secure Our World",
+      "url": "https://www.cisa.gov/secure-our-world",
+      "publisherId": "nalar-sains",
+      "publisherName": "Nalar Sains",
+      "publisherUsername": "@nalar-sains.connected",
+      "publisherType": "editorial"
+    },
+    {
+      "id": "learning-042",
+      "category": "W3C",
+      "title": "Aksesibilitas sejak awal",
+      "text": "Teks alternatif, kontras, label kontrol, dan navigasi keyboard memperluas akses.",
+      "formula": "rancang untuk kebutuhan beragam",
+      "sourceName": "W3C · Accessibility fundamentals",
+      "url": "https://www.w3.org/WAI/fundamentals/accessibility-intro/",
+      "publisherId": "literasi-media",
+      "publisherName": "Literasi Media",
+      "publisherUsername": "@literasi-media.connected",
+      "publisherType": "editorial"
+    },
+    {
+      "id": "learning-043",
+      "category": "UNESCO",
+      "title": "Etika AI",
+      "text": "Penilaian AI mencakup privasi, transparansi, martabat manusia, dan dampak penggunaannya.",
+      "formula": "tata kelola + hak + evaluasi",
+      "sourceName": "UNESCO · Rekomendasi Etika AI",
+      "url": "https://www.unesco.org/en/artificial-intelligence/recommendation-ethics",
+      "publisherId": "ruang-budaya",
+      "publisherName": "Ruang Budaya",
+      "publisherUsername": "@ruang-budaya.connected",
+      "publisherType": "editorial"
+    },
+    {
+      "id": "learning-044",
+      "category": "UNESCO",
+      "title": "Warisan budaya hidup",
+      "text": "Praktik dan pengetahuan diwariskan sekaligus dibentuk oleh komunitas; hormati konteks dokumentasi.",
+      "formula": "praktik + pengetahuan + komunitas",
+      "sourceName": "UNESCO · Warisan budaya takbenda",
+      "url": "https://ich.unesco.org/en/home",
+      "publisherId": "peta-sosial",
+      "publisherName": "Peta Sosial",
+      "publisherUsername": "@peta-sosial.connected",
+      "publisherType": "editorial"
+    },
+    {
+      "id": "learning-045",
+      "category": "UNESCO",
+      "title": "Literasi media",
+      "text": "Sebelum membagikan klaim, cek penerbit, tanggal, bukti, dan laporan pembanding.",
+      "formula": "sumber → tanggal → bukti",
+      "sourceName": "UNESCO · Literasi media",
+      "url": "https://www.unesco.org/en/media-information-literacy",
+      "publisherId": "wawasan-nusantara",
+      "publisherName": "Wawasan Nusantara",
+      "publisherUsername": "@wawasan-nusantara.connected",
+      "publisherType": "editorial"
+    },
+    {
+      "id": "learning-046",
+      "category": "UNESCO",
+      "title": "Hindari generalisasi budaya",
+      "text": "Satu contoh tidak mewakili semua orang; cari konteks wilayah, generasi, dan suara komunitas.",
+      "formula": "satu contoh ≠ satu kelompok",
+      "sourceName": "UNESCO · Warisan budaya takbenda",
+      "url": "https://ich.unesco.org/en/home",
+      "publisherId": "olahraga-sehat",
+      "publisherName": "Olahraga Sehat",
+      "publisherUsername": "@olahraga-sehat.connected",
+      "publisherType": "editorial"
+    },
+    {
+      "id": "learning-047",
+      "category": "UNESCO",
+      "title": "Baca klaim dalam konteks",
+      "text": "Cari siapa yang berbicara, kapan, dan informasi apa yang hilang dari potongan konten.",
+      "formula": "peristiwa + konteks + perspektif",
+      "sourceName": "UNESCO · Literasi media",
+      "url": "https://www.unesco.org/en/media-information-literacy",
+      "publisherId": "gerak-aktif",
+      "publisherName": "Gerak Aktif",
+      "publisherUsername": "@gerak-aktif.connected",
+      "publisherType": "editorial"
+    },
+    {
+      "id": "learning-048",
+      "category": "WHO",
+      "title": "Aktivitas fisik orang dewasa",
+      "text": "WHO menyarankan 150–300 menit aktivitas aerobik sedang per minggu untuk orang dewasa, sesuai kondisi.",
+      "formula": "150–300 menit/minggu",
+      "sourceName": "WHO · Aktivitas fisik",
+      "url": "https://www.who.int/news-room/fact-sheets/detail/physical-activity",
+      "publisherId": "cara-belajar",
+      "publisherName": "Cara Belajar",
+      "publisherUsername": "@cara-belajar.connected",
+      "publisherType": "editorial"
+    },
+    {
+      "id": "learning-049",
+      "category": "The Learning Scientists",
+      "title": "Latihan mengingat",
+      "text": "Tutup materi, jelaskan ide utama dari ingatan, lalu buka sumber untuk mengoreksi bagian yang keliru.",
+      "formula": "ingat kembali → cek → perbaiki",
+      "sourceName": "The Learning Scientists · Strategi belajar",
+      "url": "https://www.learningscientists.org/learning-scientists-blog",
+      "publisherId": "konsistensi-belajar",
+      "publisherName": "Konsistensi Belajar",
+      "publisherUsername": "@konsistensi-belajar.connected",
+      "publisherType": "editorial"
+    },
+    {
+      "id": "learning-050",
+      "category": "The Learning Scientists",
+      "title": "Belajar dengan jeda",
+      "text": "Bagi tinjauan menjadi beberapa sesi berjeda agar pemanggilan kembali ikut dilatih.",
+      "formula": "belajar → jeda → panggil kembali",
+      "sourceName": "The Learning Scientists · Strategi belajar",
+      "url": "https://www.learningscientists.org/learning-scientists-blog",
+      "publisherId": "catatan-pengetahuan",
+      "publisherName": "Catatan Pengetahuan",
+      "publisherUsername": "@catatan-pengetahuan.connected",
+      "publisherType": "editorial"
+    }
+  ]
+}
