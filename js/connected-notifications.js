@@ -25,18 +25,18 @@ const style = document.createElement("style");
 style.textContent = `
 .connected-updates-button{position:relative;min-width:42px;height:42px;border:1px solid #d8e3da;border-radius:14px;background:#fff;color:#173d2c;font-size:19px;cursor:pointer}
 .connected-notify-badge{position:absolute;right:-5px;top:-5px;min-width:18px;height:18px;padding:0 4px;border-radius:99px;background:#c51f3a;color:#fff;font:700 10px/18px system-ui;text-align:center}
-.connected-updates-panel{position:fixed;z-index:10000;right:16px;top:78px;width:min(390px,calc(100vw - 24px));max-height:min(76dvh,660px);overflow:auto;padding:14px;border:1px solid #d8e3da;border-radius:20px;background:#fff;color:#203328;box-shadow:0 18px 60px #10281835}
+ .connected-updates-panel{position:fixed;z-index:10000;right:16px;top:78px;width:min(390px,calc(100vw - 24px));max-height:min(76dvh,660px);overflow:auto;padding:14px;border:1px solid #d8e3da;border-radius:20px;background:#fff;color:#111!important;box-shadow:0 18px 60px #10281835}
 .connected-updates-panel[hidden]{display:none}.connected-updates-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:3px 2px 12px}.connected-updates-head h2{margin:0;font:750 18px system-ui}.connected-updates-head button{width:36px;height:36px;border:0;border-radius:50%;background:#eef5ef;color:inherit;font-size:18px}
-.connected-update-item{display:block;width:100%;padding:12px;margin:0 0 8px;text-align:left;border:1px solid #e0e9e2;border-radius:14px;background:#f6faf7;color:inherit;cursor:pointer}.connected-update-item strong,.connected-update-item small{display:block}.connected-update-item small{margin-top:5px;color:#63766a;line-height:1.4}
-.connected-notify-optin{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 0 14px;border-bottom:1px solid #e3ebe5}.connected-notify-optin button{border:0;border-radius:12px;padding:10px 12px;background:#d8f2df;color:#17422b;font-weight:750}.connected-notify-optin p{width:100%;margin:0;color:#63766a;font:12px/1.4 system-ui}
-.connected-notify-section{margin:12px 0 7px;font:750 12px/1.4 system-ui;color:#627269;text-transform:uppercase;letter-spacing:.06em}.connected-message-item{display:flex;align-items:center;gap:10px}.connected-message-item .connected-message-copy{min-width:0;flex:1}.connected-message-item .connected-message-copy small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.connected-message-count{flex:none;border-radius:99px;background:#d8f2df;color:#17422b;padding:3px 8px;font:800 11px system-ui}
-.connected-social-item{display:flex;align-items:center;gap:10px}.connected-social-item.is-unread{border-color:#54a873;background:#eaf8ee}.connected-social-icon{display:grid;place-items:center;flex:none;width:36px;height:36px;border-radius:12px;background:#d8f2df;color:#1b6841;font-size:18px}.connected-social-copy{min-width:0;flex:1}.connected-social-copy strong,.connected-social-copy small{display:block}.connected-social-copy strong{font-size:12px}.connected-social-copy small{margin-top:4px;color:#63766a;font-size:10px}
+ .connected-update-item{display:block;width:100%;padding:12px;margin:0 0 8px;text-align:left;border:1px solid #e0e9e2;border-radius:14px;background:#f6faf7;color:#111!important;cursor:pointer}.connected-update-item strong,.connected-update-item small{display:block;color:#111!important}.connected-update-item small{margin-top:5px;color:#343b36!important;line-height:1.4}
+ .connected-notify-optin{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 0 14px;border-bottom:1px solid #e3ebe5}.connected-notify-optin button{border:1px solid #d8e3da;border-radius:12px;padding:10px 12px;background:#fff;color:#111;font-weight:750}.connected-notify-optin p{width:100%;margin:0;color:#303833;font:12px/1.4 system-ui}
+ .connected-notify-section{margin:12px 0 7px;font:750 12px/1.4 system-ui;color:#202622;text-transform:uppercase;letter-spacing:.06em}.connected-message-item{display:flex;align-items:center;gap:10px}.connected-message-item .connected-message-copy{min-width:0;flex:1}.connected-message-item .connected-message-copy small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.connected-message-count{flex:none;border:1px solid #e0e9e2;border-radius:99px;background:#fff;color:#111;padding:3px 8px;font:800 11px system-ui}
+ .connected-social-item{display:flex;align-items:center;gap:10px}.connected-social-item.is-unread{border-color:#e0e9e2;background:#fff}.connected-social-icon{display:grid;place-items:center;flex:none;width:36px;height:36px;border:1px solid #e0e9e2;border-radius:12px;background:#fff;color:#124d30;font-size:18px}.connected-social-copy{min-width:0;flex:1}.connected-social-copy strong,.connected-social-copy small{display:block;color:#111!important}.connected-social-copy strong{font-size:12px}.connected-social-copy small{margin-top:4px;color:#343b36!important;font-size:10px}
 .connected-bottom-badge{position:absolute;top:2px;right:calc(50% - 30px);min-width:17px;height:17px;padding:0 4px;border-radius:99px;background:#c51f3a;color:#fff;font:700 10px/17px system-ui;box-shadow:0 1px 4px #0003}
-body.fjis-dark .connected-updates-button,body.dark .connected-updates-button,html.connected-dark .connected-updates-button{background:#1a2a20;color:#eef6ef;border-color:#39503f}
-body.fjis-dark .connected-updates-panel,body.dark .connected-updates-panel,html.connected-dark .connected-updates-panel{background:#132119;color:#edf4ee;border-color:#39503f}
-body.fjis-dark .connected-update-item,body.dark .connected-update-item,html.connected-dark .connected-update-item{background:#1b2a20;color:#edf4ee;border-color:#39503f}
-body.fjis-dark .connected-update-item small,body.dark .connected-update-item small,html.connected-dark .connected-update-item small{color:#b8c6bb}
-body.fjis-dark .connected-social-item.is-unread,body.dark .connected-social-item.is-unread,html.connected-dark .connected-social-item.is-unread{background:#203b2a;border-color:#4a9967}body.fjis-dark .connected-social-icon,body.dark .connected-social-icon,html.connected-dark .connected-social-icon{background:#294b35;color:#b8f5d0}body.fjis-dark .connected-social-copy small,body.dark .connected-social-copy small,html.connected-dark .connected-social-copy small{color:#b8c6bb}
+ body.fjis-dark .connected-updates-button,body.dark .connected-updates-button,html.connected-dark .connected-updates-button{background:#fff;color:#173d2c;border-color:#d8e3da}
+ body.fjis-dark .connected-updates-panel,body.dark .connected-updates-panel,html.connected-dark .connected-updates-panel{background:#fff!important;color:#111!important;border-color:#d8e3da}
+ body.fjis-dark .connected-update-item,body.dark .connected-update-item,html.connected-dark .connected-update-item{background:#f6faf7;color:#111!important;border-color:#e0e9e2}
+ body.fjis-dark .connected-update-item small,body.dark .connected-update-item small,html.connected-dark .connected-update-item small,body.fjis-dark .connected-social-copy small,body.dark .connected-social-copy small,html.connected-dark .connected-social-copy small{color:#343b36!important}
+ body.fjis-dark .connected-social-item.is-unread,body.dark .connected-social-item.is-unread,html.connected-dark .connected-social-item.is-unread{background:#fff!important;border-color:#e0e9e2}body.fjis-dark .connected-social-icon,body.dark .connected-social-icon,html.connected-dark .connected-social-icon{background:#fff!important;border-color:#e0e9e2;color:#124d30}
 @media(max-width:600px){.connected-updates-panel{right:10px;top:66px;width:calc(100vw - 20px);max-height:74dvh}}
 `;
 document.head.append(style);
@@ -105,12 +105,14 @@ function render() {
   const socialHTML = recentSocialEvents.map((item) => {
     const actor = item.actorName || "Pengguna Connected";
     const messages = {
-      video_like: ["Menyukai Reels Anda", "♥"],
-      video_comment: ["Mengomentari Reels Anda", "💬"],
-      video_share: ["Membagikan Reels Anda", "↗"],
-      video_repost: ["Memposting ulang Reels Anda", "↻"],
+      video_like: ["Menyukai postingan Anda", "♥"],
+      video_comment: ["Memberi komentar pada postingan Anda", "💬"],
+      video_share: ["Membagikan postingan Anda", "↗"],
+      video_repost: ["Memposting ulang postingan Anda", "↻"],
       profile_follow: ["Mulai mengikuti Anda", "＋"],
       story_like: ["Menyukai story Anda", "♥"],
+      story_comment: ["Memberi komentar pada story Anda", "💬"],
+      story_reply: ["Membalas story Anda", "↩"],
     };
     const [verb, icon] = messages[item.kind] || ["Berinteraksi dengan postingan Anda", "✦"];
     const target = item.storyId
