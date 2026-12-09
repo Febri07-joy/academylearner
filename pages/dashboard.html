@@ -8276,7 +8276,7 @@ import {getFirestore,collection,doc,getDoc,setDoc,deleteDoc,addDoc,onSnapshot,qu
   const host=document.getElementById("fjisDashboardSocialFeed"),status=document.getElementById("fjisDashboardSocialStatus");
   if(!host)return;
   const app=getApps()[0],auth=app?getAuth(app):null,db=app?getFirestore(app):null;
-  let viewer=null,profile={},posts=[],activeFilter="all",feedStop=null,observer=null,authReady=false,editorialNews=[],motivationQuotes=[],learningFeed=[],editorialRefreshing=false;
+  let viewer=null,profile={},posts=[],activeFilter="all",feedStop=null,observer=null,authReady=false,editorialNews=[],motivationQuotes=[],learningFeed=[],editorialPublishers=new Map(),editorialRefreshing=false,profileOverlay=null,profileObserver=null,profileSavedOverflow="",lastRotationHour=-1;
 
   const node=(tag,cls,text)=>{const el=document.createElement(tag);if(cls)el.className=cls;if(text!==undefined)el.textContent=String(text);return el};
   const safeUrl=value=>{try{const url=new URL(value,location.href);return ["https:","http:"].includes(url.protocol)?url.href:""}catch{return""}};
@@ -8422,6 +8422,23 @@ post.append(author);
   function editorialDate(value){const raw=String(value||"");const match=raw.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})(?:\s+(\d{1,2}):(\d{2})(?::(\d{2}))?)?$/);if(match){const parsed=new Date(Number(match[3]),Number(match[2])-1,Number(match[1]),Number(match[4]||0),Number(match[5]||0),Number(match[6]||0));return Number.isNaN(parsed.getTime())?null:parsed}const parsed=new Date(value);return Number.isNaN(parsed.getTime())?null:parsed}
   const editorialId=(kind,item)=>kind+"-"+String(item.id||item.url||item.title||"post").toLowerCase().replace(/[^a-z0-9_-]+/g,"-").replace(/^-+|-+$/g,"").slice(0,112);
   const publisherSlug=value=>String(value||"connected").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"").slice(0,70)||"connected";
+  function publisherInfo(id,item={}){return editorialPublishers.get(String(id||""))||{id:String(id||""),name:String(item.publisherName||"Penerbit"),username:String(item.publisherUsername||"@"+publisherSlug(item.publisherName)+".connected"),avatarUrl:String(item.avatarUrl||"")}}
+  function bindEditorialProfileTarget(target,authorId,label){target.classList.add("fjis-editorial-profile-target");target.tabIndex=0;target.setAttribute("role","link");target.setAttribute("aria-label","Lihat profil "+label);const open=event=>{event.preventDefault();event.stopPropagation();openEditorialProfile(authorId)};target.addEventListener("click",open);target.addEventListener("keydown",event=>{if(event.key==="Enter"||event.key===" "){open(event)}})}
+  function editorialPostsFor(authorId){return [...learningFeed.filter(item=>String(item.publisherId||"")===authorId).map(item=>({kind:"learning",item})),...(motivationQuotes.quotes||[]).filter(item=>String(item.publisherId||"")===authorId).map(item=>({kind:"motivation",item}))]}
+  function closeEditorialProfile(){if(profileObserver){profileObserver.disconnect();profileObserver=null}profileOverlay?.querySelectorAll(".fjis-feed-observed").forEach(card=>card.__clipStop?.());profileOverlay?.remove();profileOverlay=null;document.body.style.overflow=profileSavedOverflow}
+  function openEditorialProfile(authorId,push=true){
+    const id=String(authorId||"").slice(0,100),info=publisherInfo(id);if(!id)return;
+    if(push){const url=new URL(location.href);url.searchParams.set("publisher",id);history.pushState({...history.state,fjisEditorialProfile:id},"",url)}
+    closeEditorialProfile();stopCardListeners();
+    const overlay=node("main","fjis-editorial-profile-screen"),topbar=node("header","fjis-editorial-profile-topbar"),back=node("button","fjis-editorial-profile-back","‹");overlay.setAttribute("role","dialog");overlay.setAttribute("aria-modal","true");overlay.setAttribute("aria-label","Profil "+String(info.name||"penerbit"));back.type="button";back.setAttribute("aria-label","Kembali ke beranda");back.addEventListener("click",()=>{if(history.state?.fjisEditorialProfile)history.back();else{const url=new URL(location.href);url.searchParams.delete("publisher");history.replaceState(history.state,"",url);closeEditorialProfile();render()}});topbar.append(back,node("strong","","Profil"));
+    const content=node("div","fjis-editorial-profile-content"),heading=node("section","fjis-editorial-profile-heading"),avatar=node("div","fjis-editorial-profile-avatar"),identity=node("div","fjis-editorial-profile-identity");setAvatar(avatar,String(info.avatarUrl||""),String(info.name||"Penerbit"));identity.append(node("h1","",String(info.name||"Penerbit")),node("p","",String(info.username||"")));if(info.bio)identity.append(node("p","fjis-editorial-profile-bio",String(info.bio)));heading.append(avatar,identity);
+    const entries=editorialPostsFor(id),stats=node("div","fjis-editorial-profile-stats");stats.append(node("strong","",countText(entries.length)),node("span","","post"));
+    const postHost=node("section","fjis-editorial-profile-posts");for(const entry of entries){const card=entry.kind==="learning"?createKnowledgePost(entry.item):createMotivationPost(entry.item);postHost.append(card)}
+    if(!entries.length)postHost.append(node("p","fjis-editorial-profile-empty","Akun ini belum memiliki postingan."));
+    content.append(heading,stats,postHost);overlay.append(topbar,content);document.body.append(overlay);profileOverlay=overlay;profileSavedOverflow=document.body.style.overflow;document.body.style.overflow="hidden";window.scrollTo({top:0,behavior:"auto"});
+    if("IntersectionObserver" in window){profileObserver=new IntersectionObserver(rows=>rows.forEach(row=>{const card=row.target;if(row.isIntersecting&&row.intersectionRatio>=.25)card.__clipWatch?.();else card.__clipStop?.()}),{threshold:[0,.25,.6],root:overlay});overlay.querySelectorAll(".fjis-feed-observed").forEach(card=>profileObserver.observe(card))}else overlay.querySelectorAll(".fjis-feed-observed").forEach(card=>card.__clipWatch?.());
+  }
+  window.addEventListener("popstate",()=>{const id=new URL(location.href).searchParams.get("publisher");if(id)openEditorialProfile(id,false);else{closeEditorialProfile();render()}});
   const countText=count=>new Intl.NumberFormat("id-ID").format(Number(count)||0);
   function mountEditorialActions(card,item,kind,authorId,followButton,followersCount,shareHref){
     card.classList.add("fjis-feed-observed");
@@ -8464,10 +8481,10 @@ post.append(author);
   }
   function createMotivationPost(item){
     const article=node("article","fjis-editorial-feed-post fjis-motivation-feed-post fjis-feed-observed"),publisherName=String(item.publisherName||"Ruang Bertumbuh"),username=String(item.publisherUsername||"@ruangbertumbuh"),authorId=String(item.publisherId||publisherSlug(publisherName)),header=node("header","fjis-editorial-author"),avatar=node("div","fjis-editorial-avatar");
-    setAvatar(avatar,"",publisherName);const identity=node("div","fjis-editorial-identity");identity.append(node("strong","",publisherName),node("span","",username+" · Akun editorial Connected"));
+    const account=publisherInfo(authorId,item);setAvatar(avatar,String(account.avatarUrl||item.avatarUrl||""),publisherName);bindEditorialProfileTarget(avatar,authorId,publisherName);const identity=node("div","fjis-editorial-identity");identity.append(node("strong","",publisherName),node("span","",username));bindEditorialProfileTarget(identity,authorId,publisherName);
     const followArea=node("div","fjis-editorial-follow-area"),followButton=node("button","fjis-editorial-follow","Ikuti"),followersCount=node("span","fjis-editorial-followers","0 pengikut");followButton.type="button";followArea.append(followButton,followersCount);header.append(avatar,identity,followArea);article.append(header);
     const meta=node("div","fjis-editorial-feed-meta");meta.append(node("span","fjis-editorial-feed-label","Pengingat"),node("span","fjis-editorial-feed-source","Untuk "+String(item.audience||"Semua").toLocaleLowerCase("id-ID")));article.append(meta);
-    article.append(node("blockquote","fjis-motivation-feed-quote",String(item.text||"")),node("p","fjis-motivation-feed-footer","Satu langkah kecil yang kamu pilih hari ini tetap berarti."));
+    article.append(node("p","fjis-motivation-feed-quote",String(item.text||"")));
     mountEditorialActions(article,item,"motivation",authorId,followButton,followersCount,location.href);return article;
   }
   function createKnowledgeImage(item,className){
@@ -8477,14 +8494,18 @@ post.append(author);
   }
   function createKnowledgePost(item){
     const article=node("article","fjis-editorial-feed-post fjis-knowledge-feed-post fjis-feed-observed"),publisherName=String(item.publisherName||"Catatan Pengetahuan"),username=String(item.publisherUsername||"@catatan-pengetahuan.connected"),authorId=String(item.publisherId||publisherSlug(publisherName)),header=node("header","fjis-editorial-author"),avatar=node("div","fjis-editorial-avatar");
-    article.id="knowledge-post-"+String(item.id||"");setAvatar(avatar,"",publisherName);const identity=node("div","fjis-editorial-identity");identity.append(node("strong","",publisherName),node("span","",username+" · Kanal edukasi Connected"));
+    article.id="knowledge-post-"+String(item.id||"");const account=publisherInfo(authorId,item);setAvatar(avatar,String(account.avatarUrl||item.avatarUrl||""),publisherName);bindEditorialProfileTarget(avatar,authorId,publisherName);const identity=node("div","fjis-editorial-identity");identity.append(node("strong","",publisherName),node("span","",username));bindEditorialProfileTarget(identity,authorId,publisherName);
     const followArea=node("div","fjis-editorial-follow-area"),followButton=node("button","fjis-editorial-follow","Ikuti"),followersCount=node("span","fjis-editorial-followers","0 pengikut");followButton.type="button";followArea.append(followButton,followersCount);header.append(avatar,identity,followArea);article.append(header);
     const imageFigure=document.createElement("figure");imageFigure.className="fjis-knowledge-media";const mainImage=createKnowledgeImage(item,"fjis-knowledge-photo");if(mainImage){imageFigure.append(mainImage);const sourceUrl=safeUrl(item.imageSourceUrl||"");if(sourceUrl){const caption=document.createElement("figcaption"),credit=node("a","fjis-knowledge-credit",String(item.imageCredit||"Sumber gambar"));credit.href=sourceUrl;credit.target="_blank";credit.rel="noopener noreferrer";caption.append(credit);imageFigure.append(caption);}article.append(imageFigure);}
-    const category=String(item.category||"Materi belajar"),sourceName=String(item.sourceName||"Sumber belajar"),meta=node("div","fjis-editorial-feed-meta fjis-knowledge-meta");meta.append(node("span","fjis-knowledge-category",category),node("span","fjis-knowledge-source",sourceName));article.append(meta,node("h3","fjis-editorial-feed-title",String(item.title||"Catatan belajar")),node("p","fjis-editorial-feed-summary",String(item.text||"")));
-    const details=document.createElement("details");details.className="fjis-knowledge-details";const summary=node("summary","","Baca selengkapnya");details.append(summary);if(item.article)details.append(node("p","fjis-knowledge-article",String(item.article)));
-    for(const section of Array.isArray(item.sections)?item.sections:[]){const block=node("section","fjis-knowledge-section");block.append(node("h4","",String(section.heading||"Bagian materi")));if(section.body)block.append(node("p","",String(section.body)));for(const formula of Array.isArray(section.formulas)?section.formulas:[])block.append(node("p","fjis-knowledge-formula",String(formula)));details.append(block);}
-    if(item.formula)details.append(node("p","fjis-knowledge-formula",String(item.formula)));
-    const href=safeUrl(item.url||"");if(href){const link=node("a","fjis-editorial-feed-link","Buka sumber belajar ↗");link.href=href;link.target="_blank";link.rel="noopener noreferrer";details.append(link);}article.append(details);
+    const category=String(item.category||"Materi belajar"),sourceName=String(item.sourceName||"Sumber belajar"),meta=node("div","fjis-editorial-feed-meta fjis-knowledge-meta");meta.append(node("span","fjis-knowledge-category",category),node("span","fjis-knowledge-source",sourceName));article.append(meta,node("h3","fjis-editorial-feed-title",String(item.title||"Catatan belajar")));
+    const lead=node("p","fjis-knowledge-lead",String(item.text||"")),expanded=node("div","fjis-knowledge-expanded");expanded.hidden=true;
+    const hasMore=Boolean(item.article||item.formula||(Array.isArray(item.sections)&&item.sections.length));
+    if(hasMore){lead.append(document.createTextNode(" "));const toggle=node("button","fjis-knowledge-more","… Baca selengkapnya");toggle.type="button";toggle.setAttribute("aria-expanded","false");toggle.addEventListener("click",()=>{const open=expanded.hidden;expanded.hidden=!open;toggle.textContent=open?"Tutup":"… Baca selengkapnya";toggle.setAttribute("aria-expanded",String(open))});lead.append(toggle);}
+    article.append(lead);
+    if(item.article)expanded.append(node("p","fjis-knowledge-article",String(item.article)));
+    for(const section of Array.isArray(item.sections)?item.sections:[]){const block=node("p","fjis-knowledge-section"),heading=node("strong","",String(section.heading||"Bagian materi"));block.append(heading);if(section.body)block.append(document.createTextNode(" — "+String(section.body)));const formulas=Array.isArray(section.formulas)?section.formulas.filter(Boolean):[];if(formulas.length)block.append(document.createTextNode(" "+formulas.join(" · ")));expanded.append(block);}
+    if(item.formula)expanded.append(node("p","fjis-knowledge-formula",String(item.formula)));
+    const href=safeUrl(item.url||"");if(href){const link=node("a","fjis-editorial-feed-link","Buka sumber belajar ↗");link.href=href;link.target="_blank";link.rel="noopener noreferrer";expanded.append(link);}if(hasMore||href){if(!hasMore)expanded.hidden=false;article.append(expanded)}
     mountEditorialActions(article,item,"learning",authorId,followButton,followersCount,href||location.href);return article;
   }
   function goToReels(videoId){const destination=new URL("./reels.html",location.href);if(videoId)destination.searchParams.set("video",videoId);location.assign(destination.href);}
@@ -8511,23 +8532,26 @@ post.append(author);
     for(const item of items.slice(0,7)){const card=node("button","fjis-knowledge-rail-card");card.type="button";card.setAttribute("aria-label","Buka materi: "+String(item.title||"Materi"));const image=createKnowledgeImage(item,"fjis-knowledge-rail-image");if(image)card.append(image);card.append(node("strong","",String(item.title||"Materi belajar")));card.addEventListener("click",()=>document.getElementById("knowledge-post-"+String(item.id||""))?.scrollIntoView({behavior:"smooth",block:"center"}));track.append(card);}
     rail.append(head,track);return rail;
   }
-  function makeMixedRows(videoRows){
+  function hourlyOrder(items,hour,salt,pinNewest=false){const rows=[...items],time=value=>{if(value==null)return 0;if(typeof value.toMillis==="function")return value.toMillis();if(typeof value.toDate==="function")return value.toDate().getTime();const parsed=typeof value==="number"?value:Date.parse(value);return Number.isFinite(parsed)?parsed:0};if(pinNewest&&rows.length>1)rows.sort((a,b)=>time(b.publishedAt||b.createdAt)-time(a.publishedAt||a.createdAt));const pinned=pinNewest?rows.splice(0,1):[],size=rows.length;if(size>1){let hash=0;for(const char of String(salt))hash=(hash*31+char.charCodeAt(0))>>>0;const offset=(Number(hour||0)+hash)%size;rows.push(...rows.splice(0,offset));}return [...pinned,...rows]}
+  function makeMixedRows(videoRows,hour){
     if(activeFilter!=="all")return videoRows.map(item=>({kind:"video",item}));
-    const hours=Math.max(1,Number(motivationQuotes.rotationHours)||8),seed=Math.floor(Date.now()/(hours*3600000)),newsRows=editorialNews.slice(0,24),learningCount=Math.min(21,learningFeed.length),learningRows=Array.from({length:learningCount},(_,index)=>learningFeed[((seed+index*5)%learningFeed.length)]).filter(Boolean),quoteCount=Math.min(30,motivationQuotes.quotes.length),quotes=Array.from({length:quoteCount},(_,index)=>motivationQuotes.quotes[((seed+index*13)%motivationQuotes.quotes.length)]).filter(Boolean);
+    const seed=Number.isFinite(hour)?hour:Math.floor(Date.now()/3600000),newsRows=hourlyOrder(editorialNews.slice(0,60),seed,"news",true).slice(0,24),learningCount=Math.min(30,learningFeed.length),learningRows=hourlyOrder(learningFeed,seed,"learning",true).slice(0,learningCount),quoteCount=Math.min(30,motivationQuotes.quotes.length),quotes=hourlyOrder(motivationQuotes.quotes,seed,"motivation").slice(0,quoteCount);
     const mixed=[];let videoIndex=0,newsIndex=0,quoteIndex=0,learningIndex=0;const addVideo=()=>{if(videoIndex<videoRows.length)mixed.push({kind:"video",item:videoRows[videoIndex++]});};
     while(videoIndex<videoRows.length||newsIndex<newsRows.length||quoteIndex<quotes.length||learningIndex<learningRows.length){for(let count=0;count<2&&videoIndex<videoRows.length;count++)addVideo();if(newsIndex<newsRows.length)mixed.push({kind:"news",item:newsRows[newsIndex++]});if(videoIndex<videoRows.length)addVideo();if(learningIndex<learningRows.length)mixed.push({kind:"learning",item:learningRows[learningIndex++]});if(quoteIndex<quotes.length)mixed.push({kind:"motivation",item:quotes[quoteIndex++]});if(videoIndex>=videoRows.length&&newsIndex>=newsRows.length&&quoteIndex>=quotes.length&&learningIndex>=learningRows.length)break;}
     return mixed;
   }
-  async function refreshEditorialFeed(){if(editorialRefreshing)return;editorialRefreshing=true;const fetchJson=async(path)=>{try{const url=new URL(path,document.baseURI);url.searchParams.set("v",String(Date.now()));const response=await fetch(url,{cache:"no-store"});if(!response.ok)throw Error("HTTP "+response.status);return await response.json()}catch(error){console.info("Dashboard editorial feed",path,error?.message||"");return null}};try{const [newsData,quoteData,learningData]=await Promise.all([fetchJson("../data/news-feed.json"),fetchJson("../data/motivation-feed.json"),fetchJson("../data/learning-feed.json")]);editorialNews=Array.isArray(newsData?.items)?newsData.items.filter(item=>item&&item.title&&item.url):[];motivationQuotes=quoteData&&Array.isArray(quoteData.quotes)?quoteData:{quotes:[],rotationHours:8};learningFeed=Array.isArray(learningData?.items)?learningData.items.filter(item=>item&&item.title&&item.text):[];if(authReady)render()}finally{editorialRefreshing=false}}
+  async function refreshEditorialFeed(){if(editorialRefreshing)return;editorialRefreshing=true;const fetchJson=async(path)=>{try{const url=new URL(path,document.baseURI);url.searchParams.set("v",String(Date.now()));const response=await fetch(url,{cache:"no-store"});if(!response.ok)throw Error("HTTP "+response.status);return await response.json()}catch(error){console.info("Dashboard editorial feed",path,error?.message||"");return null}};try{const [newsData,quoteData,learningData]=await Promise.all([fetchJson("../data/news-feed.json"),fetchJson("../data/motivation-feed.json"),fetchJson("../data/learning-feed.json")]);editorialNews=Array.isArray(newsData?.items)?newsData.items.filter(item=>item&&item.title&&item.url):[];motivationQuotes=quoteData&&Array.isArray(quoteData.quotes)?quoteData:{quotes:[],rotationHours:1};learningFeed=Array.isArray(learningData?.items)?learningData.items.filter(item=>item&&item.title&&item.text):[];editorialPublishers=new Map([...(quoteData?.publishers||[]),...(learningData?.publishers||[])].filter(item=>item&&item.id).map(item=>[String(item.id),item]));if(authReady)render()}finally{editorialRefreshing=false}}
   let dashboardAudioUnlocked=Boolean(navigator.userActivation?.hasBeenActive);
   const unlockDashboardAudio=event=>{if(dashboardAudioUnlocked||!event.isTrusted)return;dashboardAudioUnlocked=true;document.removeEventListener("pointerdown",unlockDashboardAudio,true);document.removeEventListener("keydown",unlockDashboardAudio,true);host.querySelectorAll(".fjis-feed-observed").forEach(card=>{const rect=card.getBoundingClientRect();if(rect.bottom>0&&rect.top<innerHeight&&rect.right>0&&rect.left<innerWidth)card.__clipWatch?.()});};
   document.addEventListener("pointerdown",unlockDashboardAudio,{capture:true,passive:true});document.addEventListener("keydown",unlockDashboardAudio,true);
-  refreshEditorialFeed();setInterval(refreshEditorialFeed,30*60*1000);document.addEventListener("visibilitychange",()=>{if(document.hidden)host.querySelectorAll("video,audio").forEach(media=>media.pause());else refreshEditorialFeed()});window.addEventListener("pagehide",()=>host.querySelectorAll("video,audio").forEach(media=>media.pause()));
+  refreshEditorialFeed();setInterval(refreshEditorialFeed,30*60*1000);setInterval(()=>{const hour=Math.floor(Date.now()/3600000);if(hour!==lastRotationHour){lastRotationHour=hour;if(authReady)render()}},60*1000);document.addEventListener("visibilitychange",()=>{if(document.hidden)host.querySelectorAll("video,audio").forEach(media=>media.pause());else refreshEditorialFeed()});window.addEventListener("pagehide",()=>host.querySelectorAll("video,audio").forEach(media=>media.pause()));
   function render(){
     stopCardListeners();host.replaceChildren();
     if(!authReady){setStatus("Menghubungkan akun Connected…");return;}
     if(!viewer){setStatus("Masuk untuk melihat video dan postingan komunitas.");host.append(node("p","fjis-clip-empty","Postingan Connected hanya ditampilkan untuk pengguna yang masuk."));return;}
-    const rows=filteredPosts(),mixed=makeMixedRows(rows);
+    const requestedPublisher=new URL(location.href).searchParams.get("publisher");if(requestedPublisher){openEditorialProfile(requestedPublisher,false);return}
+    if(profileOverlay)closeEditorialProfile();
+    const rotationHour=Math.floor(Date.now()/3600000);lastRotationHour=rotationHour;const rows=hourlyOrder(filteredPosts(),rotationHour,"video",true),mixed=makeMixedRows(rows,rotationHour),newsForRails=hourlyOrder(editorialNews,rotationHour,"news",true),learningForRails=hourlyOrder(learningFeed,rotationHour,"learning",true);
     if(!mixed.length){setStatus("Belum ada konten pada filter ini.");host.append(node("p","fjis-clip-empty","Belum ada konten untuk ditampilkan sekarang."));return;}
     if("IntersectionObserver" in window)observer=new IntersectionObserver(entries=>entries.forEach(entry=>{const card=entry.target;if(entry.isIntersecting&&entry.intersectionRatio>=.35){host.querySelectorAll("video").forEach(video=>{if(!card.contains(video))video.pause();});card.__clipWatch?.();}else card.__clipStop?.();}),{threshold:[0,.35,.65],rootMargin:"120px 0px"});
     const fragment=document.createDocumentFragment();let videoCount=0,newsCount=0,motivationCount=0,learningCount=0;
@@ -8539,14 +8563,14 @@ post.append(author);
         else if(videoCount===15){const rail=createVideoRail(rows.slice(14,21),"Video pilihan");if(rail)fragment.append(rail);}
       }else if(entry.kind==="news"){
         fragment.append(createEditorialNews(entry.item));newsCount++;
-        if(newsCount===1){const rail=createNewsRail(editorialNews.slice(0,7),"Kabar terbaru · 1");if(rail)fragment.append(rail);}
-        else if(newsCount===8){const rail=createNewsRail(editorialNews.slice(7,14),"Kabar terbaru · 2");if(rail)fragment.append(rail);}
-        else if(newsCount===15){const rail=createNewsRail(editorialNews.slice(14,21),"Kabar terbaru · 3");if(rail)fragment.append(rail);}
+        if(newsCount===1){const rail=createNewsRail(newsForRails.slice(0,7),"Kabar terbaru · 1");if(rail)fragment.append(rail);}
+        else if(newsCount===8){const rail=createNewsRail(newsForRails.slice(7,14),"Kabar terbaru · 2");if(rail)fragment.append(rail);}
+        else if(newsCount===15){const rail=createNewsRail(newsForRails.slice(14,21),"Kabar terbaru · 3");if(rail)fragment.append(rail);}
       }else if(entry.kind==="learning"){
         fragment.append(createKnowledgePost(entry.item));learningCount++;
-        if(learningCount===1){const rail=createKnowledgeRail(learningFeed.slice(0,7),"Matematika & fisika");if(rail)fragment.append(rail);}
-        else if(learningCount===8){const rail=createKnowledgeRail(learningFeed.slice(7,14),"Kimia, biologi & teknologi");if(rail)fragment.append(rail);}
-        else if(learningCount===15){const rail=createKnowledgeRail(learningFeed.slice(14,21),"Literasi & sejarah sains");if(rail)fragment.append(rail);}
+        if(learningCount===1){const rail=createKnowledgeRail(learningForRails.slice(0,7),"Matematika & fisika");if(rail)fragment.append(rail);}
+        else if(learningCount===8){const rail=createKnowledgeRail(learningForRails.slice(7,14),"Kimia, biologi & teknologi");if(rail)fragment.append(rail);}
+        else if(learningCount===15){const rail=createKnowledgeRail(learningForRails.slice(14,21),"Literasi & sejarah sains");if(rail)fragment.append(rail);}
       }else{fragment.append(createMotivationPost(entry.item));motivationCount++;}
     }
     host.append(fragment);host.querySelectorAll(".fjis-feed-observed").forEach(card=>{if(observer)observer.observe(card);else card.__clipWatch?.();});
@@ -8622,6 +8646,69 @@ body.fjis-dashboard-page .fjis-feature-page-header button,body.fjis-dark .fjis-f
 #fjisDashboardSocial .fjis-editorial-feed-title,#fjisDashboardSocial .fjis-editorial-author,#fjisDashboardSocial .fjis-editorial-identity strong{color:#202522!important}
 @media(max-width:640px){#fjisDashboardSocial .fjis-clip-media{width:100%!important;max-width:700px;margin:6px auto 0!important;max-height:64dvh!important;border-radius:9px!important}#fjisDashboardSocial .fjis-feed-video-thumb{flex-basis:100px;width:100px;height:140px}#fjisDashboardSocial .fjis-feed-news-thumb{flex-basis:182px;min-height:156px}}
 @media(prefers-reduced-motion:reduce){#fjisDashboardSocial .fjis-feed-rail-track{scroll-behavior:auto!important}}
+</style>
+<style id="fjis-editorial-profile-and-reading-polish">
+#fjisDashboardSocial .fjis-editorial-profile-target{cursor:pointer}
+#fjisDashboardSocial .fjis-editorial-profile-target:focus-visible{outline:2px solid #176b43;outline-offset:3px;border-radius:5px}
+#fjisDashboardSocial .fjis-editorial-author{gap:9px;margin-bottom:5px}
+#fjisDashboardSocial .fjis-editorial-avatar{width:42px;height:42px;background:#f0f2f0;color:#3d4841}
+#fjisDashboardSocial .fjis-editorial-identity{gap:1px}
+#fjisDashboardSocial .fjis-editorial-identity strong{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;letter-spacing:0}
+#fjisDashboardSocial .fjis-editorial-identity span{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;letter-spacing:0}
+#fjisDashboardSocial .fjis-knowledge-feed-post .fjis-editorial-feed-title{margin:2px 0 5px!important;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-weight:700;letter-spacing:0}
+#fjisDashboardSocial .fjis-knowledge-lead,#fjisDashboardSocial .fjis-knowledge-article,#fjisDashboardSocial .fjis-knowledge-section,#fjisDashboardSocial .fjis-knowledge-formula{margin:3px 0!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;color:#202522!important;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif!important;font-size:14px!important;font-weight:400!important;line-height:1.52!important;letter-spacing:0!important;overflow-wrap:anywhere}
+#fjisDashboardSocial .fjis-knowledge-more{display:inline!important;margin:0 0 0 3px!important;padding:0!important;border:0!important;background:none!important;color:#176b43!important;font:inherit!important;font-weight:650!important;white-space:nowrap;cursor:pointer;text-decoration:none!important}
+#fjisDashboardSocial .fjis-knowledge-more:hover{text-decoration:none!important;color:#0e5232!important}
+#fjisDashboardSocial .fjis-knowledge-expanded[hidden]{display:none!important}
+#fjisDashboardSocial .fjis-knowledge-expanded{margin:2px 0 0!important;padding:0!important;border:0!important;background:transparent!important}
+#fjisDashboardSocial .fjis-knowledge-expanded .fjis-editorial-feed-link{display:inline-flex;width:max-content;margin:5px 0 0!important;text-decoration:none!important}
+#fjisDashboardSocial .fjis-knowledge-feed-post .fjis-knowledge-meta{margin-bottom:4px!important}
+#fjisDashboardSocial .fjis-motivation-feed-post{padding-top:8px!important;padding-bottom:10px!important}
+#fjisDashboardSocial .fjis-motivation-feed-quote{margin:4px 0 0!important;max-width:840px!important;color:#202522!important;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif!important;font-size:16px!important;font-weight:400!important;line-height:1.58!important;letter-spacing:0!important;quotes:none}
+#fjisDashboardSocial .fjis-motivation-feed-footer{display:none!important}
+.fjis-editorial-profile-screen{position:fixed;z-index:2147483000;inset:0;overflow:auto;background:#fff;color:#171a18;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;overscroll-behavior:contain}
+.fjis-editorial-profile-topbar{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:14px;min-height:54px;padding:7px max(16px,calc((100vw - 760px)/2));border-bottom:1px solid #eceeec;background:#fffffff2;backdrop-filter:blur(12px)}
+.fjis-editorial-profile-topbar>strong{font-size:16px;font-weight:700}
+.fjis-editorial-profile-back{display:grid;width:38px;height:38px;place-items:center;border:0;border-radius:50%;background:transparent;color:#171a18;font:400 32px/1 system-ui;cursor:pointer}
+.fjis-editorial-profile-content{width:min(100%,760px);margin:0 auto;padding:22px 18px 48px}
+.fjis-editorial-profile-heading{display:flex;align-items:center;gap:18px;padding:4px 0 15px}
+.fjis-editorial-profile-avatar{display:grid;flex:none;width:88px;height:88px;overflow:hidden;place-items:center;border-radius:50%;background:#eef1ee;color:#445149;font-size:24px;font-weight:700}
+.fjis-editorial-profile-avatar img{width:100%;height:100%;object-fit:cover}
+.fjis-editorial-profile-identity{min-width:0}
+.fjis-editorial-profile-identity h1{margin:0 0 2px;font-size:20px;line-height:1.25;font-weight:750;letter-spacing:0}
+.fjis-editorial-profile-identity p{margin:2px 0;color:#69716c;font-size:13px;line-height:1.45;letter-spacing:0}
+.fjis-editorial-profile-stats{display:flex;gap:6px;padding:12px 0;border-top:1px solid #eceeec;border-bottom:1px solid #eceeec;font-size:14px}
+.fjis-editorial-profile-stats strong{font-weight:750}
+.fjis-editorial-profile-stats span{color:#69716c}
+.fjis-editorial-profile-posts{padding-top:8px}
+.fjis-editorial-profile-posts .fjis-editorial-feed-post{margin:0!important;padding:12px 0!important;border:0!important;border-bottom:1px solid #eceeec!important;border-radius:0!important;background:#fff!important;color:#171a18!important;box-shadow:none!important}
+.fjis-editorial-profile-screen .fjis-editorial-author{display:flex;align-items:center;gap:9px;margin-bottom:6px}
+.fjis-editorial-profile-screen .fjis-editorial-avatar{display:grid;flex:none;width:42px;height:42px;overflow:hidden;place-items:center;border-radius:50%;background:#eef1ee;color:#445149;font-size:14px;font-weight:700}
+.fjis-editorial-profile-screen .fjis-editorial-avatar img{width:100%;height:100%;object-fit:cover}
+.fjis-editorial-profile-screen .fjis-editorial-identity{display:grid;min-width:0;gap:1px}
+.fjis-editorial-profile-screen .fjis-editorial-identity strong{color:#171a18;font-size:14px;font-weight:700}
+.fjis-editorial-profile-screen .fjis-editorial-identity span,.fjis-editorial-profile-screen .fjis-editorial-feed-meta{color:#69716c;font-size:11px}
+.fjis-editorial-profile-screen .fjis-editorial-follow-area{display:grid;justify-items:end;gap:3px;margin-left:auto}
+.fjis-editorial-profile-screen .fjis-editorial-follow{min-height:30px;padding:0 12px;border:1px solid #dfe4e0;border-radius:999px;background:#f6f7f6;color:#202621;font:inherit;font-size:12px;font-weight:700;cursor:pointer}
+.fjis-editorial-profile-screen .fjis-editorial-followers{color:#747c76;font-size:10px}
+.fjis-editorial-profile-screen .fjis-editorial-feed-title{margin:4px 0;color:#171a18;font-size:18px;line-height:1.35;font-weight:700}
+.fjis-editorial-profile-screen .fjis-knowledge-lead,.fjis-editorial-profile-screen .fjis-knowledge-article,.fjis-editorial-profile-screen .fjis-knowledge-section,.fjis-editorial-profile-screen .fjis-knowledge-formula{margin:3px 0;padding:0;border:0;background:transparent;color:#202522;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:14px;line-height:1.52;letter-spacing:0}
+.fjis-editorial-profile-screen .fjis-knowledge-more{margin:0 0 0 3px;padding:0;border:0;background:none;color:#176b43;font:inherit;font-weight:650;cursor:pointer;text-decoration:none}
+.fjis-editorial-profile-screen .fjis-knowledge-expanded[hidden]{display:none!important}
+.fjis-editorial-profile-screen .fjis-knowledge-expanded{border:0;background:transparent}
+.fjis-editorial-profile-screen .fjis-knowledge-media{width:100%;margin:8px 0}
+.fjis-editorial-profile-screen .fjis-knowledge-photo,.fjis-editorial-profile-screen .fjis-editorial-feed-image{display:block;width:100%;max-height:55vh;object-fit:cover;border-radius:8px}
+.fjis-editorial-profile-screen .fjis-motivation-feed-quote{margin:4px 0;color:#202522;font-size:16px;line-height:1.58;letter-spacing:0}
+.fjis-editorial-profile-screen .fjis-editorial-actions{display:flex;align-items:center;gap:18px;margin-top:7px}
+.fjis-editorial-profile-screen .fjis-clip-action{display:inline-flex;align-items:center;gap:5px;border:0;background:transparent;color:#303833;font:inherit;cursor:pointer}
+.fjis-editorial-profile-screen .fjis-clip-like{color:#d92c56}
+.fjis-editorial-profile-screen .fjis-clip-comment-form{display:flex;gap:8px;margin-top:8px}
+.fjis-editorial-profile-screen .fjis-clip-comment-form textarea{flex:1;min-height:42px;padding:10px;border:1px solid #dfe4e0;border-radius:14px;background:#fff;color:#171a18}
+.fjis-editorial-profile-screen .fjis-clip-comment-form button{padding:0 15px;border:0;border-radius:999px;background:#176b43;color:white;font-weight:700}
+.fjis-editorial-profile-screen .fjis-editorial-feed-link{color:#176b43;text-decoration:none}
+.fjis-editorial-profile-empty{padding:24px 0;color:#69716c}
+@media(max-width:600px){.fjis-editorial-profile-content{padding:18px 15px 36px}.fjis-editorial-profile-avatar{width:74px;height:74px}.fjis-editorial-profile-heading{gap:13px}.fjis-editorial-profile-identity h1{font-size:18px}.fjis-editorial-profile-posts .fjis-editorial-feed-image{max-height:55vh!important}}
+@media(prefers-reduced-motion:reduce){.fjis-editorial-profile-screen{scroll-behavior:auto!important}}
 </style>
 </body>
 </html>
