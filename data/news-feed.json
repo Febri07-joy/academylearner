@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-09T01:51:08.170Z",
+  "generatedAt": "2026-12-09T01:51:40.219Z",
   "sources": [
     {
       "source": "ANTARA",
@@ -109,6 +109,26 @@
   ],
   "items": [
     {
+      "id": "74cc1e62b04fcc93da873cac",
+      "source": "CNN Indonesia",
+      "title": "Rudal Houthi Hantam Gedung Ikonis Kingdom Tower di Riyadh Saudi",
+      "summary": "Kingdom Tower yang menjadi salah satu bangunan ikonis di Riyadh, mengalami kerusakan akibat dugaan serangan milisi Houthi.",
+      "url": "https://www.cnnindonesia.com/internasional/20261209083416-120-1436599/rudal-houthi-hantam-gedung-ikonis-kingdom-tower-di-riyadh-saudi",
+      "imageUrl": "https://akcdn.detik.net.id/visual/2026/12/09/iran-crisissaudi-yemen-attack-1796780235188_169.jpeg?w=360&q=90",
+      "publishedAt": "2026-12-09T01:50:15.000Z",
+      "category": "Nasional"
+    },
+    {
+      "id": "53a868a81cee1d3887dbb228",
+      "source": "CNN Indonesia",
+      "title": "Mau Daftar Guru CPNS 2026? Cek Ketentuan Batas Usia Pelamar",
+      "summary": "Usia menjadi salah satu syarat mendaftar CPNS 2026. Lantas, apakah pelamar guru CPNS 2026 memiliki batas usia?",
+      "url": "https://www.cnnindonesia.com/edukasi/20261208093105-561-1436149/mau-daftar-guru-cpns-2026-cek-ketentuan-batas-usia-pelamar",
+      "imageUrl": "https://akcdn.detik.net.id/visual/2021/09/15/seleksi-cpns-di-solo-1_169.jpeg?w=360&q=90",
+      "publishedAt": "2026-12-09T01:50:15.000Z",
+      "category": "Nasional"
+    },
+    {
       "id": "99f8c9626a0d39697ab560bb",
       "kind": "social",
       "platform": "Hacker News",
@@ -189,6 +209,16 @@
         "points": 1,
         "replies": 0
       }
+    },
+    {
+      "id": "d89f1eec631197eec85133ad",
+      "source": "Detik.com",
+      "title": "Dialog dengan Warga, Mendagri Tito Salurkan Bantuan Pascakonflik Papua",
+      "summary": "Mendagri Tito Karnavian menyalurkan bantuan untuk masyarakat terdampak konflik di Papua. Ia dialog dengan pengungsi dan jamin keamanan jadi prioritas.",
+      "url": "https://news.detik.com/berita/d-8789594/dialog-dengan-warga-mendagri-tito-salurkan-bantuan-pascakonflik-papua",
+      "imageUrl": "https://akcdn.detik.net.id/community/media/visual/2026/12/09/kemendagri-1796780792879_169.jpeg?w=360&q=90",
+      "publishedAt": "2026-12-09T01:47:56.000Z",
+      "category": "Nasional"
     },
     {
       "id": "21c2d8fa07d5b4fb7f5d8537",
@@ -1002,8 +1032,8 @@
       "publishedAt": "2026-12-09T00:32:14.000Z",
       "category": "Teknologi",
       "externalMetrics": {
-        "points": 101,
-        "replies": 39
+        "points": 102,
+        "replies": 40
       }
     },
     {
@@ -1809,7 +1839,7 @@
       "category": "Teknologi",
       "externalMetrics": {
         "points": 287,
-        "replies": 177
+        "replies": 178
       }
     },
     {
@@ -1954,7 +1984,7 @@
       "publishedAt": "2026-12-08T19:57:30.000Z",
       "category": "Sains",
       "externalMetrics": {
-        "points": 196,
+        "points": 197,
         "replies": 68
       }
     },
@@ -1966,16 +1996,6 @@
       "url": "https://www.cnnindonesia.com/olahraga/20261208165126-142-1436408/jadwal-siaran-langsung-kuching-city-vs-borneo-fc-di-asean-championship",
       "imageUrl": "https://akcdn.detik.net.id/visual/2026/11/19/borneo-fc-mengalahkan-manila-digger-1795051663413_169.jpeg?w=360&q=90",
       "publishedAt": "2026-12-08T19:45:05.000Z",
-      "category": "Nasional"
-    },
-    {
-      "id": "5bfea099e3efa080915aae73",
-      "source": "CNN Indonesia",
-      "title": "Sekjen PKS Doakan Kesuksesan Calon Wapres Sugiono",
-      "summary": "Sekjen PKS Muhammad Kholid mendoakan cawapres Sugiono dan menghormati pandangan Sekjen NasDem. PKS akan umumkan dukungan resmi melalui fraksi MPR.",
-      "url": "https://www.cnnindonesia.com/nasional/20261208090341-32-1436137/sekjen-pks-doakan-kesuksesan-calon-wapres-sugiono",
-      "imageUrl": "https://akcdn.detik.net.id/visual/2026/12/06/sekjen-partai-kim-adakan-pertemuan-bahas-hoaks-dan-imbasnya-terhadap-gangguan-keamanan-di-papua-1796571085661_169.jpeg?w=360&q=90",
-      "publishedAt": "2026-12-08T19:30:40.000Z",
       "category": "Nasional"
     },
     {
@@ -1992,29 +2012,9 @@
       "publishedAt": "2026-12-08T19:19:10.000Z",
       "category": "Teknologi",
       "externalMetrics": {
-        "points": 280,
+        "points": 281,
         "replies": 74
       }
-    },
-    {
-      "id": "6840b86a39a9433dac956e17",
-      "source": "Detik.com",
-      "title": "Ulah Sejoli Kriminal di Jakbar: Wanita Nekat Aborsi, Pacarnya Terlibat Narkoba",
-      "summary": "Polisi menangkap wanita berinisial USN (23) di Jakarta Barat karena aborsi. Dia mengaku menggunakan obat penggugur kandungan yang dibeli online.",
-      "url": "https://news.detik.com/berita/d-8789473/ulah-sejoli-kriminal-di-jakbar-wanita-nekat-aborsi-pacarnya-terlibat-narkoba",
-      "imageUrl": "https://akcdn.detik.net.id/community/media/visual/2022/01/04/ilustrasi-borgol_169.jpeg?w=360&q=90",
-      "publishedAt": "2026-12-08T19:15:31.000Z",
-      "category": "Nasional"
-    },
-    {
-      "id": "c17056f3df048f0fe7cf8a60",
-      "source": "CNN Indonesia",
-      "title": "Jangan Dibuang! Kulit Kentang dan Soda Kue Ampuh untuk Hal Ini",
-      "summary": "Sebelum dibuang, coba padukan kulit kentang dan soda kue untuk hilangkan karat pada alat dapur. Hati-hati, tak semua permukaan cocok dengan kombinasi ini.",
-      "url": "https://www.cnnindonesia.com/gaya-hidup/20261124114733-284-1430747/jangan-dibuang-kulit-kentang-dan-soda-kue-ampuh-untuk-hal-ini",
-      "imageUrl": "https://akcdn.detik.net.id/visual/2026/11/24/ilustrasi-kulit-kentang-1795497552691_169.jpeg?w=360&q=90",
-      "publishedAt": "2026-12-08T19:00:00.000Z",
-      "category": "Nasional"
     },
     {
       "id": "4d4a054479b64848059606fb",
@@ -2150,7 +2150,7 @@
       "publishedAt": "2026-12-08T17:03:55.000Z",
       "category": "Teknologi",
       "externalMetrics": {
-        "points": 841,
+        "points": 842,
         "replies": 417
       }
     },

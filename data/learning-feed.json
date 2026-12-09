@@ -1,7 +1,7 @@
 {
   "version": 2,
   "updatedAt": "2026-12-08",
-  "rotationHours": 6,
+  "rotationHours": 1,
   "publishers": [
     {
       "id": "your-motivation",
@@ -305,6 +305,86 @@
     }
   ],
   "items": [
+    {
+      "id": "source-7659aa34637491456e340557",
+      "generatedFromFeed": true,
+      "publishedAt": "2026-12-09T01:21:34.000Z",
+      "category": "Teknologi · Pembaruan",
+      "title": "ChatGPT dituding terlibat kematian manusia, para dokter peringatkan bahaya penggunaan AI",
+      "sourceName": "BBC News Indonesia",
+      "url": "https://www.bbc.com/indonesia/articles/cqdr1pkrg634o?at_medium=RSS&at_campaign=rss",
+      "text": "Sejumlah dokter senior memperingatkan potensi bahaya penggunaan kecerdasan buatan (AI) untuk mendapatkan arahan mengenai kesehatan fisik maupun mental.",
+      "article": "Sejumlah dokter senior memperingatkan potensi bahaya penggunaan kecerdasan buatan (AI) untuk mendapatkan arahan mengenai kesehatan fisik maupun mental.",
+      "sections": [],
+      "publisherId": "teknologi-untuk-semua",
+      "publisherName": "Teknologi untuk Semua",
+      "publisherUsername": "@teknologi-untuk-semua.connected",
+      "imageUrl": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/bd73/live/7a4b72f0-f24b-11f1-a094-5fdc692f3e33.jpg",
+      "imageAlt": "Foto dari artikel BBC News Indonesia: ChatGPT dituding terlibat kematian manusia, para dokter peringatkan bahaya penggunaan AI",
+      "imageCredit": "BBC News Indonesia",
+      "imageSourceUrl": "https://www.bbc.com/indonesia/articles/cqdr1pkrg634o?at_medium=RSS&at_campaign=rss",
+      "imageFit": "cover"
+    },
+    {
+      "id": "source-754def8a9057a9adc1663e6f",
+      "generatedFromFeed": true,
+      "publishedAt": "2026-12-09T01:16:28.000Z",
+      "category": "Teknologi · Pembaruan",
+      "title": "Huawei MatePad Pro 12 inci hadir di Indonesia, ini spek dan harganya",
+      "sourceName": "ANTARA Teknologi",
+      "url": "https://www.antaranews.com/berita/5908583/huawei-matepad-pro-12-inci-hadir-di-indonesia-ini-spek-dan-harganya",
+      "text": "Huawei resmi memperkenalkan tablet flagship terbarunya, Huawei MatePad Pro 12 inci, untuk pasar Indonesia. Perangkat ...",
+      "article": "Huawei resmi memperkenalkan tablet flagship terbarunya, Huawei MatePad Pro 12 inci, untuk pasar Indonesia. Perangkat ...",
+      "sections": [],
+      "publisherId": "data-dan-algoritma",
+      "publisherName": "Data dan Algoritma",
+      "publisherUsername": "@data-dan-algoritma.connected",
+      "imageUrl": "https://img.antaranews.com/cache/800x533/2026/12/04/1000176417.jpg",
+      "imageAlt": "Foto dari artikel ANTARA Teknologi: Huawei MatePad Pro 12 inci hadir di Indonesia, ini spek dan harganya",
+      "imageCredit": "ANTARA Teknologi",
+      "imageSourceUrl": "https://www.antaranews.com/berita/5908583/huawei-matepad-pro-12-inci-hadir-di-indonesia-ini-spek-dan-harganya",
+      "imageFit": "cover"
+    },
+    {
+      "id": "source-31f5b5d4f29eeaa262950717",
+      "generatedFromFeed": true,
+      "publishedAt": "2026-12-09T01:06:52.000Z",
+      "category": "Teknologi · Pembaruan",
+      "title": "Huawei Watch 6 Rilis di Indonesia, ini spesifikasi dan harganya",
+      "sourceName": "ANTARA Teknologi",
+      "url": "https://www.antaranews.com/berita/5908563/huawei-watch-6-rilis-di-indonesia-ini-spesifikasi-dan-harganya",
+      "text": "Huawei kembali memperluas lini perangkat wearable di Indonesia dengan menghadirkan Huawei Watch 6 Series. Seri ...",
+      "article": "Huawei kembali memperluas lini perangkat wearable di Indonesia dengan menghadirkan Huawei Watch 6 Series. Seri ...",
+      "sections": [],
+      "publisherId": "teknologi-untuk-semua",
+      "publisherName": "Teknologi untuk Semua",
+      "publisherUsername": "@teknologi-untuk-semua.connected",
+      "imageUrl": "https://img.antaranews.com/cache/800x533/2026/12/04/1000176453.jpg",
+      "imageAlt": "Foto dari artikel ANTARA Teknologi: Huawei Watch 6 Rilis di Indonesia, ini spesifikasi dan harganya",
+      "imageCredit": "ANTARA Teknologi",
+      "imageSourceUrl": "https://www.antaranews.com/berita/5908563/huawei-watch-6-rilis-di-indonesia-ini-spesifikasi-dan-harganya",
+      "imageFit": "cover"
+    },
+    {
+      "id": "source-fc1ead6c9f6c234b2e4c8062",
+      "generatedFromFeed": true,
+      "publishedAt": "2026-12-09T00:09:58.000Z",
+      "category": "Teknologi · Pembaruan",
+      "title": "Bocoran desain Samsung Galaxy A58 ungkap Key Island bakal dihilangkan",
+      "sourceName": "ANTARA",
+      "url": "https://www.antaranews.com/berita/5908531/bocoran-desain-samsung-galaxy-a58-ungkap-key-island-bakal-dihilangkan",
+      "text": "Perusahaan teknologi dari Korea Selatan Samsung&nbsp;sedang menyiapkan Galaxy&nbsp;A58, yang dikabarkan tidak memiliki ...",
+      "article": "Perusahaan teknologi dari Korea Selatan Samsung&nbsp;sedang menyiapkan Galaxy&nbsp;A58, yang dikabarkan tidak memiliki ...",
+      "sections": [],
+      "publisherId": "ai-secara-jelas",
+      "publisherName": "AI Secara Jelas",
+      "publisherUsername": "@ai-secara-jelas.connected",
+      "imageUrl": "https://img.antaranews.com/cache/800x533/2026/10/18/Samsung-Mobile-Galaxy-A-series-Galaxy-A57-5G-Galaxy-A37-5G-Latest-Innovation_main8.jpg",
+      "imageAlt": "Foto dari artikel ANTARA: Bocoran desain Samsung Galaxy A58 ungkap Key Island bakal dihilangkan",
+      "imageCredit": "ANTARA",
+      "imageSourceUrl": "https://www.antaranews.com/berita/5908531/bocoran-desain-samsung-galaxy-a58-ungkap-key-island-bakal-dihilangkan",
+      "imageFit": "cover"
+    },
     {
       "category": "Matematika · Kalkulus",
       "title": "Turunan: laju perubahan dan garis singgung",
@@ -1114,5 +1194,6 @@
       "imageSourceUrl": "https://commons.wikimedia.org/wiki/File:Marie_Curie_1903.jpg",
       "imageFit": "cover"
     }
-  ]
+  ],
+  "generatedAt": "2026-12-09T01:51:40.223Z"
 }
