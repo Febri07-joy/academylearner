@@ -7,384 +7,454 @@
       "id": "your-motivation",
       "name": "Your Motivation",
       "username": "@your-motivation.connected",
-      "type": "editorial"
+      "type": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/men/1.jpg",
+      "avatarAlt": "Foto profil ilustratif Your Motivation",
+      "avatarSource": "https://randomuser.me/copyright"
     },
     {
       "id": "strengthening",
       "name": "Strengthening",
       "username": "@strengthening.connected",
-      "type": "editorial"
+      "type": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/women/1.jpg",
+      "avatarAlt": "Foto profil ilustratif Strengthening",
+      "avatarSource": "https://randomuser.me/copyright"
     },
     {
       "id": "not-today",
       "name": "Not Today",
       "username": "@not-today.connected",
-      "type": "editorial"
+      "type": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/men/2.jpg",
+      "avatarAlt": "Foto profil ilustratif Not Today",
+      "avatarSource": "https://randomuser.me/copyright"
     },
     {
       "id": "back-the-soul",
       "name": "Back the Soul",
       "username": "@back-the-soul.connected",
-      "type": "editorial"
+      "type": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/women/2.jpg",
+      "avatarAlt": "Foto profil ilustratif Back the Soul",
+      "avatarSource": "https://randomuser.me/copyright"
     },
     {
       "id": "ruang-bertumbuh",
       "name": "Ruang Bertumbuh",
       "username": "@ruang-bertumbuh.connected",
-      "type": "editorial"
+      "type": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/men/3.jpg",
+      "avatarAlt": "Foto profil ilustratif Ruang Bertumbuh",
+      "avatarSource": "https://randomuser.me/copyright"
     },
     {
       "id": "satu-langkah",
       "name": "Satu Langkah",
       "username": "@satu-langkah.connected",
-      "type": "editorial"
+      "type": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/women/3.jpg",
+      "avatarAlt": "Foto profil ilustratif Satu Langkah",
+      "avatarSource": "https://randomuser.me/copyright"
     },
     {
       "id": "jurnal-fokus",
       "name": "Jurnal Fokus",
       "username": "@jurnal-fokus.connected",
-      "type": "editorial"
+      "type": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/men/4.jpg",
+      "avatarAlt": "Foto profil ilustratif Jurnal Fokus",
+      "avatarSource": "https://randomuser.me/copyright"
     },
     {
       "id": "teman-tumbuh",
       "name": "Teman Tumbuh",
       "username": "@teman-tumbuh.connected",
-      "type": "editorial"
+      "type": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/women/4.jpg",
+      "avatarAlt": "Foto profil ilustratif Teman Tumbuh",
+      "avatarSource": "https://randomuser.me/copyright"
     },
     {
       "id": "batas-sehat",
       "name": "Batas Sehat",
       "username": "@batas-sehat.connected",
-      "type": "editorial"
+      "type": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/men/5.jpg",
+      "avatarAlt": "Foto profil ilustratif Batas Sehat",
+      "avatarSource": "https://randomuser.me/copyright"
     },
     {
       "id": "lawan-ragu",
       "name": "Lawan Ragu",
       "username": "@lawan-ragu.connected",
-      "type": "editorial"
+      "type": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/women/5.jpg",
+      "avatarAlt": "Foto profil ilustratif Lawan Ragu",
+      "avatarSource": "https://randomuser.me/copyright"
     },
     {
       "id": "pagi-berani",
       "name": "Pagi Berani",
       "username": "@pagi-berani.connected",
-      "type": "editorial"
+      "type": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/men/6.jpg",
+      "avatarAlt": "Foto profil ilustratif Pagi Berani",
+      "avatarSource": "https://randomuser.me/copyright"
     },
     {
       "id": "proses-belajar",
       "name": "Proses Belajar",
       "username": "@proses-belajar.connected",
-      "type": "editorial"
+      "type": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/women/6.jpg",
+      "avatarAlt": "Foto profil ilustratif Proses Belajar",
+      "avatarSource": "https://randomuser.me/copyright"
     },
     {
       "id": "ruang-pulih",
       "name": "Ruang Pulih",
       "username": "@ruang-pulih.connected",
-      "type": "editorial"
+      "type": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/men/7.jpg",
+      "avatarAlt": "Foto profil ilustratif Ruang Pulih",
+      "avatarSource": "https://randomuser.me/copyright"
     },
     {
       "id": "kata-yang-menjaga",
       "name": "Kata yang Menjaga",
       "username": "@kata-yang-menjaga.connected",
-      "type": "editorial"
+      "type": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/women/7.jpg",
+      "avatarAlt": "Foto profil ilustratif Kata yang Menjaga",
+      "avatarSource": "https://randomuser.me/copyright"
     },
     {
       "id": "besok-lebih-baik",
       "name": "Besok Lebih Baik",
       "username": "@besok-lebih-baik.connected",
-      "type": "editorial"
+      "type": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/men/8.jpg",
+      "avatarAlt": "Foto profil ilustratif Besok Lebih Baik",
+      "avatarSource": "https://randomuser.me/copyright"
     },
     {
       "id": "matematika-dasar",
       "name": "Matematika Dasar",
       "username": "@matematika-dasar.connected",
-      "type": "editorial"
+      "type": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/women/8.jpg",
+      "avatarAlt": "Foto profil ilustratif Matematika Dasar",
+      "avatarSource": "https://randomuser.me/copyright"
     },
     {
       "id": "algebra-menyenangkan",
       "name": "Algebra Menyenangkan",
       "username": "@algebra-menyenangkan.connected",
-      "type": "editorial"
+      "type": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/men/9.jpg",
+      "avatarAlt": "Foto profil ilustratif Algebra Menyenangkan",
+      "avatarSource": "https://randomuser.me/copyright"
     },
     {
       "id": "kalkulus-terapan",
       "name": "Kalkulus Terapan",
       "username": "@kalkulus-terapan.connected",
-      "type": "editorial"
+      "type": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/women/9.jpg",
+      "avatarAlt": "Foto profil ilustratif Kalkulus Terapan",
+      "avatarSource": "https://randomuser.me/copyright"
     },
     {
       "id": "probabilitas-harian",
       "name": "Probabilitas Harian",
       "username": "@probabilitas-harian.connected",
-      "type": "editorial"
+      "type": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/men/10.jpg",
+      "avatarAlt": "Foto profil ilustratif Probabilitas Harian",
+      "avatarSource": "https://randomuser.me/copyright"
     },
     {
       "id": "geometri-visual",
       "name": "Geometri Visual",
       "username": "@geometri-visual.connected",
-      "type": "editorial"
+      "type": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/women/10.jpg",
+      "avatarAlt": "Foto profil ilustratif Geometri Visual",
+      "avatarSource": "https://randomuser.me/copyright"
     },
     {
       "id": "fisika-ringkas",
       "name": "Fisika Ringkas",
       "username": "@fisika-ringkas.connected",
-      "type": "editorial"
+      "type": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/men/11.jpg",
+      "avatarAlt": "Foto profil ilustratif Fisika Ringkas",
+      "avatarSource": "https://randomuser.me/copyright"
     },
     {
       "id": "gerak-dan-energi",
       "name": "Gerak dan Energi",
       "username": "@gerak-dan-energi.connected",
-      "type": "editorial"
+      "type": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/women/11.jpg",
+      "avatarAlt": "Foto profil ilustratif Gerak dan Energi",
+      "avatarSource": "https://randomuser.me/copyright"
     },
     {
       "id": "gelombang-lab",
       "name": "Gelombang Lab",
       "username": "@gelombang-lab.connected",
-      "type": "editorial"
+      "type": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/men/12.jpg",
+      "avatarAlt": "Foto profil ilustratif Gelombang Lab",
+      "avatarSource": "https://randomuser.me/copyright"
     },
     {
       "id": "listrik-sederhana",
       "name": "Listrik Sederhana",
       "username": "@listrik-sederhana.connected",
-      "type": "editorial"
+      "type": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/women/12.jpg",
+      "avatarAlt": "Foto profil ilustratif Listrik Sederhana",
+      "avatarSource": "https://randomuser.me/copyright"
     },
     {
       "id": "langit-fisika",
       "name": "Langit Fisika",
       "username": "@langit-fisika.connected",
-      "type": "editorial"
+      "type": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/men/13.jpg",
+      "avatarAlt": "Foto profil ilustratif Langit Fisika",
+      "avatarSource": "https://randomuser.me/copyright"
     },
     {
       "id": "biologi-sel",
       "name": "Biologi Sel",
       "username": "@biologi-sel.connected",
-      "type": "editorial"
+      "type": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/women/13.jpg",
+      "avatarAlt": "Foto profil ilustratif Biologi Sel",
+      "avatarSource": "https://randomuser.me/copyright"
     },
     {
       "id": "dna-dan-kehidupan",
       "name": "DNA dan Kehidupan",
       "username": "@dna-dan-kehidupan.connected",
-      "type": "editorial"
+      "type": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/men/14.jpg",
+      "avatarAlt": "Foto profil ilustratif DNA dan Kehidupan",
+      "avatarSource": "https://randomuser.me/copyright"
     },
     {
       "id": "ekologi-hari-ini",
       "name": "Ekologi Hari Ini",
       "username": "@ekologi-hari-ini.connected",
-      "type": "editorial"
+      "type": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/women/14.jpg",
+      "avatarAlt": "Foto profil ilustratif Ekologi Hari Ini",
+      "avatarSource": "https://randomuser.me/copyright"
     },
     {
       "id": "tubuh-manusia",
       "name": "Tubuh Manusia",
       "username": "@tubuh-manusia.connected",
-      "type": "editorial"
+      "type": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/men/15.jpg",
+      "avatarAlt": "Foto profil ilustratif Tubuh Manusia",
+      "avatarSource": "https://randomuser.me/copyright"
     },
     {
       "id": "botani-cerdas",
       "name": "Botani Cerdas",
       "username": "@botani-cerdas.connected",
-      "type": "editorial"
+      "type": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/women/15.jpg",
+      "avatarAlt": "Foto profil ilustratif Botani Cerdas",
+      "avatarSource": "https://randomuser.me/copyright"
     },
     {
       "id": "kimia-dasar",
       "name": "Kimia Dasar",
       "username": "@kimia-dasar.connected",
-      "type": "editorial"
+      "type": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/men/16.jpg",
+      "avatarAlt": "Foto profil ilustratif Kimia Dasar",
+      "avatarSource": "https://randomuser.me/copyright"
     },
     {
       "id": "ikatan-kimia",
       "name": "Ikatan Kimia",
       "username": "@ikatan-kimia.connected",
-      "type": "editorial"
+      "type": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/women/16.jpg",
+      "avatarAlt": "Foto profil ilustratif Ikatan Kimia",
+      "avatarSource": "https://randomuser.me/copyright"
     },
     {
       "id": "reaksi-terukur",
       "name": "Reaksi Terukur",
       "username": "@reaksi-terukur.connected",
-      "type": "editorial"
+      "type": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/men/17.jpg",
+      "avatarAlt": "Foto profil ilustratif Reaksi Terukur",
+      "avatarSource": "https://randomuser.me/copyright"
     },
     {
       "id": "laboratorium-aman",
       "name": "Laboratorium Aman",
       "username": "@laboratorium-aman.connected",
-      "type": "editorial"
+      "type": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/women/17.jpg",
+      "avatarAlt": "Foto profil ilustratif Laboratorium Aman",
+      "avatarSource": "https://randomuser.me/copyright"
     },
     {
       "id": "molekul-dan-materi",
       "name": "Molekul dan Materi",
       "username": "@molekul-dan-materi.connected",
-      "type": "editorial"
+      "type": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/men/18.jpg",
+      "avatarAlt": "Foto profil ilustratif Molekul dan Materi",
+      "avatarSource": "https://randomuser.me/copyright"
     },
     {
       "id": "ai-secara-jelas",
       "name": "AI Secara Jelas",
       "username": "@ai-secara-jelas.connected",
-      "type": "editorial"
+      "type": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/women/18.jpg",
+      "avatarAlt": "Foto profil ilustratif AI Secara Jelas",
+      "avatarSource": "https://randomuser.me/copyright"
     },
     {
       "id": "data-dan-algoritma",
       "name": "Data dan Algoritma",
       "username": "@data-dan-algoritma.connected",
-      "type": "editorial"
+      "type": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/men/19.jpg",
+      "avatarAlt": "Foto profil ilustratif Data dan Algoritma",
+      "avatarSource": "https://randomuser.me/copyright"
     },
     {
       "id": "teknologi-untuk-semua",
       "name": "Teknologi untuk Semua",
       "username": "@teknologi-untuk-semua.connected",
-      "type": "editorial"
+      "type": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/women/19.jpg",
+      "avatarAlt": "Foto profil ilustratif Teknologi untuk Semua",
+      "avatarSource": "https://randomuser.me/copyright"
     },
     {
       "id": "aman-digital",
       "name": "Aman Digital",
       "username": "@aman-digital.connected",
-      "type": "editorial"
+      "type": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/men/20.jpg",
+      "avatarAlt": "Foto profil ilustratif Aman Digital",
+      "avatarSource": "https://randomuser.me/copyright"
     },
     {
       "id": "etika-teknologi",
       "name": "Etika Teknologi",
       "username": "@etika-teknologi.connected",
-      "type": "editorial"
+      "type": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/women/20.jpg",
+      "avatarAlt": "Foto profil ilustratif Etika Teknologi",
+      "avatarSource": "https://randomuser.me/copyright"
     },
     {
       "id": "nalar-sains",
       "name": "Nalar Sains",
       "username": "@nalar-sains.connected",
-      "type": "editorial"
+      "type": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/men/21.jpg",
+      "avatarAlt": "Foto profil ilustratif Nalar Sains",
+      "avatarSource": "https://randomuser.me/copyright"
     },
     {
       "id": "literasi-media",
       "name": "Literasi Media",
       "username": "@literasi-media.connected",
-      "type": "editorial"
+      "type": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/women/21.jpg",
+      "avatarAlt": "Foto profil ilustratif Literasi Media",
+      "avatarSource": "https://randomuser.me/copyright"
     },
     {
       "id": "ruang-budaya",
       "name": "Ruang Budaya",
       "username": "@ruang-budaya.connected",
-      "type": "editorial"
+      "type": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/men/22.jpg",
+      "avatarAlt": "Foto profil ilustratif Ruang Budaya",
+      "avatarSource": "https://randomuser.me/copyright"
     },
     {
       "id": "peta-sosial",
       "name": "Peta Sosial",
       "username": "@peta-sosial.connected",
-      "type": "editorial"
+      "type": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/women/22.jpg",
+      "avatarAlt": "Foto profil ilustratif Peta Sosial",
+      "avatarSource": "https://randomuser.me/copyright"
     },
     {
       "id": "wawasan-nusantara",
       "name": "Wawasan Nusantara",
       "username": "@wawasan-nusantara.connected",
-      "type": "editorial"
+      "type": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/men/23.jpg",
+      "avatarAlt": "Foto profil ilustratif Wawasan Nusantara",
+      "avatarSource": "https://randomuser.me/copyright"
     },
     {
       "id": "olahraga-sehat",
       "name": "Olahraga Sehat",
       "username": "@olahraga-sehat.connected",
-      "type": "editorial"
+      "type": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/women/23.jpg",
+      "avatarAlt": "Foto profil ilustratif Olahraga Sehat",
+      "avatarSource": "https://randomuser.me/copyright"
     },
     {
       "id": "gerak-aktif",
       "name": "Gerak Aktif",
       "username": "@gerak-aktif.connected",
-      "type": "editorial"
+      "type": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/men/24.jpg",
+      "avatarAlt": "Foto profil ilustratif Gerak Aktif",
+      "avatarSource": "https://randomuser.me/copyright"
     },
     {
       "id": "cara-belajar",
       "name": "Cara Belajar",
       "username": "@cara-belajar.connected",
-      "type": "editorial"
+      "type": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/women/24.jpg",
+      "avatarAlt": "Foto profil ilustratif Cara Belajar",
+      "avatarSource": "https://randomuser.me/copyright"
     },
     {
       "id": "konsistensi-belajar",
       "name": "Konsistensi Belajar",
       "username": "@konsistensi-belajar.connected",
-      "type": "editorial"
+      "type": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/men/25.jpg",
+      "avatarAlt": "Foto profil ilustratif Konsistensi Belajar",
+      "avatarSource": "https://randomuser.me/copyright"
     },
     {
       "id": "catatan-pengetahuan",
       "name": "Catatan Pengetahuan",
       "username": "@catatan-pengetahuan.connected",
-      "type": "editorial"
+      "type": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/women/25.jpg",
+      "avatarAlt": "Foto profil ilustratif Catatan Pengetahuan",
+      "avatarSource": "https://randomuser.me/copyright"
     }
   ],
   "items": [
-    {
-      "id": "source-7659aa34637491456e340557",
-      "generatedFromFeed": true,
-      "publishedAt": "2026-12-09T01:21:34.000Z",
-      "category": "Teknologi · Pembaruan",
-      "title": "ChatGPT dituding terlibat kematian manusia, para dokter peringatkan bahaya penggunaan AI",
-      "sourceName": "BBC News Indonesia",
-      "url": "https://www.bbc.com/indonesia/articles/cqdr1pkrg634o?at_medium=RSS&at_campaign=rss",
-      "text": "Sejumlah dokter senior memperingatkan potensi bahaya penggunaan kecerdasan buatan (AI) untuk mendapatkan arahan mengenai kesehatan fisik maupun mental.",
-      "article": "Sejumlah dokter senior memperingatkan potensi bahaya penggunaan kecerdasan buatan (AI) untuk mendapatkan arahan mengenai kesehatan fisik maupun mental.",
-      "sections": [],
-      "publisherId": "teknologi-untuk-semua",
-      "publisherName": "Teknologi untuk Semua",
-      "publisherUsername": "@teknologi-untuk-semua.connected",
-      "imageUrl": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/bd73/live/7a4b72f0-f24b-11f1-a094-5fdc692f3e33.jpg",
-      "imageAlt": "Foto dari artikel BBC News Indonesia: ChatGPT dituding terlibat kematian manusia, para dokter peringatkan bahaya penggunaan AI",
-      "imageCredit": "BBC News Indonesia",
-      "imageSourceUrl": "https://www.bbc.com/indonesia/articles/cqdr1pkrg634o?at_medium=RSS&at_campaign=rss",
-      "imageFit": "cover"
-    },
-    {
-      "id": "source-754def8a9057a9adc1663e6f",
-      "generatedFromFeed": true,
-      "publishedAt": "2026-12-09T01:16:28.000Z",
-      "category": "Teknologi · Pembaruan",
-      "title": "Huawei MatePad Pro 12 inci hadir di Indonesia, ini spek dan harganya",
-      "sourceName": "ANTARA Teknologi",
-      "url": "https://www.antaranews.com/berita/5908583/huawei-matepad-pro-12-inci-hadir-di-indonesia-ini-spek-dan-harganya",
-      "text": "Huawei resmi memperkenalkan tablet flagship terbarunya, Huawei MatePad Pro 12 inci, untuk pasar Indonesia. Perangkat ...",
-      "article": "Huawei resmi memperkenalkan tablet flagship terbarunya, Huawei MatePad Pro 12 inci, untuk pasar Indonesia. Perangkat ...",
-      "sections": [],
-      "publisherId": "data-dan-algoritma",
-      "publisherName": "Data dan Algoritma",
-      "publisherUsername": "@data-dan-algoritma.connected",
-      "imageUrl": "https://img.antaranews.com/cache/800x533/2026/12/04/1000176417.jpg",
-      "imageAlt": "Foto dari artikel ANTARA Teknologi: Huawei MatePad Pro 12 inci hadir di Indonesia, ini spek dan harganya",
-      "imageCredit": "ANTARA Teknologi",
-      "imageSourceUrl": "https://www.antaranews.com/berita/5908583/huawei-matepad-pro-12-inci-hadir-di-indonesia-ini-spek-dan-harganya",
-      "imageFit": "cover"
-    },
-    {
-      "id": "source-31f5b5d4f29eeaa262950717",
-      "generatedFromFeed": true,
-      "publishedAt": "2026-12-09T01:06:52.000Z",
-      "category": "Teknologi · Pembaruan",
-      "title": "Huawei Watch 6 Rilis di Indonesia, ini spesifikasi dan harganya",
-      "sourceName": "ANTARA Teknologi",
-      "url": "https://www.antaranews.com/berita/5908563/huawei-watch-6-rilis-di-indonesia-ini-spesifikasi-dan-harganya",
-      "text": "Huawei kembali memperluas lini perangkat wearable di Indonesia dengan menghadirkan Huawei Watch 6 Series. Seri ...",
-      "article": "Huawei kembali memperluas lini perangkat wearable di Indonesia dengan menghadirkan Huawei Watch 6 Series. Seri ...",
-      "sections": [],
-      "publisherId": "teknologi-untuk-semua",
-      "publisherName": "Teknologi untuk Semua",
-      "publisherUsername": "@teknologi-untuk-semua.connected",
-      "imageUrl": "https://img.antaranews.com/cache/800x533/2026/12/04/1000176453.jpg",
-      "imageAlt": "Foto dari artikel ANTARA Teknologi: Huawei Watch 6 Rilis di Indonesia, ini spesifikasi dan harganya",
-      "imageCredit": "ANTARA Teknologi",
-      "imageSourceUrl": "https://www.antaranews.com/berita/5908563/huawei-watch-6-rilis-di-indonesia-ini-spesifikasi-dan-harganya",
-      "imageFit": "cover"
-    },
-    {
-      "id": "source-fc1ead6c9f6c234b2e4c8062",
-      "generatedFromFeed": true,
-      "publishedAt": "2026-12-09T00:09:58.000Z",
-      "category": "Teknologi · Pembaruan",
-      "title": "Bocoran desain Samsung Galaxy A58 ungkap Key Island bakal dihilangkan",
-      "sourceName": "ANTARA",
-      "url": "https://www.antaranews.com/berita/5908531/bocoran-desain-samsung-galaxy-a58-ungkap-key-island-bakal-dihilangkan",
-      "text": "Perusahaan teknologi dari Korea Selatan Samsung&nbsp;sedang menyiapkan Galaxy&nbsp;A58, yang dikabarkan tidak memiliki ...",
-      "article": "Perusahaan teknologi dari Korea Selatan Samsung&nbsp;sedang menyiapkan Galaxy&nbsp;A58, yang dikabarkan tidak memiliki ...",
-      "sections": [],
-      "publisherId": "ai-secara-jelas",
-      "publisherName": "AI Secara Jelas",
-      "publisherUsername": "@ai-secara-jelas.connected",
-      "imageUrl": "https://img.antaranews.com/cache/800x533/2026/10/18/Samsung-Mobile-Galaxy-A-series-Galaxy-A57-5G-Galaxy-A37-5G-Latest-Innovation_main8.jpg",
-      "imageAlt": "Foto dari artikel ANTARA: Bocoran desain Samsung Galaxy A58 ungkap Key Island bakal dihilangkan",
-      "imageCredit": "ANTARA",
-      "imageSourceUrl": "https://www.antaranews.com/berita/5908531/bocoran-desain-samsung-galaxy-a58-ungkap-key-island-bakal-dihilangkan",
-      "imageFit": "cover"
-    },
     {
       "category": "Matematika · Kalkulus",
       "title": "Turunan: laju perubahan dan garis singgung",
@@ -1194,6 +1264,5 @@
       "imageSourceUrl": "https://commons.wikimedia.org/wiki/File:Marie_Curie_1903.jpg",
       "imageFit": "cover"
     }
-  ],
-  "generatedAt": "2026-12-09T01:51:40.223Z"
+  ]
 }
