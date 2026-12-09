@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-09T01:40:14.043Z",
+  "generatedAt": "2026-12-09T01:51:08.170Z",
   "sources": [
     {
       "source": "ANTARA",
@@ -109,6 +109,174 @@
   ],
   "items": [
     {
+      "id": "99f8c9626a0d39697ab560bb",
+      "kind": "social",
+      "platform": "Hacker News",
+      "source": "Hacker News",
+      "authorName": "jinqueeny",
+      "authorHandle": "jinqueeny",
+      "title": "jinqueeny · @jinqueeny",
+      "summary": "Mesh-LLM – Decentralized LLM inference across heterogeneous devices",
+      "url": "https://news.ycombinator.com/item?id=50817350",
+      "imageUrl": "",
+      "publishedAt": "2026-12-09T01:49:39.000Z",
+      "category": "Teknologi",
+      "externalMetrics": {
+        "points": 1,
+        "replies": 0
+      }
+    },
+    {
+      "id": "57f05ad2814ce04a79b6547a",
+      "kind": "social",
+      "platform": "Hacker News",
+      "source": "Hacker News",
+      "authorName": "gwu78",
+      "authorHandle": "gwu78",
+      "title": "gwu78 · @gwu78",
+      "summary": "ChatGPT generated graphic, violent scenarios for Tumbler Ridge mass shooter",
+      "url": "https://news.ycombinator.com/item?id=50817349",
+      "imageUrl": "",
+      "publishedAt": "2026-12-09T01:49:37.000Z",
+      "category": "Teknologi",
+      "externalMetrics": {
+        "points": 1,
+        "replies": 0
+      }
+    },
+    {
+      "id": "8fe2f967a6e9378c18ef4d09",
+      "kind": "social",
+      "platform": "Hacker News",
+      "source": "Hacker News",
+      "authorName": "matt_d",
+      "authorHandle": "matt_d",
+      "title": "matt_d · @matt_d",
+      "summary": "TensorRace: Verifying Data-Race Freedom of Modern GPU Kernels",
+      "url": "https://news.ycombinator.com/item?id=50817346",
+      "imageUrl": "",
+      "publishedAt": "2026-12-09T01:48:58.000Z",
+      "category": "Teknologi",
+      "externalMetrics": {
+        "points": 1,
+        "replies": 0
+      }
+    },
+    {
+      "id": "4a4b5fa13ac387b1fd5dcbba",
+      "source": "ANTARA",
+      "title": "Berkurangnya pertengkaran tak selalu menandakan hubungan sehat",
+      "summary": "Berkurangnya pertengkaran dalam hubungan asmara tidak selalu menandakan hubungan semakin sehat, namun, bisa juga ...",
+      "url": "https://www.antaranews.com/berita/5908615/berkurangnya-pertengkaran-tak-selalu-menandakan-hubungan-sehat",
+      "imageUrl": "https://img.antaranews.com/cache/800x533/2026/04/16/Psikolog.jpg",
+      "publishedAt": "2026-12-09T01:48:45.000Z",
+      "category": "Nasional"
+    },
+    {
+      "id": "601d6d5e8e0567e72f4a115a",
+      "kind": "social",
+      "platform": "Hacker News",
+      "source": "Hacker News",
+      "authorName": "spenvo",
+      "authorHandle": "spenvo",
+      "title": "spenvo · @spenvo",
+      "summary": "Post mortem of CurrentKey, a Mac utility app",
+      "url": "https://news.ycombinator.com/item?id=50817340",
+      "imageUrl": "",
+      "publishedAt": "2026-12-09T01:48:00.000Z",
+      "category": "Teknologi",
+      "externalMetrics": {
+        "points": 1,
+        "replies": 0
+      }
+    },
+    {
+      "id": "21c2d8fa07d5b4fb7f5d8537",
+      "source": "CNN Indonesia",
+      "title": "5 Fakta Jelang Duel Fajar/Fikri vs Kim/Seo di BWF World Tour Finals",
+      "summary": "Fajar/Fikri akan mengawali perjalanan mereka di BWF World Tour Finals 2026 dengan menghadapi Kim/Seo. Berikut fakta menarik jelang duel tersebut.",
+      "url": "https://www.cnnindonesia.com/olahraga/20261209065303-170-1436596/5-fakta-jelang-duel-fajar-fikri-vs-kim-seo-di-bwf-world-tour-finals",
+      "imageUrl": "https://akcdn.detik.net.id/visual/2026/11/20/fajar-alfianmuhammad-shohibul-fikri-1795155395164_169.jpeg?w=360&q=90",
+      "publishedAt": "2026-12-09T01:45:01.000Z",
+      "category": "Nasional"
+    },
+    {
+      "id": "d4f950b5247dee6c59438990",
+      "source": "CNBC Indonesia",
+      "title": "BSU Rp600 Ribu Cair Pekan Depan, Airlangga: Sesudah 14 Desember",
+      "summary": "Pemerintah memastikan, bantuan subsidi upah (BSU) akan mulai cair pada pekan depan, tepatnya setelah 14 Desember 2026.",
+      "url": "https://www.cnbcindonesia.com/news/20261209070309-4-792237/bsu-rp600-ribu-cair-pekan-depan-airlangga-sesudah-14-desember",
+      "imageUrl": "https://awsimages.detik.net.id/visual/2026/11/25/menteri-koordinator-bidang-perekonomian-selaku-ketua-pelaksana-tim-nasional-oecd-airlangga-hartarto-memimpin-rapat-koordinasi--1795591252442_169.jpeg?w=1200&q=90",
+      "publishedAt": "2026-12-09T01:45:00.000Z",
+      "category": "Nasional"
+    },
+    {
+      "id": "fe914f444414d3805c5f4e33",
+      "source": "Republika",
+      "title": "Menhaj Minta Dokter tidak Ragu Nyatakan Calon Jamaah Haji tak Layak Berangkat",
+      "summary": "JAKARTA -- Menteri Haji dan Umrah (Menhaj) Mochamad Irfan Yusuf menegaskan penerapan syarat istithaah kesehatan secara ketat, objektif, dan tanpa intervensi sebagai tolok ukur utama kelayakan keberangkatan calon jamaah...",
+      "url": "https://khazanah.republika.co.id/berita/tpr8r7366/menhaj-minta-dokter-tidak-ragu-nyatakan-calon-jamaah-haji-tak-layak-berangkat",
+      "imageUrl": "https://static.republika.co.id/uploads/images/detailnews/006124900-1715335562-830-556.jpg",
+      "publishedAt": "2026-12-09T01:42:43.000Z",
+      "category": "Nasional"
+    },
+    {
+      "id": "e2408b37427e428d4bbebf1d",
+      "source": "ANTARA",
+      "title": "Indonesia dan Korsel perkuat kualitas kerja sama pembangunan",
+      "summary": "Pemerintah Indonesia dan Korea Selatan memperkuat kualitas kerja sama pembangunan agar semakin selaras dengan prioritas ...",
+      "url": "https://www.antaranews.com/berita/5908611/indonesia-dan-korsel-perkuat-kualitas-kerja-sama-pembangunan",
+      "imageUrl": "https://img.antaranews.com/cache/800x533/2026/12/09/Putut-Korea.jpeg",
+      "publishedAt": "2026-12-09T01:41:54.000Z",
+      "category": "Politik"
+    },
+    {
+      "id": "9c44b83b36be13040fcf7403",
+      "kind": "social",
+      "platform": "Hacker News",
+      "source": "Hacker News",
+      "authorName": "colinprince",
+      "authorHandle": "colinprince",
+      "title": "colinprince · @colinprince",
+      "summary": "Oranges (2002)",
+      "url": "https://news.ycombinator.com/item?id=50817298",
+      "imageUrl": "",
+      "publishedAt": "2026-12-09T01:41:49.000Z",
+      "category": "Teknologi",
+      "externalMetrics": {
+        "points": 1,
+        "replies": 0
+      }
+    },
+    {
+      "id": "c74a2da97f08e39e86cb5e8d",
+      "kind": "social",
+      "platform": "Hacker News",
+      "source": "Hacker News",
+      "authorName": "jmmv",
+      "authorHandle": "jmmv",
+      "title": "jmmv · @jmmv",
+      "summary": "Taming an Explosion of Parallel Builds",
+      "url": "https://news.ycombinator.com/item?id=50817293",
+      "imageUrl": "",
+      "publishedAt": "2026-12-09T01:40:32.000Z",
+      "category": "Teknologi",
+      "externalMetrics": {
+        "points": 1,
+        "replies": 0
+      }
+    },
+    {
+      "id": "44e7e0b59b6601607ac6773f",
+      "source": "ANTARA",
+      "title": "Cara sederhana bisa membuat rumah tampak lebih bersih dan cerah",
+      "summary": "Para&nbsp;profesional penataan ruang menilai rumah yang bersih, nyaman dan bernuansa cerah dapat dilakukan dengan ...",
+      "url": "https://www.antaranews.com/berita/5908607/cara-sederhana-bisa-membuat-rumah-tampak-lebih-bersih-dan-cerah",
+      "imageUrl": "https://img.antaranews.com/cache/800x533/2023/03/28/antarafoto-kerajinan-limbah-kayu-untuk-dekorasi-interior-280323-ast-4.jpg",
+      "publishedAt": "2026-12-09T01:40:30.000Z",
+      "category": "Nasional"
+    },
+    {
       "id": "f396a68c9cbcb3a1ba849e17",
       "kind": "social",
       "platform": "Hacker News",
@@ -175,6 +343,16 @@
       "category": "Nasional"
     },
     {
+      "id": "d4399103094e2219cbbdec98",
+      "source": "CNBC Indonesia",
+      "title": "Airlangga Ungkap Progres IEU-CEPA, Ratifikasi Eropa di 17 Desember",
+      "summary": "Pemerintah percepat ratifikasi IEU-CEPA untuk implementasi pada 1 Januari 2027. Juga dibahas kesepakatan tarif dengan AS untuk 1.819 produk Indonesia.",
+      "url": "https://www.cnbcindonesia.com/news/20261209070924-4-792239/airlangga-ungkap-progres-ieu-cepa-ratifikasi-eropa-di-17-desember",
+      "imageUrl": "https://awsimages.detik.net.id/visual/2026/11/21/proses-penandatanganan-ieu-cepa-1795263645417_169.png?w=1200&q=90",
+      "publishedAt": "2026-12-09T01:35:25.000Z",
+      "category": "Nasional"
+    },
+    {
       "id": "a85f848238c2ca9a62da4b5e",
       "source": "CNN Indonesia",
       "title": "OJK Catat Asing Jual Saham Rp2,76 T Sepanjang November 2026",
@@ -231,42 +409,6 @@
       }
     },
     {
-      "id": "e862ead0c87472b0b1a44055",
-      "kind": "social",
-      "platform": "Hacker News",
-      "source": "Hacker News",
-      "authorName": "toomuchtodo",
-      "authorHandle": "toomuchtodo",
-      "title": "toomuchtodo · @toomuchtodo",
-      "summary": "Vevo Is Ending Operations, but the Music Videos Will Remain",
-      "url": "https://news.ycombinator.com/item?id=50817238",
-      "imageUrl": "",
-      "publishedAt": "2026-12-09T01:34:33.000Z",
-      "category": "Teknologi",
-      "externalMetrics": {
-        "points": 1,
-        "replies": 1
-      }
-    },
-    {
-      "id": "9d7640a93caea321f084c459",
-      "kind": "social",
-      "platform": "Hacker News",
-      "source": "Hacker News",
-      "authorName": "cruehle",
-      "authorHandle": "cruehle",
-      "title": "cruehle · @cruehle",
-      "summary": "A passport ranking that weights where you can live and work, not just visit",
-      "url": "https://news.ycombinator.com/item?id=50817235",
-      "imageUrl": "",
-      "publishedAt": "2026-12-09T01:34:10.000Z",
-      "category": "Teknologi",
-      "externalMetrics": {
-        "points": 2,
-        "replies": 1
-      }
-    },
-    {
       "id": "954c5ad825e1ac66ff7b9235",
       "source": "CNN Indonesia",
       "title": "Polda Sultra Bantah Isu Penyekapan Perempuan dan Anak Papua di Kendari",
@@ -275,42 +417,6 @@
       "imageUrl": "https://akcdn.detik.net.id/visual/2026/12/03/gejolak-di-papua-korban-tewas-capai-10-orang-di-jayapura-dan-nduga-1796270059335_169.jpeg?w=360&q=90",
       "publishedAt": "2026-12-09T01:33:19.000Z",
       "category": "Sosial & Budaya"
-    },
-    {
-      "id": "08a049bffb64d59f8e550080",
-      "kind": "social",
-      "platform": "Hacker News",
-      "source": "Hacker News",
-      "authorName": "gmays",
-      "authorHandle": "gmays",
-      "title": "gmays · @gmays",
-      "summary": "Atlas: Autoregressive View Synthesis from Reconstruction to Generation",
-      "url": "https://news.ycombinator.com/item?id=50817224",
-      "imageUrl": "",
-      "publishedAt": "2026-12-09T01:33:04.000Z",
-      "category": "Teknologi",
-      "externalMetrics": {
-        "points": 1,
-        "replies": 1
-      }
-    },
-    {
-      "id": "6d45b605feab8aa6131dc8e6",
-      "kind": "social",
-      "platform": "Hacker News",
-      "source": "Hacker News",
-      "authorName": "waveguard",
-      "authorHandle": "waveguard",
-      "title": "waveguard · @waveguard",
-      "summary": "Someone may have cracked quantum gravity",
-      "url": "https://news.ycombinator.com/item?id=50817214",
-      "imageUrl": "",
-      "publishedAt": "2026-12-09T01:31:44.000Z",
-      "category": "Teknologi",
-      "externalMetrics": {
-        "points": 1,
-        "replies": 0
-      }
     },
     {
       "id": "eb138f98f1c851efdd20ba3f",
@@ -333,24 +439,6 @@
       "category": "Nasional"
     },
     {
-      "id": "4bc7198679dd5fb8f417c9d8",
-      "kind": "social",
-      "platform": "Hacker News",
-      "source": "Hacker News",
-      "authorName": "bookofjoe",
-      "authorHandle": "bookofjoe",
-      "title": "bookofjoe · @bookofjoe",
-      "summary": "Some AI may be too dangerous for private firms to possess, Microsoft says",
-      "url": "https://news.ycombinator.com/item?id=50817195",
-      "imageUrl": "",
-      "publishedAt": "2026-12-09T01:29:52.000Z",
-      "category": "Teknologi",
-      "externalMetrics": {
-        "points": 1,
-        "replies": 2
-      }
-    },
-    {
       "id": "f6dea19d37b16ff2b80fada9",
       "source": "Detik.com",
       "title": "Titiek Soeharto Wakili Sang Ayah Terima Penghargaan dari ALSHAF",
@@ -369,24 +457,6 @@
       "imageUrl": "https://img.antaranews.com/cache/800x533/2026/12/09/1001421123.jpg",
       "publishedAt": "2026-12-09T01:27:44.000Z",
       "category": "Politik"
-    },
-    {
-      "id": "055c6008ac5c1dc66587fb77",
-      "kind": "social",
-      "platform": "Hacker News",
-      "source": "Hacker News",
-      "authorName": "gurjeet",
-      "authorHandle": "gurjeet",
-      "title": "gurjeet · @gurjeet",
-      "summary": "I before E except after C",
-      "url": "https://news.ycombinator.com/item?id=50817154",
-      "imageUrl": "",
-      "publishedAt": "2026-12-09T01:26:06.000Z",
-      "category": "Teknologi",
-      "externalMetrics": {
-        "points": 1,
-        "replies": 0
-      }
     },
     {
       "id": "228dcc2d3e505c2ddb525709",
@@ -441,7 +511,7 @@
     {
       "id": "7659aa34637491456e340557",
       "source": "BBC News Indonesia",
-      "title": "ChatGPT dituding terkait kematian manusia, para dokter peringatkan bahaya penggunaan AI",
+      "title": "ChatGPT dituding terlibat kematian manusia, para dokter peringatkan bahaya penggunaan AI",
       "summary": "Sejumlah dokter senior memperingatkan potensi bahaya penggunaan kecerdasan buatan (AI) untuk mendapatkan arahan mengenai kesehatan fisik maupun mental.",
       "url": "https://www.bbc.com/indonesia/articles/cqdr1pkrg634o?at_medium=RSS&at_campaign=rss",
       "imageUrl": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/bd73/live/7a4b72f0-f24b-11f1-a094-5fdc692f3e33.jpg",
@@ -932,8 +1002,8 @@
       "publishedAt": "2026-12-09T00:32:14.000Z",
       "category": "Teknologi",
       "externalMetrics": {
-        "points": 86,
-        "replies": 37
+        "points": 101,
+        "replies": 39
       }
     },
     {
@@ -984,16 +1054,6 @@
       "url": "https://skor.id/posts/796620/raphinha-melejit-saat-hansi-flick-cetak-rekor-kemenangan-di-liga-champions",
       "imageUrl": "https://static.republika.co.id/uploads/images/detailnews/093640800-1796776201-261201114728-563jpeg.jpeg",
       "publishedAt": "2026-12-09T00:30:01.000Z",
-      "category": "Nasional"
-    },
-    {
-      "id": "1e3f39f0c4896b075ec3a9cf",
-      "source": "Republika",
-      "title": "Siapa Pilihan Wapres? PAN Tunggu Arahan Presiden, Golkar Bahas Dulu di Rapat Internal",
-      "summary": "JAKARTA - Ketua Umum DPP Partai Amanat Nasional (PAN) Zulkifli Hasan dan Ketua Umum DPP Partai Golkar Bahlil Lahadalia menyatakan belum menetapkan sikap partai menjelang pemilihan wakil presiden pada...",
-      "url": "https://news.republika.co.id/berita/tpr5dq377/siapa-pilihan-wapres-pan-tunggu-arahan-presiden-golkar-bahas-dulu-di-rapat-internal",
-      "imageUrl": "https://static.republika.co.id/uploads/images/detailnews/012066400-1795652822-830-556.jpg",
-      "publishedAt": "2026-12-09T00:29:50.000Z",
       "category": "Nasional"
     },
     {
@@ -1145,6 +1205,24 @@
       "imageUrl": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/7637/live/ce4a25a0-e88b-11f1-b10e-f37861cef9d5.jpg",
       "publishedAt": "2026-12-09T00:04:17.000Z",
       "category": "Nasional"
+    },
+    {
+      "id": "b64f4379bf41f52c85cc6a94",
+      "kind": "social",
+      "platform": "Hacker News",
+      "source": "Hacker News",
+      "authorName": "emot",
+      "authorHandle": "emot",
+      "title": "emot · @emot",
+      "summary": "Amazon, Microsoft and Google now hold more IPv4 addresses than the US military",
+      "url": "https://news.ycombinator.com/item?id=50816582",
+      "imageUrl": "",
+      "publishedAt": "2026-12-09T00:03:49.000Z",
+      "category": "Teknologi",
+      "externalMetrics": {
+        "points": 32,
+        "replies": 13
+      }
     },
     {
       "id": "0003d243b6e708405b3071e2",
@@ -1730,8 +1808,8 @@
       "publishedAt": "2026-12-08T20:58:32.000Z",
       "category": "Teknologi",
       "externalMetrics": {
-        "points": 285,
-        "replies": 176
+        "points": 287,
+        "replies": 177
       }
     },
     {
@@ -1778,8 +1856,8 @@
       "publishedAt": "2026-12-08T20:39:37.000Z",
       "category": "Teknologi",
       "externalMetrics": {
-        "points": 65,
-        "replies": 20
+        "points": 69,
+        "replies": 21
       }
     },
     {
@@ -1876,7 +1954,7 @@
       "publishedAt": "2026-12-08T19:57:30.000Z",
       "category": "Sains",
       "externalMetrics": {
-        "points": 193,
+        "points": 196,
         "replies": 68
       }
     },
@@ -1914,7 +1992,7 @@
       "publishedAt": "2026-12-08T19:19:10.000Z",
       "category": "Teknologi",
       "externalMetrics": {
-        "points": 274,
+        "points": 280,
         "replies": 74
       }
     },
@@ -1939,26 +2017,6 @@
       "category": "Nasional"
     },
     {
-      "id": "2a81edffa9d9dbc9e6a3217d",
-      "source": "CNN Indonesia",
-      "title": "Marselino Tak Ingin Buru-buru Debut Bersama Persija",
-      "summary": "Marselino Ferdinan enggan terburu-buru untuk bisa melakoni debut bersama Persija Jakarta.",
-      "url": "https://www.cnnindonesia.com/olahraga/20261208173048-142-1436443/marselino-tak-ingin-buru-buru-debut-bersama-persija",
-      "imageUrl": "https://akcdn.detik.net.id/visual/2026/12/01/marselino-ferdinan-gabung-latihan-persija-jakarta-1796103619356_169.png?w=360&q=90",
-      "publishedAt": "2026-12-08T18:45:01.000Z",
-      "category": "Nasional"
-    },
-    {
-      "id": "c539cb7193a6f3287a14a70c",
-      "source": "Detik.com",
-      "title": "Mendes Sebut Stunting Masih Tinggi di Indonesia Timur, Tersebar di 26 Kabupaten",
-      "summary": "Menteri Yandri Susanto ungkap tingginya angka stunting di Indonesia Timur. Pemerintah fokus penanganan melalui alokasi dana desa.",
-      "url": "https://news.detik.com/berita/d-8789470/mendes-sebut-stunting-masih-tinggi-di-indonesia-timur-tersebar-di-26-kabupaten",
-      "imageUrl": "https://akcdn.detik.net.id/community/media/visual/2026/12/09/menteri-yandri-susanto-ungkap-tingginya-angka-stunting-di-indonesia-timur-sholihindetikcom-1796754999636_169.jpeg?w=360&q=90",
-      "publishedAt": "2026-12-08T18:37:25.000Z",
-      "category": "Nasional"
-    },
-    {
       "id": "4d4a054479b64848059606fb",
       "source": "CNN Indonesia",
       "title": "Soroti Indeks Persepsi Korupsi Turun, PDIP Buat Pelatihan Antikorupsi",
@@ -1967,36 +2025,6 @@
       "imageUrl": "https://akcdn.detik.net.id/visual/2023/11/06/komarudin-watubun-2_169.jpeg?w=360&q=90",
       "publishedAt": "2026-12-08T18:30:38.000Z",
       "category": "Politik"
-    },
-    {
-      "id": "611e9034cfbff734751ad466",
-      "source": "Detik.com",
-      "title": "Dorong Transparansi, Waketum Golkar Minta Jajaran Partai Terbuka ke Masyarakat",
-      "summary": "Meutya Hafid dorong budaya keterbukaan informasi di Partai Golkar setelah meraih penghargaan Partai Informatif. Transparansi penting untuk akuntabilitas publik.",
-      "url": "https://news.detik.com/berita/d-8789464/dorong-transparansi-waketum-golkar-minta-jajaran-partai-terbuka-ke-masyarakat",
-      "imageUrl": "https://akcdn.detik.net.id/community/media/visual/2026/10/21/menkomdigi-1792585625094_169.png?w=360&q=90",
-      "publishedAt": "2026-12-08T18:02:46.000Z",
-      "category": "Nasional"
-    },
-    {
-      "id": "cdc9bd5f6e0d9e6fa314e658",
-      "source": "CNN Indonesia",
-      "title": "KPK Respons Pembelaan Yaqut soal Arahan Jokowi Terkait Kuota Haji",
-      "summary": "KPK menanggapi pembelaan Yaqut Cholil Qoumas terkait pembagian kuota haji 2024. Temuan menunjukkan adanya inisiatif swasta yang melanggar ketentuan.",
-      "url": "https://www.cnnindonesia.com/nasional/20261208215021-12-1436537/kpk-respons-pembelaan-yaqut-soal-arahan-jokowi-terkait-kuota-haji",
-      "imageUrl": "https://akcdn.detik.net.id/visual/2026/12/01/yaqut-cholil-qoumas-dituntut-75-tahun-penjara-1796088661168_169.jpeg?w=360&q=90",
-      "publishedAt": "2026-12-08T18:00:21.000Z",
-      "category": "Nasional"
-    },
-    {
-      "id": "6ce2163e1222634ad240bd5d",
-      "source": "Detik.com",
-      "title": "Pria Ancam Bakar Mobil di Brasil Serahkan Diri ke Polisi",
-      "summary": "Seorang pria yang mengancam akan membakar mobil di Kementerian Luar Negeri Brasil menyerahkan diri tanpa insiden. Polisi mengamankan lokasi dengan ketat.",
-      "url": "https://news.detik.com/internasional/d-8789463/pria-ancam-bakar-mobil-di-brasil-serahkan-diri-ke-polisi",
-      "imageUrl": "https://akcdn.detik.net.id/community/media/visual/2026/12/08/brazil-violence-1796745763287_169.jpeg?w=360&q=90",
-      "publishedAt": "2026-12-08T18:00:10.000Z",
-      "category": "Nasional"
     },
     {
       "id": "ad5abf7c279440d27270aff4",
@@ -2109,34 +2137,6 @@
       }
     },
     {
-      "id": "3191989393419d3e2f198a32",
-      "source": "ANTARA",
-      "title": "Pemprov Kalteng raih predikat informatif dari Komisi Informasi Pusat",
-      "summary": "Pemerintah Provinsi Kalimantan Tengah (Kalteng) meraih predikat informatif dalam Anugerah Keterbukaan Informasi Publik ...",
-      "url": "https://www.antaranews.com/berita/5908419/pemprov-kalteng-raih-predikat-informatif-dari-komisi-informasi-pusat",
-      "imageUrl": "https://img.antaranews.com/cache/800x533/2026/12/09/1002066368.jpg",
-      "publishedAt": "2026-12-08T17:30:32.000Z",
-      "category": "Politik"
-    },
-    {
-      "id": "1e578a3d8043b026aa377bae",
-      "kind": "social",
-      "platform": "Hacker News",
-      "source": "Hacker News",
-      "authorName": "meetpateltech",
-      "authorHandle": "meetpateltech",
-      "title": "meetpateltech · @meetpateltech",
-      "summary": "Updates to our Usage Policy and cyber safeguards for cryptanalysis",
-      "url": "https://news.ycombinator.com/item?id=50811208",
-      "imageUrl": "",
-      "publishedAt": "2026-12-08T17:19:39.000Z",
-      "category": "Teknologi",
-      "externalMetrics": {
-        "points": 113,
-        "replies": 64
-      }
-    },
-    {
       "id": "b23789f8ce30d1ea10a06156",
       "kind": "social",
       "platform": "Hacker News",
@@ -2150,8 +2150,8 @@
       "publishedAt": "2026-12-08T17:03:55.000Z",
       "category": "Teknologi",
       "externalMetrics": {
-        "points": 832,
-        "replies": 411
+        "points": 841,
+        "replies": 417
       }
     },
     {
@@ -2168,8 +2168,8 @@
       "publishedAt": "2026-12-08T17:00:16.000Z",
       "category": "Teknologi",
       "externalMetrics": {
-        "points": 304,
-        "replies": 113
+        "points": 309,
+        "replies": 114
       }
     },
     {
@@ -2196,8 +2196,8 @@
       "publishedAt": "2026-12-08T16:36:12.000Z",
       "category": "Teknologi",
       "externalMetrics": {
-        "points": 196,
-        "replies": 71
+        "points": 199,
+        "replies": 73
       }
     },
     {
@@ -2254,7 +2254,7 @@
       "publishedAt": "2026-12-08T14:48:53.000Z",
       "category": "Teknologi",
       "externalMetrics": {
-        "points": 652,
+        "points": 659,
         "replies": 477
       }
     },
@@ -2282,7 +2282,7 @@
       "publishedAt": "2026-12-08T14:25:02.000Z",
       "category": "Teknologi",
       "externalMetrics": {
-        "points": 642,
+        "points": 646,
         "replies": 358
       }
     },
@@ -2300,8 +2300,8 @@
       "publishedAt": "2026-12-08T11:43:29.000Z",
       "category": "Teknologi",
       "externalMetrics": {
-        "points": 248,
-        "replies": 270
+        "points": 250,
+        "replies": 273
       }
     },
     {
@@ -2328,7 +2328,7 @@
       "publishedAt": "2026-12-08T05:33:10.000Z",
       "category": "Teknologi",
       "externalMetrics": {
-        "points": 108,
+        "points": 112,
         "replies": 53
       }
     },
