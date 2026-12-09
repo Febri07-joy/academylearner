@@ -108,17 +108,21 @@ function render() {
       video_like: ["Menyukai Reels Anda", "♥"],
       video_comment: ["Mengomentari Reels Anda", "💬"],
       video_share: ["Membagikan Reels Anda", "↗"],
+      video_repost: ["Memposting ulang Reels Anda", "↻"],
+      profile_follow: ["Mulai mengikuti Anda", "＋"],
       story_like: ["Menyukai story Anda", "♥"],
     };
     const [verb, icon] = messages[item.kind] || ["Berinteraksi dengan postingan Anda", "✦"];
     const target = item.storyId
       ? "/pages/reels.html?story=" + encodeURIComponent(item.storyId)
-      : "/pages/reels.html?video=" + encodeURIComponent(item.videoId || "");
+      : item.kind === "profile_follow"
+        ? "/pages/dashboard.html"
+        : "/pages/reels.html?video=" + encodeURIComponent(item.videoId || "");
     const unread = (item.createdAt?.toMillis?.() || 0) > updateReadMs;
     return '<button type="button" class="connected-update-item connected-social-item' + (unread ? ' is-unread' : '') + '" data-update-url="' + escapeHTML(target) + '"><span class="connected-social-icon" aria-hidden="true">' + icon + '</span><span class="connected-social-copy"><strong>' + escapeHTML(actor) + ' ' + escapeHTML(verb) + '</strong><small>' + escapeHTML(item.createdAt?.toDate?.().toLocaleString("id-ID", { dateStyle: "short", timeStyle: "short" }) || "Baru saja") + ' · tersimpan 24 jam</small></span></button>';
   }).join("");
   list.innerHTML = (chatHTML ? '<h3 class="connected-notify-section">Pesan belum dibaca</h3>' + chatHTML : "")
-    + (socialHTML ? '<h3 class="connected-notify-section">Aktivitas Reels · 24 jam</h3>' + socialHTML : "")
+    + (socialHTML ? '<h3 class="connected-notify-section">Aktivitas Connected · 24 jam</h3>' + socialHTML : "")
     + (eventHTML ? '<h3 class="connected-notify-section">Pembaruan</h3>' + eventHTML : "")
     + (!chatHTML && !eventHTML && !socialHTML ? "<p>Semua sudah dibaca. Belum ada notifikasi baru.</p>" : "");
 }
