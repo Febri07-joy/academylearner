@@ -1,7 +1,7 @@
 {
   "version": 1,
   "updatedAt": "2026-12-08",
-  "rotationHours": 4,
+  "rotationHours": 1,
   "quotes": [
     {
       "audience": "Pelajar",
@@ -9,44 +9,49 @@
       "id": "motivation-001",
       "publisherId": "your-motivation",
       "publisherName": "Your Motivation",
-      "publisherUsername": "@yourmotivation.id",
-      "publisherType": "editorial"
+      "publisherUsername": "@your-motivation.connected",
+      "publisherType": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/men/1.jpg"
     },
     {
       "audience": "Pekerja",
       "text": "Pekerjaan besar terasa mungkin ketika kamu memecahnya menjadi keputusan yang jelas. Evaluasi cara kerja tanpa menghakimi diri; perbaikan proses biasanya lahir dari pengamatan yang tenang dan spesifik. Sediakan waktu untuk hidup di luar pekerjaan; pemulihan adalah bagian dari kemampuan bertahan dalam jangka panjang.",
       "id": "motivation-002",
-      "publisherId": "teman-tumbuh",
-      "publisherName": "Teman Tumbuh",
-      "publisherUsername": "@temantumbuh",
-      "publisherType": "editorial"
+      "publisherId": "strengthening",
+      "publisherName": "Strengthening",
+      "publisherUsername": "@strengthening.connected",
+      "publisherType": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/women/1.jpg"
     },
     {
       "audience": "Pelajar",
       "text": "Nilai hari ini adalah catatan perjalanan, bukan ukuran seluruh kemampuanmu. Buat target yang bisa dikerjakan hari ini, seperti menyelesaikan satu set soal dengan teliti dan mengevaluasi jawabannya. Ukur kemajuan dari pemahaman dan konsistensi, bukan dari seberapa cepat orang lain menyelesaikan targetnya.",
       "id": "motivation-003",
-      "publisherId": "besok-lebih-baik",
-      "publisherName": "Besok Lebih Baik",
-      "publisherUsername": "@besoklebihbaik",
-      "publisherType": "editorial"
+      "publisherId": "not-today",
+      "publisherName": "Not Today",
+      "publisherUsername": "@not-today.connected",
+      "publisherType": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/men/2.jpg"
     },
     {
       "audience": "Pekerja",
       "text": "Produktif bukan berarti selalu sibuk; pastikan pekerjaanmu bergerak menuju hal penting. Menyusun batas kerja yang sehat bukan tanda kurang peduli; itu membantu kamu hadir dengan tenaga yang lebih utuh. Nilai dirimu tidak ditentukan oleh daftar tugas yang belum selesai, melainkan juga oleh cara kamu menjaga diri.",
       "id": "motivation-004",
-      "publisherId": "jurnal-fokus",
-      "publisherName": "Jurnal Fokus",
-      "publisherUsername": "@jurnalfokus",
-      "publisherType": "editorial"
+      "publisherId": "back-the-soul",
+      "publisherName": "Back the Soul",
+      "publisherUsername": "@back-the-soul.connected",
+      "publisherType": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/women/2.jpg"
     },
     {
       "audience": "Pelajar",
       "text": "Kalau satu soal terasa buntu, ubah cara mendekatinya sebelum meragukan dirimu. Saat perhatian mulai terpecah, singkirkan satu gangguan dan kerjakan satu tugas sampai selesai sebelum berpindah. Satu latihan yang dibahas sampai mengerti dapat menjadi dasar kuat untuk menghadapi soal dengan bentuk berbeda.",
       "id": "motivation-005",
-      "publisherId": "kata-yang-menjaga",
-      "publisherName": "Kata yang Menjaga",
-      "publisherUsername": "@katayangmenjaga",
-      "publisherType": "editorial"
+      "publisherId": "ruang-bertumbuh",
+      "publisherName": "Ruang Bertumbuh",
+      "publisherUsername": "@ruang-bertumbuh.connected",
+      "publisherType": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/men/3.jpg"
     },
     {
       "audience": "Pekerja",
@@ -54,44 +59,49 @@
       "id": "motivation-006",
       "publisherId": "satu-langkah",
       "publisherName": "Satu Langkah",
-      "publisherUsername": "@satulangkah",
-      "publisherType": "editorial"
+      "publisherUsername": "@satu-langkah.connected",
+      "publisherType": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/women/3.jpg"
     },
     {
       "audience": "Pelajar",
       "text": "Istirahat yang cukup juga bagian dari strategi belajar yang matang. Simpan catatan kecil tentang apa yang sudah kamu pahami agar kemajuanmu terlihat, bukan cuma terasa jauh. Mintalah bantuan pada bagian yang spesifik agar orang lain dapat mendukungmu tanpa mengambil alih proses belajarmu.",
       "id": "motivation-007",
-      "publisherId": "ruang-pulih",
-      "publisherName": "Ruang Pulih",
-      "publisherUsername": "@ruangpulih",
-      "publisherType": "editorial"
+      "publisherId": "jurnal-fokus",
+      "publisherName": "Jurnal Fokus",
+      "publisherUsername": "@jurnal-fokus.connected",
+      "publisherType": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/men/4.jpg"
     },
     {
       "audience": "Pekerja",
       "text": "Mulai dengan tugas yang berdampak, bukan hanya yang paling mudah dicentang. Jika rencanamu berubah, susun ulang urutan tugas dan komunikasikan batas waktu yang realistis kepada pihak terkait. Keberhasilan tidak selalu terlihat sebagai lompatan besar; pekerjaan rapi yang konsisten juga membangun kepercayaan.",
       "id": "motivation-008",
-      "publisherId": "ruang-bertumbuh",
-      "publisherName": "Ruang Bertumbuh",
-      "publisherUsername": "@ruangbertumbuh",
-      "publisherType": "editorial"
+      "publisherId": "teman-tumbuh",
+      "publisherName": "Teman Tumbuh",
+      "publisherUsername": "@teman-tumbuh.connected",
+      "publisherType": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/women/4.jpg"
     },
     {
       "audience": "Pelajar",
       "text": "Konsistensi kecil mengalahkan belajar semalam yang membuat pikiran kelelahan. Tidak semua hari berjalan mulus; menjaga kebiasaan belajar yang sederhana tetap lebih berarti daripada menunggu suasana sempurna. Jangan lupa tidur dan makan dengan baik; tubuh yang terjaga ikut membantu kamu berpikir lebih jernih.",
       "id": "motivation-009",
-      "publisherId": "proses-belajar",
-      "publisherName": "Proses Belajar",
-      "publisherUsername": "@prosesbelajar",
-      "publisherType": "editorial"
+      "publisherId": "batas-sehat",
+      "publisherName": "Batas Sehat",
+      "publisherUsername": "@batas-sehat.connected",
+      "publisherType": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/men/5.jpg"
     },
     {
       "audience": "Pekerja",
       "text": "Kamu boleh beristirahat tanpa harus membuktikan bahwa kamu sudah kehabisan tenaga. Jika tugas terasa terlalu besar, sepakati hasil paling kecil yang bisa diselesaikan terlebih dahulu dan mulai dari sana. Kamu berhak meminta kejelasan ketika prioritas bertabrakan agar waktu dan energimu digunakan dengan lebih sehat.",
       "id": "motivation-010",
-      "publisherId": "back-the-soul",
-      "publisherName": "Back the Soul",
-      "publisherUsername": "@backthesoul",
-      "publisherType": "editorial"
+      "publisherId": "lawan-ragu",
+      "publisherName": "Lawan Ragu",
+      "publisherUsername": "@lawan-ragu.connected",
+      "publisherType": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/women/5.jpg"
     },
     {
       "audience": "Pelajar",
@@ -99,809 +109,1851 @@
       "id": "motivation-011",
       "publisherId": "pagi-berani",
       "publisherName": "Pagi Berani",
-      "publisherUsername": "@pagiberani",
-      "publisherType": "editorial"
+      "publisherUsername": "@pagi-berani.connected",
+      "publisherType": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/men/6.jpg"
     },
     {
       "audience": "Pekerja",
       "text": "Kesalahan kerja dapat diperbaiki; komunikasi jujur membuat perbaikannya lebih cepat. Evaluasi cara kerja tanpa menghakimi diri; perbaikan proses biasanya lahir dari pengamatan yang tenang dan spesifik. Sediakan waktu untuk hidup di luar pekerjaan; pemulihan adalah bagian dari kemampuan bertahan dalam jangka panjang.",
       "id": "motivation-012",
-      "publisherId": "not-today",
-      "publisherName": "Not Today",
-      "publisherUsername": "@nottoday.id",
-      "publisherType": "editorial"
+      "publisherId": "proses-belajar",
+      "publisherName": "Proses Belajar",
+      "publisherUsername": "@proses-belajar.connected",
+      "publisherType": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/women/6.jpg"
     },
     {
       "audience": "Pelajar",
       "text": "Catat kesalahan latihanmu; di sana sering tersembunyi pelajaran paling berguna. Buat target yang bisa dikerjakan hari ini, seperti menyelesaikan satu set soal dengan teliti dan mengevaluasi jawabannya. Ukur kemajuan dari pemahaman dan konsistensi, bukan dari seberapa cepat orang lain menyelesaikan targetnya.",
       "id": "motivation-013",
-      "publisherId": "lawan-ragu",
-      "publisherName": "Lawan Ragu",
-      "publisherUsername": "@lawanragu",
-      "publisherType": "editorial"
+      "publisherId": "ruang-pulih",
+      "publisherName": "Ruang Pulih",
+      "publisherUsername": "@ruang-pulih.connected",
+      "publisherType": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/men/7.jpg"
     },
     {
       "audience": "Pekerja",
       "text": "Tidak setiap masalah perlu dijawab hari ini; bedakan yang mendesak dan yang penting. Menyusun batas kerja yang sehat bukan tanda kurang peduli; itu membantu kamu hadir dengan tenaga yang lebih utuh. Nilai dirimu tidak ditentukan oleh daftar tugas yang belum selesai, melainkan juga oleh cara kamu menjaga diri.",
       "id": "motivation-014",
-      "publisherId": "strengthening",
-      "publisherName": "Strengthening",
-      "publisherUsername": "@strengthening.daily",
-      "publisherType": "editorial"
+      "publisherId": "kata-yang-menjaga",
+      "publisherName": "Kata yang Menjaga",
+      "publisherUsername": "@kata-yang-menjaga.connected",
+      "publisherType": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/women/7.jpg"
     },
     {
       "audience": "Pelajar",
       "text": "Kamu boleh lambat memahami, selama tetap memberi dirimu kesempatan untuk mencoba. Saat perhatian mulai terpecah, singkirkan satu gangguan dan kerjakan satu tugas sampai selesai sebelum berpindah. Satu latihan yang dibahas sampai mengerti dapat menjadi dasar kuat untuk menghadapi soal dengan bentuk berbeda.",
       "id": "motivation-015",
-      "publisherId": "batas-sehat",
-      "publisherName": "Batas Sehat",
-      "publisherUsername": "@batassehat",
-      "publisherType": "editorial"
+      "publisherId": "besok-lebih-baik",
+      "publisherName": "Besok Lebih Baik",
+      "publisherUsername": "@besok-lebih-baik.connected",
+      "publisherType": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/men/8.jpg"
     },
     {
       "audience": "Pekerja",
       "text": "Pertumbuhan karier sering dimulai dengan keterampilan kecil yang diasah berulang. Kamu tidak harus menyelesaikan semuanya hari ini; pilih hal yang memang menjadi tanggung jawab dan urutkan dengan jelas. Akhiri hari dengan menuliskan satu hal yang selesai dan satu hal yang memang perlu dilanjutkan besok.",
       "id": "motivation-016",
-      "publisherId": "your-motivation",
-      "publisherName": "Your Motivation",
-      "publisherUsername": "@yourmotivation.id",
-      "publisherType": "editorial"
+      "publisherId": "matematika-dasar",
+      "publisherName": "Matematika Dasar",
+      "publisherUsername": "@matematika-dasar.connected",
+      "publisherType": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/women/8.jpg"
     },
     {
       "audience": "Pelajar",
       "text": "Satu pertanyaan yang berani kamu ajukan bisa membuka banyak pemahaman baru. Simpan catatan kecil tentang apa yang sudah kamu pahami agar kemajuanmu terlihat, bukan cuma terasa jauh. Mintalah bantuan pada bagian yang spesifik agar orang lain dapat mendukungmu tanpa mengambil alih proses belajarmu.",
       "id": "motivation-017",
-      "publisherId": "teman-tumbuh",
-      "publisherName": "Teman Tumbuh",
-      "publisherUsername": "@temantumbuh",
-      "publisherType": "editorial"
+      "publisherId": "algebra-menyenangkan",
+      "publisherName": "Algebra Menyenangkan",
+      "publisherUsername": "@algebra-menyenangkan.connected",
+      "publisherType": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/men/9.jpg"
     },
     {
       "audience": "Pekerja",
       "text": "Jangan ukur keberhasilan hanya dari seberapa lama kamu bekerja. Jika rencanamu berubah, susun ulang urutan tugas dan komunikasikan batas waktu yang realistis kepada pihak terkait. Keberhasilan tidak selalu terlihat sebagai lompatan besar; pekerjaan rapi yang konsisten juga membangun kepercayaan.",
       "id": "motivation-018",
-      "publisherId": "besok-lebih-baik",
-      "publisherName": "Besok Lebih Baik",
-      "publisherUsername": "@besoklebihbaik",
-      "publisherType": "editorial"
+      "publisherId": "kalkulus-terapan",
+      "publisherName": "Kalkulus Terapan",
+      "publisherUsername": "@kalkulus-terapan.connected",
+      "publisherType": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/women/9.jpg"
     },
     {
       "audience": "Pelajar",
       "text": "Belajar bukan perlombaan cepat; yang penting kamu tahu alasan di balik jawaban. Tidak semua hari berjalan mulus; menjaga kebiasaan belajar yang sederhana tetap lebih berarti daripada menunggu suasana sempurna. Jangan lupa tidur dan makan dengan baik; tubuh yang terjaga ikut membantu kamu berpikir lebih jernih.",
       "id": "motivation-019",
-      "publisherId": "jurnal-fokus",
-      "publisherName": "Jurnal Fokus",
-      "publisherUsername": "@jurnalfokus",
-      "publisherType": "editorial"
+      "publisherId": "probabilitas-harian",
+      "publisherName": "Probabilitas Harian",
+      "publisherUsername": "@probabilitas-harian.connected",
+      "publisherType": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/men/10.jpg"
     },
     {
       "audience": "Pekerja",
       "text": "Selesaikan satu percakapan dengan jelas sebelum membuka terlalu banyak pekerjaan baru. Jika tugas terasa terlalu besar, sepakati hasil paling kecil yang bisa diselesaikan terlebih dahulu dan mulai dari sana. Kamu berhak meminta kejelasan ketika prioritas bertabrakan agar waktu dan energimu digunakan dengan lebih sehat.",
       "id": "motivation-020",
-      "publisherId": "kata-yang-menjaga",
-      "publisherName": "Kata yang Menjaga",
-      "publisherUsername": "@katayangmenjaga",
-      "publisherType": "editorial"
+      "publisherId": "geometri-visual",
+      "publisherName": "Geometri Visual",
+      "publisherUsername": "@geometri-visual.connected",
+      "publisherType": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/women/10.jpg"
     },
     {
       "audience": "Pelajar",
       "text": "Buat target yang bisa dikerjakan hari ini, lalu tepati dengan tenang. Coba tandai satu konsep yang masih membingungkan, lalu pecah menjadi pertanyaan yang bisa kamu jawab satu per satu. Malam ini cukup siapkan bahan untuk sesi berikutnya dan beri dirimu kesempatan memulai lagi dengan lebih tenang.",
       "id": "motivation-021",
-      "publisherId": "satu-langkah",
-      "publisherName": "Satu Langkah",
-      "publisherUsername": "@satulangkah",
-      "publisherType": "editorial"
+      "publisherId": "fisika-ringkas",
+      "publisherName": "Fisika Ringkas",
+      "publisherUsername": "@fisika-ringkas.connected",
+      "publisherType": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/men/11.jpg"
     },
     {
       "audience": "Pekerja",
       "text": "Kamu bisa tegas pada prioritas tanpa kehilangan sikap baik kepada orang lain. Evaluasi cara kerja tanpa menghakimi diri; perbaikan proses biasanya lahir dari pengamatan yang tenang dan spesifik. Sediakan waktu untuk hidup di luar pekerjaan; pemulihan adalah bagian dari kemampuan bertahan dalam jangka panjang.",
       "id": "motivation-022",
-      "publisherId": "ruang-pulih",
-      "publisherName": "Ruang Pulih",
-      "publisherUsername": "@ruangpulih",
-      "publisherType": "editorial"
+      "publisherId": "gerak-dan-energi",
+      "publisherName": "Gerak dan Energi",
+      "publisherUsername": "@gerak-dan-energi.connected",
+      "publisherType": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/women/11.jpg"
     },
     {
       "audience": "Pelajar",
       "text": "Pikiran yang tenang membantu pengetahuan yang sudah kamu pelajari muncul kembali. Buat target yang bisa dikerjakan hari ini, seperti menyelesaikan satu set soal dengan teliti dan mengevaluasi jawabannya. Ukur kemajuan dari pemahaman dan konsistensi, bukan dari seberapa cepat orang lain menyelesaikan targetnya.",
       "id": "motivation-023",
-      "publisherId": "ruang-bertumbuh",
-      "publisherName": "Ruang Bertumbuh",
-      "publisherUsername": "@ruangbertumbuh",
-      "publisherType": "editorial"
+      "publisherId": "gelombang-lab",
+      "publisherName": "Gelombang Lab",
+      "publisherUsername": "@gelombang-lab.connected",
+      "publisherType": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/men/12.jpg"
     },
     {
       "audience": "Pekerja",
       "text": "Menyampaikan kabar lebih awal sering lebih berguna daripada menunggu semuanya sempurna. Menyusun batas kerja yang sehat bukan tanda kurang peduli; itu membantu kamu hadir dengan tenaga yang lebih utuh. Nilai dirimu tidak ditentukan oleh daftar tugas yang belum selesai, melainkan juga oleh cara kamu menjaga diri.",
       "id": "motivation-024",
-      "publisherId": "proses-belajar",
-      "publisherName": "Proses Belajar",
-      "publisherUsername": "@prosesbelajar",
-      "publisherType": "editorial"
+      "publisherId": "listrik-sederhana",
+      "publisherName": "Listrik Sederhana",
+      "publisherUsername": "@listrik-sederhana.connected",
+      "publisherType": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/women/12.jpg"
     },
     {
       "audience": "Pelajar",
       "text": "Sesi belajar singkat yang fokus lebih berguna daripada duduk lama tanpa arah. Saat perhatian mulai terpecah, singkirkan satu gangguan dan kerjakan satu tugas sampai selesai sebelum berpindah. Satu latihan yang dibahas sampai mengerti dapat menjadi dasar kuat untuk menghadapi soal dengan bentuk berbeda.",
       "id": "motivation-025",
-      "publisherId": "back-the-soul",
-      "publisherName": "Back the Soul",
-      "publisherUsername": "@backthesoul",
-      "publisherType": "editorial"
+      "publisherId": "langit-fisika",
+      "publisherName": "Langit Fisika",
+      "publisherUsername": "@langit-fisika.connected",
+      "publisherType": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/men/13.jpg"
     },
     {
       "audience": "Pekerja",
       "text": "Waktu fokus adalah sumber daya; lindungi sebagian darinya setiap hari. Kamu tidak harus menyelesaikan semuanya hari ini; pilih hal yang memang menjadi tanggung jawab dan urutkan dengan jelas. Akhiri hari dengan menuliskan satu hal yang selesai dan satu hal yang memang perlu dilanjutkan besok.",
       "id": "motivation-026",
-      "publisherId": "pagi-berani",
-      "publisherName": "Pagi Berani",
-      "publisherUsername": "@pagiberani",
-      "publisherType": "editorial"
+      "publisherId": "biologi-sel",
+      "publisherName": "Biologi Sel",
+      "publisherUsername": "@biologi-sel.connected",
+      "publisherType": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/women/13.jpg"
     },
     {
       "audience": "Pelajar",
       "text": "Jangan menunggu suasana sempurna untuk mulai membuka buku. Simpan catatan kecil tentang apa yang sudah kamu pahami agar kemajuanmu terlihat, bukan cuma terasa jauh. Mintalah bantuan pada bagian yang spesifik agar orang lain dapat mendukungmu tanpa mengambil alih proses belajarmu.",
       "id": "motivation-027",
-      "publisherId": "not-today",
-      "publisherName": "Not Today",
-      "publisherUsername": "@nottoday.id",
-      "publisherType": "editorial"
+      "publisherId": "dna-dan-kehidupan",
+      "publisherName": "DNA dan Kehidupan",
+      "publisherUsername": "@dna-dan-kehidupan.connected",
+      "publisherType": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/men/14.jpg"
     },
     {
       "audience": "Pekerja",
       "text": "Pekerjaan yang baik lahir dari pertanyaan tepat, bukan asumsi yang dibiarkan. Jika rencanamu berubah, susun ulang urutan tugas dan komunikasikan batas waktu yang realistis kepada pihak terkait. Keberhasilan tidak selalu terlihat sebagai lompatan besar; pekerjaan rapi yang konsisten juga membangun kepercayaan.",
       "id": "motivation-028",
-      "publisherId": "lawan-ragu",
-      "publisherName": "Lawan Ragu",
-      "publisherUsername": "@lawanragu",
-      "publisherType": "editorial"
+      "publisherId": "ekologi-hari-ini",
+      "publisherName": "Ekologi Hari Ini",
+      "publisherUsername": "@ekologi-hari-ini.connected",
+      "publisherType": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/women/14.jpg"
     },
     {
       "audience": "Pelajar",
       "text": "Kemajuan yang tidak terlihat hari ini tetap sedang dibangun oleh kebiasaanmu. Tidak semua hari berjalan mulus; menjaga kebiasaan belajar yang sederhana tetap lebih berarti daripada menunggu suasana sempurna. Jangan lupa tidur dan makan dengan baik; tubuh yang terjaga ikut membantu kamu berpikir lebih jernih.",
       "id": "motivation-029",
-      "publisherId": "strengthening",
-      "publisherName": "Strengthening",
-      "publisherUsername": "@strengthening.daily",
-      "publisherType": "editorial"
+      "publisherId": "tubuh-manusia",
+      "publisherName": "Tubuh Manusia",
+      "publisherUsername": "@tubuh-manusia.connected",
+      "publisherType": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/men/15.jpg"
     },
     {
       "audience": "Pekerja",
       "text": "Kamu tidak perlu menyelesaikan seluruh perjalanan karier dalam satu pekan. Jika tugas terasa terlalu besar, sepakati hasil paling kecil yang bisa diselesaikan terlebih dahulu dan mulai dari sana. Kamu berhak meminta kejelasan ketika prioritas bertabrakan agar waktu dan energimu digunakan dengan lebih sehat.",
       "id": "motivation-030",
-      "publisherId": "batas-sehat",
-      "publisherName": "Batas Sehat",
-      "publisherUsername": "@batassehat",
-      "publisherType": "editorial"
+      "publisherId": "botani-cerdas",
+      "publisherName": "Botani Cerdas",
+      "publisherUsername": "@botani-cerdas.connected",
+      "publisherType": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/women/15.jpg"
     },
     {
       "audience": "Pelajar",
       "text": "Setiap latihan memberi petunjuk tentang hal yang sudah kuat dan yang perlu diperbaiki. Coba tandai satu konsep yang masih membingungkan, lalu pecah menjadi pertanyaan yang bisa kamu jawab satu per satu. Malam ini cukup siapkan bahan untuk sesi berikutnya dan beri dirimu kesempatan memulai lagi dengan lebih tenang.",
       "id": "motivation-031",
-      "publisherId": "your-motivation",
-      "publisherName": "Your Motivation",
-      "publisherUsername": "@yourmotivation.id",
-      "publisherType": "editorial"
+      "publisherId": "kimia-dasar",
+      "publisherName": "Kimia Dasar",
+      "publisherUsername": "@kimia-dasar.connected",
+      "publisherType": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/men/16.jpg"
     },
     {
       "audience": "Pekerja",
       "text": "Jeda singkat dapat membuat keputusan berikutnya lebih jernih. Evaluasi cara kerja tanpa menghakimi diri; perbaikan proses biasanya lahir dari pengamatan yang tenang dan spesifik. Sediakan waktu untuk hidup di luar pekerjaan; pemulihan adalah bagian dari kemampuan bertahan dalam jangka panjang.",
       "id": "motivation-032",
-      "publisherId": "teman-tumbuh",
-      "publisherName": "Teman Tumbuh",
-      "publisherUsername": "@temantumbuh",
-      "publisherType": "editorial"
+      "publisherId": "ikatan-kimia",
+      "publisherName": "Ikatan Kimia",
+      "publisherUsername": "@ikatan-kimia.connected",
+      "publisherType": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/women/16.jpg"
     },
     {
       "audience": "Pelajar",
       "text": "Kamu tidak harus menguasai semuanya sekaligus; pilih satu konsep untuk dituntaskan. Buat target yang bisa dikerjakan hari ini, seperti menyelesaikan satu set soal dengan teliti dan mengevaluasi jawabannya. Ukur kemajuan dari pemahaman dan konsistensi, bukan dari seberapa cepat orang lain menyelesaikan targetnya.",
       "id": "motivation-033",
-      "publisherId": "besok-lebih-baik",
-      "publisherName": "Besok Lebih Baik",
-      "publisherUsername": "@besoklebihbaik",
-      "publisherType": "editorial"
+      "publisherId": "reaksi-terukur",
+      "publisherName": "Reaksi Terukur",
+      "publisherUsername": "@reaksi-terukur.connected",
+      "publisherType": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/men/17.jpg"
     },
     {
       "audience": "Pekerja",
       "text": "Bicarakan kapasitasmu sebelum beban kerja berubah menjadi kelelahan berkepanjangan. Menyusun batas kerja yang sehat bukan tanda kurang peduli; itu membantu kamu hadir dengan tenaga yang lebih utuh. Nilai dirimu tidak ditentukan oleh daftar tugas yang belum selesai, melainkan juga oleh cara kamu menjaga diri.",
       "id": "motivation-034",
-      "publisherId": "jurnal-fokus",
-      "publisherName": "Jurnal Fokus",
-      "publisherUsername": "@jurnalfokus",
-      "publisherType": "editorial"
+      "publisherId": "laboratorium-aman",
+      "publisherName": "Laboratorium Aman",
+      "publisherUsername": "@laboratorium-aman.connected",
+      "publisherType": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/women/17.jpg"
     },
     {
       "audience": "Pelajar",
       "text": "Saat motivasi turun, biarkan jadwal kecil membantumu tetap bergerak. Saat perhatian mulai terpecah, singkirkan satu gangguan dan kerjakan satu tugas sampai selesai sebelum berpindah. Satu latihan yang dibahas sampai mengerti dapat menjadi dasar kuat untuk menghadapi soal dengan bentuk berbeda.",
       "id": "motivation-035",
-      "publisherId": "kata-yang-menjaga",
-      "publisherName": "Kata yang Menjaga",
-      "publisherUsername": "@katayangmenjaga",
-      "publisherType": "editorial"
+      "publisherId": "molekul-dan-materi",
+      "publisherName": "Molekul dan Materi",
+      "publisherUsername": "@molekul-dan-materi.connected",
+      "publisherType": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/men/18.jpg"
     },
     {
       "audience": "Pekerja",
       "text": "Satu hasil yang rapi dan dapat diandalkan lebih berarti daripada banyak janji. Kamu tidak harus menyelesaikan semuanya hari ini; pilih hal yang memang menjadi tanggung jawab dan urutkan dengan jelas. Akhiri hari dengan menuliskan satu hal yang selesai dan satu hal yang memang perlu dilanjutkan besok.",
       "id": "motivation-036",
-      "publisherId": "satu-langkah",
-      "publisherName": "Satu Langkah",
-      "publisherUsername": "@satulangkah",
-      "publisherType": "editorial"
+      "publisherId": "ai-secara-jelas",
+      "publisherName": "AI Secara Jelas",
+      "publisherUsername": "@ai-secara-jelas.connected",
+      "publisherType": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/women/18.jpg"
     },
     {
       "audience": "Pelajar",
       "text": "Kesalahan bukan bukti kamu tidak mampu; itu data untuk strategi berikutnya. Simpan catatan kecil tentang apa yang sudah kamu pahami agar kemajuanmu terlihat, bukan cuma terasa jauh. Mintalah bantuan pada bagian yang spesifik agar orang lain dapat mendukungmu tanpa mengambil alih proses belajarmu.",
       "id": "motivation-037",
-      "publisherId": "ruang-pulih",
-      "publisherName": "Ruang Pulih",
-      "publisherUsername": "@ruangpulih",
-      "publisherType": "editorial"
+      "publisherId": "data-dan-algoritma",
+      "publisherName": "Data dan Algoritma",
+      "publisherUsername": "@data-dan-algoritma.connected",
+      "publisherType": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/men/19.jpg"
     },
     {
       "audience": "Pekerja",
       "text": "Keterampilan mendengarkan adalah bagian penting dari pekerjaan yang sering terlupakan. Jika rencanamu berubah, susun ulang urutan tugas dan komunikasikan batas waktu yang realistis kepada pihak terkait. Keberhasilan tidak selalu terlihat sebagai lompatan besar; pekerjaan rapi yang konsisten juga membangun kepercayaan.",
       "id": "motivation-038",
-      "publisherId": "ruang-bertumbuh",
-      "publisherName": "Ruang Bertumbuh",
-      "publisherUsername": "@ruangbertumbuh",
-      "publisherType": "editorial"
+      "publisherId": "teknologi-untuk-semua",
+      "publisherName": "Teknologi untuk Semua",
+      "publisherUsername": "@teknologi-untuk-semua.connected",
+      "publisherType": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/women/19.jpg"
     },
     {
       "audience": "Pelajar",
       "text": "Beri dirimu waktu memahami dasar sebelum mengejar soal yang lebih rumit. Tidak semua hari berjalan mulus; menjaga kebiasaan belajar yang sederhana tetap lebih berarti daripada menunggu suasana sempurna. Jangan lupa tidur dan makan dengan baik; tubuh yang terjaga ikut membantu kamu berpikir lebih jernih.",
       "id": "motivation-039",
-      "publisherId": "proses-belajar",
-      "publisherName": "Proses Belajar",
-      "publisherUsername": "@prosesbelajar",
-      "publisherType": "editorial"
+      "publisherId": "aman-digital",
+      "publisherName": "Aman Digital",
+      "publisherUsername": "@aman-digital.connected",
+      "publisherType": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/men/20.jpg"
     },
     {
       "audience": "Pekerja",
       "text": "Buat ruang untuk belajar di sela pekerjaan, bukan hanya menunggu waktu luang. Jika tugas terasa terlalu besar, sepakati hasil paling kecil yang bisa diselesaikan terlebih dahulu dan mulai dari sana. Kamu berhak meminta kejelasan ketika prioritas bertabrakan agar waktu dan energimu digunakan dengan lebih sehat.",
       "id": "motivation-040",
-      "publisherId": "back-the-soul",
-      "publisherName": "Back the Soul",
-      "publisherUsername": "@backthesoul",
-      "publisherType": "editorial"
+      "publisherId": "etika-teknologi",
+      "publisherName": "Etika Teknologi",
+      "publisherUsername": "@etika-teknologi.connected",
+      "publisherType": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/women/20.jpg"
     },
     {
       "audience": "Pelajar",
       "text": "Membaca ulang dengan pertanyaan yang tepat membuat materi lebih mudah melekat. Coba tandai satu konsep yang masih membingungkan, lalu pecah menjadi pertanyaan yang bisa kamu jawab satu per satu. Malam ini cukup siapkan bahan untuk sesi berikutnya dan beri dirimu kesempatan memulai lagi dengan lebih tenang.",
       "id": "motivation-041",
-      "publisherId": "pagi-berani",
-      "publisherName": "Pagi Berani",
-      "publisherUsername": "@pagiberani",
-      "publisherType": "editorial"
+      "publisherId": "nalar-sains",
+      "publisherName": "Nalar Sains",
+      "publisherUsername": "@nalar-sains.connected",
+      "publisherType": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/men/21.jpg"
     },
     {
       "audience": "Pekerja",
       "text": "Jika target berubah, susun ulang cara kerja tanpa menghapus nilai dirimu. Evaluasi cara kerja tanpa menghakimi diri; perbaikan proses biasanya lahir dari pengamatan yang tenang dan spesifik. Sediakan waktu untuk hidup di luar pekerjaan; pemulihan adalah bagian dari kemampuan bertahan dalam jangka panjang.",
       "id": "motivation-042",
-      "publisherId": "not-today",
-      "publisherName": "Not Today",
-      "publisherUsername": "@nottoday.id",
-      "publisherType": "editorial"
+      "publisherId": "literasi-media",
+      "publisherName": "Literasi Media",
+      "publisherUsername": "@literasi-media.connected",
+      "publisherType": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/women/21.jpg"
     },
     {
       "audience": "Pelajar",
       "text": "Kerapian catatan membantu, tetapi memahami hubungan antarkonsep jauh lebih penting. Buat target yang bisa dikerjakan hari ini, seperti menyelesaikan satu set soal dengan teliti dan mengevaluasi jawabannya. Ukur kemajuan dari pemahaman dan konsistensi, bukan dari seberapa cepat orang lain menyelesaikan targetnya.",
       "id": "motivation-043",
-      "publisherId": "lawan-ragu",
-      "publisherName": "Lawan Ragu",
-      "publisherUsername": "@lawanragu",
-      "publisherType": "editorial"
+      "publisherId": "ruang-budaya",
+      "publisherName": "Ruang Budaya",
+      "publisherUsername": "@ruang-budaya.connected",
+      "publisherType": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/men/22.jpg"
     },
     {
       "audience": "Pekerja",
       "text": "Pekerjaan yang tertunda perlu rencana, bukan rasa bersalah yang berulang. Menyusun batas kerja yang sehat bukan tanda kurang peduli; itu membantu kamu hadir dengan tenaga yang lebih utuh. Nilai dirimu tidak ditentukan oleh daftar tugas yang belum selesai, melainkan juga oleh cara kamu menjaga diri.",
       "id": "motivation-044",
-      "publisherId": "strengthening",
-      "publisherName": "Strengthening",
-      "publisherUsername": "@strengthening.daily",
-      "publisherType": "editorial"
+      "publisherId": "peta-sosial",
+      "publisherName": "Peta Sosial",
+      "publisherUsername": "@peta-sosial.connected",
+      "publisherType": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/women/22.jpg"
     },
     {
       "audience": "Pelajar",
       "text": "Tutup satu sesi belajar dengan menuliskan hal yang berhasil kamu pahami. Saat perhatian mulai terpecah, singkirkan satu gangguan dan kerjakan satu tugas sampai selesai sebelum berpindah. Satu latihan yang dibahas sampai mengerti dapat menjadi dasar kuat untuk menghadapi soal dengan bentuk berbeda.",
       "id": "motivation-045",
-      "publisherId": "batas-sehat",
-      "publisherName": "Batas Sehat",
-      "publisherUsername": "@batassehat",
-      "publisherType": "editorial"
+      "publisherId": "wawasan-nusantara",
+      "publisherName": "Wawasan Nusantara",
+      "publisherUsername": "@wawasan-nusantara.connected",
+      "publisherType": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/men/23.jpg"
     },
     {
       "audience": "Pekerja",
       "text": "Kamu boleh meminta kejelasan sebelum menyetujui tanggung jawab baru. Kamu tidak harus menyelesaikan semuanya hari ini; pilih hal yang memang menjadi tanggung jawab dan urutkan dengan jelas. Akhiri hari dengan menuliskan satu hal yang selesai dan satu hal yang memang perlu dilanjutkan besok.",
       "id": "motivation-046",
-      "publisherId": "your-motivation",
-      "publisherName": "Your Motivation",
-      "publisherUsername": "@yourmotivation.id",
-      "publisherType": "editorial"
+      "publisherId": "olahraga-sehat",
+      "publisherName": "Olahraga Sehat",
+      "publisherUsername": "@olahraga-sehat.connected",
+      "publisherType": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/women/23.jpg"
     },
     {
       "audience": "Pelajar",
       "text": "Kelelahan bukan alasan untuk menyerah; itu tanda tubuh meminta ritme yang lebih sehat. Simpan catatan kecil tentang apa yang sudah kamu pahami agar kemajuanmu terlihat, bukan cuma terasa jauh. Mintalah bantuan pada bagian yang spesifik agar orang lain dapat mendukungmu tanpa mengambil alih proses belajarmu.",
       "id": "motivation-047",
-      "publisherId": "teman-tumbuh",
-      "publisherName": "Teman Tumbuh",
-      "publisherUsername": "@temantumbuh",
-      "publisherType": "editorial"
+      "publisherId": "gerak-aktif",
+      "publisherName": "Gerak Aktif",
+      "publisherUsername": "@gerak-aktif.connected",
+      "publisherType": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/men/24.jpg"
     },
     {
       "audience": "Pekerja",
       "text": "Kemajuan tim tumbuh dari harapan yang dibicarakan secara terbuka. Jika rencanamu berubah, susun ulang urutan tugas dan komunikasikan batas waktu yang realistis kepada pihak terkait. Keberhasilan tidak selalu terlihat sebagai lompatan besar; pekerjaan rapi yang konsisten juga membangun kepercayaan.",
       "id": "motivation-048",
-      "publisherId": "besok-lebih-baik",
-      "publisherName": "Besok Lebih Baik",
-      "publisherUsername": "@besoklebihbaik",
-      "publisherType": "editorial"
+      "publisherId": "cara-belajar",
+      "publisherName": "Cara Belajar",
+      "publisherUsername": "@cara-belajar.connected",
+      "publisherType": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/women/24.jpg"
     },
     {
       "audience": "Pelajar",
       "text": "Jadwal yang realistis memberi ruang untuk belajar, tidur, dan hidup dengan seimbang. Tidak semua hari berjalan mulus; menjaga kebiasaan belajar yang sederhana tetap lebih berarti daripada menunggu suasana sempurna. Jangan lupa tidur dan makan dengan baik; tubuh yang terjaga ikut membantu kamu berpikir lebih jernih.",
       "id": "motivation-049",
-      "publisherId": "jurnal-fokus",
-      "publisherName": "Jurnal Fokus",
-      "publisherUsername": "@jurnalfokus",
-      "publisherType": "editorial"
+      "publisherId": "konsistensi-belajar",
+      "publisherName": "Konsistensi Belajar",
+      "publisherUsername": "@konsistensi-belajar.connected",
+      "publisherType": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/men/25.jpg"
     },
     {
       "audience": "Pekerja",
       "text": "Keahlianmu berkembang saat kamu menerima umpan balik tanpa menjadikannya serangan pribadi. Jika tugas terasa terlalu besar, sepakati hasil paling kecil yang bisa diselesaikan terlebih dahulu dan mulai dari sana. Kamu berhak meminta kejelasan ketika prioritas bertabrakan agar waktu dan energimu digunakan dengan lebih sehat.",
       "id": "motivation-050",
-      "publisherId": "kata-yang-menjaga",
-      "publisherName": "Kata yang Menjaga",
-      "publisherUsername": "@katayangmenjaga",
-      "publisherType": "editorial"
+      "publisherId": "catatan-pengetahuan",
+      "publisherName": "Catatan Pengetahuan",
+      "publisherUsername": "@catatan-pengetahuan.connected",
+      "publisherType": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/women/25.jpg"
     },
     {
       "audience": "Pelajar",
       "text": "Satu bab yang selesai dengan pemahaman lebih kuat daripada daftar panjang yang terburu-buru. Coba tandai satu konsep yang masih membingungkan, lalu pecah menjadi pertanyaan yang bisa kamu jawab satu per satu. Malam ini cukup siapkan bahan untuk sesi berikutnya dan beri dirimu kesempatan memulai lagi dengan lebih tenang.",
       "id": "motivation-051",
-      "publisherId": "satu-langkah",
-      "publisherName": "Satu Langkah",
-      "publisherUsername": "@satulangkah",
-      "publisherType": "editorial"
+      "publisherId": "your-motivation",
+      "publisherName": "Your Motivation",
+      "publisherUsername": "@your-motivation.connected",
+      "publisherType": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/men/1.jpg"
     },
     {
       "audience": "Pekerja",
       "text": "Batas waktu membantu ketika disertai prioritas dan komunikasi yang realistis. Evaluasi cara kerja tanpa menghakimi diri; perbaikan proses biasanya lahir dari pengamatan yang tenang dan spesifik. Sediakan waktu untuk hidup di luar pekerjaan; pemulihan adalah bagian dari kemampuan bertahan dalam jangka panjang.",
       "id": "motivation-052",
-      "publisherId": "ruang-pulih",
-      "publisherName": "Ruang Pulih",
-      "publisherUsername": "@ruangpulih",
-      "publisherType": "editorial"
+      "publisherId": "strengthening",
+      "publisherName": "Strengthening",
+      "publisherUsername": "@strengthening.connected",
+      "publisherType": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/women/1.jpg"
     },
     {
       "audience": "Pelajar",
       "text": "Kamu berhak merasa bangga atas usaha yang tidak selalu dilihat orang lain. Buat target yang bisa dikerjakan hari ini, seperti menyelesaikan satu set soal dengan teliti dan mengevaluasi jawabannya. Ukur kemajuan dari pemahaman dan konsistensi, bukan dari seberapa cepat orang lain menyelesaikan targetnya.",
       "id": "motivation-053",
-      "publisherId": "ruang-bertumbuh",
-      "publisherName": "Ruang Bertumbuh",
-      "publisherUsername": "@ruangbertumbuh",
-      "publisherType": "editorial"
+      "publisherId": "not-today",
+      "publisherName": "Not Today",
+      "publisherUsername": "@not-today.connected",
+      "publisherType": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/men/2.jpg"
     },
     {
       "audience": "Pekerja",
       "text": "Membuat catatan keputusan hari ini bisa menghemat kebingungan esok pagi. Menyusun batas kerja yang sehat bukan tanda kurang peduli; itu membantu kamu hadir dengan tenaga yang lebih utuh. Nilai dirimu tidak ditentukan oleh daftar tugas yang belum selesai, melainkan juga oleh cara kamu menjaga diri.",
       "id": "motivation-054",
-      "publisherId": "proses-belajar",
-      "publisherName": "Proses Belajar",
-      "publisherUsername": "@prosesbelajar",
-      "publisherType": "editorial"
+      "publisherId": "back-the-soul",
+      "publisherName": "Back the Soul",
+      "publisherUsername": "@back-the-soul.connected",
+      "publisherType": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/women/2.jpg"
     },
     {
       "audience": "Pelajar",
       "text": "Mulailah dari materi yang paling membingungkan agar waktumu dipakai dengan sadar. Saat perhatian mulai terpecah, singkirkan satu gangguan dan kerjakan satu tugas sampai selesai sebelum berpindah. Satu latihan yang dibahas sampai mengerti dapat menjadi dasar kuat untuk menghadapi soal dengan bentuk berbeda.",
       "id": "motivation-055",
-      "publisherId": "back-the-soul",
-      "publisherName": "Back the Soul",
-      "publisherUsername": "@backthesoul",
-      "publisherType": "editorial"
+      "publisherId": "ruang-bertumbuh",
+      "publisherName": "Ruang Bertumbuh",
+      "publisherUsername": "@ruang-bertumbuh.connected",
+      "publisherType": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/men/3.jpg"
     },
     {
       "audience": "Pekerja",
       "text": "Tidak semua peluang harus diambil; pilih yang sejalan dengan tujuanmu. Kamu tidak harus menyelesaikan semuanya hari ini; pilih hal yang memang menjadi tanggung jawab dan urutkan dengan jelas. Akhiri hari dengan menuliskan satu hal yang selesai dan satu hal yang memang perlu dilanjutkan besok.",
       "id": "motivation-056",
-      "publisherId": "pagi-berani",
-      "publisherName": "Pagi Berani",
-      "publisherUsername": "@pagiberani",
-      "publisherType": "editorial"
+      "publisherId": "satu-langkah",
+      "publisherName": "Satu Langkah",
+      "publisherUsername": "@satu-langkah.connected",
+      "publisherType": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/women/3.jpg"
     },
     {
       "audience": "Pelajar",
       "text": "Bertanya bukan tanda lemah; itu cara aktif mengisi bagian yang belum jelas. Simpan catatan kecil tentang apa yang sudah kamu pahami agar kemajuanmu terlihat, bukan cuma terasa jauh. Mintalah bantuan pada bagian yang spesifik agar orang lain dapat mendukungmu tanpa mengambil alih proses belajarmu.",
       "id": "motivation-057",
-      "publisherId": "not-today",
-      "publisherName": "Not Today",
-      "publisherUsername": "@nottoday.id",
-      "publisherType": "editorial"
+      "publisherId": "jurnal-fokus",
+      "publisherName": "Jurnal Fokus",
+      "publisherUsername": "@jurnal-fokus.connected",
+      "publisherType": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/men/4.jpg"
     },
     {
       "audience": "Pekerja",
       "text": "Kualitas hidup di luar kantor juga bagian dari keberhasilan jangka panjang. Jika rencanamu berubah, susun ulang urutan tugas dan komunikasikan batas waktu yang realistis kepada pihak terkait. Keberhasilan tidak selalu terlihat sebagai lompatan besar; pekerjaan rapi yang konsisten juga membangun kepercayaan.",
       "id": "motivation-058",
-      "publisherId": "lawan-ragu",
-      "publisherName": "Lawan Ragu",
-      "publisherUsername": "@lawanragu",
-      "publisherType": "editorial"
+      "publisherId": "teman-tumbuh",
+      "publisherName": "Teman Tumbuh",
+      "publisherUsername": "@teman-tumbuh.connected",
+      "publisherType": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/women/4.jpg"
     },
     {
       "audience": "Pelajar",
       "text": "Ulangi materi sebelum lupa, bukan hanya ketika ujian sudah dekat. Tidak semua hari berjalan mulus; menjaga kebiasaan belajar yang sederhana tetap lebih berarti daripada menunggu suasana sempurna. Jangan lupa tidur dan makan dengan baik; tubuh yang terjaga ikut membantu kamu berpikir lebih jernih.",
       "id": "motivation-059",
-      "publisherId": "strengthening",
-      "publisherName": "Strengthening",
-      "publisherUsername": "@strengthening.daily",
-      "publisherType": "editorial"
+      "publisherId": "batas-sehat",
+      "publisherName": "Batas Sehat",
+      "publisherUsername": "@batas-sehat.connected",
+      "publisherType": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/men/5.jpg"
     },
     {
       "audience": "Pekerja",
       "text": "Hari yang baik kadang berarti pulang tepat waktu setelah menyelesaikan hal terpenting. Jika tugas terasa terlalu besar, sepakati hasil paling kecil yang bisa diselesaikan terlebih dahulu dan mulai dari sana. Kamu berhak meminta kejelasan ketika prioritas bertabrakan agar waktu dan energimu digunakan dengan lebih sehat.",
       "id": "motivation-060",
-      "publisherId": "batas-sehat",
-      "publisherName": "Batas Sehat",
-      "publisherUsername": "@batassehat",
-      "publisherType": "editorial"
+      "publisherId": "lawan-ragu",
+      "publisherName": "Lawan Ragu",
+      "publisherUsername": "@lawan-ragu.connected",
+      "publisherType": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/women/5.jpg"
     },
     {
       "audience": "Pelajar",
       "text": "Kesempatan belajar hari ini adalah bekal yang bisa kamu bawa ke banyak pilihan. Coba tandai satu konsep yang masih membingungkan, lalu pecah menjadi pertanyaan yang bisa kamu jawab satu per satu. Malam ini cukup siapkan bahan untuk sesi berikutnya dan beri dirimu kesempatan memulai lagi dengan lebih tenang.",
       "id": "motivation-061",
-      "publisherId": "your-motivation",
-      "publisherName": "Your Motivation",
-      "publisherUsername": "@yourmotivation.id",
-      "publisherType": "editorial"
+      "publisherId": "pagi-berani",
+      "publisherName": "Pagi Berani",
+      "publisherUsername": "@pagi-berani.connected",
+      "publisherType": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/men/6.jpg"
     },
     {
       "audience": "Pekerja",
       "text": "Rasa lelahmu pantas didengar, bukan selalu ditutupi dengan kesibukan baru. Evaluasi cara kerja tanpa menghakimi diri; perbaikan proses biasanya lahir dari pengamatan yang tenang dan spesifik. Sediakan waktu untuk hidup di luar pekerjaan; pemulihan adalah bagian dari kemampuan bertahan dalam jangka panjang.",
       "id": "motivation-062",
-      "publisherId": "teman-tumbuh",
-      "publisherName": "Teman Tumbuh",
-      "publisherUsername": "@temantumbuh",
-      "publisherType": "editorial"
+      "publisherId": "proses-belajar",
+      "publisherName": "Proses Belajar",
+      "publisherUsername": "@proses-belajar.connected",
+      "publisherType": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/women/6.jpg"
     },
     {
       "audience": "Pelajar",
       "text": "Jangan biarkan satu hasil latihan menentukan keyakinanmu sepanjang hari. Buat target yang bisa dikerjakan hari ini, seperti menyelesaikan satu set soal dengan teliti dan mengevaluasi jawabannya. Ukur kemajuan dari pemahaman dan konsistensi, bukan dari seberapa cepat orang lain menyelesaikan targetnya.",
       "id": "motivation-063",
-      "publisherId": "besok-lebih-baik",
-      "publisherName": "Besok Lebih Baik",
-      "publisherUsername": "@besoklebihbaik",
-      "publisherType": "editorial"
+      "publisherId": "ruang-pulih",
+      "publisherName": "Ruang Pulih",
+      "publisherUsername": "@ruang-pulih.connected",
+      "publisherType": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/men/7.jpg"
     },
     {
       "audience": "Pekerja",
       "text": "Kamu bisa memperbaiki cara kerja tanpa menganggap dirimu gagal. Menyusun batas kerja yang sehat bukan tanda kurang peduli; itu membantu kamu hadir dengan tenaga yang lebih utuh. Nilai dirimu tidak ditentukan oleh daftar tugas yang belum selesai, melainkan juga oleh cara kamu menjaga diri.",
       "id": "motivation-064",
-      "publisherId": "jurnal-fokus",
-      "publisherName": "Jurnal Fokus",
-      "publisherUsername": "@jurnalfokus",
-      "publisherType": "editorial"
+      "publisherId": "kata-yang-menjaga",
+      "publisherName": "Kata yang Menjaga",
+      "publisherUsername": "@kata-yang-menjaga.connected",
+      "publisherType": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/women/7.jpg"
     },
     {
       "audience": "Pelajar",
       "text": "Atur jeda sebelum fokusmu habis; pikiran juga perlu ruang untuk pulih. Saat perhatian mulai terpecah, singkirkan satu gangguan dan kerjakan satu tugas sampai selesai sebelum berpindah. Satu latihan yang dibahas sampai mengerti dapat menjadi dasar kuat untuk menghadapi soal dengan bentuk berbeda.",
       "id": "motivation-065",
-      "publisherId": "kata-yang-menjaga",
-      "publisherName": "Kata yang Menjaga",
-      "publisherUsername": "@katayangmenjaga",
-      "publisherType": "editorial"
+      "publisherId": "besok-lebih-baik",
+      "publisherName": "Besok Lebih Baik",
+      "publisherUsername": "@besok-lebih-baik.connected",
+      "publisherType": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/men/8.jpg"
     },
     {
       "audience": "Pekerja",
       "text": "Jadwal yang manusiawi membuat komitmen lebih mudah dijaga. Kamu tidak harus menyelesaikan semuanya hari ini; pilih hal yang memang menjadi tanggung jawab dan urutkan dengan jelas. Akhiri hari dengan menuliskan satu hal yang selesai dan satu hal yang memang perlu dilanjutkan besok.",
       "id": "motivation-066",
-      "publisherId": "satu-langkah",
-      "publisherName": "Satu Langkah",
-      "publisherUsername": "@satulangkah",
-      "publisherType": "editorial"
+      "publisherId": "matematika-dasar",
+      "publisherName": "Matematika Dasar",
+      "publisherUsername": "@matematika-dasar.connected",
+      "publisherType": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/women/8.jpg"
     },
     {
       "audience": "Pelajar",
       "text": "Kamu sedang membangun kemampuan, bukan sekadar mengejar angka di rapor. Simpan catatan kecil tentang apa yang sudah kamu pahami agar kemajuanmu terlihat, bukan cuma terasa jauh. Mintalah bantuan pada bagian yang spesifik agar orang lain dapat mendukungmu tanpa mengambil alih proses belajarmu.",
       "id": "motivation-067",
-      "publisherId": "ruang-pulih",
-      "publisherName": "Ruang Pulih",
-      "publisherUsername": "@ruangpulih",
-      "publisherType": "editorial"
+      "publisherId": "algebra-menyenangkan",
+      "publisherName": "Algebra Menyenangkan",
+      "publisherUsername": "@algebra-menyenangkan.connected",
+      "publisherType": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/men/9.jpg"
     },
     {
       "audience": "Pekerja",
       "text": "Menolak dengan sopan kadang diperlukan agar pekerjaan yang sudah dijanjikan tetap berkualitas. Jika rencanamu berubah, susun ulang urutan tugas dan komunikasikan batas waktu yang realistis kepada pihak terkait. Keberhasilan tidak selalu terlihat sebagai lompatan besar; pekerjaan rapi yang konsisten juga membangun kepercayaan.",
       "id": "motivation-068",
-      "publisherId": "ruang-bertumbuh",
-      "publisherName": "Ruang Bertumbuh",
-      "publisherUsername": "@ruangbertumbuh",
-      "publisherType": "editorial"
+      "publisherId": "kalkulus-terapan",
+      "publisherName": "Kalkulus Terapan",
+      "publisherUsername": "@kalkulus-terapan.connected",
+      "publisherType": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/women/9.jpg"
     },
     {
       "audience": "Pelajar",
       "text": "Simpan ponsel sebentar dan beri perhatian penuh pada satu tugas. Tidak semua hari berjalan mulus; menjaga kebiasaan belajar yang sederhana tetap lebih berarti daripada menunggu suasana sempurna. Jangan lupa tidur dan makan dengan baik; tubuh yang terjaga ikut membantu kamu berpikir lebih jernih.",
       "id": "motivation-069",
-      "publisherId": "proses-belajar",
-      "publisherName": "Proses Belajar",
-      "publisherUsername": "@prosesbelajar",
-      "publisherType": "editorial"
+      "publisherId": "probabilitas-harian",
+      "publisherName": "Probabilitas Harian",
+      "publisherUsername": "@probabilitas-harian.connected",
+      "publisherType": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/men/10.jpg"
     },
     {
       "audience": "Pekerja",
       "text": "Kepemimpinan terlihat dari kejelasan, konsistensi, dan perhatian pada orang lain. Jika tugas terasa terlalu besar, sepakati hasil paling kecil yang bisa diselesaikan terlebih dahulu dan mulai dari sana. Kamu berhak meminta kejelasan ketika prioritas bertabrakan agar waktu dan energimu digunakan dengan lebih sehat.",
       "id": "motivation-070",
-      "publisherId": "back-the-soul",
-      "publisherName": "Back the Soul",
-      "publisherUsername": "@backthesoul",
-      "publisherType": "editorial"
+      "publisherId": "geometri-visual",
+      "publisherName": "Geometri Visual",
+      "publisherUsername": "@geometri-visual.connected",
+      "publisherType": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/women/10.jpg"
     },
     {
       "audience": "Pelajar",
       "text": "Progres sering terasa biasa saat dijalani, sampai suatu hari kamu melihat jaraknya. Coba tandai satu konsep yang masih membingungkan, lalu pecah menjadi pertanyaan yang bisa kamu jawab satu per satu. Malam ini cukup siapkan bahan untuk sesi berikutnya dan beri dirimu kesempatan memulai lagi dengan lebih tenang.",
       "id": "motivation-071",
-      "publisherId": "pagi-berani",
-      "publisherName": "Pagi Berani",
-      "publisherUsername": "@pagiberani",
-      "publisherType": "editorial"
+      "publisherId": "fisika-ringkas",
+      "publisherName": "Fisika Ringkas",
+      "publisherUsername": "@fisika-ringkas.connected",
+      "publisherType": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/men/11.jpg"
     },
     {
       "audience": "Pekerja",
       "text": "Beri dirimu waktu memahami masalah sebelum menawarkan solusi cepat. Evaluasi cara kerja tanpa menghakimi diri; perbaikan proses biasanya lahir dari pengamatan yang tenang dan spesifik. Sediakan waktu untuk hidup di luar pekerjaan; pemulihan adalah bagian dari kemampuan bertahan dalam jangka panjang.",
       "id": "motivation-072",
-      "publisherId": "not-today",
-      "publisherName": "Not Today",
-      "publisherUsername": "@nottoday.id",
-      "publisherType": "editorial"
+      "publisherId": "gerak-dan-energi",
+      "publisherName": "Gerak dan Energi",
+      "publisherUsername": "@gerak-dan-energi.connected",
+      "publisherType": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/women/11.jpg"
     },
     {
       "audience": "Pelajar",
       "text": "Kalau rencana belajar gagal, evaluasi waktunya dan buat langkah yang lebih sederhana. Buat target yang bisa dikerjakan hari ini, seperti menyelesaikan satu set soal dengan teliti dan mengevaluasi jawabannya. Ukur kemajuan dari pemahaman dan konsistensi, bukan dari seberapa cepat orang lain menyelesaikan targetnya.",
       "id": "motivation-073",
-      "publisherId": "lawan-ragu",
-      "publisherName": "Lawan Ragu",
-      "publisherUsername": "@lawanragu",
-      "publisherType": "editorial"
+      "publisherId": "gelombang-lab",
+      "publisherName": "Gelombang Lab",
+      "publisherUsername": "@gelombang-lab.connected",
+      "publisherType": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/men/12.jpg"
     },
     {
       "audience": "Pekerja",
       "text": "Minta bantuan ketika dibutuhkan; kolaborasi bukan tanda kurang mampu. Menyusun batas kerja yang sehat bukan tanda kurang peduli; itu membantu kamu hadir dengan tenaga yang lebih utuh. Nilai dirimu tidak ditentukan oleh daftar tugas yang belum selesai, melainkan juga oleh cara kamu menjaga diri.",
       "id": "motivation-074",
-      "publisherId": "strengthening",
-      "publisherName": "Strengthening",
-      "publisherUsername": "@strengthening.daily",
-      "publisherType": "editorial"
+      "publisherId": "listrik-sederhana",
+      "publisherName": "Listrik Sederhana",
+      "publisherUsername": "@listrik-sederhana.connected",
+      "publisherType": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/women/12.jpg"
     },
     {
       "audience": "Pelajar",
       "text": "Tidak semua orang belajar dengan kecepatan sama; temukan cara yang cocok untukmu. Saat perhatian mulai terpecah, singkirkan satu gangguan dan kerjakan satu tugas sampai selesai sebelum berpindah. Satu latihan yang dibahas sampai mengerti dapat menjadi dasar kuat untuk menghadapi soal dengan bentuk berbeda.",
       "id": "motivation-075",
-      "publisherId": "batas-sehat",
-      "publisherName": "Batas Sehat",
-      "publisherUsername": "@batassehat",
-      "publisherType": "editorial"
+      "publisherId": "langit-fisika",
+      "publisherName": "Langit Fisika",
+      "publisherUsername": "@langit-fisika.connected",
+      "publisherType": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/men/13.jpg"
     },
     {
       "audience": "Pekerja",
       "text": "Kamu tidak harus tersedia setiap menit untuk menjadi rekan kerja yang dapat diandalkan. Kamu tidak harus menyelesaikan semuanya hari ini; pilih hal yang memang menjadi tanggung jawab dan urutkan dengan jelas. Akhiri hari dengan menuliskan satu hal yang selesai dan satu hal yang memang perlu dilanjutkan besok.",
       "id": "motivation-076",
-      "publisherId": "your-motivation",
-      "publisherName": "Your Motivation",
-      "publisherUsername": "@yourmotivation.id",
-      "publisherType": "editorial"
+      "publisherId": "biologi-sel",
+      "publisherName": "Biologi Sel",
+      "publisherUsername": "@biologi-sel.connected",
+      "publisherType": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/women/13.jpg"
     },
     {
       "audience": "Pelajar",
       "text": "Setiap menit fokus adalah investasi kecil untuk keputusan yang lebih luas. Simpan catatan kecil tentang apa yang sudah kamu pahami agar kemajuanmu terlihat, bukan cuma terasa jauh. Mintalah bantuan pada bagian yang spesifik agar orang lain dapat mendukungmu tanpa mengambil alih proses belajarmu.",
       "id": "motivation-077",
-      "publisherId": "teman-tumbuh",
-      "publisherName": "Teman Tumbuh",
-      "publisherUsername": "@temantumbuh",
-      "publisherType": "editorial"
+      "publisherId": "dna-dan-kehidupan",
+      "publisherName": "DNA dan Kehidupan",
+      "publisherUsername": "@dna-dan-kehidupan.connected",
+      "publisherType": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/men/14.jpg"
     },
     {
       "audience": "Pekerja",
       "text": "Mulai rapat dengan tujuan yang jelas agar waktu semua orang dihargai. Jika rencanamu berubah, susun ulang urutan tugas dan komunikasikan batas waktu yang realistis kepada pihak terkait. Keberhasilan tidak selalu terlihat sebagai lompatan besar; pekerjaan rapi yang konsisten juga membangun kepercayaan.",
       "id": "motivation-078",
-      "publisherId": "besok-lebih-baik",
-      "publisherName": "Besok Lebih Baik",
-      "publisherUsername": "@besoklebihbaik",
-      "publisherType": "editorial"
+      "publisherId": "ekologi-hari-ini",
+      "publisherName": "Ekologi Hari Ini",
+      "publisherUsername": "@ekologi-hari-ini.connected",
+      "publisherType": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/women/14.jpg"
     },
     {
       "audience": "Pelajar",
       "text": "Latihan yang jujur menunjukkan kemampuan sebenarnya dan memberi arah yang jelas. Tidak semua hari berjalan mulus; menjaga kebiasaan belajar yang sederhana tetap lebih berarti daripada menunggu suasana sempurna. Jangan lupa tidur dan makan dengan baik; tubuh yang terjaga ikut membantu kamu berpikir lebih jernih.",
       "id": "motivation-079",
-      "publisherId": "jurnal-fokus",
-      "publisherName": "Jurnal Fokus",
-      "publisherUsername": "@jurnalfokus",
-      "publisherType": "editorial"
+      "publisherId": "tubuh-manusia",
+      "publisherName": "Tubuh Manusia",
+      "publisherUsername": "@tubuh-manusia.connected",
+      "publisherType": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/men/15.jpg"
     },
     {
       "audience": "Pekerja",
       "text": "Kemampuan terbaikmu muncul ketika fokus dan energi dijaga bersama. Jika tugas terasa terlalu besar, sepakati hasil paling kecil yang bisa diselesaikan terlebih dahulu dan mulai dari sana. Kamu berhak meminta kejelasan ketika prioritas bertabrakan agar waktu dan energimu digunakan dengan lebih sehat.",
       "id": "motivation-080",
-      "publisherId": "kata-yang-menjaga",
-      "publisherName": "Kata yang Menjaga",
-      "publisherUsername": "@katayangmenjaga",
-      "publisherType": "editorial"
+      "publisherId": "botani-cerdas",
+      "publisherName": "Botani Cerdas",
+      "publisherUsername": "@botani-cerdas.connected",
+      "publisherType": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/women/15.jpg"
     },
     {
       "audience": "Pelajar",
       "text": "Kamu boleh mengubah metode belajar ketika metode lama tidak lagi membantu. Coba tandai satu konsep yang masih membingungkan, lalu pecah menjadi pertanyaan yang bisa kamu jawab satu per satu. Malam ini cukup siapkan bahan untuk sesi berikutnya dan beri dirimu kesempatan memulai lagi dengan lebih tenang.",
       "id": "motivation-081",
-      "publisherId": "satu-langkah",
-      "publisherName": "Satu Langkah",
-      "publisherUsername": "@satulangkah",
-      "publisherType": "editorial"
+      "publisherId": "kimia-dasar",
+      "publisherName": "Kimia Dasar",
+      "publisherUsername": "@kimia-dasar.connected",
+      "publisherType": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/men/16.jpg"
     },
     {
       "audience": "Pekerja",
       "text": "Satu percakapan sulit yang dilakukan dengan hormat dapat mencegah banyak salah paham. Evaluasi cara kerja tanpa menghakimi diri; perbaikan proses biasanya lahir dari pengamatan yang tenang dan spesifik. Sediakan waktu untuk hidup di luar pekerjaan; pemulihan adalah bagian dari kemampuan bertahan dalam jangka panjang.",
       "id": "motivation-082",
-      "publisherId": "ruang-pulih",
-      "publisherName": "Ruang Pulih",
-      "publisherUsername": "@ruangpulih",
-      "publisherType": "editorial"
+      "publisherId": "ikatan-kimia",
+      "publisherName": "Ikatan Kimia",
+      "publisherUsername": "@ikatan-kimia.connected",
+      "publisherType": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/women/16.jpg"
     },
     {
       "audience": "Pelajar",
       "text": "Jangan menilai dirimu dari satu hari yang berat. Buat target yang bisa dikerjakan hari ini, seperti menyelesaikan satu set soal dengan teliti dan mengevaluasi jawabannya. Ukur kemajuan dari pemahaman dan konsistensi, bukan dari seberapa cepat orang lain menyelesaikan targetnya.",
       "id": "motivation-083",
-      "publisherId": "ruang-bertumbuh",
-      "publisherName": "Ruang Bertumbuh",
-      "publisherUsername": "@ruangbertumbuh",
-      "publisherType": "editorial"
+      "publisherId": "reaksi-terukur",
+      "publisherName": "Reaksi Terukur",
+      "publisherUsername": "@reaksi-terukur.connected",
+      "publisherType": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/men/17.jpg"
     },
     {
       "audience": "Pekerja",
       "text": "Berhenti sejenak sebelum membalas pesan bisa memperbaiki nada dan isi. Menyusun batas kerja yang sehat bukan tanda kurang peduli; itu membantu kamu hadir dengan tenaga yang lebih utuh. Nilai dirimu tidak ditentukan oleh daftar tugas yang belum selesai, melainkan juga oleh cara kamu menjaga diri.",
       "id": "motivation-084",
-      "publisherId": "proses-belajar",
-      "publisherName": "Proses Belajar",
-      "publisherUsername": "@prosesbelajar",
-      "publisherType": "editorial"
+      "publisherId": "laboratorium-aman",
+      "publisherName": "Laboratorium Aman",
+      "publisherUsername": "@laboratorium-aman.connected",
+      "publisherType": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/women/17.jpg"
     },
     {
       "audience": "Pelajar",
       "text": "Mengingat kembali tanpa melihat catatan membantu otak memperkuat pemahaman. Saat perhatian mulai terpecah, singkirkan satu gangguan dan kerjakan satu tugas sampai selesai sebelum berpindah. Satu latihan yang dibahas sampai mengerti dapat menjadi dasar kuat untuk menghadapi soal dengan bentuk berbeda.",
       "id": "motivation-085",
-      "publisherId": "back-the-soul",
-      "publisherName": "Back the Soul",
-      "publisherUsername": "@backthesoul",
-      "publisherType": "editorial"
+      "publisherId": "molekul-dan-materi",
+      "publisherName": "Molekul dan Materi",
+      "publisherUsername": "@molekul-dan-materi.connected",
+      "publisherType": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/men/18.jpg"
     },
     {
       "audience": "Pekerja",
       "text": "Pekerjaanmu penting, tetapi kesehatanmu bukan sesuatu yang bisa ditukar terus-menerus. Kamu tidak harus menyelesaikan semuanya hari ini; pilih hal yang memang menjadi tanggung jawab dan urutkan dengan jelas. Akhiri hari dengan menuliskan satu hal yang selesai dan satu hal yang memang perlu dilanjutkan besok.",
       "id": "motivation-086",
-      "publisherId": "pagi-berani",
-      "publisherName": "Pagi Berani",
-      "publisherUsername": "@pagiberani",
-      "publisherType": "editorial"
+      "publisherId": "ai-secara-jelas",
+      "publisherName": "AI Secara Jelas",
+      "publisherUsername": "@ai-secara-jelas.connected",
+      "publisherType": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/women/18.jpg"
     },
     {
       "audience": "Pelajar",
       "text": "Pilih satu prioritas belajar; terlalu banyak target sekaligus membuat semuanya tertunda. Simpan catatan kecil tentang apa yang sudah kamu pahami agar kemajuanmu terlihat, bukan cuma terasa jauh. Mintalah bantuan pada bagian yang spesifik agar orang lain dapat mendukungmu tanpa mengambil alih proses belajarmu.",
       "id": "motivation-087",
-      "publisherId": "not-today",
-      "publisherName": "Not Today",
-      "publisherUsername": "@nottoday.id",
-      "publisherType": "editorial"
+      "publisherId": "data-dan-algoritma",
+      "publisherName": "Data dan Algoritma",
+      "publisherUsername": "@data-dan-algoritma.connected",
+      "publisherType": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/men/19.jpg"
     },
     {
       "audience": "Pekerja",
       "text": "Jika rencana tidak berjalan, ambil fakta yang ada lalu pilih penyesuaian berikutnya. Jika rencanamu berubah, susun ulang urutan tugas dan komunikasikan batas waktu yang realistis kepada pihak terkait. Keberhasilan tidak selalu terlihat sebagai lompatan besar; pekerjaan rapi yang konsisten juga membangun kepercayaan.",
       "id": "motivation-088",
-      "publisherId": "lawan-ragu",
-      "publisherName": "Lawan Ragu",
-      "publisherUsername": "@lawanragu",
-      "publisherType": "editorial"
+      "publisherId": "teknologi-untuk-semua",
+      "publisherName": "Teknologi untuk Semua",
+      "publisherUsername": "@teknologi-untuk-semua.connected",
+      "publisherType": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/women/19.jpg"
     },
     {
       "audience": "Pelajar",
       "text": "Sebelum menyebut dirimu gagal, periksa lagi seberapa jauh kamu sudah bertahan. Tidak semua hari berjalan mulus; menjaga kebiasaan belajar yang sederhana tetap lebih berarti daripada menunggu suasana sempurna. Jangan lupa tidur dan makan dengan baik; tubuh yang terjaga ikut membantu kamu berpikir lebih jernih.",
       "id": "motivation-089",
-      "publisherId": "strengthening",
-      "publisherName": "Strengthening",
-      "publisherUsername": "@strengthening.daily",
-      "publisherType": "editorial"
+      "publisherId": "aman-digital",
+      "publisherName": "Aman Digital",
+      "publisherUsername": "@aman-digital.connected",
+      "publisherType": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/men/20.jpg"
     },
     {
       "audience": "Pekerja",
       "text": "Kepercayaan profesional tumbuh dari komitmen yang jelas dan kabar yang tepat waktu. Jika tugas terasa terlalu besar, sepakati hasil paling kecil yang bisa diselesaikan terlebih dahulu dan mulai dari sana. Kamu berhak meminta kejelasan ketika prioritas bertabrakan agar waktu dan energimu digunakan dengan lebih sehat.",
       "id": "motivation-090",
-      "publisherId": "batas-sehat",
-      "publisherName": "Batas Sehat",
-      "publisherUsername": "@batassehat",
-      "publisherType": "editorial"
+      "publisherId": "etika-teknologi",
+      "publisherName": "Etika Teknologi",
+      "publisherUsername": "@etika-teknologi.connected",
+      "publisherType": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/women/20.jpg"
     },
     {
       "audience": "Pelajar",
       "text": "Waktu istirahat yang terencana menjaga semangatmu tetap bisa dipakai besok. Coba tandai satu konsep yang masih membingungkan, lalu pecah menjadi pertanyaan yang bisa kamu jawab satu per satu. Malam ini cukup siapkan bahan untuk sesi berikutnya dan beri dirimu kesempatan memulai lagi dengan lebih tenang.",
       "id": "motivation-091",
-      "publisherId": "your-motivation",
-      "publisherName": "Your Motivation",
-      "publisherUsername": "@yourmotivation.id",
-      "publisherType": "editorial"
+      "publisherId": "nalar-sains",
+      "publisherName": "Nalar Sains",
+      "publisherUsername": "@nalar-sains.connected",
+      "publisherType": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/men/21.jpg"
     },
     {
       "audience": "Pekerja",
       "text": "Berikan perhatian penuh pada tugas yang sedang kamu kerjakan, satu demi satu. Evaluasi cara kerja tanpa menghakimi diri; perbaikan proses biasanya lahir dari pengamatan yang tenang dan spesifik. Sediakan waktu untuk hidup di luar pekerjaan; pemulihan adalah bagian dari kemampuan bertahan dalam jangka panjang.",
       "id": "motivation-092",
-      "publisherId": "teman-tumbuh",
-      "publisherName": "Teman Tumbuh",
-      "publisherUsername": "@temantumbuh",
-      "publisherType": "editorial"
+      "publisherId": "literasi-media",
+      "publisherName": "Literasi Media",
+      "publisherUsername": "@literasi-media.connected",
+      "publisherType": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/women/21.jpg"
     },
     {
       "audience": "Pelajar",
       "text": "Belajar bersama teman akan kuat jika kalian saling menjelaskan, bukan sekadar berkumpul. Buat target yang bisa dikerjakan hari ini, seperti menyelesaikan satu set soal dengan teliti dan mengevaluasi jawabannya. Ukur kemajuan dari pemahaman dan konsistensi, bukan dari seberapa cepat orang lain menyelesaikan targetnya.",
       "id": "motivation-093",
-      "publisherId": "besok-lebih-baik",
-      "publisherName": "Besok Lebih Baik",
-      "publisherUsername": "@besoklebihbaik",
-      "publisherType": "editorial"
+      "publisherId": "ruang-budaya",
+      "publisherName": "Ruang Budaya",
+      "publisherUsername": "@ruang-budaya.connected",
+      "publisherType": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/men/22.jpg"
     },
     {
       "audience": "Pekerja",
       "text": "Perubahan kecil pada alur kerja dapat membebaskan waktu untuk pekerjaan yang lebih bernilai. Menyusun batas kerja yang sehat bukan tanda kurang peduli; itu membantu kamu hadir dengan tenaga yang lebih utuh. Nilai dirimu tidak ditentukan oleh daftar tugas yang belum selesai, melainkan juga oleh cara kamu menjaga diri.",
       "id": "motivation-094",
-      "publisherId": "jurnal-fokus",
-      "publisherName": "Jurnal Fokus",
-      "publisherUsername": "@jurnalfokus",
-      "publisherType": "editorial"
+      "publisherId": "peta-sosial",
+      "publisherName": "Peta Sosial",
+      "publisherUsername": "@peta-sosial.connected",
+      "publisherType": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/women/22.jpg"
     },
     {
       "audience": "Pelajar",
       "text": "Jangan takut mengulang dasar; fondasi yang kuat membuat materi lanjut lebih ringan. Saat perhatian mulai terpecah, singkirkan satu gangguan dan kerjakan satu tugas sampai selesai sebelum berpindah. Satu latihan yang dibahas sampai mengerti dapat menjadi dasar kuat untuk menghadapi soal dengan bentuk berbeda.",
       "id": "motivation-095",
-      "publisherId": "kata-yang-menjaga",
-      "publisherName": "Kata yang Menjaga",
-      "publisherUsername": "@katayangmenjaga",
-      "publisherType": "editorial"
+      "publisherId": "wawasan-nusantara",
+      "publisherName": "Wawasan Nusantara",
+      "publisherUsername": "@wawasan-nusantara.connected",
+      "publisherType": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/men/23.jpg"
     },
     {
       "audience": "Pekerja",
       "text": "Tidak apa-apa belum mengetahui semuanya; penting untuk tahu cara mencari jawabannya. Kamu tidak harus menyelesaikan semuanya hari ini; pilih hal yang memang menjadi tanggung jawab dan urutkan dengan jelas. Akhiri hari dengan menuliskan satu hal yang selesai dan satu hal yang memang perlu dilanjutkan besok.",
       "id": "motivation-096",
-      "publisherId": "satu-langkah",
-      "publisherName": "Satu Langkah",
-      "publisherUsername": "@satulangkah",
-      "publisherType": "editorial"
+      "publisherId": "olahraga-sehat",
+      "publisherName": "Olahraga Sehat",
+      "publisherUsername": "@olahraga-sehat.connected",
+      "publisherType": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/women/23.jpg"
     },
     {
       "audience": "Pelajar",
       "text": "Fokus pada apa yang bisa kamu kendalikan: persiapan, perhatian, dan pilihan berikutnya. Simpan catatan kecil tentang apa yang sudah kamu pahami agar kemajuanmu terlihat, bukan cuma terasa jauh. Mintalah bantuan pada bagian yang spesifik agar orang lain dapat mendukungmu tanpa mengambil alih proses belajarmu.",
       "id": "motivation-097",
-      "publisherId": "ruang-pulih",
-      "publisherName": "Ruang Pulih",
-      "publisherUsername": "@ruangpulih",
-      "publisherType": "editorial"
+      "publisherId": "gerak-aktif",
+      "publisherName": "Gerak Aktif",
+      "publisherUsername": "@gerak-aktif.connected",
+      "publisherType": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/men/24.jpg"
     },
     {
       "audience": "Pekerja",
       "text": "Karier bukan garis lurus; pengalaman yang berbeda tetap bisa menjadi bekal. Jika rencanamu berubah, susun ulang urutan tugas dan komunikasikan batas waktu yang realistis kepada pihak terkait. Keberhasilan tidak selalu terlihat sebagai lompatan besar; pekerjaan rapi yang konsisten juga membangun kepercayaan.",
       "id": "motivation-098",
-      "publisherId": "ruang-bertumbuh",
-      "publisherName": "Ruang Bertumbuh",
-      "publisherUsername": "@ruangbertumbuh",
-      "publisherType": "editorial"
+      "publisherId": "cara-belajar",
+      "publisherName": "Cara Belajar",
+      "publisherUsername": "@cara-belajar.connected",
+      "publisherType": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/women/24.jpg"
     },
     {
       "audience": "Pelajar",
       "text": "Hari yang produktif tidak harus penuh; satu tugas penting yang selesai sudah berarti. Tidak semua hari berjalan mulus; menjaga kebiasaan belajar yang sederhana tetap lebih berarti daripada menunggu suasana sempurna. Jangan lupa tidur dan makan dengan baik; tubuh yang terjaga ikut membantu kamu berpikir lebih jernih.",
       "id": "motivation-099",
-      "publisherId": "proses-belajar",
-      "publisherName": "Proses Belajar",
-      "publisherUsername": "@prosesbelajar",
-      "publisherType": "editorial"
+      "publisherId": "konsistensi-belajar",
+      "publisherName": "Konsistensi Belajar",
+      "publisherUsername": "@konsistensi-belajar.connected",
+      "publisherType": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/men/25.jpg"
     },
     {
       "audience": "Pekerja",
       "text": "Pekerjaanmu tidak harus sempurna untuk layak dibagikan dan mendapat masukan. Jika tugas terasa terlalu besar, sepakati hasil paling kecil yang bisa diselesaikan terlebih dahulu dan mulai dari sana. Kamu berhak meminta kejelasan ketika prioritas bertabrakan agar waktu dan energimu digunakan dengan lebih sehat.",
       "id": "motivation-100",
+      "publisherId": "catatan-pengetahuan",
+      "publisherName": "Catatan Pengetahuan",
+      "publisherUsername": "@catatan-pengetahuan.connected",
+      "publisherType": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/women/25.jpg"
+    },
+    {
+      "id": "motivation-101",
+      "audience": "Pelajar",
+      "text": "Sebelum mengakhiri hari, tulis satu hal yang kini lebih kamu pahami dan satu pertanyaan yang masih tersisa. Catatan kecil itu membuat sesi belajar berikutnya punya arah, bukan dimulai dari kebingungan yang sama.",
+      "publisherId": "your-motivation",
+      "publisherName": "Your Motivation",
+      "publisherUsername": "@your-motivation.connected",
+      "publisherType": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/men/1.jpg"
+    },
+    {
+      "id": "motivation-102",
+      "audience": "Pekerja",
+      "text": "Saat pekerjaan menumpuk, pisahkan yang harus selesai hari ini dari yang hanya terasa mendesak. Pilih satu tugas penting, kerjakan tanpa berpindah-pindah, lalu istirahat sebentar sebelum mengambil keputusan berikutnya.",
+      "publisherId": "strengthening",
+      "publisherName": "Strengthening",
+      "publisherUsername": "@strengthening.connected",
+      "publisherType": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/women/1.jpg"
+    },
+    {
+      "id": "motivation-103",
+      "audience": "Semua",
+      "text": "Kalau hari ini belum berjalan sesuai rencana, jangan jadikan satu hari sebagai vonis tentang kemampuanmu. Periksa bagian yang bisa diperbaiki, atur ulang langkah, dan mulai lagi dari tugas paling kecil yang bisa dilakukan sekarang.",
+      "publisherId": "not-today",
+      "publisherName": "Not Today",
+      "publisherUsername": "@not-today.connected",
+      "publisherType": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/men/2.jpg"
+    },
+    {
+      "id": "motivation-104",
+      "audience": "Semua",
+      "text": "Kamu boleh mengakui lelah tanpa membatalkan semua kemajuan yang sudah dibuat. Ambil jeda yang sungguh-sungguh, beri tahu orang yang kamu percaya bila perlu, lalu kembali ketika pikiran lebih jernih.",
       "publisherId": "back-the-soul",
       "publisherName": "Back the Soul",
-      "publisherUsername": "@backthesoul",
-      "publisherType": "editorial"
+      "publisherUsername": "@back-the-soul.connected",
+      "publisherType": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/women/2.jpg"
+    },
+    {
+      "id": "motivation-105",
+      "audience": "Pelajar",
+      "text": "Belajar tidak selalu terasa cepat. Ketika satu konsep sulit, coba jelaskan dengan kalimatmu sendiri, cari contoh yang dekat dengan keseharian, lalu bandingkan dengan sumber tepercaya.",
+      "publisherId": "ruang-bertumbuh",
+      "publisherName": "Ruang Bertumbuh",
+      "publisherUsername": "@ruang-bertumbuh.connected",
+      "publisherType": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/men/3.jpg"
+    },
+    {
+      "id": "motivation-106",
+      "audience": "Pelajar",
+      "text": "Target besar terasa lebih mungkin ketika dipecah menjadi kegiatan yang bisa dicentang. Tentukan durasi yang realistis, siapkan bahan sebelum mulai, dan tutup sesi dengan mencatat langkah lanjutan.",
+      "publisherId": "satu-langkah",
+      "publisherName": "Satu Langkah",
+      "publisherUsername": "@satu-langkah.connected",
+      "publisherType": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/women/3.jpg"
+    },
+    {
+      "id": "motivation-107",
+      "audience": "Pekerja",
+      "text": "Fokus bukan berarti mengerjakan semuanya sekaligus. Matikan satu sumber gangguan, tetapkan batas waktu untuk satu pekerjaan, dan simpan daftar hal lain agar tidak memenuhi kepala.",
+      "publisherId": "jurnal-fokus",
+      "publisherName": "Jurnal Fokus",
+      "publisherUsername": "@jurnal-fokus.connected",
+      "publisherType": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/men/4.jpg"
+    },
+    {
+      "id": "motivation-108",
+      "audience": "Semua",
+      "text": "Kemajuan bersama sering dimulai dari percakapan sederhana: bertanya dengan jujur, mendengarkan sampai selesai, lalu menawarkan bantuan yang benar-benar dibutuhkan.",
+      "publisherId": "teman-tumbuh",
+      "publisherName": "Teman Tumbuh",
+      "publisherUsername": "@teman-tumbuh.connected",
+      "publisherType": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/women/4.jpg"
+    },
+    {
+      "id": "motivation-109",
+      "audience": "Pekerja",
+      "text": "Menjaga batas kerja membantu kamu hadir dengan lebih utuh. Sampaikan kapasitas dan tenggat secara jelas, kemudian sisakan waktu untuk tidur, makan, dan kehidupan di luar pekerjaan.",
+      "publisherId": "batas-sehat",
+      "publisherName": "Batas Sehat",
+      "publisherUsername": "@batas-sehat.connected",
+      "publisherType": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/men/5.jpg"
+    },
+    {
+      "id": "motivation-110",
+      "audience": "Pelajar",
+      "text": "Rasa ragu tidak selalu berarti kamu tidak mampu; kadang itu tanda bahwa langkahnya belum jelas. Ubah keraguan menjadi pertanyaan spesifik dan cari satu jawaban yang bisa diuji hari ini.",
+      "publisherId": "lawan-ragu",
+      "publisherName": "Lawan Ragu",
+      "publisherUsername": "@lawan-ragu.connected",
+      "publisherType": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/women/5.jpg"
+    },
+    {
+      "id": "motivation-111",
+      "audience": "Semua",
+      "text": "Awali hari dengan satu keputusan yang memudahkan dirimu nanti: rapikan meja, siapkan daftar tugas, atau baca ulang catatan. Persiapan kecil mengurangi hambatan saat energi mulai menurun.",
+      "publisherId": "pagi-berani",
+      "publisherName": "Pagi Berani",
+      "publisherUsername": "@pagi-berani.connected",
+      "publisherType": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/men/6.jpg"
+    },
+    {
+      "id": "motivation-112",
+      "audience": "Pelajar",
+      "text": "Kalau hasil latihan belum sesuai harapan, tandai jenis kesalahannya: salah konsep, kurang teliti, atau kehabisan waktu. Perbaikan yang tepat dimulai dari diagnosis, bukan sekadar menambah jumlah soal.",
+      "publisherId": "proses-belajar",
+      "publisherName": "Proses Belajar",
+      "publisherUsername": "@proses-belajar.connected",
+      "publisherType": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/women/6.jpg"
+    },
+    {
+      "id": "motivation-113",
+      "audience": "Semua",
+      "text": "Pemulihan bukan hadiah setelah semua masalah selesai. Istirahat, berbicara dengan orang tepercaya, dan meminta pertolongan adalah bagian dari cara menjaga diri agar dapat melanjutkan hidup.",
+      "publisherId": "ruang-pulih",
+      "publisherName": "Ruang Pulih",
+      "publisherUsername": "@ruang-pulih.connected",
+      "publisherType": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/men/7.jpg"
+    },
+    {
+      "id": "motivation-114",
+      "audience": "Semua",
+      "text": "Pilih kata-kata untuk dirimu seperti kamu memilih kata untuk teman yang sedang kesulitan. Tegas pada tindakan yang perlu diperbaiki, tetapi jangan mengubah kesalahan menjadi label tentang siapa dirimu.",
+      "publisherId": "kata-yang-menjaga",
+      "publisherName": "Kata yang Menjaga",
+      "publisherUsername": "@kata-yang-menjaga.connected",
+      "publisherType": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/women/7.jpg"
+    },
+    {
+      "id": "motivation-115",
+      "audience": "Semua",
+      "text": "Sebelum tidur, siapkan satu hal yang akan membuat besok lebih ringan. Tidak perlu menyelesaikan semuanya malam ini; cukup buat langkah pertama besok menjadi jelas dan mungkin dilakukan.",
+      "publisherId": "besok-lebih-baik",
+      "publisherName": "Besok Lebih Baik",
+      "publisherUsername": "@besok-lebih-baik.connected",
+      "publisherType": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/men/8.jpg"
+    },
+    {
+      "id": "motivation-116",
+      "audience": "Pelajar",
+      "text": "Dalam matematika, memahami alasan di balik satu langkah sering lebih berguna daripada menghafal banyak jawaban. Tulis apa yang diketahui, tentukan yang ditanya, lalu jelaskan mengapa operasi yang kamu pilih sesuai.",
+      "publisherId": "matematika-dasar",
+      "publisherName": "Matematika Dasar",
+      "publisherUsername": "@matematika-dasar.connected",
+      "publisherType": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/women/8.jpg"
+    },
+    {
+      "id": "motivation-117",
+      "audience": "Pelajar",
+      "text": "Ketika bentuk aljabar terasa rumit, beri nama pada bagian yang berulang dan kerjakan dengan aturan yang sama secara konsisten. Periksa hasil dengan memasukkan angka sederhana untuk melihat apakah persamaan tetap seimbang.",
+      "publisherId": "algebra-menyenangkan",
+      "publisherName": "Algebra Menyenangkan",
+      "publisherUsername": "@algebra-menyenangkan.connected",
+      "publisherType": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/men/9.jpg"
+    },
+    {
+      "id": "motivation-118",
+      "audience": "Pelajar",
+      "text": "Turunan dan integral menjadi lebih masuk akal saat dihubungkan dengan perubahan dan akumulasi. Gambarkan situasinya, tulis besaran yang berubah, lalu periksa satuan agar simbol tetap terhubung dengan makna.",
+      "publisherId": "kalkulus-terapan",
+      "publisherName": "Kalkulus Terapan",
+      "publisherUsername": "@kalkulus-terapan.connected",
+      "publisherType": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/women/9.jpg"
+    },
+    {
+      "id": "motivation-119",
+      "audience": "Pelajar",
+      "text": "Sebelum menghitung peluang, definisikan ruang sampel dan kejadian dengan jelas. Kebiasaan itu mencegah jawaban yang tampak meyakinkan tetapi sebenarnya menghitung kemungkinan yang berbeda.",
+      "publisherId": "probabilitas-harian",
+      "publisherName": "Probabilitas Harian",
+      "publisherUsername": "@probabilitas-harian.connected",
+      "publisherType": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/men/10.jpg"
+    },
+    {
+      "id": "motivation-120",
+      "audience": "Pelajar",
+      "text": "Gambar yang rapi sering membantu melihat hubungan yang tidak langsung tampak dari teks. Tandai sudut dan sisi yang diketahui, lalu tulis alasan untuk setiap kesimpulan yang kamu buat.",
+      "publisherId": "geometri-visual",
+      "publisherName": "Geometri Visual",
+      "publisherUsername": "@geometri-visual.connected",
+      "publisherType": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/women/10.jpg"
+    },
+    {
+      "id": "motivation-121",
+      "audience": "Pelajar",
+      "text": "Saat memecahkan soal fisika, tulis besaran beserta satuannya sebelum memasukkan angka. Jika hasilnya terasa ganjil, periksa model dan satuan terlebih dahulu, bukan langsung menyalahkan perhitungan.",
+      "publisherId": "fisika-ringkas",
+      "publisherName": "Fisika Ringkas",
+      "publisherUsername": "@fisika-ringkas.connected",
+      "publisherType": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/men/11.jpg"
+    },
+    {
+      "id": "motivation-122",
+      "audience": "Pelajar",
+      "text": "Diagram gerak membantu membedakan posisi, kecepatan, dan percepatan. Tentukan arah positif sejak awal dan pertahankan pilihan itu supaya tanda pada persamaan tetap bermakna.",
+      "publisherId": "gerak-dan-energi",
+      "publisherName": "Gerak dan Energi",
+      "publisherUsername": "@gerak-dan-energi.connected",
+      "publisherType": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/women/11.jpg"
+    },
+    {
+      "id": "motivation-123",
+      "audience": "Pelajar",
+      "text": "Untuk memahami gelombang, amati apa yang berpindah dan apa yang hanya berosilasi. Menggambar satu panjang gelombang dan menandai periodenya membuat hubungan frekuensi serta panjang gelombang lebih mudah diuji.",
+      "publisherId": "gelombang-lab",
+      "publisherName": "Gelombang Lab",
+      "publisherUsername": "@gelombang-lab.connected",
+      "publisherType": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/men/12.jpg"
+    },
+    {
+      "id": "motivation-124",
+      "audience": "Pelajar",
+      "text": "Dalam rangkaian listrik, mulai dari menggambar jalur dan menandai arus serta tegangan. Setelah itu gunakan hukum yang sesuai pada bagian rangkaian, lalu cek apakah hasilnya konsisten dengan konservasi energi.",
+      "publisherId": "listrik-sederhana",
+      "publisherName": "Listrik Sederhana",
+      "publisherUsername": "@listrik-sederhana.connected",
+      "publisherType": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/women/12.jpg"
+    },
+    {
+      "id": "motivation-125",
+      "audience": "Pelajar",
+      "text": "Pengamatan langit menjadi lebih bermakna jika kamu mencatat waktu, arah, dan kondisi cuaca. Bandingkan catatan dari beberapa malam sebelum menarik kesimpulan dari satu pengamatan saja.",
+      "publisherId": "langit-fisika",
+      "publisherName": "Langit Fisika",
+      "publisherUsername": "@langit-fisika.connected",
+      "publisherType": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/men/13.jpg"
+    },
+    {
+      "id": "motivation-126",
+      "audience": "Pelajar",
+      "text": "Belajar struktur sel akan lebih mudah jika setiap organel dipasangkan dengan fungsi dan bukti pengamatannya. Buat hubungan antarbagian, bukan hanya daftar istilah yang terpisah.",
+      "publisherId": "biologi-sel",
+      "publisherName": "Biologi Sel",
+      "publisherUsername": "@biologi-sel.connected",
+      "publisherType": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/women/13.jpg"
+    },
+    {
+      "id": "motivation-127",
+      "audience": "Pelajar",
+      "text": "Ketika mempelajari genetika, bedakan urutan DNA, proses ekspresi gen, dan sifat yang terlihat. Periksa istilah pada sumber belajar agar satu tahap tidak tertukar dengan tahap lainnya.",
+      "publisherId": "dna-dan-kehidupan",
+      "publisherName": "DNA dan Kehidupan",
+      "publisherUsername": "@dna-dan-kehidupan.connected",
+      "publisherType": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/men/14.jpg"
+    },
+    {
+      "id": "motivation-128",
+      "audience": "Pelajar",
+      "text": "Dalam ekologi, perubahan pada satu populasi dapat memengaruhi banyak hubungan. Mulailah dengan menggambar aliran energi dan interaksi, lalu pikirkan bukti apa yang diperlukan untuk mendukung dugaanmu.",
+      "publisherId": "ekologi-hari-ini",
+      "publisherName": "Ekologi Hari Ini",
+      "publisherUsername": "@ekologi-hari-ini.connected",
+      "publisherType": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/women/14.jpg"
+    },
+    {
+      "id": "motivation-129",
+      "audience": "Pelajar",
+      "text": "Tubuh bekerja melalui sistem yang saling berhubungan. Saat belajar satu organ, telusuri masukan, proses, dan keluaran yang terlibat agar penjelasanmu tidak berhenti pada hafalan nama.",
+      "publisherId": "tubuh-manusia",
+      "publisherName": "Tubuh Manusia",
+      "publisherUsername": "@tubuh-manusia.connected",
+      "publisherType": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/men/15.jpg"
+    },
+    {
+      "id": "motivation-130",
+      "audience": "Pelajar",
+      "text": "Perhatikan tanaman sebagai sistem: cahaya, air, mineral, dan kondisi lingkungan memengaruhi pertumbuhan. Catat variabel yang diubah dan yang dijaga tetap agar pengamatanmu bisa dibandingkan.",
+      "publisherId": "botani-cerdas",
+      "publisherName": "Botani Cerdas",
+      "publisherUsername": "@botani-cerdas.connected",
+      "publisherType": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/women/15.jpg"
+    },
+    {
+      "id": "motivation-131",
+      "audience": "Pelajar",
+      "text": "Persamaan reaksi bukan sekadar simbol untuk diseimbangkan. Hitung atom di kedua sisi, lalu hubungkan koefisien dengan jumlah partikel dan perbandingan mol yang diwakilinya.",
+      "publisherId": "kimia-dasar",
+      "publisherName": "Kimia Dasar",
+      "publisherUsername": "@kimia-dasar.connected",
+      "publisherType": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/men/16.jpg"
+    },
+    {
+      "id": "motivation-132",
+      "audience": "Pelajar",
+      "text": "Untuk membandingkan ikatan kimia, lihat susunan elektron dan perilaku atom yang terlibat. Hubungkan model ikatan dengan sifat zat, sambil mengingat bahwa model adalah alat penjelas, bukan gambar atom sebenarnya.",
+      "publisherId": "ikatan-kimia",
+      "publisherName": "Ikatan Kimia",
+      "publisherUsername": "@ikatan-kimia.connected",
+      "publisherType": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/women/16.jpg"
+    },
+    {
+      "id": "motivation-133",
+      "audience": "Pelajar",
+      "text": "Dalam stoikiometri, tulis persamaan setara sebelum menghitung pereaksi atau produk. Gunakan perbandingan mol dari koefisien dan simpan angka penting sampai langkah akhir.",
+      "publisherId": "reaksi-terukur",
+      "publisherName": "Reaksi Terukur",
+      "publisherUsername": "@reaksi-terukur.connected",
+      "publisherType": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/men/17.jpg"
+    },
+    {
+      "id": "motivation-134",
+      "audience": "Pelajar",
+      "text": "Kerja laboratorium yang baik dimulai sebelum alat digunakan: baca prosedur, kenali risiko, dan siapkan pelindung yang sesuai. Ketelitian dan keselamatan adalah bagian dari hasil ilmiah.",
+      "publisherId": "laboratorium-aman",
+      "publisherName": "Laboratorium Aman",
+      "publisherUsername": "@laboratorium-aman.connected",
+      "publisherType": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/women/17.jpg"
+    },
+    {
+      "id": "motivation-135",
+      "audience": "Pelajar",
+      "text": "Sifat bahan dapat dipahami lewat struktur partikel dan gaya antarpartikelnya. Bandingkan titik didih, kelarutan, atau konduktivitas dengan model yang menerangkan perilakunya.",
+      "publisherId": "molekul-dan-materi",
+      "publisherName": "Molekul dan Materi",
+      "publisherUsername": "@molekul-dan-materi.connected",
+      "publisherType": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/men/18.jpg"
+    },
+    {
+      "id": "motivation-136",
+      "audience": "Pelajar",
+      "text": "Saat memakai kecerdasan buatan untuk belajar, minta penjelasan langkah demi langkah lalu cocokkan dengan buku atau sumber tepercaya. Gunakan jawaban sebagai bahan pemeriksaan, bukan pengganti penilaianmu.",
+      "publisherId": "ai-secara-jelas",
+      "publisherName": "AI Secara Jelas",
+      "publisherUsername": "@ai-secara-jelas.connected",
+      "publisherType": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/women/18.jpg"
+    },
+    {
+      "id": "motivation-137",
+      "audience": "Pelajar",
+      "text": "Sebelum menulis algoritma, nyatakan masukan, keluaran, dan batas masalahnya. Uji dengan contoh biasa serta kasus tepi supaya program tidak hanya berhasil pada satu situasi.",
+      "publisherId": "data-dan-algoritma",
+      "publisherName": "Data dan Algoritma",
+      "publisherUsername": "@data-dan-algoritma.connected",
+      "publisherType": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/men/19.jpg"
+    },
+    {
+      "id": "motivation-138",
+      "audience": "Semua",
+      "text": "Teknologi bermanfaat ketika menyelesaikan kebutuhan yang nyata dan dapat digunakan oleh orang yang dituju. Uji antarmuka dengan pengguna, perhatikan aksesibilitas, dan perbaiki hambatan yang mereka temui.",
+      "publisherId": "teknologi-untuk-semua",
+      "publisherName": "Teknologi untuk Semua",
+      "publisherUsername": "@teknologi-untuk-semua.connected",
+      "publisherType": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/women/19.jpg"
+    },
+    {
+      "id": "motivation-139",
+      "audience": "Semua",
+      "text": "Keamanan digital dimulai dari kebiasaan sederhana: gunakan kata sandi berbeda, aktifkan verifikasi tambahan, dan jangan membagikan kode masuk. Periksa alamat situs sebelum memasukkan data pribadi.",
+      "publisherId": "aman-digital",
+      "publisherName": "Aman Digital",
+      "publisherUsername": "@aman-digital.connected",
+      "publisherType": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/men/20.jpg"
+    },
+    {
+      "id": "motivation-140",
+      "audience": "Semua",
+      "text": "Sebelum membagikan data atau memakai sistem otomatis, tanyakan siapa yang terdampak dan siapa yang dapat mengoreksi kesalahan. Keputusan teknologi perlu mempertimbangkan privasi serta keadilan.",
+      "publisherId": "etika-teknologi",
+      "publisherName": "Etika Teknologi",
+      "publisherUsername": "@etika-teknologi.connected",
+      "publisherType": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/women/20.jpg"
+    },
+    {
+      "id": "motivation-141",
+      "audience": "Pelajar",
+      "text": "Sebuah klaim ilmiah perlu bisa diperiksa melalui bukti dan metode yang dijelaskan. Tanyakan ukuran sampel, cara pengukuran, dan kemungkinan penjelasan lain sebelum menerima kesimpulan.",
+      "publisherId": "nalar-sains",
+      "publisherName": "Nalar Sains",
+      "publisherUsername": "@nalar-sains.connected",
+      "publisherType": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/men/21.jpg"
+    },
+    {
+      "id": "motivation-142",
+      "audience": "Semua",
+      "text": "Saat menemukan klaim yang mengejutkan, telusuri sumber aslinya dan cek tanggal publikasi. Bandingkan dengan sumber independen sebelum meneruskan informasi ke orang lain.",
+      "publisherId": "literasi-media",
+      "publisherName": "Literasi Media",
+      "publisherUsername": "@literasi-media.connected",
+      "publisherType": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/women/21.jpg"
+    },
+    {
+      "id": "motivation-143",
+      "audience": "Semua",
+      "text": "Mengenal budaya lain dimulai dengan mendengar penjelasan dari orang yang menjalaninya. Hindari menyamaratakan satu pengalaman sebagai gambaran seluruh kelompok.",
+      "publisherId": "ruang-budaya",
+      "publisherName": "Ruang Budaya",
+      "publisherUsername": "@ruang-budaya.connected",
+      "publisherType": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/men/22.jpg"
+    },
+    {
+      "id": "motivation-144",
+      "audience": "Pelajar",
+      "text": "Membaca data sosial berarti melihat siapa yang dihitung, siapa yang tidak terwakili, dan bagaimana data dikumpulkan. Angka menjadi lebih berguna ketika batas pengukurannya juga dijelaskan.",
+      "publisherId": "peta-sosial",
+      "publisherName": "Peta Sosial",
+      "publisherUsername": "@peta-sosial.connected",
+      "publisherType": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/women/22.jpg"
+    },
+    {
+      "id": "motivation-145",
+      "audience": "Pelajar",
+      "text": "Keberagaman Indonesia terlihat dalam bahasa, lingkungan, sejarah, dan cara masyarakat membangun kehidupan. Bandingkan konteks daerah sebelum menyimpulkan bahwa satu pola berlaku untuk semuanya.",
+      "publisherId": "wawasan-nusantara",
+      "publisherName": "Wawasan Nusantara",
+      "publisherUsername": "@wawasan-nusantara.connected",
+      "publisherType": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/men/23.jpg"
+    },
+    {
+      "id": "motivation-146",
+      "audience": "Semua",
+      "text": "Latihan yang berkelanjutan lebih aman jika disesuaikan dengan kondisi tubuh dan disertai pemulihan. Tingkatkan beban secara bertahap, perhatikan rasa nyeri, dan cari panduan profesional bila dibutuhkan.",
+      "publisherId": "olahraga-sehat",
+      "publisherName": "Olahraga Sehat",
+      "publisherUsername": "@olahraga-sehat.connected",
+      "publisherType": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/women/23.jpg"
+    },
+    {
+      "id": "motivation-147",
+      "audience": "Semua",
+      "text": "Tidak semua gerak harus berupa sesi latihan panjang. Berjalan sebentar, meregangkan tubuh, atau memilih tangga dapat menjadi awal yang realistis untuk lebih aktif.",
+      "publisherId": "gerak-aktif",
+      "publisherName": "Gerak Aktif",
+      "publisherUsername": "@gerak-aktif.connected",
+      "publisherType": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/men/24.jpg"
+    },
+    {
+      "id": "motivation-148",
+      "audience": "Pelajar",
+      "text": "Setelah membaca satu bagian, tutup bahan dan coba jelaskan kembali tanpa melihat. Lalu cek bagian yang terlewat dan ulangi beberapa hari kemudian agar kamu tahu apa yang benar-benar sudah dipahami.",
+      "publisherId": "cara-belajar",
+      "publisherName": "Cara Belajar",
+      "publisherUsername": "@cara-belajar.connected",
+      "publisherType": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/women/24.jpg"
+    },
+    {
+      "id": "motivation-149",
+      "audience": "Pelajar",
+      "text": "Jadwal belajar yang baik menyesuaikan energi dan tanggung jawabmu, bukan hanya terlihat padat. Sisipkan jeda, tentukan waktu mulai yang jelas, dan evaluasi rencana berdasarkan apa yang berhasil.",
+      "publisherId": "konsistensi-belajar",
+      "publisherName": "Konsistensi Belajar",
+      "publisherUsername": "@konsistensi-belajar.connected",
+      "publisherType": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/men/25.jpg"
+    },
+    {
+      "id": "motivation-150",
+      "audience": "Pelajar",
+      "text": "Catatan yang berguna menunjukkan hubungan antara gagasan, bukti, dan contoh. Sisakan ruang untuk pertanyaan yang belum terjawab supaya belajar berikutnya punya arah.",
+      "publisherId": "catatan-pengetahuan",
+      "publisherName": "Catatan Pengetahuan",
+      "publisherUsername": "@catatan-pengetahuan.connected",
+      "publisherType": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/women/25.jpg"
+    }
+  ],
+  "publishers": [
+    {
+      "id": "your-motivation",
+      "name": "Your Motivation",
+      "username": "@your-motivation.connected",
+      "type": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/men/1.jpg",
+      "avatarAlt": "Foto profil ilustratif Your Motivation",
+      "avatarSource": "https://randomuser.me/copyright"
+    },
+    {
+      "id": "strengthening",
+      "name": "Strengthening",
+      "username": "@strengthening.connected",
+      "type": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/women/1.jpg",
+      "avatarAlt": "Foto profil ilustratif Strengthening",
+      "avatarSource": "https://randomuser.me/copyright"
+    },
+    {
+      "id": "not-today",
+      "name": "Not Today",
+      "username": "@not-today.connected",
+      "type": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/men/2.jpg",
+      "avatarAlt": "Foto profil ilustratif Not Today",
+      "avatarSource": "https://randomuser.me/copyright"
+    },
+    {
+      "id": "back-the-soul",
+      "name": "Back the Soul",
+      "username": "@back-the-soul.connected",
+      "type": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/women/2.jpg",
+      "avatarAlt": "Foto profil ilustratif Back the Soul",
+      "avatarSource": "https://randomuser.me/copyright"
+    },
+    {
+      "id": "ruang-bertumbuh",
+      "name": "Ruang Bertumbuh",
+      "username": "@ruang-bertumbuh.connected",
+      "type": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/men/3.jpg",
+      "avatarAlt": "Foto profil ilustratif Ruang Bertumbuh",
+      "avatarSource": "https://randomuser.me/copyright"
+    },
+    {
+      "id": "satu-langkah",
+      "name": "Satu Langkah",
+      "username": "@satu-langkah.connected",
+      "type": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/women/3.jpg",
+      "avatarAlt": "Foto profil ilustratif Satu Langkah",
+      "avatarSource": "https://randomuser.me/copyright"
+    },
+    {
+      "id": "jurnal-fokus",
+      "name": "Jurnal Fokus",
+      "username": "@jurnal-fokus.connected",
+      "type": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/men/4.jpg",
+      "avatarAlt": "Foto profil ilustratif Jurnal Fokus",
+      "avatarSource": "https://randomuser.me/copyright"
+    },
+    {
+      "id": "teman-tumbuh",
+      "name": "Teman Tumbuh",
+      "username": "@teman-tumbuh.connected",
+      "type": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/women/4.jpg",
+      "avatarAlt": "Foto profil ilustratif Teman Tumbuh",
+      "avatarSource": "https://randomuser.me/copyright"
+    },
+    {
+      "id": "batas-sehat",
+      "name": "Batas Sehat",
+      "username": "@batas-sehat.connected",
+      "type": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/men/5.jpg",
+      "avatarAlt": "Foto profil ilustratif Batas Sehat",
+      "avatarSource": "https://randomuser.me/copyright"
+    },
+    {
+      "id": "lawan-ragu",
+      "name": "Lawan Ragu",
+      "username": "@lawan-ragu.connected",
+      "type": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/women/5.jpg",
+      "avatarAlt": "Foto profil ilustratif Lawan Ragu",
+      "avatarSource": "https://randomuser.me/copyright"
+    },
+    {
+      "id": "pagi-berani",
+      "name": "Pagi Berani",
+      "username": "@pagi-berani.connected",
+      "type": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/men/6.jpg",
+      "avatarAlt": "Foto profil ilustratif Pagi Berani",
+      "avatarSource": "https://randomuser.me/copyright"
+    },
+    {
+      "id": "proses-belajar",
+      "name": "Proses Belajar",
+      "username": "@proses-belajar.connected",
+      "type": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/women/6.jpg",
+      "avatarAlt": "Foto profil ilustratif Proses Belajar",
+      "avatarSource": "https://randomuser.me/copyright"
+    },
+    {
+      "id": "ruang-pulih",
+      "name": "Ruang Pulih",
+      "username": "@ruang-pulih.connected",
+      "type": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/men/7.jpg",
+      "avatarAlt": "Foto profil ilustratif Ruang Pulih",
+      "avatarSource": "https://randomuser.me/copyright"
+    },
+    {
+      "id": "kata-yang-menjaga",
+      "name": "Kata yang Menjaga",
+      "username": "@kata-yang-menjaga.connected",
+      "type": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/women/7.jpg",
+      "avatarAlt": "Foto profil ilustratif Kata yang Menjaga",
+      "avatarSource": "https://randomuser.me/copyright"
+    },
+    {
+      "id": "besok-lebih-baik",
+      "name": "Besok Lebih Baik",
+      "username": "@besok-lebih-baik.connected",
+      "type": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/men/8.jpg",
+      "avatarAlt": "Foto profil ilustratif Besok Lebih Baik",
+      "avatarSource": "https://randomuser.me/copyright"
+    },
+    {
+      "id": "matematika-dasar",
+      "name": "Matematika Dasar",
+      "username": "@matematika-dasar.connected",
+      "type": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/women/8.jpg",
+      "avatarAlt": "Foto profil ilustratif Matematika Dasar",
+      "avatarSource": "https://randomuser.me/copyright"
+    },
+    {
+      "id": "algebra-menyenangkan",
+      "name": "Algebra Menyenangkan",
+      "username": "@algebra-menyenangkan.connected",
+      "type": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/men/9.jpg",
+      "avatarAlt": "Foto profil ilustratif Algebra Menyenangkan",
+      "avatarSource": "https://randomuser.me/copyright"
+    },
+    {
+      "id": "kalkulus-terapan",
+      "name": "Kalkulus Terapan",
+      "username": "@kalkulus-terapan.connected",
+      "type": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/women/9.jpg",
+      "avatarAlt": "Foto profil ilustratif Kalkulus Terapan",
+      "avatarSource": "https://randomuser.me/copyright"
+    },
+    {
+      "id": "probabilitas-harian",
+      "name": "Probabilitas Harian",
+      "username": "@probabilitas-harian.connected",
+      "type": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/men/10.jpg",
+      "avatarAlt": "Foto profil ilustratif Probabilitas Harian",
+      "avatarSource": "https://randomuser.me/copyright"
+    },
+    {
+      "id": "geometri-visual",
+      "name": "Geometri Visual",
+      "username": "@geometri-visual.connected",
+      "type": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/women/10.jpg",
+      "avatarAlt": "Foto profil ilustratif Geometri Visual",
+      "avatarSource": "https://randomuser.me/copyright"
+    },
+    {
+      "id": "fisika-ringkas",
+      "name": "Fisika Ringkas",
+      "username": "@fisika-ringkas.connected",
+      "type": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/men/11.jpg",
+      "avatarAlt": "Foto profil ilustratif Fisika Ringkas",
+      "avatarSource": "https://randomuser.me/copyright"
+    },
+    {
+      "id": "gerak-dan-energi",
+      "name": "Gerak dan Energi",
+      "username": "@gerak-dan-energi.connected",
+      "type": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/women/11.jpg",
+      "avatarAlt": "Foto profil ilustratif Gerak dan Energi",
+      "avatarSource": "https://randomuser.me/copyright"
+    },
+    {
+      "id": "gelombang-lab",
+      "name": "Gelombang Lab",
+      "username": "@gelombang-lab.connected",
+      "type": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/men/12.jpg",
+      "avatarAlt": "Foto profil ilustratif Gelombang Lab",
+      "avatarSource": "https://randomuser.me/copyright"
+    },
+    {
+      "id": "listrik-sederhana",
+      "name": "Listrik Sederhana",
+      "username": "@listrik-sederhana.connected",
+      "type": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/women/12.jpg",
+      "avatarAlt": "Foto profil ilustratif Listrik Sederhana",
+      "avatarSource": "https://randomuser.me/copyright"
+    },
+    {
+      "id": "langit-fisika",
+      "name": "Langit Fisika",
+      "username": "@langit-fisika.connected",
+      "type": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/men/13.jpg",
+      "avatarAlt": "Foto profil ilustratif Langit Fisika",
+      "avatarSource": "https://randomuser.me/copyright"
+    },
+    {
+      "id": "biologi-sel",
+      "name": "Biologi Sel",
+      "username": "@biologi-sel.connected",
+      "type": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/women/13.jpg",
+      "avatarAlt": "Foto profil ilustratif Biologi Sel",
+      "avatarSource": "https://randomuser.me/copyright"
+    },
+    {
+      "id": "dna-dan-kehidupan",
+      "name": "DNA dan Kehidupan",
+      "username": "@dna-dan-kehidupan.connected",
+      "type": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/men/14.jpg",
+      "avatarAlt": "Foto profil ilustratif DNA dan Kehidupan",
+      "avatarSource": "https://randomuser.me/copyright"
+    },
+    {
+      "id": "ekologi-hari-ini",
+      "name": "Ekologi Hari Ini",
+      "username": "@ekologi-hari-ini.connected",
+      "type": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/women/14.jpg",
+      "avatarAlt": "Foto profil ilustratif Ekologi Hari Ini",
+      "avatarSource": "https://randomuser.me/copyright"
+    },
+    {
+      "id": "tubuh-manusia",
+      "name": "Tubuh Manusia",
+      "username": "@tubuh-manusia.connected",
+      "type": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/men/15.jpg",
+      "avatarAlt": "Foto profil ilustratif Tubuh Manusia",
+      "avatarSource": "https://randomuser.me/copyright"
+    },
+    {
+      "id": "botani-cerdas",
+      "name": "Botani Cerdas",
+      "username": "@botani-cerdas.connected",
+      "type": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/women/15.jpg",
+      "avatarAlt": "Foto profil ilustratif Botani Cerdas",
+      "avatarSource": "https://randomuser.me/copyright"
+    },
+    {
+      "id": "kimia-dasar",
+      "name": "Kimia Dasar",
+      "username": "@kimia-dasar.connected",
+      "type": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/men/16.jpg",
+      "avatarAlt": "Foto profil ilustratif Kimia Dasar",
+      "avatarSource": "https://randomuser.me/copyright"
+    },
+    {
+      "id": "ikatan-kimia",
+      "name": "Ikatan Kimia",
+      "username": "@ikatan-kimia.connected",
+      "type": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/women/16.jpg",
+      "avatarAlt": "Foto profil ilustratif Ikatan Kimia",
+      "avatarSource": "https://randomuser.me/copyright"
+    },
+    {
+      "id": "reaksi-terukur",
+      "name": "Reaksi Terukur",
+      "username": "@reaksi-terukur.connected",
+      "type": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/men/17.jpg",
+      "avatarAlt": "Foto profil ilustratif Reaksi Terukur",
+      "avatarSource": "https://randomuser.me/copyright"
+    },
+    {
+      "id": "laboratorium-aman",
+      "name": "Laboratorium Aman",
+      "username": "@laboratorium-aman.connected",
+      "type": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/women/17.jpg",
+      "avatarAlt": "Foto profil ilustratif Laboratorium Aman",
+      "avatarSource": "https://randomuser.me/copyright"
+    },
+    {
+      "id": "molekul-dan-materi",
+      "name": "Molekul dan Materi",
+      "username": "@molekul-dan-materi.connected",
+      "type": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/men/18.jpg",
+      "avatarAlt": "Foto profil ilustratif Molekul dan Materi",
+      "avatarSource": "https://randomuser.me/copyright"
+    },
+    {
+      "id": "ai-secara-jelas",
+      "name": "AI Secara Jelas",
+      "username": "@ai-secara-jelas.connected",
+      "type": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/women/18.jpg",
+      "avatarAlt": "Foto profil ilustratif AI Secara Jelas",
+      "avatarSource": "https://randomuser.me/copyright"
+    },
+    {
+      "id": "data-dan-algoritma",
+      "name": "Data dan Algoritma",
+      "username": "@data-dan-algoritma.connected",
+      "type": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/men/19.jpg",
+      "avatarAlt": "Foto profil ilustratif Data dan Algoritma",
+      "avatarSource": "https://randomuser.me/copyright"
+    },
+    {
+      "id": "teknologi-untuk-semua",
+      "name": "Teknologi untuk Semua",
+      "username": "@teknologi-untuk-semua.connected",
+      "type": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/women/19.jpg",
+      "avatarAlt": "Foto profil ilustratif Teknologi untuk Semua",
+      "avatarSource": "https://randomuser.me/copyright"
+    },
+    {
+      "id": "aman-digital",
+      "name": "Aman Digital",
+      "username": "@aman-digital.connected",
+      "type": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/men/20.jpg",
+      "avatarAlt": "Foto profil ilustratif Aman Digital",
+      "avatarSource": "https://randomuser.me/copyright"
+    },
+    {
+      "id": "etika-teknologi",
+      "name": "Etika Teknologi",
+      "username": "@etika-teknologi.connected",
+      "type": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/women/20.jpg",
+      "avatarAlt": "Foto profil ilustratif Etika Teknologi",
+      "avatarSource": "https://randomuser.me/copyright"
+    },
+    {
+      "id": "nalar-sains",
+      "name": "Nalar Sains",
+      "username": "@nalar-sains.connected",
+      "type": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/men/21.jpg",
+      "avatarAlt": "Foto profil ilustratif Nalar Sains",
+      "avatarSource": "https://randomuser.me/copyright"
+    },
+    {
+      "id": "literasi-media",
+      "name": "Literasi Media",
+      "username": "@literasi-media.connected",
+      "type": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/women/21.jpg",
+      "avatarAlt": "Foto profil ilustratif Literasi Media",
+      "avatarSource": "https://randomuser.me/copyright"
+    },
+    {
+      "id": "ruang-budaya",
+      "name": "Ruang Budaya",
+      "username": "@ruang-budaya.connected",
+      "type": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/men/22.jpg",
+      "avatarAlt": "Foto profil ilustratif Ruang Budaya",
+      "avatarSource": "https://randomuser.me/copyright"
+    },
+    {
+      "id": "peta-sosial",
+      "name": "Peta Sosial",
+      "username": "@peta-sosial.connected",
+      "type": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/women/22.jpg",
+      "avatarAlt": "Foto profil ilustratif Peta Sosial",
+      "avatarSource": "https://randomuser.me/copyright"
+    },
+    {
+      "id": "wawasan-nusantara",
+      "name": "Wawasan Nusantara",
+      "username": "@wawasan-nusantara.connected",
+      "type": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/men/23.jpg",
+      "avatarAlt": "Foto profil ilustratif Wawasan Nusantara",
+      "avatarSource": "https://randomuser.me/copyright"
+    },
+    {
+      "id": "olahraga-sehat",
+      "name": "Olahraga Sehat",
+      "username": "@olahraga-sehat.connected",
+      "type": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/women/23.jpg",
+      "avatarAlt": "Foto profil ilustratif Olahraga Sehat",
+      "avatarSource": "https://randomuser.me/copyright"
+    },
+    {
+      "id": "gerak-aktif",
+      "name": "Gerak Aktif",
+      "username": "@gerak-aktif.connected",
+      "type": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/men/24.jpg",
+      "avatarAlt": "Foto profil ilustratif Gerak Aktif",
+      "avatarSource": "https://randomuser.me/copyright"
+    },
+    {
+      "id": "cara-belajar",
+      "name": "Cara Belajar",
+      "username": "@cara-belajar.connected",
+      "type": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/women/24.jpg",
+      "avatarAlt": "Foto profil ilustratif Cara Belajar",
+      "avatarSource": "https://randomuser.me/copyright"
+    },
+    {
+      "id": "konsistensi-belajar",
+      "name": "Konsistensi Belajar",
+      "username": "@konsistensi-belajar.connected",
+      "type": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/men/25.jpg",
+      "avatarAlt": "Foto profil ilustratif Konsistensi Belajar",
+      "avatarSource": "https://randomuser.me/copyright"
+    },
+    {
+      "id": "catatan-pengetahuan",
+      "name": "Catatan Pengetahuan",
+      "username": "@catatan-pengetahuan.connected",
+      "type": "editorial",
+      "avatarUrl": "https://randomuser.me/api/portraits/women/25.jpg",
+      "avatarAlt": "Foto profil ilustratif Catatan Pengetahuan",
+      "avatarSource": "https://randomuser.me/copyright"
     }
   ]
 }
