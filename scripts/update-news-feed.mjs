@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const output = resolve(root, 'data/news-feed.json');
+const learningOutput = resolve(root, 'data/learning-feed.json');
 const LIMIT = 280;
 const SOCIAL_POST_LIMIT = 120;
 const SOCIAL_MAX_AGE_MS = 7 * 24 * 60 * 60 * 1000;
@@ -437,4 +438,77 @@ const serialized = JSON.stringify(document, null, 2) + '\n';
 let previous = '';
 try { previous = await readFile(output, 'utf8'); } catch {}
 if (previous !== serialized) await writeFile(output, serialized);
+
+// Keep curated lessons, and also publish fresh, attributed science/education
+// articles as learning posts. Every generated post links back to its source.
+let learningDocument = { items: [], publishers: [] };
+try { learningDocument = JSON.parse(await readFile(learningOutput, 'utf8')); } catch {}
+const publisherRows = Array.isArray(learningDocument.publishers) ? learningDocument.publishers : [];
+const publisherMap = new Map(publisherRows.map(publisher => [publisher.id, publisher]));
+const accountForCategory = category => {
+  if (category === 'Sains') return ['sains-terbuka', 'ruang-riset', 'jendela-ilmu', 'kisah-penemu'];
+  if (category === 'Teknologi') return ['ai-secara-jelas', 'data-dan-algoritma', 'teknologi-untuk-semua'];
+  return ['belajar-bertahap', 'peta-pengetahuan', 'akademi-connected'];
+};
+const freshLearning = items
+  .filter(item => item.kind !== 'social'
+    && ['Sains', 'Pendidikan', 'Teknologi'].includes(item.category)
+    && String(item.summary || '').trim().length >= 90
+    && safeHttpUrl(item.imageUrl)
+    && Date.parse(item.publishedAt || '') >= Date.now() - 30 * 24 * 60 * 60 * 1000)
+  .slice(0, 36)
+  .map(item => {
+    const candidates = accountForCategory(item.category);
+    const publisherId = candidates[parseInt(createHash('sha256').update(item.id).digest('hex').slice(0, 6), 16) % candidates.length];
+    const publisher = publisherMap.get(publisherId);
+    if (!publisher) return null;
+    return {
+      id: 'source-' + item.id,
+      generatedFromFeed: true,
+      publishedAt: item.publishedAt,
+      category: item.category + ' · Pembaruan',
+      title: item.title,
+      sourceName: item.source,
+      url: item.url,
+      text: item.summary,
+      article: item.summary,
+      sections: [],
+      publisherId,
+      publisherName: publisher.name,
+      publisherUsername: publisher.username,
+      ...(publisher.avatarUrl ? { avatarUrl: publisher.avatarUrl } : {}),
+      ...(item.imageUrl ? {
+        imageUrl: item.imageUrl,
+        imageAlt: 'Foto dari artikel ' + item.source + ': ' + item.title,
+        imageCredit: item.source,
+        imageSourceUrl: item.url,
+        imageFit: 'cover',
+      } : {}),
+    };
+  })
+  .filter(Boolean);
+const curatedLearning = (Array.isArray(learningDocument.items) ? learningDocument.items : [])
+  .filter(item => !item.generatedFromFeed);
+const dynamicLearning = new Map();
+for (const item of [...freshLearning, ...(learningDocument.items || []).filter(item => item.generatedFromFeed)]) {
+  if (!item?.id || !item?.url || !item?.title) continue;
+  const published = Date.parse(item.publishedAt || '');
+  if (Number.isFinite(published) && published < Date.now() - 30 * 24 * 60 * 60 * 1000) continue;
+  if (!dynamicLearning.has(item.id)) dynamicLearning.set(item.id, item);
+}
+const learningItems = [...dynamicLearning.values()]
+  .sort((a, b) => Date.parse(b.publishedAt || 0) - Date.parse(a.publishedAt || 0))
+  .slice(0, 36);
+const learningMerged = [...learningItems, ...curatedLearning].slice(0, 100);
+const learningSerialized = JSON.stringify({
+  ...learningDocument,
+  generatedAt: new Date().toISOString(),
+  rotationHours: 1,
+  publishers: publisherRows,
+  items: learningMerged,
+}, null, 2) + '\n';
+let previousLearning = '';
+try { previousLearning = await readFile(learningOutput, 'utf8'); } catch {}
+if (previousLearning !== learningSerialized) await writeFile(learningOutput, learningSerialized);
 console.log(`Feed berisi ${items.length} artikel; ${successful.length}/${feeds.length} sumber berhasil.`);
+console.log(`Feed materi berisi ${learningMerged.length} post (${learningItems.length} artikel sains/pendidikan terbaru).`);
