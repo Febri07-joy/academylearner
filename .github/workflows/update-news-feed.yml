@@ -1,9 +1,9 @@
-name: Update Connected news feed
+name: Update Connected content feeds
 
 on:
   workflow_dispatch:
   schedule:
-    - cron: "0 */2 * * *"
+    - cron: "0 * * * *"
   push:
     branches: [main]
     paths:
@@ -28,7 +28,7 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 20
-      - name: Fetch news and public social posts
+      - name: Refresh news, social, and learning posts
         env:
           X_BEARER_TOKEN: ${{ secrets.X_BEARER_TOKEN }}
           THREADS_ACCESS_TOKEN: ${{ secrets.THREADS_ACCESS_TOKEN }}
@@ -37,14 +37,14 @@ jobs:
         env:
           TARGET_BRANCH: ${{ github.ref_name }}
         run: |
-          if git diff --quiet -- data/news-feed.json; then
+          if git diff --quiet -- data/news-feed.json data/learning-feed.json; then
             echo "Feed tidak berubah; tidak ada commit baru."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/news-feed.json
-          git commit -m "chore: refresh Connected news feed"
+          git add data/news-feed.json data/learning-feed.json
+          git commit -m "chore: refresh Connected content feeds"
           for attempt in 1 2 3; do
             if git push origin "HEAD:${TARGET_BRANCH}"; then
               exit 0
