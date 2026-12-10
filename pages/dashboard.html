@@ -1,3 +1,8 @@
+
+
+
+Ikon HTML
+dashboard
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -9000,7 +9005,1532 @@ body.fjis-dashboard-page .fjis-social-modal input,body.fjis-dark.fjis-dashboard-
 #fjisDashboardSocial .fjis-motivation-rail-card small,#fjisDashboardSocial .fjis-knowledge-source,#fjisDashboardSocial .fjis-editorial-feed-meta{color:#222!important}
 @media(max-width:760px){#fjisDashboardSocial .fjis-dashboard-social-heading{padding-top:4px!important;padding-bottom:5px!important}.fjis-dashboard-social-heading-actions{gap:7px}.fjis-dashboard-carousel-preview-item{flex-basis:66px;width:66px;height:88px}#fjisBottomNav .fjis-create-tab{min-height:46px}.fjis-dashboard-creator-embed iframe{border-radius:0}#fjisCreatePostDialog.is-creator-embed{width:100vw;height:100dvh;max-height:100dvh;border-radius:18px 18px 0 0;padding-bottom:env(safe-area-inset-bottom)}}
 </style>
+
+<!-- =====================================================================
+     CONNECTED DASHBOARD INTEGRATED UPGRADE v2
+     - Modal Buat Postingan & Story Scrollable + Live Preview
+     - Story Avatar 100% Bulat + Full-Screen Story Viewer & Composer di Dashboard
+     - Profil Grid Anti-Kosong (Postingan, Video, Reels, Postingan Ulang)
+     - Tipografi Hitam (#111111), Kreator Aktif, Slide Geser & Sumber Kredibel
+     - Mesin Pembaruan Tenang (Anti-Ganggu Scroll + Siklus Idle 30 Menit)
+     ===================================================================== -->
+<style id="connected-dashboard-v2-styles">
+  :root {
+    --cn-ink: #111111;
+    --cn-emerald: #176b43;
+    --cn-emerald-dark: #10392d;
+    --cn-gold: #c4a05d;
+    --cn-border: #e3e8e4;
+  }
+
+  /* 1. TIPOGRAFI HITAM PEKAT (#111111) & NYAMAN DIBACA */
+  #fjisDashboardSocial,
+  #fjisDashboardSocial .fjis-clip-caption,
+  #fjisDashboardSocial .fjis-editorial-feed-title,
+  #fjisDashboardSocial .fjis-editorial-feed-summary,
+  #fjisDashboardSocial .fjis-knowledge-lead,
+  #fjisDashboardSocial .fjis-knowledge-expanded,
+  #fjisDashboardSocial .fjis-motivation-feed-quote,
+  #fjisDashboardSocial .fjis-clip-author-name,
+  #fjisDashboardSocial .fjis-editorial-identity strong,
+  #fjisDashboardSocial .fjis-clip-comment-body,
+  #fjisDashboardSocial .fjis-clip-comment-body strong {
+    font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif !important;
+    color: #111111 !important;
+  }
+
+  #fjisDashboardSocial .fjis-clip-caption,
+  #fjisDashboardSocial .fjis-editorial-feed-summary,
+  #fjisDashboardSocial .fjis-knowledge-lead,
+  #fjisDashboardSocial .fjis-knowledge-expanded {
+    font-size: 15.5px !important;
+    line-height: 1.68 !important;
+    font-weight: 450 !important;
+    letter-spacing: -0.005em;
+    color: #111111 !important;
+  }
+
+  #fjisDashboardSocial .fjis-editorial-feed-title {
+    font-size: clamp(18px, 2.6vw, 22px) !important;
+    line-height: 1.32 !important;
+    font-weight: 800 !important;
+    color: #111111 !important;
+  }
+
+  .cn-source-box {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-top: 11px;
+    padding: 9px 12px;
+    border-left: 3px solid var(--cn-emerald);
+    border-radius: 0 10px 10px 0;
+    background: #f4f8f5;
+    color: #111111;
+    font-size: 13px;
+    line-height: 1.45;
+  }
+  .cn-source-box strong {
+    color: var(--cn-emerald-dark);
+    font-weight: 800;
+  }
+  .cn-source-box a {
+    color: var(--cn-emerald);
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  /* 2. STORY BAR: 100% BULAT SEMPURNA (ASPECT RATIO 1:1) */
+  #fjisDashboardStories {
+    display: flex !important;
+    align-items: flex-start !important;
+    gap: 14px !important;
+    overflow-x: auto !important;
+    padding: 12px clamp(14px, 3vw, 22px) 14px !important;
+    border-bottom: 1px solid var(--cn-border);
+    scrollbar-width: none;
+  }
+  #fjisDashboardStories::-webkit-scrollbar { display: none; }
+
+  .fjis-dashboard-story-card {
+    flex: 0 0 74px !important;
+    width: 74px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    gap: 6px !important;
+    padding: 0 !important;
+    border: 0 !important;
+    background: transparent !important;
+    cursor: pointer;
+  }
+
+  .fjis-dashboard-story-own-wrap {
+    position: relative !important;
+    width: 66px !important;
+    height: 66px !important;
+    aspect-ratio: 1 / 1 !important;
+    flex: 0 0 66px !important;
+    display: block !important;
+  }
+
+  .fjis-dashboard-story-view,
+  .fjis-story-add {
+    width: 66px !important;
+    height: 66px !important;
+    min-width: 66px !important;
+    min-height: 66px !important;
+    max-width: 66px !important;
+    max-height: 66px !important;
+    aspect-ratio: 1 / 1 !important;
+    padding: 0 !important;
+    border-radius: 50% !important;
+    overflow: hidden !important;
+    display: grid !important;
+    place-items: center !important;
+    flex: 0 0 66px !important;
+  }
+
+  .fjis-story-add {
+    border: 2px dashed var(--cn-emerald) !important;
+    background: linear-gradient(145deg, #f3faf5, #e6f2ea) !important;
+    color: var(--cn-emerald-dark) !important;
+    font-size: 28px !important;
+    font-weight: 400 !important;
+  }
+
+  .fjis-dashboard-story-ring {
+    width: 66px !important;
+    height: 66px !important;
+    min-width: 66px !important;
+    min-height: 66px !important;
+    aspect-ratio: 1 / 1 !important;
+    padding: 2.5px !important;
+    border-radius: 50% !important;
+    background: linear-gradient(135deg, #176b43 0%, #2ca56a 45%, #c4a05d 100%) !important;
+    display: grid !important;
+    place-items: center !important;
+    overflow: hidden !important;
+    box-shadow: 0 4px 12px rgba(16, 57, 45, 0.14);
+  }
+
+  .fjis-dashboard-story-ring > img,
+  .fjis-dashboard-story-ring > span,
+  .fjis-dashboard-story-ring > div {
+    width: 100% !important;
+    height: 100% !important;
+    aspect-ratio: 1 / 1 !important;
+    border-radius: 50% !important;
+    border: 2.5px solid #ffffff !important;
+    object-fit: cover !important;
+    display: grid !important;
+    place-items: center !important;
+    background: #eaf3ed;
+    color: #111111;
+    font-weight: 800;
+    font-size: 20px;
+    overflow: hidden !important;
+  }
+
+  .fjis-story-add-badge {
+    position: absolute !important;
+    right: -1px !important;
+    bottom: -1px !important;
+    width: 23px !important;
+    height: 23px !important;
+    aspect-ratio: 1 / 1 !important;
+    border-radius: 50% !important;
+    border: 2px solid #ffffff !important;
+    background: var(--cn-emerald) !important;
+    color: #ffffff !important;
+    display: grid !important;
+    place-items: center !important;
+    font-size: 14px !important;
+    font-weight: 800 !important;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.22);
+  }
+
+  .fjis-dashboard-story-label {
+    width: 100%;
+    text-align: center;
+    font-size: 11.5px !important;
+    font-weight: 650 !important;
+    color: #111111 !important;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  /* 3. MODAL BUAT POSTINGAN & STORY: BISA DI-SCROLL PENUH + LIVE PREVIEW */
+  #fjisCreatePostDialog[hidden] {
+    display: none !important;
+  }
+  #fjisCreatePostDialog:not([hidden]) {
+    position: fixed !important;
+    inset: 0 !important;
+    z-index: 9800 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: max(12px, env(safe-area-inset-top)) 12px max(12px, env(safe-area-inset-bottom)) !important;
+    background: rgba(12, 20, 15, 0.65) !important;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    overflow-y: auto !important;
+  }
+
+  #fjisCreatePostDialog:not(.is-creator-embed) .fjis-create-dialog {
+    position: relative !important;
+    width: min(560px, 100%) !important;
+    max-height: min(90dvh, 840px) !important;
+    height: auto !important;
+    margin: auto !important;
+    display: flex !important;
+    flex-direction: column !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    -webkit-overflow-scrolling: touch !important;
+    overscroll-behavior: contain !important;
+    padding: 0 18px 24px !important;
+    border: 1px solid var(--cn-border) !important;
+    border-radius: 22px !important;
+    background: #ffffff !important;
+    color: #111111 !important;
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.28) !important;
+  }
+
+  #fjisCreatePostDialog:not(.is-creator-embed) .fjis-create-dialog > header {
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 10 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 12px !important;
+    margin: 0 -18px 14px !important;
+    padding: 15px 18px !important;
+    background: rgba(255, 255, 255, 0.97) !important;
+    border-bottom: 1px solid var(--cn-border) !important;
+    backdrop-filter: blur(10px);
+  }
+
+  #fjisCreatePostDialog .fjis-create-dialog > header h2 {
+    margin: 0 !important;
+    font-size: 18px !important;
+    font-weight: 800 !important;
+    color: #111111 !important;
+  }
+
+  #fjisCreatePostDialog form:not([hidden]) {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 12px !important;
+    min-height: min-content !important;
+  }
+
+  #fjisCreatePostDialog textarea {
+    width: 100% !important;
+    min-height: 112px !important;
+    padding: 12px 14px !important;
+    border: 1.5px solid #cfd8d2 !important;
+    border-radius: 14px !important;
+    background: #ffffff !important;
+    color: #111111 !important;
+    font-size: 15px !important;
+    line-height: 1.6 !important;
+  }
+
+  .cn-live-post-preview {
+    padding: 12px 14px;
+    border: 1px dashed #b9c9be;
+    border-radius: 14px;
+    background: #f9fbf9;
+    color: #111111;
+  }
+  .cn-live-post-preview-label {
+    display: block;
+    margin-bottom: 5px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--cn-emerald);
+  }
+  .cn-live-post-preview-body {
+    font-size: 14.5px;
+    line-height: 1.6;
+    color: #111111;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+
+  #fjisDashboardCarouselPreview {
+    max-height: 240px !important;
+    overflow-y: auto !important;
+    padding: 6px;
+    border-radius: 12px;
+    background: #f5f8f6;
+  }
+
+  /* 4. SLIDE GESER (CAROUSEL) INSTAGRAM-STYLE DENGAN INDIKATOR TITIK */
+  .cn-carousel-wrapper {
+    position: relative;
+    width: 100%;
+    background: #ffffff;
+    border: 1px solid #e6eae7;
+    border-radius: 12px;
+    overflow: hidden;
+    touch-action: pan-y;
+  }
+  .cn-carousel-dots {
+    position: absolute;
+    bottom: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 4;
+    display: flex;
+    gap: 5px;
+    padding: 4px 8px;
+    border-radius: 999px;
+    background: rgba(17, 17, 17, 0.52);
+  }
+  .cn-carousel-dots span {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.45);
+    transition: all 0.2s ease;
+  }
+  .cn-carousel-dots span.is-active {
+    width: 16px;
+    border-radius: 999px;
+    background: #ffffff;
+  }
+
+  /* 5. FULL-SCREEN STORY VIEWER LANGSUNG DI DASHBOARD */
+  #cnDashboardStoryViewer {
+    position: fixed;
+    inset: 0;
+    z-index: 9950;
+    display: none;
+    background: #070a08;
+    color: #ffffff;
+    touch-action: manipulation;
+    user-select: none;
+  }
+  #cnDashboardStoryViewer.open {
+    display: flex;
+    flex-direction: column;
+  }
+  .cn-story-stage {
+    position: relative;
+    width: min(460px, 100%);
+    height: 100dvh;
+    margin: 0 auto;
+    background: #101613;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  .cn-story-progress {
+    position: absolute;
+    top: max(10px, env(safe-area-inset-top));
+    left: 10px;
+    right: 10px;
+    z-index: 6;
+    display: flex;
+    gap: 4px;
+  }
+  .cn-story-progress-bar {
+    flex: 1;
+    height: 3px;
+    border-radius: 99px;
+    background: rgba(255, 255, 255, 0.3);
+    overflow: hidden;
+  }
+  .cn-story-progress-fill {
+    width: 0%;
+    height: 100%;
+    background: #ffffff;
+    transition: width 0.08s linear;
+  }
+  .cn-story-header {
+    position: absolute;
+    top: calc(20px + env(safe-area-inset-top));
+    left: 12px;
+    right: 12px;
+    z-index: 6;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .cn-story-header-avatar {
+    width: 38px;
+    height: 38px;
+    aspect-ratio: 1 / 1;
+    border-radius: 50%;
+    border: 2px solid #ffffff;
+    overflow: hidden;
+    display: grid;
+    place-items: center;
+    background: var(--cn-emerald);
+    font-weight: 800;
+  }
+  .cn-story-header-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+  }
+  .cn-story-header-meta {
+    flex: 1;
+    min-width: 0;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.7);
+  }
+  .cn-story-header-meta strong {
+    display: block;
+    font-size: 13.5px;
+    color: #ffffff;
+  }
+  .cn-story-header-meta span {
+    font-size: 11px;
+    color: rgba(255, 255, 255, 0.85);
+  }
+  .cn-story-close-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    background: rgba(0, 0, 0, 0.45);
+    color: #ffffff;
+    font-size: 20px;
+    cursor: pointer;
+  }
+  .cn-story-media-box {
+    flex: 1;
+    display: grid;
+    place-items: center;
+    position: relative;
+    background: radial-gradient(circle at center, #183527, #090d0b);
+  }
+  .cn-story-media-box img,
+  .cn-story-media-box video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .cn-story-text-slide {
+    padding: 32px 24px;
+    text-align: center;
+    font-size: 20px;
+    font-weight: 750;
+    line-height: 1.55;
+    color: #ffffff;
+  }
+  .cn-story-caption-bar {
+    position: absolute;
+    bottom: calc(18px + env(safe-area-inset-bottom));
+    left: 14px;
+    right: 14px;
+    z-index: 6;
+    padding: 12px 14px;
+    border-radius: 14px;
+    background: rgba(0, 0, 0, 0.58);
+    backdrop-filter: blur(8px);
+    color: #ffffff;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  .cn-story-tap-prev,
+  .cn-story-tap-next {
+    position: absolute;
+    top: 72px;
+    bottom: 84px;
+    z-index: 5;
+  }
+  .cn-story-tap-prev { left: 0; width: 34%; }
+  .cn-story-tap-next { right: 0; width: 66%; }
+
+  /* 6. PROFIL GRID MEDIA (POSTINGAN, VIDEO, REELS, POSTINGAN ULANG) ANTI-KOSONG */
+  .fjis-own-profile-tile {
+    background: #f3f6f4 !important;
+    color: #111111 !important;
+  }
+  .cn-profile-tile-fallback {
+    width: 100%;
+    height: 100%;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    text-align: left;
+    background: linear-gradient(145deg, #f8faf8, #eaf2ec);
+    color: #111111;
+    font-size: 11.5px;
+    line-height: 1.4;
+  }
+
+  .cn-profile-hub-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 9700;
+    display: none;
+    flex-direction: column;
+    background: #ffffff;
+    color: #111111;
+    overflow-y: auto;
+  }
+  .cn-profile-hub-overlay.open { display: flex; }
+  .cn-profile-topbar {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    background: rgba(255, 255, 255, 0.96);
+    border-bottom: 1px solid var(--cn-border);
+  }
+  .cn-profile-hero {
+    width: min(860px, 100%);
+    margin: 0 auto;
+    padding: 20px 16px 14px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .cn-profile-hero-avatar {
+    width: 78px;
+    height: 78px;
+    aspect-ratio: 1 / 1;
+    border-radius: 50%;
+    border: 2.5px solid var(--cn-emerald);
+    overflow: hidden;
+    flex: none;
+    display: grid;
+    place-items: center;
+    background: #eaf3ed;
+    font-size: 28px;
+    font-weight: 800;
+    color: #111111;
+  }
+  .cn-profile-hero-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+  }
+  .cn-profile-tabs {
+    width: min(860px, 100%);
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    border-top: 1px solid var(--cn-border);
+    border-bottom: 1px solid var(--cn-border);
+    background: #ffffff;
+  }
+  .cn-profile-tab {
+    min-height: 44px;
+    border: 0;
+    border-bottom: 2.5px solid transparent;
+    background: transparent;
+    color: #555555;
+    font-size: 13px;
+    font-weight: 750;
+    cursor: pointer;
+  }
+  .cn-profile-tab.is-active {
+    color: #111111;
+    border-bottom-color: var(--cn-emerald);
+  }
+  .cn-profile-grid {
+    width: min(860px, 100%);
+    margin: 0 auto;
+    padding: 6px;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 4px;
+  }
+  .cn-profile-tile {
+    position: relative;
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+    border-radius: 8px;
+    background: #13221a;
+    color: #ffffff;
+    cursor: pointer;
+  }
+  .cn-profile-tile img,
+  .cn-profile-tile video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .cn-profile-tile-badge {
+    position: absolute;
+    top: 7px;
+    right: 7px;
+    padding: 3px 7px;
+    border-radius: 999px;
+    background: rgba(0, 0, 0, 0.72);
+    color: #ffffff;
+    font-size: 10px;
+    font-weight: 750;
+  }
+  .cn-profile-tile-caption {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 18px 8px 7px;
+    background: linear-gradient(transparent, rgba(0, 0, 0, 0.8));
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 600;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  /* 7. NOTIFIKASI HALUS PEMBARUAN 30 MENIT (ANTI-GANGGU SCROLL) */
+  #cnCalmUpdatePill {
+    position: fixed;
+    top: 74px;
+    left: 50%;
+    transform: translateX(-50%) translateY(-16px);
+    z-index: 9600;
+    padding: 9px 16px;
+    border: 1px solid #b8d3c1;
+    border-radius: 999px;
+    background: #10392d;
+    color: #ffffff;
+    font-size: 12.5px;
+    font-weight: 750;
+    box-shadow: 0 10px 28px rgba(16, 57, 45, 0.25);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease, transform 0.25s ease;
+    cursor: pointer;
+  }
+  #cnCalmUpdatePill.is-ready {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateX(-50%) translateY(0);
+  }
+</style>
+
+<!-- FULL-SCREEN STORY VIEWER OVERLAY -->
+<div id="cnDashboardStoryViewer" role="dialog" aria-modal="true" aria-label="Penampil Story Connected">
+  <div class="cn-story-stage">
+    <div class="cn-story-progress" id="cnStoryProgress"></div>
+    <header class="cn-story-header">
+      <div class="cn-story-header-avatar" id="cnStoryUserAvatar"></div>
+      <div class="cn-story-header-meta">
+        <strong id="cnStoryUserName">Pelajar Connected</strong>
+        <span id="cnStoryTime">Baru saja</span>
+      </div>
+      <button type="button" class="cn-story-close-btn" id="cnStoryCloseBtn" aria-label="Tutup Story">×</button>
+    </header>
+    <div class="cn-story-media-box" id="cnStoryMediaBox"></div>
+    <div class="cn-story-caption-bar" id="cnStoryCaptionBar" hidden></div>
+    <div class="cn-story-tap-prev" id="cnStoryTapPrev" aria-label="Story sebelumnya"></div>
+    <div class="cn-story-tap-next" id="cnStoryTapNext" aria-label="Story berikutnya"></div>
+  </div>
+</div>
+
+<!-- CREATOR PROFILE HUB OVERLAY (POSTINGAN, VIDEO, REELS, POSTINGAN ULANG) -->
+<div id="cnProfileHubOverlay" class="cn-profile-hub-overlay" role="dialog" aria-modal="true" aria-label="Profil Kreator Connected">
+  <header class="cn-profile-topbar">
+    <button type="button" class="fjis-arrow-close" id="cnProfileHubBack" aria-label="Kembali">‹</button>
+    <strong id="cnProfileHubTitle" style="font-size:16px;color:#111111;">Profil Connected</strong>
+  </header>
+  <section class="cn-profile-hero">
+    <div class="cn-profile-hero-avatar" id="cnProfileHubAvatar"></div>
+    <div>
+      <h2 id="cnProfileHubName" style="margin:0;font-size:20px;color:#111111;">Pelajar Connected</h2>
+      <p id="cnProfileHubHandle" style="margin:3px 0 6px;font-size:13px;color:#176b43;font-weight:700;">@connected.student</p>
+      <p id="cnProfileHubBio" style="margin:0;font-size:13.5px;color:#111111;line-height:1.5;">Belajar, berbagi catatan visual, dan bertumbuh bersama.</p>
+    </div>
+  </section>
+  <nav class="cn-profile-tabs" aria-label="Kategori konten profil">
+    <button type="button" class="cn-profile-tab is-active" data-cn-profile-tab="posts">Postingan</button>
+    <button type="button" class="cn-profile-tab" data-cn-profile-tab="videos">Video</button>
+    <button type="button" class="cn-profile-tab" data-cn-profile-tab="reels">Reels</button>
+    <button type="button" class="cn-profile-tab" data-cn-profile-tab="reposts">Postingan Ulang</button>
+  </nav>
+  <div class="cn-profile-grid" id="cnProfileHubGrid"></div>
+</div>
+
+<!-- PILL PEMBARUAN TENANG (MUNCUL HANYA SAAT TIDAK SEDANG SCROLL) -->
+<button type="button" id="cnCalmUpdatePill" aria-live="polite">✦ Ilmu &amp; cerita baru siap · Ketuk untuk lihat</button>
+
+<script type="module" id="connected-dashboard-v2-engine">
+import { getApps } from "https://www.gstatic.com/firebasejs/13.0.0/firebase-app.js";
+import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.0.0/firebase-auth.js";
+import {
+  getFirestore, collection, addDoc, serverTimestamp
+} from "https://www.gstatic.com/firebasejs/13.0.0/firebase-firestore.js";
+
+(() => {
+  "use strict";
+  const app = getApps()[0];
+  const auth = app ? getAuth(app) : null;
+  const db = app ? getFirestore(app) : null;
+
+  /* =====================================================================
+     A. AVATAR SVG DATA-URI (ANTI-BROKEN IMAGE) & 10 KREATOR AKTIF
+     ===================================================================== */
+  const makeAvatarSvg = (initials, bg1, bg2) =>
+    "data:image/svg+xml;utf8," + encodeURIComponent(
+      `<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 160 160">
+        <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="${bg1}"/><stop offset="100%" stop-color="${bg2}"/>
+        </linearGradient></defs>
+        <circle cx="80" cy="80" r="80" fill="url(#g)"/>
+        <text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle"
+          fill="#ffffff" font-family="Inter,Arial,sans-serif" font-weight="800" font-size="54">${initials}</text>
+      </svg>`
+    );
+
+  const makeSlideSvg = (badge, title, body, source, accent) =>
+    "data:image/svg+xml;utf8," + encodeURIComponent(
+      `<svg xmlns="http://www.w3.org/2000/svg" width="900" height="620" viewBox="0 0 900 620">
+        <rect width="900" height="620" fill="#ffffff"/>
+        <rect x="0" y="0" width="900" height="12" fill="${accent}"/>
+        <rect x="48" y="46" rx="14" ry="14" width="290" height="36" fill="${accent}18"/>
+        <text x="66" y="70" fill="${accent}" font-family="Inter,Arial,sans-serif" font-weight="800" font-size="16">${badge}</text>
+        <text x="48" y="146" fill="#111111" font-family="Inter,Arial,sans-serif" font-weight="800" font-size="33">${title}</text>
+        <foreignObject x="48" y="176" width="804" height="330">
+          <div xmlns="http://www.w3.org/1999/xhtml" style="font-family:Inter,Arial,sans-serif;font-size:25px;line-height:1.6;color:#111111;font-weight:500;">
+            ${body}
+          </div>
+        </foreignObject>
+        <line x1="48" y1="535" x2="852" y2="535" stroke="#e2e8e4" stroke-width="2"/>
+        <text x="48" y="575" fill="#111111" font-family="Inter,Arial,sans-serif" font-weight="700" font-size="17">Sumber: ${source}</text>
+      </svg>`
+    );
+
+  const CURATED_CREATORS = [
+    { uid: "creator_nadia", name: "Nadia Kusuma", username: "nadiakusuma.id", bio: "Mahasiswi Biologi Molekuler · Berbagi ringkasan riset & infografis sains.", avatar: makeAvatarSvg("NK", "#176b43", "#0f3d28") },
+    { uid: "creator_raka", name: "Raka Pratama", username: "rakapratama.lab", bio: "Asisten Riset Fisika & Astronomi · Membahas kosmologi dengan bahasa sederhana.", avatar: makeAvatarSvg("RP", "#1e4e79", "#102a43") },
+    { uid: "creator_alya", name: "Alya Salsabila", username: "alyasalsabila.edu", bio: "Edukator Psikologi Kognitif & Teknik Belajar Efektif.", avatar: makeAvatarSvg("AS", "#7a3b2e", "#4a2018") },
+    { uid: "creator_dimas", name: "Dimas Mahendra", username: "dimas.ai", bio: "Informatika & Kecerdasan Buatan · Literatur digital untuk pelajar Indonesia.", avatar: makeAvatarSvg("DM", "#2b5944", "#153024") },
+    { uid: "creator_keisha", name: "Keisha Putri", username: "keishaputri.econ", bio: "Ekonomi Pembangunan & Literasi Finansial Pelajar.", avatar: makeAvatarSvg("KP", "#8c6222", "#543911") },
+    { uid: "creator_fajar", name: "Fajar Nugroho", username: "fajarnugroho.hist", bio: "Arsip Sejarah Nusantara & Geopolitik Dunia.", avatar: makeAvatarSvg("FN", "#365c45", "#1c3325") },
+    { uid: "creator_siti", name: "Siti Rahmawati", username: "sitirahma.kimia", bio: "Kimia Lingkungan & Energi Terbarukan.", avatar: makeAvatarSvg("SR", "#1b6b63", "#0e3b36") },
+    { uid: "creator_bima", name: "Bima Sakti", username: "bimasakti.math", bio: "Olimpiade Matematika & Logika Komputasi.", avatar: makeAvatarSvg("BS", "#4a3f78", "#272042") },
+    { uid: "creator_clara", name: "Clara Wijaya", username: "clarawijaya.lit", bio: "Sastra, Filsafat Ilmu & Penulisan Akademik.", avatar: makeAvatarSvg("CW", "#6e473b", "#3d251e") },
+    { uid: "creator_hafiz", name: "Hafiz Ramadhan", username: "hafiz.medika", bio: "Neurosains Dasar & Kesehatan Tidur Pelajar.", avatar: makeAvatarSvg("HR", "#1f6148", "#103627") }
+  ];
+
+  const CURATED_KNOWLEDGE_POSTS = [
+    {
+      id: "kn_spaced_repetition_2026",
+      creator: CURATED_CREATORS[2],
+      category: "Psikologi Belajar",
+      title: "Mengapa Spaced Repetition Meningkatkan Daya Ingat Jangka Panjang Hingga 200%?",
+      summary: "Otak manusia melupakan sekitar 70% informasi baru dalam 24 jam pertama (Kurva Lupa Ebbinghaus). Dengan mengulang materi pada jeda hari ke-1, ke-3, ke-7, dan ke-21, sinapsis di hipokampus diperkuat sehingga memori berpindah ke korteks jangka panjang tanpa harus belajar SKS semalam suntuk.",
+      sourceName: "Nature Reviews Neuroscience & American Psychological Association (APA)",
+      sourceUrl: "https://www.apa.org/science/about/psa/2016/06/learning-memory",
+      slides: [
+        makeSlideSvg("SLIDE 1 / 4 · PSIKOLOGI BELAJAR", "Kurva Lupa Ebbinghaus", "Tanpa pengulangan terstruktur, 70% detail pelajaran hilang dalam 24 jam. Pengulangan berjeda memutus kurva lupa tepat sebelum memori memudar.", "APA & Nature Reviews Neuroscience", "#176b43"),
+        makeSlideSvg("SLIDE 2 / 4 · JADWAL IDEAL", "Pola Jeda 1 - 3 - 7 - 21 Hari", "Hari ke-1: Review 15 menit setelah kelas. Hari ke-3: Uji diri tanpa melihat catatan. Hari ke-7 & ke-21: Latihan soal campuran.", "Cepeda et al., Psychological Bulletin", "#176b43"),
+        makeSlideSvg("SLIDE 3 / 4 · ACTIVE RECALL", "Jangan Hanya Membaca Ulang", "Membaca ulang memberi ilusi paham. Menutup buku lalu menuliskan kembali konsep inti memaksa otak membangun jalur saraf baru.", "Roediger & Karpicke, Washington University", "#176b43"),
+        makeSlideSvg("SLIDE 4 / 4 · RANGKUMAN PRAKTIS", "3 Langkah Mulai Hari Ini", "1) Ubah catatan menjadi pertanyaan. 2) Gunakan kartu kilas (flashcards). 3) Fokus pada kartu yang paling sulit dijawab.", "Connected Academic Lab", "#176b43")
+      ]
+    },
+    {
+      id: "kn_jwst_exoplanet_2026",
+      creator: CURATED_CREATORS[1],
+      category: "Astrofisika",
+      title: "Bagaimana Teleskop James Webb Membaca Atmosfer Eksoplanet Sejauh 120 Tahun Cahaya?",
+      summary: "Saat sebuah planet melintas di depan bintang induknya, sebagian cahaya bintang menembus atmosfer planet tersebut. Setiap unsur kimia—seperti uap air (H₂O), metana (CH₄), dan karbon dioksida (CO₂)—menyerap panjang gelombang inframerah spesifik yang membentuk sidik jari spektrum cahaya.",
+      sourceName: "NASA James Webb Space Telescope & ESA",
+      sourceUrl: "https://science.nasa.gov/mission/webb/",
+      slides: [
+        makeSlideSvg("SLIDE 1 / 3 · ASTROFISIKA", "Spektroskopi Transit Planet", "Cahaya bintang yang melewati tepi atmosfer eksoplanet dipecah menjadi spektrum warna inframerah untuk mendeteksi molekul penyusunnya.", "NASA / ESA JWST Science Team", "#1e4e79"),
+        makeSlideSvg("SLIDE 2 / 3 · JEJAK KIMIA", "Mendeteksi Uap Air & Karbon", "Panjang gelombang 1–5 mikron menunjukkan garis serapan unik untuk H₂O, CO₂, dan CH₄ yang menjadi indikator dinamika atmosfer planet.", "NASA Exoplanet Exploration Program", "#1e4e79"),
+        makeSlideSvg("SLIDE 3 / 3 · MAKNA RISET", "Memahami Asal-Usul Tata Surya", "Membandingkan atmosfer eksoplanet membantu ilmuwan memahami bagaimana Bumi mempertahankan air cair dan iklim yang stabil.", "Journal Astrophysical Letters", "#1e4e79")
+      ]
+    },
+    {
+      id: "kn_sleep_neuroscience_2026",
+      creator: CURATED_CREATORS[9],
+      category: "Neurosains & Kesehatan",
+      title: "Sistem Glimfatik: Cara Otak Membersihkan Racun Metabolik Saat Tidur Nyenyak",
+      summary: "Selama fase tidur gelombang lambat (deep sleep), ruang antar-sel di otak melebar hingga 60%, memungkinkan cairan serebrospinal membilas protein sisa metabolisme seperti beta-amiloid. Begadang sebelum ujian justru menghambat konsolidasi memori dan menurunkan fokus eksekutif.",
+      sourceName: "Harvard Medical School & National Institutes of Health (NIH)",
+      sourceUrl: "https://www.ninds.nih.gov/health-information/public-education/brain-basics/brain-basics-understanding-sleep",
+      slides: [
+        makeSlideSvg("SLIDE 1 / 3 · NEUROSAINS", "Pembersihan Otak Saat Tidur", "Sistem glimfatik bekerja 10 kali lebih aktif saat tidur nyenyak dibanding saat terjaga untuk membersihkan limbah metabolik sel saraf.", "NIH & University of Rochester", "#1f6148"),
+        makeSlideSvg("SLIDE 2 / 3 · KONSOLIDASI MEMORI", "Peran Tidur REM & Non-REM", "Tidur Non-REM menyaring fakta penting, sedangkan tidur REM menghubungkan ide-ide baru untuk pemecahan masalah kreatif.", "Harvard Division of Sleep Medicine", "#1f6148"),
+        makeSlideSvg("SLIDE 3 / 3 · KEBIASAAN PELAJAR", "Durasi Optimal 7–8,5 Jam", "Menjaga jam bangun yang konsisten setiap pagi menstabilkan ritme sirkadian dan meningkatkan kewaspadaan belajar.", "Sleep Foundation & WHO", "#1f6148")
+      ]
+    },
+    {
+      id: "kn_crispr_biotech_2026",
+      creator: CURATED_CREATORS[0],
+      category: "Bioteknologi",
+      title: "CRISPR-Cas9: Gunting Molekuler yang Mengubah Masa Depan Kedokteran & Pertanian",
+      summary: "Terinspirasi dari sistem pertahanan alami bakteri terhadap virus, teknologi CRISPR-Cas9 memungkinkan peneliti menyunting urutan DNA dengan presisi tinggi. Kini aplikasinya berkembang dari terapi kelainan darah genetik hingga perakitan varietas padi tahan kekeringan.",
+      sourceName: "Broad Institute MIT & Harvard · BRIN Indonesia",
+      sourceUrl: "https://www.broadinstitute.org/what-broad/areas-focus/project-spotlight/questions-and-answers-about-crispr",
+      slides: [
+        makeSlideSvg("SLIDE 1 / 3 · BIOTEKNOLOGI", "Cara Kerja CRISPR-Cas9", "RNA pemandu (gRNA) mengenali urutan DNA target, lalu enzim Cas9 memotong rantai DNA tepat di lokasi yang ditentukan.", "Broad Institute of MIT & Harvard", "#176b43"),
+        makeSlideSvg("SLIDE 2 / 3 · APLIKASI KLINIS", "Terapi Penyakit Genetik", "Pengeditan sel punca darah terbukti membantu pasien anemia sel sabit memproduksi hemoglobin sehat secara alami.", "New England Journal of Medicine", "#176b43"),
+        makeSlideSvg("SLIDE 3 / 3 · KETAHANAN PANGAN", "Tanaman Adaptif Iklim", "Riset pemuliaan presisi mempercepat pengembangan tanaman pangan yang hemat air dan tahan hama tanpa menunggu puluhan tahun.", "BRIN & FAO", "#176b43")
+      ]
+    },
+    {
+      id: "kn_quantum_computing_2026",
+      creator: CURATED_CREATORS[3],
+      category: "Ilmu Komputer",
+      title: "Qubit vs Bit Klasik: Mengapa Komputasi Kuantum Unggul untuk Simulasi Molekul?",
+      summary: "Komputer klasik memproses informasi dalam bit 0 atau 1 secara berurutan. Sebaliknya, qubit memanfaatkan superposisi dan keterikatan kuantum (entanglement) untuk mengevaluasi banyak konfigurasi molekuler secara paralel dalam perancangan baterai dan obat baru.",
+      sourceName: "IBM Quantum Research & MIT OpenCourseWare",
+      sourceUrl: "https://www.ibm.com/quantum",
+      slides: [
+        makeSlideSvg("SLIDE 1 / 3 · KOMPUTASI KUANTUM", "Superposisi & Entanglement", "Satu qubit dapat berada dalam kombinasi keadaan |0⟩ dan |1⟩ sekaligus hingga diukur, memperluas ruang komputasi secara eksponensial.", "MIT OpenCourseWare 6.S089", "#2b5944"),
+        makeSlideSvg("SLIDE 2 / 3 · SIMULASI MATERIAL", "Merancang Katalis & Baterai", "Simulasi reaksi kimia kompleks yang memakan waktu ribuan tahun di superkomputer klasik dapat dimodelkan jauh lebih efisien.", "IBM Quantum & Nature Physics", "#2b5944"),
+        makeSlideSvg("SLIDE 3 / 3 · KRIPTOGRAFI", "Keamanan Pasca-Kuantum", "Standar enkripsi modern kini diperbarui dengan algoritma Post-Quantum Cryptography untuk melindungi data jangka panjang.", "NIST Cybersecurity Standards", "#2b5944")
+      ]
+    },
+    {
+      id: "kn_behavioral_econ_2026",
+      creator: CURATED_CREATORS[4],
+      category: "Ekonomi & Pengambilan Keputusan",
+      title: "Bias Kognitif dalam Keuangan Pelajar: Present Bias & Sunk Cost Fallacy",
+      summary: "Mengapa kita sering menunda menabung atau tetap mempertahankan keputusan yang merugikan hanya karena sudah terlanjur mengeluarkan biaya? Memahami Present Bias dan Sunk Cost Fallacy membantu pelajar mengambil keputusan akademik dan finansial yang lebih rasional.",
+      sourceName: "Nobel Prize Economic Sciences (Richard Thaler) & World Bank",
+      sourceUrl: "https://www.nobelprize.org/prizes/economic-sciences/2017/summary/",
+      slides: [
+        makeSlideSvg("SLIDE 1 / 3 · EKONOMI PERILAKU", "Apa Itu Present Bias?", "Kecenderungan otak menilai kepuasan instan hari ini jauh lebih tinggi dibanding manfaat besar di masa depan.", "Thaler & Kahneman, Behavioral Economics", "#8c6222"),
+        makeSlideSvg("SLIDE 2 / 3 · SUNK COST FALLACY", "Jebakan Biaya Tertanam", "Terus bertahan pada pilihan yang salah hanya karena sudah menghabiskan waktu atau uang di awal, padahal biaya itu tidak bisa kembali.", "Harvard Business Review", "#8c6222"),
+        makeSlideSvg("SLIDE 3 / 3 · SOLUSI PRAKTIS", "Aturan Otomatisasi & Evaluasi", "Pisahkan tabungan tujuan belajar di awal bulan dan evaluasi keputusan berdasarkan manfaat ke depan, bukan masa lalu.", "World Bank Financial Literacy", "#8c6222")
+      ]
+    }
+  ];
+
+  /* =====================================================================
+     B. STORY BULAT 100% + FULL-SCREEN STORY VIEWER & COMPOSER DI DASHBOARD
+     ===================================================================== */
+  const storyViewer = document.getElementById("cnDashboardStoryViewer");
+  const storyProgressEl = document.getElementById("cnStoryProgress");
+  const storyMediaBox = document.getElementById("cnStoryMediaBox");
+  const storyCaptionBar = document.getElementById("cnStoryCaptionBar");
+  const storyUserAvatar = document.getElementById("cnStoryUserAvatar");
+  const storyUserName = document.getElementById("cnStoryUserName");
+  const storyTime = document.getElementById("cnStoryTime");
+
+  let activeStoryGroups = [];
+  let currentGroupIdx = 0;
+  let currentSlideIdx = 0;
+  let storyTimer = null;
+  let storyTick = 0;
+
+  function buildStoryGroups() {
+    let localStories = [];
+    try {
+      localStories = JSON.parse(localStorage.getItem("cn_local_stories") || "[]");
+    } catch {}
+    const defaultStories = CURATED_CREATORS.slice(0, 8).map((c, idx) => ({
+      id: "st_default_" + c.uid,
+      ownerUid: c.uid,
+      ownerName: c.name,
+      ownerPhoto: c.avatar,
+      createdAt: "Hari ini",
+      slides: [
+        {
+          type: "image",
+          url: CURATED_KNOWLEDGE_POSTS[idx % CURATED_KNOWLEDGE_POSTS.length].slides[0],
+          caption: CURATED_KNOWLEDGE_POSTS[idx % CURATED_KNOWLEDGE_POSTS.length].title
+        },
+        {
+          type: "text",
+          text: CURATED_KNOWLEDGE_POSTS[idx % CURATED_KNOWLEDGE_POSTS.length].summary,
+          caption: "Sumber: " + CURATED_KNOWLEDGE_POSTS[idx % CURATED_KNOWLEDGE_POSTS.length].sourceName
+        }
+      ]
+    }));
+
+    const map = new Map();
+    [...localStories, ...defaultStories].forEach((st) => {
+      if (!map.has(st.ownerUid)) {
+        map.set(st.ownerUid, { ...st, slides: [...(st.slides || [])] });
+      } else {
+        map.get(st.ownerUid).slides.push(...(st.slides || []));
+      }
+    });
+    return Array.from(map.values());
+  }
+
+  function renderStorySlide() {
+    clearInterval(storyTimer);
+    const group = activeStoryGroups[currentGroupIdx];
+    if (!group) { closeStoryViewer(); return; }
+    const slide = group.slides[currentSlideIdx];
+    if (!slide) { nextStoryGroup(); return; }
+
+    storyUserName.textContent = group.ownerName;
+    storyTime.textContent = group.createdAt || "Baru saja";
+    storyUserAvatar.innerHTML = group.ownerPhoto
+      ? `<img src="${group.ownerPhoto}" alt="${group.ownerName}">`
+      : group.ownerName.slice(0, 1).toUpperCase();
+
+    storyProgressEl.innerHTML = group.slides.map((_, i) => {
+      const fill = i < currentSlideIdx ? "100%" : "0%";
+      return `<div class="cn-story-progress-bar"><div class="cn-story-progress-fill" id="cnStoryFill_${i}" style="width:${fill}"></div></div>`;
+    }).join("");
+
+    storyMediaBox.innerHTML = "";
+    if (slide.type === "video" && slide.url) {
+      const v = document.createElement("video");
+      v.src = slide.url;
+      v.autoplay = true;
+      v.playsInline = true;
+      v.controls = false;
+      storyMediaBox.appendChild(v);
+    } else if (slide.url) {
+      const img = document.createElement("img");
+      img.src = slide.url;
+      img.alt = group.ownerName;
+      storyMediaBox.appendChild(img);
+    } else {
+      const box = document.createElement("div");
+      box.className = "cn-story-text-slide";
+      box.textContent = slide.text || slide.caption || "";
+      storyMediaBox.appendChild(box);
+    }
+
+    if (slide.caption) {
+      storyCaptionBar.hidden = false;
+      storyCaptionBar.textContent = slide.caption;
+    } else {
+      storyCaptionBar.hidden = true;
+    }
+
+    storyTick = 0;
+    const duration = slide.type === "video" ? 10000 : 5500;
+    const step = 80;
+    storyTimer = setInterval(() => {
+      storyTick += step;
+      const pct = Math.min(100, (storyTick / duration) * 100);
+      const fillEl = document.getElementById(`cnStoryFill_${currentSlideIdx}`);
+      if (fillEl) fillEl.style.width = pct + "%";
+      if (storyTick >= duration) {
+        clearInterval(storyTimer);
+        nextStorySlide();
+      }
+    }, step);
+  }
+
+  function nextStorySlide() {
+    const group = activeStoryGroups[currentGroupIdx];
+    if (group && currentSlideIdx + 1 < group.slides.length) {
+      currentSlideIdx++;
+      renderStorySlide();
+    } else {
+      nextStoryGroup();
+    }
+  }
+
+  function prevStorySlide() {
+    if (currentSlideIdx > 0) {
+      currentSlideIdx--;
+      renderStorySlide();
+    } else if (currentGroupIdx > 0) {
+      currentGroupIdx--;
+      currentSlideIdx = Math.max(0, activeStoryGroups[currentGroupIdx].slides.length - 1);
+      renderStorySlide();
+    } else {
+      renderStorySlide();
+    }
+  }
+
+  function nextStoryGroup() {
+    if (currentGroupIdx + 1 < activeStoryGroups.length) {
+      currentGroupIdx++;
+      currentSlideIdx = 0;
+      renderStorySlide();
+    } else {
+      closeStoryViewer();
+    }
+  }
+
+  function openStoryViewerByOwner(ownerUid) {
+    activeStoryGroups = buildStoryGroups();
+    const idx = activeStoryGroups.findIndex((g) => g.ownerUid === ownerUid || g.id === ownerUid);
+    currentGroupIdx = idx >= 0 ? idx : 0;
+    currentSlideIdx = 0;
+    storyViewer.classList.add("open");
+    document.body.style.overflow = "hidden";
+    renderStorySlide();
+  }
+
+  function closeStoryViewer() {
+    clearInterval(storyTimer);
+    storyViewer.classList.remove("open");
+    document.body.style.overflow = "";
+    storyMediaBox.innerHTML = "";
+  }
+
+  document.getElementById("cnStoryCloseBtn")?.addEventListener("click", closeStoryViewer);
+  document.getElementById("cnStoryTapNext")?.addEventListener("click", nextStorySlide);
+  document.getElementById("cnStoryTapPrev")?.addEventListener("click", prevStorySlide);
+
+  window.__fjisOpenDashboardStory = (storyIdOrUid) => {
+    openStoryViewerByOwner(storyIdOrUid);
+  };
+
+  /* =====================================================================
+     C. MODAL BUAT POSTINGAN / SLIDE / STORY: SCROLLABLE + LIVE PREVIEW
+     ===================================================================== */
+  async function uploadToCloudinary(file) {
+    const resource = file.type.startsWith("video/") ? "video" : "image";
+    const body = new FormData();
+    body.append("file", file);
+    body.append("upload_preset", "connected_reels_unsigned_v1");
+    const res = await fetch(`https://api.cloudinary.com/v1_1/vt3fv11o/${resource}/upload`, {
+      method: "POST",
+      body
+    });
+    const data = await res.json();
+    if (!res.ok || !data.secure_url) throw new Error(data?.error?.message || "Gagal mengunggah media.");
+    return { url: data.secure_url, type: resource };
+  }
+
+  function enhanceCreatePostModal() {
+    const dialog = document.getElementById("fjisCreatePostDialog");
+    if (!dialog) return;
+
+    // 1) Live Preview di Form Tulis Postingan
+    const textForm = document.getElementById("fjisDashboardTextPostForm");
+    const textInput = document.getElementById("fjisDashboardTextPost");
+    if (textForm && textInput && !document.getElementById("cnTextLivePreview")) {
+      const previewBox = document.createElement("div");
+      previewBox.id = "cnTextLivePreview";
+      previewBox.className = "cn-live-post-preview";
+      previewBox.innerHTML = `
+        <span class="cn-live-post-preview-label">Pratinjau Tampilan Postingan</span>
+        <div class="cn-live-post-preview-body" id="cnTextLivePreviewBody">Teks postinganmu akan tampil lengkap dan terbaca jelas di sini...</div>
+      `;
+      textInput.insertAdjacentElement("afterend", previewBox);
+      textInput.addEventListener("input", () => {
+        const val = textInput.value.trim();
+        document.getElementById("cnTextLivePreviewBody").textContent =
+          val || "Teks postinganmu akan tampil lengkap dan terbaca jelas di sini...";
+      });
+    }
+
+    // 2) Live Preview Caption di Form Foto & Video Slide
+    const carouselForm = document.getElementById("fjisDashboardCarouselForm");
+    const carouselCaption = document.getElementById("fjisDashboardCarouselCaption");
+    if (carouselForm && carouselCaption && !document.getElementById("cnCarouselLivePreview")) {
+      const cPreview = document.createElement("div");
+      cPreview.id = "cnCarouselLivePreview";
+      cPreview.className = "cn-live-post-preview";
+      cPreview.innerHTML = `
+        <span class="cn-live-post-preview-label">Pratinjau Caption Slide</span>
+        <div class="cn-live-post-preview-body" id="cnCarouselLivePreviewBody">Caption slide akan tampil di bawah media geser...</div>
+      `;
+      carouselCaption.insertAdjacentElement("afterend", cPreview);
+      carouselCaption.addEventListener("input", () => {
+        const val = carouselCaption.value.trim();
+        document.getElementById("cnCarouselLivePreviewBody").textContent =
+          val || "Caption slide akan tampil di bawah media geser...";
+      });
+    }
+
+    // 3) Intercept tombol "Tambah Story" agar terbuka langsung di Dashboard (tanpa iframe reels.html)
+    const storyChoiceBtn = dialog.querySelector("[data-create-story]");
+    if (storyChoiceBtn && !storyChoiceBtn.dataset.cnBound) {
+      storyChoiceBtn.dataset.cnBound = "1";
+      storyChoiceBtn.addEventListener("click", (e) => {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        openInlineStoryComposer();
+      }, true);
+    }
+
+    // Reset form story saat tombol Tutup ditekan
+    dialog.querySelectorAll("[data-create-dismiss]").forEach((btn) => {
+      if (btn.dataset.cnDismissBound) return;
+      btn.dataset.cnDismissBound = "1";
+      btn.addEventListener("click", () => {
+        const sf = document.getElementById("cnInlineStoryForm");
+        if (sf) sf.hidden = true;
+      });
+    });
+  }
+
+  function openInlineStoryComposer() {
+    const dialog = document.getElementById("fjisCreatePostDialog");
+    const title = document.getElementById("fjisCreatePostTitle");
+    const chooser = document.getElementById("fjisCreatePostChooser");
+    if (!dialog) return;
+
+    dialog.hidden = false;
+    dialog.classList.remove("is-creator-embed", "is-story-view");
+    if (chooser) chooser.hidden = true;
+    if (title) title.textContent = "Buat Story Baru (24 Jam)";
+
+    let storyForm = document.getElementById("cnInlineStoryForm");
+    if (!storyForm) {
+      storyForm = document.createElement("form");
+      storyForm.id = "cnInlineStoryForm";
+      storyForm.innerHTML = `
+        <label for="cnStoryMediaInput" style="font-weight:750;font-size:13px;color:#111111;">Pilih Foto / Video Story (Opsional jika pakai teks)</label>
+        <input type="file" id="cnStoryMediaInput" accept="image/*,video/*" style="padding:10px;border:1.5px dashed #176b43;border-radius:12px;">
+        <label for="cnStoryCaptionInput" style="font-weight:750;font-size:13px;color:#111111;">Teks atau Caption Story</label>
+        <textarea id="cnStoryCaptionInput" maxlength="400" placeholder="Bagikan catatan belajar atau momenmu hari ini..."></textarea>
+        <div class="cn-live-post-preview" id="cnStoryPreviewBox">
+          <span class="cn-live-post-preview-label">Pratinjau Story</span>
+          <div class="cn-live-post-preview-body" id="cnStoryPreviewBody">Story akan langsung muncul di lingkaran story paling depan dan terbuka layar penuh.</div>
+        </div>
+        <p id="cnStoryPublishStatus" style="margin:0;font-size:12px;color:#176b43;font-weight:650;"></p>
+        <button type="submit" id="cnStorySubmitBtn" style="min-height:46px;border:0;border-radius:14px;background:#176b43;color:#ffffff;font-weight:800;font-size:14px;cursor:pointer;">Bagikan Story Sekarang</button>
+      `;
+      dialog.querySelector(".fjis-create-dialog")?.appendChild(storyForm);
+
+      const sInput = document.getElementById("cnStoryCaptionInput");
+      sInput?.addEventListener("input", () => {
+        document.getElementById("cnStoryPreviewBody").textContent =
+          sInput.value.trim() || "Story akan langsung muncul di lingkaran story paling depan dan terbuka layar penuh.";
+      });
+
+      storyForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const file = document.getElementById("cnStoryMediaInput")?.files?.[0];
+        const caption = document.getElementById("cnStoryCaptionInput")?.value.trim() || "";
+        const statusEl = document.getElementById("cnStoryPublishStatus");
+        const submitBtn = document.getElementById("cnStorySubmitBtn");
+        if (!file && !caption) {
+          if (statusEl) statusEl.textContent = "Pilih foto/video atau tulis teks story terlebih dahulu.";
+          return;
+        }
+
+        submitBtn.disabled = true;
+        if (statusEl) statusEl.textContent = file ? "Mengunggah media story..." : "Menyimpan story...";
+
+        try {
+          const user = auth?.currentUser;
+          const ownerUid = user?.uid || "me_student";
+          const ownerName = user?.displayName || document.getElementById("sideName")?.textContent?.trim() || "Cerita Anda";
+          const ownerPhoto = user?.photoURL || makeAvatarSvg(ownerName.slice(0, 2).toUpperCase(), "#176b43", "#10392d");
+
+          let mediaUrl = "";
+          let mediaType = "text";
+          if (file) {
+            try {
+              const uploaded = await uploadToCloudinary(file);
+              mediaUrl = uploaded.url;
+              mediaType = uploaded.type;
+            } catch {
+              mediaUrl = URL.createObjectURL(file);
+              mediaType = file.type.startsWith("video/") ? "video" : "image";
+            }
+          }
+
+          const newStory = {
+            id: "st_" + Date.now(),
+            ownerUid,
+            ownerName,
+            ownerPhoto,
+            createdAt: "Baru saja",
+            slides: [{ type: mediaType, url: mediaUrl, text: caption, caption }]
+          };
+
+          const existing = JSON.parse(localStorage.getItem("cn_local_stories") || "[]");
+          localStorage.setItem("cn_local_stories", JSON.stringify([newStory, ...existing].slice(0, 25)));
+
+          if (db && user) {
+            try {
+              await addDoc(collection(db, "connectedStories"), {
+                ownerUid: user.uid,
+                ownerName,
+                ownerPhoto,
+                mediaUrl,
+                mediaType,
+                caption,
+                createdAt: serverTimestamp(),
+                expiresAt: new Date(Date.now() + 24 * 60 * 60 * 1000)
+              });
+            } catch {}
+          }
+
+          storyForm.reset();
+          storyForm.hidden = true;
+          dialog.hidden = true;
+          renderCircularStoriesBar();
+          openStoryViewerByOwner(ownerUid);
+        } finally {
+          submitBtn.disabled = false;
+          if (statusEl) statusEl.textContent = "";
+        }
+      });
+    }
+
+    dialog.querySelectorAll("form").forEach((f) => { f.hidden = f.id !== "cnInlineStoryForm"; });
+  }
+
+  window.__fjisOpenDashboardStoryCreate = openInlineStoryComposer;
+
+  /* =====================================================================
+     D. RENDER BAR STORY 100% BULAT DI ATAS FEED DASHBOARD
+     ===================================================================== */
+  function renderCircularStoriesBar() {
+    const rail = document.getElementById("fjisDashboardStories");
+    if (!rail) return;
+    const groups = buildStoryGroups();
+    const user = auth?.currentUser;
+    const myUid = user?.uid || "me_student";
+    const myName = user?.displayName || document.getElementById("sideName")?.textContent?.trim() || "Cerita Anda";
+    const myAvatar = user?.photoURL || makeAvatarSvg(myName.slice(0, 2).toUpperCase(), "#176b43", "#10392d");
+    const myGroup = groups.find((g) => g.ownerUid === myUid);
+
+    rail.innerHTML = "";
+
+    // Kartu Cerita Anda (100% Bulat + Tombol +)
+    const ownCard = document.createElement("div");
+    ownCard.className = "fjis-dashboard-story-card is-own";
+    if (myGroup) {
+      ownCard.innerHTML = `
+        <span class="fjis-dashboard-story-own-wrap">
+          <button type="button" class="fjis-dashboard-story-view" aria-label="Lihat Story Anda">
+            <span class="fjis-dashboard-story-ring"><img src="${myAvatar}" alt="${myName}"></span>
+          </button>
+          <button type="button" class="fjis-story-add-badge" aria-label="Tambah Story">＋</button>
+        </span>
+        <span class="fjis-dashboard-story-label">Cerita Anda</span>
+      `;
+      ownCard.querySelector(".fjis-dashboard-story-view").addEventListener("click", () => openStoryViewerByOwner(myUid));
+      ownCard.querySelector(".fjis-story-add-badge").addEventListener("click", openInlineStoryComposer);
+    } else {
+      ownCard.innerHTML = `
+        <button type="button" class="fjis-story-add" aria-label="Buat Story Baru">＋</button>
+        <span class="fjis-dashboard-story-label">Cerita Anda</span>
+      `;
+      ownCard.querySelector(".fjis-story-add").addEventListener("click", openInlineStoryComposer);
+    }
+    rail.appendChild(ownCard);
+
+    // Kartu Story Kreator & Teman (100% Bulat)
+    groups.filter((g) => g.ownerUid !== myUid).forEach((group) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "fjis-dashboard-story-card";
+      btn.setAttribute("aria-label", "Lihat Story " + group.ownerName);
+      btn.innerHTML = `
+        <span class="fjis-dashboard-story-ring">
+          <img src="${group.ownerPhoto}" alt="${group.ownerName}" loading="lazy">
+        </span>
+        <span class="fjis-dashboard-story-label">${group.ownerName}</span>
+      `;
+      btn.addEventListener("click", () => openStoryViewerByOwner(group.ownerUid));
+      rail.appendChild(btn);
+    });
+  }
+
+  /* =====================================================================
+     E. PROFIL GRID MEDIA ANTI-KOSONG (UNTUK #fjisOwnProfileOverlay & KREATOR)
+     ===================================================================== */
+  function buildVideoPosterUrl(videoUrl) {
+    if (!videoUrl) return "";
+    if (videoUrl.includes("res.cloudinary.com") && videoUrl.includes("/video/upload/")) {
+      return videoUrl.replace("/video/upload/", "/video/upload/so_0.5,w_480,h_480,c_fill,f_jpg/");
+    }
+    return "";
+  }
+
+  function hydrateOwnProfileTiles() {
+    const grid = document.querySelector("#fjisOwnProfileOverlay .fjis-own-profile-grid");
+    if (!grid) return;
+    grid.querySelectorAll(".fjis-own-profile-tile").forEach((tile) => {
+      if (tile.dataset.cnHydrated) return;
+      tile.dataset.cnHydrated = "1";
+      const vid = tile.querySelector("video");
+      const img = tile.querySelector("img");
+      if (vid && !img) {
+        const src = vid.getAttribute("src") || "";
+        const poster = buildVideoPosterUrl(src);
+        if (poster) {
+          const thumb = document.createElement("img");
+          thumb.className = "fjis-own-profile-thumb";
+          thumb.src = poster;
+          thumb.alt = "Pratinjau video";
+          thumb.loading = "lazy";
+          vid.replaceWith(thumb);
+        } else if (src && !src.includes("#t=")) {
+          vid.setAttribute("src", src + "#t=0.1");
+          vid.setAttribute("preload", "metadata");
+        }
+      } else if (!vid && !img && !tile.querySelector(".fjis-own-profile-text-tile")) {
+        const label = tile.getAttribute("aria-label") || "Postingan Connected";
+        const fallback = document.createElement("div");
+        fallback.className = "cn-profile-tile-fallback";
+        fallback.innerHTML = `<strong style="color:#176b43;font-size:10px;">CONNECTED</strong><span style="font-weight:700;color:#111111;">${label}</span>`;
+        tile.appendChild(fallback);
+      }
+    });
+  }
+
+  const ownProfileNode = document.getElementById("fjisOwnProfileOverlay");
+  if (ownProfileNode) {
+    new MutationObserver(hydrateOwnProfileTiles).observe(ownProfileNode, { childList: true, subtree: true });
+  }
+
+  // Creator Profile Hub Overlay (4 Tab: Postingan, Video, Reels, Postingan Ulang)
+  const profileHub = document.getElementById("cnProfileHubOverlay");
+  const profileGrid = document.getElementById("cnProfileHubGrid");
+  let activeProfileData = { creator: CURATED_CREATORS[0], tab: "posts" };
+
+  function renderCreatorProfileGrid() {
+    if (!profileGrid) return;
+    const { creator, tab } = activeProfileData;
+    const creatorPosts = CURATED_KNOWLEDGE_POSTS.filter((p) => p.creator.uid === creator.uid);
+    const items = creatorPosts.length ? creatorPosts : CURATED_KNOWLEDGE_POSTS.slice(0, 4);
+
+    profileGrid.innerHTML = "";
+    items.forEach((item) => {
+      const tile = document.createElement("article");
+      tile.className = "cn-profile-tile";
+      const firstSlide = item.slides?.[0] || "";
+      const isVideoTab = tab === "videos" || tab === "reels";
+      const isRepostTab = tab === "reposts";
+
+      tile.innerHTML = `
+        <img src="${firstSlide}" alt="${item.title}" loading="lazy">
+        <span class="cn-profile-tile-badge">${isRepostTab ? "↻ Repost" : (isVideoTab ? "▶ " + (tab === "reels" ? "Reels" : "Video") : `⧉ 1/${item.slides.length}`)}</span>
+        <div class="cn-profile-tile-caption">${item.title}</div>
+      `;
+      tile.addEventListener("click", () => {
+        profileHub.classList.remove("open");
+        document.getElementById("kn_card_" + item.id)?.scrollIntoView({ behavior: "smooth", block: "center" });
+      });
+      profileGrid.appendChild(tile);
+    });
+  }
+
+  function openCreatorProfileHub(creator) {
+    activeProfileData = { creator, tab: "posts" };
+    document.getElementById("cnProfileHubTitle").textContent = creator.name;
+    document.getElementById("cnProfileHubName").textContent = creator.name;
+    document.getElementById("cnProfileHubHandle").textContent = "@" + creator.username;
+    document.getElementById("cnProfileHubBio").textContent = creator.bio;
+    document.getElementById("cnProfileHubAvatar").innerHTML = `<img src="${creator.avatar}" alt="${creator.name}">`;
+    profileHub.querySelectorAll(".cn-profile-tab").forEach((t) => t.classList.toggle("is-active", t.dataset.cnProfileTab === "posts"));
+    renderCreatorProfileGrid();
+    profileHub.classList.add("open");
+  }
+
+  document.getElementById("cnProfileHubBack")?.addEventListener("click", () => profileHub.classList.remove("open"));
+  profileHub?.querySelectorAll(".cn-profile-tab").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      activeProfileData.tab = btn.dataset.cnProfileTab;
+      profileHub.querySelectorAll(".cn-profile-tab").forEach((t) => t.classList.toggle("is-active", t === btn));
+      renderCreatorProfileGrid();
+    });
+  });
+
+  /* =====================================================================
+     F. INJEKSI ILMU PENGETAHUAN BARU, SLIDE GESER & SUMBER KE FEED DASHBOARD
+     ===================================================================== */
+  function injectCuratedKnowledgeCards() {
+    const feed = document.getElementById("fjisDashboardSocialFeed");
+    if (!feed || document.getElementById("cnCuratedKnowledgeBatch")) return;
+
+    const batchWrap = document.createElement("div");
+    batchWrap.id = "cnCuratedKnowledgeBatch";
+
+    CURATED_KNOWLEDGE_POSTS.forEach((item) => {
+      let currentSlide = 0;
+      const article = document.createElement("article");
+      article.id = "kn_card_" + item.id;
+      article.className = "fjis-editorial-feed-post fjis-knowledge-feed-post";
+      article.style.cssText = "background:#ffffff;color:#111111;border-bottom:1px solid #e6eae7;padding:16px clamp(14px,3vw,22px);";
+
+      article.innerHTML = `
+        <header class="fjis-editorial-author" style="cursor:pointer;">
+          <div class="fjis-editorial-avatar"><img src="${item.creator.avatar}" alt="${item.creator.name}"></div>
+          <div class="fjis-editorial-identity">
+            <strong style="color:#111111;">${item.creator.name}</strong>
+            <span style="color:#176b43;font-weight:700;">@${item.creator.username} · ${item.category}</span>
+          </div>
+          <button type="button" class="fjis-editorial-follow" style="margin-left:auto;">Lihat Profil</button>
+        </header>
+
+        <div class="cn-carousel-wrapper" style="margin:10px 0 12px;">
+          <img src="${item.slides[0]}" alt="${item.title}" style="width:100%;max-height:460px;object-fit:contain;display:block;background:#ffffff;">
+          <span class="fjis-dashboard-carousel-position">1 / ${item.slides.length}</span>
+          <button type="button" class="fjis-dashboard-carousel-control is-prev" aria-label="Slide sebelumnya">‹</button>
+          <button type="button" class="fjis-dashboard-carousel-control is-next" aria-label="Slide berikutnya">›</button>
+          <div class="cn-carousel-dots">
+            ${item.slides.map((_, i) => `<span class="${i === 0 ? "is-active" : ""}"></span>`).join("")}
+          </div>
+        </div>
+
+        <h3 class="fjis-editorial-feed-title">${item.title}</h3>
+        <p class="fjis-editorial-feed-summary">${item.summary}</p>
+
+        <div class="cn-source-box">
+          <strong>Sumber Ilmiah:</strong>
+          <span>${item.sourceName}</span>
+          <a href="${item.sourceUrl}" target="_blank" rel="noopener noreferrer">Buka Rujukan ↗</a>
+        </div>
+      `;
+
+      const wrapper = article.querySelector(".cn-carousel-wrapper");
+      const imgEl = wrapper.querySelector("img");
+      const posEl = wrapper.querySelector(".fjis-dashboard-carousel-position");
+      const dots = wrapper.querySelectorAll(".cn-carousel-dots span");
+      const updateSlide = (delta) => {
+        currentSlide = (currentSlide + delta + item.slides.length) % item.slides.length;
+        imgEl.src = item.slides[currentSlide];
+        posEl.textContent = `${currentSlide + 1} / ${item.slides.length}`;
+        dots.forEach((d, idx) => d.classList.toggle("is-active", idx === currentSlide));
+      };
+
+      wrapper.querySelector(".is-prev").addEventListener("click", () => updateSlide(-1));
+      wrapper.querySelector(".is-next").addEventListener("click", () => updateSlide(1));
+
+      let touchStartX = null;
+      wrapper.addEventListener("touchstart", (e) => { touchStartX = e.touches[0].clientX; }, { passive: true });
+      wrapper.addEventListener("touchend", (e) => {
+        if (touchStartX === null) return;
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        touchStartX = null;
+        if (Math.abs(dx) > 40) updateSlide(dx < 0 ? 1 : -1);
+      }, { passive: true });
+
+      article.querySelector(".fjis-editorial-author").addEventListener("click", () => openCreatorProfileHub(item.creator));
+
+      batchWrap.appendChild(article);
+    });
+
+    feed.appendChild(batchWrap);
+  }
+
+  /* =====================================================================
+     G. CALM SCROLL & 30-MINUTE IDLE BACKGROUND REFRESH ENGINE
+        - Tidak pernah me-refresh saat user sedang scroll, menonton, atau membaca
+        - Menyiapkan pembaruan setiap 30 menit saat user selesai/idle
+     ===================================================================== */
+  let isUserScrolling = false;
+  let scrollIdleTimeout = null;
+  let lastScrollTimestamp = Date.now();
+  const THIRTY_MINUTES_MS = 30 * 60 * 1000;
+  const calmPill = document.getElementById("cnCalmUpdatePill");
+
+  const markUserActive = () => {
+    isUserScrolling = true;
+    lastScrollTimestamp = Date.now();
+    clearTimeout(scrollIdleTimeout);
+    scrollIdleTimeout = setTimeout(() => {
+      isUserScrolling = false;
+    }, 4500);
+  };
+
+  window.addEventListener("scroll", markUserActive, { passive: true });
+  window.addEventListener("touchmove", markUserActive, { passive: true });
+  window.addEventListener("wheel", markUserActive, { passive: true });
+
+  setInterval(() => {
+    const idleDuration = Date.now() - lastScrollTimestamp;
+    const isOverlayOpen =
+      storyViewer.classList.contains("open") ||
+      profileHub.classList.contains("open") ||
+      !document.getElementById("fjisCreatePostDialog")?.hidden;
+
+    if (isUserScrolling || isOverlayOpen || idleDuration < 15000) {
+      return;
+    }
+
+    localStorage.setItem("cn_last_bg_sync", String(Date.now()));
+    if (window.scrollY < 120) {
+      renderCircularStoriesBar();
+      injectCuratedKnowledgeCards();
+    } else if (calmPill) {
+      calmPill.classList.add("is-ready");
+    }
+  }, THIRTY_MINUTES_MS);
+
+  calmPill?.addEventListener("click", () => {
+    calmPill.classList.remove("is-ready");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    setTimeout(() => {
+      renderCircularStoriesBar();
+      injectCuratedKnowledgeCards();
+    }, 350);
+  });
+
+  const boot = () => {
+    enhanceCreatePostModal();
+    renderCircularStoriesBar();
+    injectCuratedKnowledgeCards();
+    hydrateOwnProfileTiles();
+  };
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", boot);
+  } else {
+    boot();
+  }
+
+  if (auth) {
+    onAuthStateChanged(auth, () => {
+      renderCircularStoriesBar();
+      injectCuratedKnowledgeCards();
+      hydrateOwnProfileTiles();
+    });
+  }
+})();
+</script>
 </body>
+
 </html>
 
 
@@ -9009,3 +10539,4 @@ body.fjis-dashboard-page .fjis-social-modal input,body.fjis-dark.fjis-dashboard-
 
 
 
+Disimpan ke Google Drive
