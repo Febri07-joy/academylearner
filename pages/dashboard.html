@@ -10529,6 +10529,272 @@ import {
   }
 })();
 </script>
+  <style id="connected-ui-refresh-v3">
+  /* =====================================================================
+     1. PENYESUAIAN TAMPILAN HEADER, PROFIL & GLASSMORPHISM CARD
+     ===================================================================== */
+  body.fjis-dashboard-page {
+    background: linear-gradient(180deg, #eff6f1 0%, #f7faf8 35%, #ffffff 100%) !important;
+    color: #132219;
+  }
+
+  .fjis-dashboard-header {
+    background: rgba(244, 249, 246, 0.85) !important;
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgba(23, 107, 67, 0.1) !important;
+  }
+
+  /* Kartu Profil & Hero Glassmorphism */
+  .fjis-dashboard-hero {
+    padding: 16px 0 8px !important;
+    background: transparent !important;
+  }
+
+  .fjis-dashboard-hero-inner {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.88), rgba(236, 247, 240, 0.78));
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    border-radius: 24px;
+    padding: 20px 22px !important;
+    box-shadow: 0 12px 32px rgba(20, 62, 39, 0.06);
+  }
+
+  .fjis-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: #197a4b;
+    background: rgba(25, 122, 75, 0.1);
+    padding: 4px 10px;
+    border-radius: 99px;
+    margin-bottom: 8px;
+  }
+
+  .fjis-hero-copy h1 {
+    font-size: clamp(1.35rem, 4vw, 1.75rem);
+    font-weight: 800;
+    color: #102418;
+    margin: 0 0 4px;
+    letter-spacing: -0.02em;
+  }
+
+  .fjis-hero-copy p {
+    font-size: 13.5px;
+    color: #4a6355;
+    margin: 0;
+    line-height: 1.45;
+  }
+
+  /* =====================================================================
+     2. STORIES BAR & SOCIAL FEED MODERN
+     ===================================================================== */
+  #fjisDashboardSocial {
+    margin-top: 8px !important;
+  }
+
+  .fjis-dashboard-stories-track {
+    display: flex;
+    gap: 14px;
+    overflow-x: auto;
+    padding: 8px 4px 14px;
+    scrollbar-width: none;
+  }
+
+  .fjis-dashboard-stories-track::-webkit-scrollbar {
+    display: none;
+  }
+
+  .fjis-dashboard-story-ring {
+    width: 64px !important;
+    height: 64px !important;
+    padding: 3px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #22c55e, #0d9488, #15803d);
+    box-shadow: 0 6px 16px rgba(22, 163, 74, 0.18);
+    transition: transform 0.2s ease;
+  }
+
+  .fjis-dashboard-story-ring:hover {
+    transform: scale(1.05);
+  }
+
+  .fjis-dashboard-social-filters button {
+    border-radius: 99px !important;
+    padding: 7px 16px !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    border: 1px solid rgba(23, 107, 67, 0.14) !important;
+    background: #ffffff !important;
+    color: #374f41 !important;
+    transition: all 0.2s ease;
+  }
+
+  .fjis-dashboard-social-filters button.is-active {
+    background: #176b43 !important;
+    color: #ffffff !important;
+    border-color: #176b43 !important;
+    box-shadow: 0 4px 12px rgba(23, 107, 67, 0.24);
+  }
+
+  .fjis-dashboard-social-post,
+  .fjis-editorial-feed-post {
+    background: #ffffff !important;
+    border: 1px solid rgba(23, 107, 67, 0.09) !important;
+    border-radius: 20px !important;
+    padding: 16px !important;
+    margin-bottom: 14px !important;
+    box-shadow: 0 8px 24px rgba(16, 40, 26, 0.04) !important;
+  }
+
+  /* =====================================================================
+     3. QUICK APPS GRID & FEATURE CARDS
+     ===================================================================== */
+  .fjis-announcement-heading h2,
+  .connected-broadcast-heading h2,
+  .fjis-feature-broadcast-heading h2 {
+    font-size: 1.25rem !important;
+    font-weight: 800 !important;
+    color: #102418 !important;
+    letter-spacing: -0.015em;
+  }
+
+  .fjis-app-menu {
+    display: grid !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    padding: 14px;
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(14px);
+    border-radius: 22px;
+    border: 1px solid rgba(23, 107, 67, 0.1);
+    box-shadow: 0 10px 28px rgba(16, 40, 26, 0.05);
+  }
+
+  .fjis-app-shortcut {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 12px 6px;
+    border-radius: 16px;
+    background: #f5faf7;
+    border: 1px solid rgba(23, 107, 67, 0.08);
+    font-size: 12px;
+    font-weight: 600;
+    color: #183324;
+    transition: transform 0.18s ease, background 0.18s ease;
+  }
+
+  .fjis-app-shortcut:hover {
+    transform: translateY(-2px);
+    background: #e6f4ec;
+  }
+
+  /* =====================================================================
+     4. FLOATING BOTTOM NAVIGATION BAR
+     ===================================================================== */
+  #fjisBottomNav {
+    position: fixed !important;
+    bottom: 12px !important;
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+    width: min(460px, calc(100% - 24px)) !important;
+    background: rgba(255, 255, 255, 0.92) !important;
+    backdrop-filter: blur(20px) !important;
+    -webkit-backdrop-filter: blur(20px) !important;
+    border: 1px solid rgba(23, 107, 67, 0.14) !important;
+    border-radius: 24px !important;
+    padding: 6px 10px !important;
+    box-shadow: 0 14px 36px rgba(12, 34, 21, 0.14) !important;
+    z-index: 1200 !important;
+  }
+
+  /* =====================================================================
+     5. DUKUNGAN MODE GELAP (DARK MODE)
+     ===================================================================== */
+  body.fjis-dark {
+    background: linear-gradient(180deg, #0b140f 0%, #101b15 50%, #0d1611 100%) !important;
+    color: #e6f0ea !important;
+  }
+
+  body.fjis-dark .fjis-dashboard-header {
+    background: rgba(15, 26, 20, 0.88) !important;
+    border-bottom-color: rgba(255, 255, 255, 0.08) !important;
+  }
+
+  body.fjis-dark .fjis-dashboard-hero-inner,
+  body.fjis-dark .fjis-dashboard-social-post,
+  body.fjis-dark .fjis-editorial-feed-post,
+  body.fjis-dark .fjis-app-menu {
+    background: rgba(22, 36, 28, 0.85) !important;
+    border-color: rgba(255, 255, 255, 0.08) !important;
+    color: #e6f0ea !important;
+  }
+
+  body.fjis-dark .fjis-hero-copy h1,
+  body.fjis-dark .fjis-announcement-heading h2,
+  body.fjis-dark .connected-broadcast-heading h2,
+  body.fjis-dark .fjis-feature-broadcast-heading h2 {
+    color: #f0f7f3 !important;
+  }
+
+  body.fjis-dark .fjis-hero-copy p {
+    color: #9cb3a6 !important;
+  }
+
+  body.fjis-dark .fjis-dashboard-social-filters button {
+    background: #182920 !important;
+    border-color: rgba(255, 255, 255, 0.1) !important;
+    color: #cfe0d6 !important;
+  }
+
+  body.fjis-dark .fjis-dashboard-social-filters button.is-active {
+    background: #23864f !important;
+    color: #ffffff !important;
+  }
+
+  body.fjis-dark #fjisBottomNav {
+    background: rgba(18, 30, 24, 0.92) !important;
+    border-color: rgba(255, 255, 255, 0.1) !important;
+  }
+</style>
+
+<script id="connected-ui-refresh-v3-script">
+  (() => {
+    // Sinkronisasi tombol mode gelap antara sidebar, news, musik, dan menu aplikasi
+    const syncThemeButtons = () => {
+      const isDark = document.body.classList.contains("fjis-dark");
+      const sidebarToggle = document.getElementById("fjisThemeToggle");
+      if (sidebarToggle) {
+        sidebarToggle.textContent = isDark ? "☀️ Mode terang" : "🌙 Mode gelap";
+      }
+    };
+
+    const themeBtn = document.getElementById("fjisThemeToggle");
+    if (themeBtn) {
+      themeBtn.addEventListener("click", () => {
+        requestAnimationFrame(syncThemeButtons);
+      });
+    }
+
+    // Pastikan tombol shortcut di menu aplikasi terhubung ke kontrol utama
+    document.querySelectorAll("[data-fjis-click]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const targetId = btn.getAttribute("data-fjis-click");
+        const targetEl = targetId ? document.getElementById(targetId) : null;
+        if (targetEl) targetEl.click();
+      });
+    });
+
+    syncThemeButtons();
+  })();
+</script>
 </body>
 
 </html>
