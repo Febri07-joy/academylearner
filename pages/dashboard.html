@@ -3280,6 +3280,7 @@ body.fjis-dark #fjisDashboardSocial .fjis-clip-comment-form textarea,html.connec
   </section>
 
   <div class="fjis-dashboard-appbar container" aria-label="Navigasi beranda">
+    <strong class="fjis-dashboard-appbar-brand" aria-label="Connected">Connected</strong>
     <button type="button" id="fjisAppsMenuToggle" class="fjis-dashboard-menu-toggle" aria-label="Buka fitur aplikasi" aria-expanded="false" aria-controls="fjisDashboardAppsMenu"><span></span><span></span><span></span></button>
     <nav id="fjisDashboardAppsMenu" class="fjis-app-menu container" aria-label="Fitur aplikasi" hidden>
     <a class="fjis-app-shortcut" href="sma/sma.html"><span class="fjis-app-icon">📚</span><span>SMA</span></a>
@@ -10794,8 +10795,8 @@ import {
   body.fjis-dashboard-page .site-header.fjis-dashboard-header{display:none!important}
   body.fjis-dashboard-page .fjis-dashboard-hero{display:none!important}
   body.fjis-dashboard-page main{padding-top:0!important;background:#fff!important}
-  body.fjis-dashboard-page .fjis-dashboard-appbar{position:sticky!important;top:0!important;z-index:800!important;box-sizing:border-box!important;display:flex!important;width:100%!important;max-width:none!important;min-height:54px!important;margin:0!important;padding:5px max(16px,env(safe-area-inset-right)) 5px max(16px,env(safe-area-inset-left))!important;justify-content:flex-end!important;background:#fff!important;border-bottom:1px solid #efefef!important;box-shadow:0 1px 5px rgba(0,0,0,.035)!important}
-  body.fjis-dashboard-page .fjis-dashboard-appbar>strong{display:none!important}
+  body.fjis-dashboard-page .fjis-dashboard-appbar{position:sticky!important;top:0!important;z-index:800!important;box-sizing:border-box!important;display:flex!important;align-items:center!important;gap:10px!important;width:100%!important;max-width:none!important;min-height:54px!important;margin:0!important;padding:5px max(16px,env(safe-area-inset-right)) 5px max(16px,env(safe-area-inset-left))!important;justify-content:flex-start!important;background:#fff!important;border-bottom:1px solid #efefef!important;box-shadow:0 1px 5px rgba(0,0,0,.035)!important}
+  body.fjis-dashboard-page .fjis-dashboard-appbar-brand{display:block!important;margin:0!important;color:#176b43!important;font:800 22px/1 system-ui,-apple-system,"Segoe UI",sans-serif!important;letter-spacing:-.045em!important;background:linear-gradient(100deg,#176b43 0%,#238452 60%,#bd8b31 100%)!important;-webkit-background-clip:text!important;background-clip:text!important;-webkit-text-fill-color:transparent!important}
   body.fjis-dashboard-page #fjisAppsMenuToggle{width:42px!important;height:42px!important;display:grid!important;place-content:center!important;gap:4px!important;border:0!important;border-radius:50%!important;background:#fff!important;color:#111!important}
   body.fjis-dashboard-page #fjisAppsMenuToggle span{display:block!important;width:23px!important;height:2px!important;border-radius:2px!important;background:#111!important}
   body.fjis-dashboard-page #fjisDashboardAppsMenu.fjis-app-menu:not([hidden]){top:calc(100% + 7px)!important;right:12px!important;left:auto!important}
