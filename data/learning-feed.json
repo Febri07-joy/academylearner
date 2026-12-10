@@ -456,6 +456,48 @@
   ],
   "items": [
     {
+      "id": "source-dd6b7634fbf441ba3904a8fb",
+      "generatedFromFeed": true,
+      "publishedAt": "2026-12-10T19:16:10.000Z",
+      "category": "Teknologi · Pembaruan",
+      "title": "400 warga Sulsel perkuat keterampilan digital melalui SIDP",
+      "sourceName": "ANTARA",
+      "url": "https://www.antaranews.com/video/5913727/400-warga-sulsel-perkuat-keterampilan-digital-melalui-sidp",
+      "text": "ANTARA - Penyandang disabilitas dan perempuan pelaku UMKM mengikuti program penguatan keterampilan digital melalui ...",
+      "article": "ANTARA - Penyandang disabilitas dan perempuan pelaku UMKM mengikuti program penguatan keterampilan digital melalui ...",
+      "sections": [],
+      "publisherId": "teknologi-untuk-semua",
+      "publisherName": "Teknologi untuk Semua",
+      "publisherUsername": "@teknologi-untuk-semua.connected",
+      "avatarUrl": "https://randomuser.me/api/portraits/women/19.jpg",
+      "imageUrl": "https://img.antaranews.com/cache/800x533/2026/12/400-WARGA-SULSEL-PERKUAT-KETERAMPILAN-DIGITAL-MELALUI-SIDP.jpg",
+      "imageAlt": "Foto dari artikel ANTARA: 400 warga Sulsel perkuat keterampilan digital melalui SIDP",
+      "imageCredit": "ANTARA",
+      "imageSourceUrl": "https://www.antaranews.com/video/5913727/400-warga-sulsel-perkuat-keterampilan-digital-melalui-sidp",
+      "imageFit": "cover"
+    },
+    {
+      "id": "source-1800f476d6fa244e08badb86",
+      "generatedFromFeed": true,
+      "publishedAt": "2026-12-10T16:14:48.000Z",
+      "category": "Teknologi · Pembaruan",
+      "title": "Bos Anthropic Dario Amodei Jadi Person of the Year 2026 Majalah TIME",
+      "sourceName": "CNN Indonesia",
+      "url": "https://www.cnnindonesia.com/teknologi/20261210223425-192-1437419/bos-anthropic-dario-amodei-jadi-person-of-the-year-2026-majalah-time",
+      "text": "Dario Amodei, CEO Anthropic, dinobatkan sebagai Person of the Year oleh TIME. Ia sukses menjadikan Anthropic pemimpin dalam industri AI global.",
+      "article": "Dario Amodei, CEO Anthropic, dinobatkan sebagai Person of the Year oleh TIME. Ia sukses menjadikan Anthropic pemimpin dalam industri AI global.",
+      "sections": [],
+      "publisherId": "data-dan-algoritma",
+      "publisherName": "Data dan Algoritma",
+      "publisherUsername": "@data-dan-algoritma.connected",
+      "avatarUrl": "https://randomuser.me/api/portraits/men/19.jpg",
+      "imageUrl": "https://akcdn.detik.net.id/visual/2026/02/27/ceo-anthropic-dario-amodei-1772173114301_169.jpeg?w=360&q=90",
+      "imageAlt": "Foto dari artikel CNN Indonesia: Bos Anthropic Dario Amodei Jadi Person of the Year 2026 Majalah TIME",
+      "imageCredit": "CNN Indonesia",
+      "imageSourceUrl": "https://www.cnnindonesia.com/teknologi/20261210223425-192-1437419/bos-anthropic-dario-amodei-jadi-person-of-the-year-2026-majalah-time",
+      "imageFit": "cover"
+    },
+    {
       "id": "source-ab2603ceb8654fa1726fb279",
       "generatedFromFeed": true,
       "publishedAt": "2026-12-09T13:48:59.000Z",
@@ -1391,5 +1433,5 @@
       "imageFit": "cover"
     }
   ],
-  "generatedAt": "2026-12-10T05:34:47.969Z"
+  "generatedAt": "2026-12-10T22:09:46.534Z"
 }
