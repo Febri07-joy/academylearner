@@ -1,87 +1,760 @@
-/* FJIS Academy dashboard visual layer. CSS only: keeps existing interactions and data flow. */
-:root{--f-bg:#f4f7f4;--f-paper:#fff;--f-ink:#202a24;--f-muted:#707c73;--f-line:#e2e9e3;--f-green:#315c49;--f-green2:#426e57;--f-soft:#edf4ef;--f-shadow:0 14px 36px rgba(30,52,39,.075);--f-radius:20px}
-body.fjis-dashboard-page{background:radial-gradient(ellipse at 8% 0%,#edf4ee 0,transparent 34%),var(--f-bg)!important;color:var(--f-ink)!important;font-family:Inter,"Segoe UI",system-ui,sans-serif!important}
-body.fjis-dashboard-page :focus-visible{outline:3px solid #78a789!important;outline-offset:2px!important}
-.site-header.fjis-dashboard-header,.experience-header{background:rgba(255,255,255,.94)!important;border-bottom:1px solid rgba(49,92,73,.10)!important;box-shadow:0 6px 24px rgba(34,58,42,.045)!important;backdrop-filter:blur(18px)!important}
-.fjis-dashboard-hero{border:1px solid var(--f-line)!important;border-radius:26px!important;background:linear-gradient(135deg,#fff 0%,#f6faf6 70%,#edf4ef 100%)!important;box-shadow:var(--f-shadow)!important;overflow:hidden}
-.fjis-hero-copy h1{color:var(--f-ink)!important;letter-spacing:-.045em!important}.fjis-hero-copy h1 span{color:var(--f-green)!important}.fjis-hero-copy p{color:#68756c!important;line-height:1.6!important}.fjis-eyebrow{color:#64806c!important;letter-spacing:.14em!important}
-.fjis-quote-card{border:1px solid #e5ece6!important;border-radius:16px!important;background:rgba(255,255,255,.84)!important;box-shadow:0 6px 18px rgba(30,52,39,.04)!important}.fjis-motivation{color:#34483a!important;line-height:1.55!important}
-.fjis-dashboard-clock{border:1px solid var(--f-line)!important;border-radius:13px!important;background:#fff!important;padding:8px 11px!important}.fjis-dashboard-clock strong{color:var(--f-green)!important;font-variant-numeric:tabular-nums}.fjis-dashboard-clock span{color:var(--f-muted)!important}
-.fjis-app-shortcuts{border:1px solid var(--f-line)!important;border-radius:23px!important;background:rgba(255,255,255,.94)!important;box-shadow:var(--f-shadow)!important;padding:14px!important}.fjis-app-shortcut{border-radius:16px!important;color:#36453b!important;transition:transform .18s ease,background .18s ease,box-shadow .18s ease!important}.fjis-app-shortcut:hover{transform:translateY(-2px)!important;background:#f5f9f5!important;box-shadow:0 7px 16px rgba(34,58,42,.07)!important}.fjis-app-icon{box-shadow:0 5px 12px rgba(30,52,39,.14)!important;border:2px solid rgba(255,255,255,.75)!important}
-.fjis-dashboard-action{border:1px solid var(--f-line)!important;border-radius:19px!important;background:linear-gradient(145deg,#fff,#f9fbf9)!important;box-shadow:0 8px 24px rgba(30,52,39,.045)!important;color:var(--f-ink)!important;transition:transform .18s ease,box-shadow .18s ease!important}.fjis-dashboard-action:hover{transform:translateY(-3px)!important;box-shadow:0 14px 28px rgba(30,52,39,.10)!important}.fjis-dashboard-action strong,.fjis-dashboard-action h3{color:var(--f-ink)!important}.fjis-dashboard-action .action-icon{box-shadow:0 5px 14px rgba(30,52,39,.10)!important}
-.fjis-announcement,.fjis-today-card,.fjis-letter-card,.fjis-progress-card,.fjis-ai-card,.fjis-school-card,.fjis-profile-card,.fjis-story-card,.fjis-experience-card,.fjis-section-card{border:1px solid var(--f-line)!important;border-radius:var(--f-radius)!important;background:var(--f-paper)!important;box-shadow:var(--f-shadow)!important}.fjis-announcement-heading h2,.fjis-announcement-copy h3,.fjis-section-title,.fjis-progress-card h2{color:var(--f-ink)!important;letter-spacing:-.025em}.fjis-announcement-viewer{border-radius:16px!important;background:#f4f7f4!important;border-color:var(--f-line)!important}.fjis-announcement-mark{background:var(--f-soft)!important;color:var(--f-green)!important}
-.fjis-side-nav{border:1px solid var(--f-line)!important;border-radius:22px!important;background:rgba(255,255,255,.97)!important;box-shadow:0 16px 42px rgba(27,46,33,.10)!important}.fjis-side-profile{border:1px solid #e5ece6!important;border-radius:15px!important;background:#f5f9f5!important}.fjis-side-link{min-height:42px!important;border-radius:12px!important;color:#405247!important;transition:background .15s ease,color .15s ease,transform .15s ease!important}.fjis-side-link:hover,.fjis-side-link[aria-current="page"]{background:var(--f-soft)!important;color:var(--f-green)!important;transform:translateX(2px)}.fjis-side-label{color:#718276!important}
-.fjis-bottom-nav{border:1px solid rgba(49,92,73,.12)!important;border-radius:21px!important;background:rgba(255,255,255,.94)!important;box-shadow:0 12px 35px rgba(28,47,34,.16)!important;backdrop-filter:blur(20px)!important}.fjis-bottom-tab{border-radius:15px!important;transition:background .16s ease,color .16s ease,transform .16s ease!important}.fjis-bottom-tab:hover,.fjis-bottom-tab[aria-current="page"]{background:#eaf2ec!important;color:var(--f-green)!important;transform:translateY(-1px)}
-.fjis-message-box,.fjis-profile-edit-modal,.fjis-social-modal,.fjis-sharing-modal,.fjis-groups-modal,.fjis-public-profile-modal,.fjis-media-card{border:1px solid rgba(255,255,255,.7)!important;border-radius:24px!important;background:#fff!important;box-shadow:0 24px 80px rgba(8,20,12,.25)!important;color:var(--f-ink)!important;overflow:hidden}.fjis-message-list{background:#f7faf7!important;border-color:var(--f-line)!important}.fjis-chat-head,.fjis-compose{border-color:var(--f-line)!important;background:#fff!important}.fjis-chat-log{background:linear-gradient(#fbfcfb,#f6f9f6)!important}.fjis-bubble{border:1px solid #e2e9e3!important;border-radius:16px 16px 16px 5px!important;background:#fff!important;color:#27352b!important;box-shadow:0 3px 9px rgba(30,52,39,.05)!important}.fjis-bubble.mine{border-color:var(--f-green)!important;border-radius:16px 16px 5px 16px!important;background:var(--f-green)!important;color:#fff!important}
-.fjis-compose textarea,.fjis-message-list input,.fjis-profile-edit-modal input,.fjis-profile-edit-modal textarea,.fjis-sharing-modal input,.fjis-sharing-modal textarea,.fjis-groups-modal input,.fjis-groups-modal textarea{border:1px solid #dce6de!important;border-radius:12px!important;background:#fbfdfb!important;color:var(--f-ink)!important}.fjis-send,.fjis-primary-button,.fjis-action-primary{border-radius:12px!important;background:var(--f-green)!important;color:#fff!important;box-shadow:0 6px 14px rgba(49,92,73,.18)!important}.fjis-call-action,.fjis-tool-btn,.fjis-ai-button,.fjis-ai-new-chat{border:1px solid var(--f-line)!important;border-radius:11px!important;background:#f8faf8!important;color:#34453a!important}.fjis-conversation{border-radius:12px!important}.fjis-conversation.active,.fjis-conversation:hover{background:#eaf2ec!important}.fjis-conversation strong,.fjis-chat-head-copy strong{color:var(--f-ink)!important}.fjis-chat-status,.fjis-chat-head-copy span,.fjis-conversation small{color:var(--f-muted)!important}
-@media(max-width:760px){.fjis-dashboard-hero{border-radius:18px!important}.fjis-app-shortcuts{border-radius:18px!important;padding:9px 7px!important}.fjis-app-shortcut{min-height:66px!important}.fjis-dashboard-action{border-radius:15px!important}.fjis-announcement{border-radius:16px!important}.fjis-bottom-nav{bottom:max(6px,env(safe-area-inset-bottom))!important}.fjis-message-box{border-radius:0!important}}
-body.fjis-dark.fjis-dashboard-page{--f-bg:#171d19;--f-paper:#222a24;--f-ink:#edf4ee;--f-muted:#b0beb3;--f-line:#3b4940;--f-green:#a8d0b1;--f-green2:#75aa82;--f-soft:#2b3a30;--f-shadow:0 14px 38px rgba(0,0,0,.22);background:radial-gradient(ellipse at 8% 0%,#25332a 0,transparent 38%),var(--f-bg)!important;color:var(--f-ink)!important}
-body.fjis-dark .site-header.fjis-dashboard-header,body.fjis-dark .experience-header{background:rgba(29,36,31,.95)!important;border-color:#3b4940!important}body.fjis-dark .fjis-dashboard-hero{background:linear-gradient(135deg,#222a24,#29372e)!important;border-color:var(--f-line)!important}body.fjis-dark .fjis-hero-copy h1,body.fjis-dark .fjis-dashboard-action strong,body.fjis-dark .fjis-dashboard-action h3,body.fjis-dark .fjis-announcement-heading h2,body.fjis-dark .fjis-announcement-copy h3,body.fjis-dark .fjis-section-title,body.fjis-dark .fjis-progress-card h2{color:#f1f6f2!important}body.fjis-dark .fjis-hero-copy p,body.fjis-dark .fjis-announcement-copy p,body.fjis-dark .fjis-section-card p{color:#c2cec4!important}body.fjis-dark .fjis-quote-card{background:#26342b!important;border-color:#405247!important}body.fjis-dark .fjis-motivation{color:#eef5ef!important}
-body.fjis-dark .fjis-dashboard-clock,body.fjis-dark .fjis-app-shortcuts,body.fjis-dark .fjis-dashboard-action,body.fjis-dark .fjis-announcement,body.fjis-dark .fjis-today-card,body.fjis-dark .fjis-letter-card,body.fjis-dark .fjis-progress-card,body.fjis-dark .fjis-ai-card,body.fjis-dark .fjis-school-card,body.fjis-dark .fjis-profile-card,body.fjis-dark .fjis-story-card,body.fjis-dark .fjis-experience-card,body.fjis-dark .fjis-section-card{background:#222a24!important;background-image:none!important;border-color:#3b4940!important;color:#edf4ee!important}body.fjis-dark .fjis-app-shortcut{color:#e5eee7!important}body.fjis-dark .fjis-app-shortcut:hover{background:#2b3830!important}body.fjis-dark .fjis-announcement-viewer{background:#1b211d!important;border-color:#3b4940!important}
-body.fjis-dark .fjis-side-nav,body.fjis-dark .fjis-message-box,body.fjis-dark .fjis-message-list,body.fjis-dark .fjis-chat-pane,body.fjis-dark .fjis-chat-head,body.fjis-dark .fjis-compose{background:#202722!important;border-color:#3b4940!important;color:#edf4ee!important}body.fjis-dark .fjis-side-profile,body.fjis-dark .fjis-conversation.active,body.fjis-dark .fjis-conversation:hover,body.fjis-dark .fjis-tool-btn,body.fjis-dark .fjis-call-action,body.fjis-dark .fjis-ai-button,body.fjis-dark .fjis-ai-new-chat{background:#2b3830!important;border-color:#46564a!important;color:#edf4ee!important}body.fjis-dark .fjis-side-link,body.fjis-dark .fjis-side-user strong,body.fjis-dark .fjis-side-clock strong,body.fjis-dark .fjis-side-label,body.fjis-dark .fjis-chat-head-copy strong,body.fjis-dark .fjis-conversation strong{color:#edf4ee!important}body.fjis-dark .fjis-side-user span,body.fjis-dark .fjis-side-clock span,body.fjis-dark .fjis-side-online-list,body.fjis-dark .fjis-chat-head-copy span,body.fjis-dark .fjis-chat-status,body.fjis-dark .fjis-conversation small,body.fjis-dark .fjis-conversation time{color:#b6c3b9!important}
-body.fjis-dark .fjis-bottom-nav{background:rgba(31,39,33,.96)!important;border-color:#46564a!important}body.fjis-dark .fjis-bottom-tab{color:#c4d0c6!important}body.fjis-dark .fjis-bottom-tab:hover,body.fjis-dark .fjis-bottom-tab[aria-current="page"]{background:#314238!important;color:#e6f2e8!important}body.fjis-dark .fjis-bubble{background:#2a332c!important;border-color:#435247!important;color:#eef5ef!important}body.fjis-dark .fjis-bubble.mine{background:#426e57!important;border-color:#426e57!important;color:#fff!important}
-body.fjis-dark .fjis-compose textarea,body.fjis-dark .fjis-message-list input,body.fjis-dark .fjis-profile-edit-modal input,body.fjis-dark .fjis-profile-edit-modal textarea,body.fjis-dark .fjis-sharing-modal input,body.fjis-dark .fjis-sharing-modal textarea,body.fjis-dark .fjis-groups-modal input,body.fjis-dark .fjis-groups-modal textarea{background:#18201a!important;border-color:#46564a!important;color:#f0f5f1!important}body.fjis-dark .fjis-message-box ::placeholder{color:#a5b2a8!important}
-@media(prefers-reduced-motion:reduce){body.fjis-dashboard-page *,body.fjis-dashboard-page *:before,body.fjis-dashboard-page *:after{scroll-behavior:auto!important;transition:none!important}}
+/* Connected Dashboard Unified Visual & UX Layer */
+:root {
+  --f-bg: #f4f7f4;
+  --f-paper: #ffffff;
+  --f-ink: #111111;
+  --f-muted: #555c57;
+  --f-line: #e2e9e3;
+  --f-green: #315c49;
+  --f-green2: #426e57;
+  --f-soft: #edf4ef;
+  --f-shadow: 0 10px 28px rgba(30, 52, 39, 0.06);
+  --f-radius: 18px;
+}
 
+html, body.fjis-dashboard-page {
+  margin-top: 0 !important;
+  padding-top: 0 !important;
+  background: var(--f-bg) !important;
+  color: var(--f-ink) !important;
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif !important;
+}
 
-/* Cleaner social surfaces: text-first stories, compact profile, chat and groups. */
-#pengalaman .experience-toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:10px 0!important}#pengalaman .experience-toolbar-title h2{font-size:20px!important;letter-spacing:-.03em}#pengalaman .experience-toolbar-title p{font-size:12px!important;color:#718077!important}
-#pengalaman .write-button{min-height:40px;padding:9px 14px!important;border:0!important;border-radius:999px!important;background:#315c49!important;color:#fff!important;font-size:12px!important;font-weight:750!important}#pengalaman #experienceFilters{display:flex;gap:6px!important;padding:3px 0!important;border:0!important;background:transparent!important}
-#pengalaman .filter-button{min-height:34px;padding:7px 12px!important;border:1px solid #e0e7e1!important;border-radius:999px!important;background:#fff!important;color:#536158!important;font-size:11px!important}#pengalaman .filter-button.active{background:#eaf2ec!important;border-color:#cbdccf!important;color:#315c49!important}
-#pengalaman #experienceFeed{display:grid!important;grid-template-columns:1fr!important;gap:0!important;border:1px solid #e4eae5!important;border-radius:18px!important;background:#fff!important;overflow:hidden}#pengalaman .experience-card{display:block!important;height:auto!important;min-height:0!important;margin:0!important;padding:15px 17px!important;border:0!important;border-bottom:1px solid #edf0ed!important;border-radius:0!important;background:#fff!important;box-shadow:none!important}#pengalaman .experience-card:last-child{border-bottom:0!important}#pengalaman .experience-card:hover{transform:none!important;background:#fbfcfb!important;box-shadow:none!important}
-#pengalaman .experience-card .card-header{display:flex!important;align-items:center!important;gap:10px!important;padding:0 0 9px!important;border:0!important}#pengalaman .experience-card .story-text{height:auto!important;max-height:none!important;margin:0!important;padding:0!important;overflow:visible!important;color:#35423a!important;font-size:13px!important;line-height:1.65!important;white-space:pre-wrap!important}#pengalaman .experience-card .reaction-area{margin-top:10px!important;padding-top:8px!important;border-top:1px solid #f0f2f0!important}
-.fjis-social-modal{border-radius:21px!important;box-shadow:0 24px 80px rgba(12,26,17,.24)!important}.fjis-profile-edit-modal{padding:20px!important}.fjis-profile-edit-modal>header,.fjis-sharing-modal>header{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px!important;padding-bottom:13px!important;border-bottom:1px solid #edf0ed!important}.fjis-profile-edit-modal>header h2,.fjis-sharing-modal>header h2{font-size:20px!important;letter-spacing:-.03em!important}.fjis-profile-edit-modal>header p,.fjis-sharing-modal>header p{font-size:12px!important;color:#738077!important}
-.fjis-profile-identity{display:flex!important;align-items:center!important;gap:14px!important;margin:15px 0!important;padding:14px!important;border:1px solid #e4ebe5!important;border-radius:16px!important;background:#f7faf7!important}.fjis-profile-preview{width:62px!important;height:62px!important;border-radius:50%!important;box-shadow:0 0 0 4px #fff,0 3px 12px #1932201f!important}.fjis-profile-identity strong{font-size:16px!important}.fjis-profile-identity span{font-size:12px!important;color:#718077!important}.fjis-profile-fields{gap:10px!important}.fjis-profile-edit-modal label{gap:6px!important;margin:8px 0!important;font-size:11px!important;color:#526158!important}
-.fjis-profile-edit-modal input,.fjis-profile-edit-modal select,.fjis-profile-edit-modal textarea,.fjis-sharing-modal>input{min-height:42px!important;padding:10px 12px!important;border-radius:11px!important;background:#fbfcfb!important;font-size:13px!important}.fjis-profile-privacy{padding:10px 12px!important;border-radius:11px!important;background:#f4f7f4!important;font-size:11px!important;line-height:1.5!important}.fjis-social-primary{min-height:42px!important;padding:10px 15px!important;border-radius:11px!important;font-size:12px!important;font-weight:750!important}
-.fjis-message-box{border-radius:20px!important;box-shadow:0 24px 80px rgba(12,26,17,.25)!important}.fjis-message-list{padding:16px!important}.fjis-message-list h2{font-size:18px!important}.fjis-message-list input{min-height:42px!important;border-radius:12px!important;font-size:13px!important}.fjis-conversation{min-height:58px!important;padding:9px!important;border-bottom:1px solid #edf0ed!important;border-radius:11px!important}.fjis-chat-head{min-height:60px!important;padding:10px 14px!important}.fjis-chat-head-copy strong{font-size:14px!important}.fjis-chat-log{gap:9px!important;padding:15px!important}.fjis-bubble{font-size:13px!important;line-height:1.5!important}.fjis-compose{gap:7px!important;padding:10px 12px!important}.fjis-compose textarea{min-height:42px!important;max-height:120px!important;font-size:13px!important}
-.fjis-groups-modal{min-height:0!important;border-radius:20px!important}.fjis-groups-modal .fjis-social-list,.fjis-groups-modal .fjis-group-chat{padding:16px!important;min-width:0!important}#fjisGroupsModal .fjis-social-list>h2{font-size:18px!important}#fjisGroupsModal #fjisCreateGroupForm{gap:7px!important;padding:12px!important;border:1px solid #e5ebe6!important;border-radius:14px!important;background:#f8faf8!important}#fjisGroupsModal #fjisCreateGroupForm label{gap:6px!important;margin:3px 0!important;font-size:11px!important;line-height:1.45!important}#fjisGroupsModal #fjisCreateGroupForm input{min-height:42px!important;padding:10px 11px!important;border-radius:11px!important;font-size:13px!important}#fjisGroupsModal #fjisGroupList{max-height:190px!important;border:1px solid #edf0ed!important;border-radius:12px!important;background:#fff!important}#fjisGroupsModal .fjis-group-chat>header{padding-bottom:10px!important;border-bottom:1px solid #edf0ed!important}#fjisGroupsModal #fjisGroupLog{padding:11px!important;border-radius:13px!important;background:#f8faf8!important}
-.fjis-social-workspace{background:#f4f7f4!important}.fjis-social-topbar{min-height:60px!important;background:rgba(255,255,255,.95)!important;backdrop-filter:blur(14px)!important}.fjis-social-brand strong{font-size:15px!important}.fjis-social-brand small,.fjis-social-top-note{font-size:11px!important}.fjis-social-nav{border-radius:12px!important;font-size:12px!important}
-@media(max-width:760px){#pengalaman .experience-toolbar{align-items:flex-start!important;flex-direction:column!important;gap:8px!important}#pengalaman .write-button{width:100%!important}#pengalaman .experience-card{padding:13px!important}.fjis-profile-edit-modal{padding:15px!important}.fjis-profile-preview{width:54px!important;height:54px!important}.fjis-message-box{border-radius:0!important}.fjis-social-workspace{border-radius:0!important}}
-body.fjis-dark #pengalaman #experienceFeed,body.fjis-dark #pengalaman .experience-card{background:#202722!important;border-color:#3a463e!important;color:#edf3ef!important}body.fjis-dark #pengalaman .experience-card .story-text{color:#e3ebe5!important}body.fjis-dark #pengalaman .filter-button{background:#242d27!important;border-color:#445148!important;color:#d4ded6!important}body.fjis-dark #pengalaman .filter-button.active{background:#304238!important;color:#f0f5f1!important}body.fjis-dark #pengalaman .write-button,body.fjis-dark .fjis-social-primary{background:#477253!important;color:#fff!important}
-body.fjis-dark .fjis-profile-identity,body.fjis-dark .fjis-profile-privacy,body.fjis-dark #fjisGroupsModal #fjisCreateGroupForm,body.fjis-dark #fjisGroupsModal #fjisGroupList,body.fjis-dark #fjisGroupsModal #fjisGroupLog{background:#252e28!important;border-color:#46534a!important;color:#edf3ef!important}body.fjis-dark .fjis-profile-edit-modal label{color:#d5dfd7!important}body.fjis-dark .fjis-profile-edit-modal input,body.fjis-dark .fjis-profile-edit-modal select,body.fjis-dark .fjis-profile-edit-modal textarea,body.fjis-dark .fjis-sharing-modal>input,body.fjis-dark #fjisGroupsModal #fjisCreateGroupForm input,body.fjis-dark #fjisGroupsModal #fjisGroupChatForm textarea{background:#1b231e!important;border-color:#46534a!important;color:#edf3ef!important}body.fjis-dark .fjis-profile-edit-modal>header,body.fjis-dark .fjis-sharing-modal>header,body.fjis-dark #fjisGroupsModal .fjis-group-chat>header{border-color:#3b4940!important}body.fjis-dark .fjis-conversation{border-color:#344139!important}body.fjis-dark .fjis-social-workspace{background:#171e19!important;color:#edf3ef!important}body.fjis-dark .fjis-social-topbar{background:rgba(29,36,31,.96)!important}
+/* 1. PRESS HEADER RAPAT KE ATAS (LOGO, GARIS TIGA, NOTIFIKASI, PROFIL, KELUAR) */
+.site-header.fjis-dashboard-header {
+  position: sticky !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  z-index: 1200 !important;
+  background: rgba(255, 255, 255, 0.98) !important;
+  border-bottom: 1px solid #e6ece7 !important;
+  box-shadow: 0 2px 12px rgba(17, 17, 17, 0.04) !important;
+  backdrop-filter: blur(14px) !important;
+}
 
-/* Connected brand and visual-first green actions */
-.fjis-app-shortcut[href="reach.html"] .fjis-app-icon{background:linear-gradient(145deg,#315c49,#5d9270)!important;color:#fff!important}
-.fjis-app-shortcuts .fjis-app-shortcut,.fjis-dashboard-action,.fjis-bottom-tab,.fjis-side-link{transition:transform .18s ease,background .18s ease,box-shadow .18s ease!important}
-.fjis-dashboard-action{background:linear-gradient(145deg,#edf5ef,#fff)!important}
-.fjis-social-primary,.fjis-send,.fjis-primary-button,.fjis-action-primary,#fjisGroupsModal .fjis-social-primary,#fjisSharingModal button{background:linear-gradient(135deg,#315c49,#43805c)!important;color:#fff!important;border-color:transparent!important}
-.fjis-social-brand strong{letter-spacing:-.02em}
-body.fjis-dark .fjis-dashboard-action{background:linear-gradient(145deg,#293a2f,#222a24)!important}
-body.fjis-dark .fjis-social-primary,body.fjis-dark .fjis-send,body.fjis-dark .fjis-primary-button,body.fjis-dark .fjis-action-primary{background:linear-gradient(135deg,#477253,#5b8e68)!important;color:#fff!important}
-@media(max-width:640px){.fjis-app-shortcut{min-height:70px!important}.fjis-app-shortcut .fjis-app-icon{width:48px!important;height:48px!important}.fjis-social-primary{min-height:46px!important}}.fjis-group-row{display:grid!important;gap:4px!important;text-align:left!important}.fjis-group-row strong{font-size:13px!important;color:#24372a!important}.fjis-group-row .fjis-group-created-by{font-size:10px!important;color:#58705e!important}.fjis-group-row .fjis-group-last-message{overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important;color:#778178!important;font-size:11px!important}
-body.fjis-dark .fjis-group-row strong{color:#f0f5f1!important}body.fjis-dark .fjis-group-row .fjis-group-created-by{color:#b5d6bc!important}body.fjis-dark .fjis-group-row .fjis-group-last-message{color:#bdc7bf!important}
-/* Connected dashboard: visual accents, accessible cards, and mobile story feed. */
-:root{--connected-green:#315c49;--connected-green-2:#4c8060;--connected-green-soft:#eaf3ec}
-.fjis-dashboard-hero{background:linear-gradient(135deg,#e7f1e9 0%,#f6faf6 54%,#d9e9dd 100%)!important;border-color:#cbdccf!important}
-.fjis-dashboard-hero .fjis-hero-copy h1 span,.fjis-dashboard-clock strong{color:#315c49!important}
-.fjis-app-shortcut[href="reach.html"] .fjis-app-icon{background:linear-gradient(145deg,#315c49,#5d9270)!important;color:#fff!important}
-.fjis-app-shortcut:hover .fjis-app-icon,.fjis-dashboard-action:hover .action-icon{transform:translateY(-2px);box-shadow:0 9px 20px rgba(49,92,73,.22)!important}
-#pengalaman .experience-hero{position:relative;overflow:hidden;background:linear-gradient(130deg,#e8f2ea,#f8fbf8 70%,#d9e9dd)!important;border-color:#ccddcf!important}
-#pengalaman .experience-hero:after{content:"";position:absolute;right:-32px;top:-50px;width:170px;height:170px;border:24px solid rgba(49,92,73,.08);border-radius:50%;pointer-events:none}
-#pengalaman #experienceFilters .filter-button{min-height:40px;padding:9px 13px;border:1px solid #d9e5dc;border-radius:999px;background:#f5f9f6;color:#315c49;font-weight:700;cursor:pointer}
-#pengalaman #experienceFilters .filter-button.active{background:#315c49!important;border-color:#315c49!important;color:#fff!important}
-#pengalaman .write-button,#pengalaman .experience-card button,.fjis-social-primary,.fjis-send{background:linear-gradient(135deg,#315c49,#4c8060)!important;color:#fff!important;border-color:transparent!important}
-#pengalaman .experience-card .card-header{align-items:center!important}
-#pengalaman .experience-card .story-avatar{width:42px!important;height:42px!important;flex:none!important;border:2px solid #e5efe7!important;object-fit:cover!important}
-#pengalaman .experience-card .story-author{color:#26392d!important;font-size:13px!important;font-weight:750!important}
-#pengalaman .experience-card .story-date{color:#758178!important;font-size:10px!important}
-.fjis-group-row{padding:11px 12px!important;border:1px solid #e3ebe4!important;background:linear-gradient(120deg,#f4f8f4,#fff)!important}
-.fjis-group-row:hover,.fjis-group-row.active{border-color:#b7cfbc!important;background:#eaf3ec!important}
-body.fjis-dark .fjis-dashboard-hero{background:linear-gradient(135deg,#26392e,#202722 74%)!important;border-color:#46594b!important}
-body.fjis-dark #pengalaman .experience-hero{background:linear-gradient(130deg,#26392e,#202722 74%)!important;border-color:#46594b!important}
-body.fjis-dark #pengalaman .experience-hero h1,body.fjis-dark #pengalaman .experience-card .story-author{color:#f1f6f2!important}
-body.fjis-dark #pengalaman #experienceFilters .filter-button{background:#28332c!important;border-color:#46554a!important;color:#e5eee7!important}
-body.fjis-dark #pengalaman #experienceFilters .filter-button.active{background:#477253!important;color:#fff!important}
-body.fjis-dark .fjis-group-row{background:linear-gradient(120deg,#29352d,#222a24)!important;border-color:#46554a!important}
-body.fjis-dark .fjis-group-row:hover,body.fjis-dark .fjis-group-row.active{background:#35483b!important;border-color:#5b7a62!important}
-@media(max-width:640px){#pengalaman .experience-hero{padding:18px!important}#pengalaman .experience-hero:after{width:120px;height:120px;right:-42px;top:-30px}.fjis-app-shortcuts{gap:8px!important}.fjis-app-shortcut{min-height:74px!important}}
-/* Compact group creation: reveal the existing invite form only on demand. */
-#fjisGroupsModal .fjis-create-group{order:2;margin:0 0 8px;border:1px solid #dbe7dc;border-radius:14px;background:#f6faf6;overflow:hidden}
-#fjisGroupsModal .fjis-create-group>summary{display:flex;align-items:center;gap:9px;min-height:48px;padding:10px 13px;list-style:none;cursor:pointer;color:#244a36;font-size:14px;font-weight:750}
-#fjisGroupsModal .fjis-create-group>summary::-webkit-details-marker{display:none}
-#fjisGroupsModal .fjis-create-group>summary span{display:grid;place-items:center;width:27px;height:27px;border-radius:50%;background:#315c49;color:#fff;font-size:21px;line-height:1}
-#fjisGroupsModal .fjis-create-group[open]>summary{border-bottom:1px solid #dbe7dc}
-#fjisGroupsModal .fjis-create-group #fjisCreateGroupForm{margin:0!important;border:0!important;border-radius:0!important;box-shadow:none!important}
-body.fjis-dark #fjisGroupsModal .fjis-create-group{background:#222d25;border-color:#46584a}
-body.fjis-dark #fjisGroupsModal .fjis-create-group>summary{color:#edf5ef}
-body.fjis-dark #fjisGroupsModal .fjis-create-group[open]>summary{border-color:#46584a}
+.site-header.fjis-dashboard-header .header-inner {
+  width: 100% !important;
+  max-width: 1220px !important;
+  min-height: 52px !important;
+  height: 52px !important;
+  padding: 0 12px !important;
+  margin: 0 auto !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 8px !important;
+}
+
+.fjis-mobile-menu-toggle {
+  width: 36px !important;
+  height: 36px !important;
+  flex: none !important;
+  border-radius: 10px !important;
+  border: 1px solid #e2e8e3 !important;
+  background: #ffffff !important;
+  padding: 0 !important;
+  display: inline-flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 4px !important;
+}
+
+.fjis-mobile-menu-toggle span {
+  width: 16px !important;
+  height: 2px !important;
+  background: #111111 !important;
+  border-radius: 2px !important;
+}
+
+.fjis-brand {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  margin-right: auto !important;
+  min-width: 0 !important;
+}
+
+.fjis-logo-book.connected-brand-logo {
+  width: 32px !important;
+  height: 32px !important;
+  border-radius: 9px !important;
+  object-fit: cover !important;
+}
+
+.fjis-brand .brand-name {
+  font-size: 15px !important;
+  font-weight: 800 !important;
+  color: #111111 !important;
+  letter-spacing: -0.02em !important;
+  line-height: 1.1 !important;
+}
+
+.fjis-brand .brand-tagline {
+  font-size: 9px !important;
+  font-weight: 700 !important;
+  color: #555c57 !important;
+  letter-spacing: 0.08em !important;
+}
+
+.fjis-user-area {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 7px !important;
+  margin-left: auto !important;
+}
+
+.fjis-user-copy {
+  display: none !important;
+}
+
+#dashboardAvatar,
+.fjis-user-area .fjis-avatar {
+  width: 34px !important;
+  height: 34px !important;
+  min-width: 34px !important;
+  min-height: 34px !important;
+  aspect-ratio: 1 / 1 !important;
+  border-radius: 50% !important;
+  object-fit: cover !important;
+  background-size: cover !important;
+  background-position: center !important;
+  border: 1.5px solid #315c49 !important;
+  cursor: pointer !important;
+  display: grid !important;
+  place-items: center !important;
+  font-size: 13px !important;
+  font-weight: 800 !important;
+  color: #111111 !important;
+  overflow: hidden !important;
+}
+
+#logoutButton.fjis-logout {
+  min-height: 32px !important;
+  height: 32px !important;
+  padding: 0 10px !important;
+  border-radius: 9px !important;
+  border: 1px solid #dce4de !important;
+  background: #ffffff !important;
+  color: #111111 !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+}
+
+/* Sembunyikan dekorasi sudut & ticker agar beranda rapat ke atas */
+.fjis-dashboard-corner-logo {
+  display: none !important;
+}
+
+.fjis-ticker {
+  border-top: 1px solid #eef2ef !important;
+  background: #fafcfa !important;
+  padding: 3px 0 !important;
+}
+
+.fjis-ticker-item {
+  font-size: 11px !important;
+  color: #333333 !important;
+}
+
+main {
+  padding-top: 8px !important;
+  margin-top: 0 !important;
+}
+
+/* 2. STORY BAR & MULTI-STORY SCIENCE/NEWS VIEWER */
+.fjis-dashboard-stories {
+  padding: 8px 0 12px !important;
+  border-bottom: 1px solid #e5ece7 !important;
+  margin-bottom: 12px !important;
+}
+
+.fjis-dashboard-stories-track {
+  display: flex !important;
+  align-items: flex-start !important;
+  gap: 12px !important;
+  overflow-x: auto !important;
+  padding: 4px 2px !important;
+  scrollbar-width: none !important;
+}
+
+.fjis-dashboard-stories-track::-webkit-scrollbar {
+  display: none !important;
+}
+
+.fjis-story-pill {
+  flex: 0 0 74px !important;
+  width: 74px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  gap: 5px !important;
+  background: transparent !important;
+  border: 0 !important;
+  padding: 0 !important;
+  cursor: pointer !important;
+  text-align: center !important;
+}
+
+.fjis-story-ring {
+  position: relative !important;
+  width: 62px !important;
+  height: 62px !important;
+  aspect-ratio: 1 / 1 !important;
+  border-radius: 50% !important;
+  padding: 2.5px !important;
+  background: linear-gradient(135deg, #2d6a4f, #52b788, #d4a373) !important;
+  display: grid !important;
+  place-items: center !important;
+}
+
+.fjis-story-ring.is-science {
+  background: linear-gradient(135deg, #1d4ed8, #0ea5e9, #10b981) !important;
+}
+
+.fjis-story-ring.is-news {
+  background: linear-gradient(135deg, #b91c1c, #f59e0b, #315c49) !important;
+}
+
+.fjis-story-ring-inner {
+  width: 100% !important;
+  height: 100% !important;
+  border-radius: 50% !important;
+  background: #ffffff !important;
+  padding: 2px !important;
+  overflow: hidden !important;
+  display: grid !important;
+  place-items: center !important;
+}
+
+.fjis-story-ring-inner img {
+  width: 100% !important;
+  height: 100% !important;
+  border-radius: 50% !important;
+  object-fit: cover !important;
+}
+
+.fjis-story-badge {
+  position: absolute !important;
+  bottom: -2px !important;
+  right: -2px !important;
+  padding: 1px 5px !important;
+  border-radius: 99px !important;
+  background: #111111 !important;
+  color: #ffffff !important;
+  font-size: 8px !important;
+  font-weight: 800 !important;
+  border: 1.5px solid #ffffff !important;
+}
+
+.fjis-story-pill-name {
+  width: 100% !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  color: #111111 !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+
+/* Fullscreen Story Viewer Overlay */
+.cn-story-viewer {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 99999 !important;
+  background: #0d1110 !important;
+  color: #ffffff !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+.cn-story-viewer[hidden] {
+  display: none !important;
+}
+
+.cn-story-stage {
+  position: relative !important;
+  width: min(460px, 100vw) !important;
+  height: 100dvh !important;
+  background: #111614 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: space-between !important;
+  overflow: hidden !important;
+}
+
+.cn-story-bars {
+  position: relative !important;
+  z-index: 5 !important;
+  display: flex !important;
+  gap: 4px !important;
+  padding: 10px 12px 6px !important;
+}
+
+.cn-story-bar {
+  flex: 1 !important;
+  height: 3px !important;
+  border-radius: 99px !important;
+  background: rgba(255, 255, 255, 0.28) !important;
+  overflow: hidden !important;
+}
+
+.cn-story-bar > i {
+  display: block !important;
+  height: 100% !important;
+  width: 0% !important;
+  background: #ffffff !important;
+  transition: width 0.1s linear !important;
+}
+
+.cn-story-head {
+  position: relative !important;
+  z-index: 5 !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  padding: 4px 12px 10px !important;
+}
+
+.cn-story-head img {
+  width: 38px !important;
+  height: 38px !important;
+  border-radius: 50% !important;
+  object-fit: cover !important;
+  border: 1.5px solid #ffffff !important;
+}
+
+.cn-story-head-meta {
+  flex: 1 !important;
+  min-width: 0 !important;
+}
+
+.cn-story-head-meta strong {
+  display: block !important;
+  font-size: 13px !important;
+  color: #ffffff !important;
+}
+
+.cn-story-head-meta span {
+  display: block !important;
+  font-size: 11px !important;
+  color: rgba(255, 255, 255, 0.78) !important;
+}
+
+.cn-story-close {
+  width: 36px !important;
+  height: 36px !important;
+  border-radius: 50% !important;
+  border: 0 !important;
+  background: rgba(255, 255, 255, 0.18) !important;
+  color: #ffffff !important;
+  font-size: 20px !important;
+  cursor: pointer !important;
+}
+
+.cn-story-media-wrap {
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: 1 !important;
+}
+
+.cn-story-media-wrap img,
+.cn-story-media-wrap video {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+}
+
+.cn-story-tap-zones {
+  position: absolute !important;
+  inset: 72px 0 180px 0 !important;
+  z-index: 4 !important;
+  display: grid !important;
+  grid-template-columns: 1fr 1fr !important;
+}
+
+.cn-story-explanation {
+  position: relative !important;
+  z-index: 6 !important;
+  margin: auto 12px 16px !important;
+  padding: 14px 16px !important;
+  border-radius: 16px !important;
+  background: rgba(14, 18, 16, 0.84) !important;
+  backdrop-filter: blur(12px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  max-height: 44dvh !important;
+  overflow-y: auto !important;
+}
+
+.cn-story-tag {
+  display: inline-block !important;
+  padding: 2px 8px !important;
+  border-radius: 99px !important;
+  background: #315c49 !important;
+  color: #ffffff !important;
+  font-size: 10px !important;
+  font-weight: 800 !important;
+  margin-bottom: 6px !important;
+}
+
+.cn-story-explanation h3 {
+  margin: 0 0 6px !important;
+  font-size: 16px !important;
+  line-height: 1.3 !important;
+  color: #ffffff !important;
+}
+
+.cn-story-explanation p {
+  margin: 0 !important;
+  font-size: 13px !important;
+  line-height: 1.55 !important;
+  color: rgba(255, 255, 255, 0.92) !important;
+}
+
+/* 3. CAROUSEL SLIDE: HAPUS TOMBOL PANAH (< / >) & AKTIFKAN SWIPE JARI MULUS */
+.connected-broadcast-prev,
+.connected-broadcast-next,
+.fjis-feature-broadcast-prev,
+.fjis-feature-broadcast-next,
+.cn-carousel-prev,
+.cn-carousel-next,
+[data-slide-prev],
+[data-slide-next] {
+  display: none !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+.cn-swipe-track,
+.connected-broadcast-viewport,
+.fjis-feature-broadcast-viewport {
+  display: flex !important;
+  overflow-x: auto !important;
+  scroll-snap-type: x mandatory !important;
+  scroll-behavior: smooth !important;
+  -webkit-overflow-scrolling: touch !important;
+  touch-action: pan-x pan-y !important;
+  scrollbar-width: none !important;
+}
+
+.cn-swipe-track::-webkit-scrollbar,
+.connected-broadcast-viewport::-webkit-scrollbar,
+.fjis-feature-broadcast-viewport::-webkit-scrollbar {
+  display: none !important;
+}
+
+.cn-swipe-slide {
+  flex: 0 0 100% !important;
+  width: 100% !important;
+  scroll-snap-align: start !important;
+  scroll-snap-stop: always !important;
+  position: relative !important;
+}
+
+.cn-swipe-dots {
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  gap: 6px !important;
+  padding: 8px 0 4px !important;
+}
+
+.cn-swipe-dot {
+  width: 6px !important;
+  height: 6px !important;
+  border-radius: 50% !important;
+  background: #c7d1ca !important;
+  transition: transform 0.2s ease, background 0.2s ease !important;
+}
+
+.cn-swipe-dot.is-active {
+  background: #111111 !important;
+  transform: scale(1.3) !important;
+}
+
+/* 4. REELS CREATOR MODAL FULL-HEIGHT RESPONSIVE (TIDAK TERPOTONG KAMERA & TAMBAH SUARA) */
+#fjisCreatePostDialog.fjis-create-overlay {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 15000 !important;
+  background: rgba(17, 17, 17, 0.72) !important;
+  padding: 0 !important;
+  align-items: stretch !important;
+  justify-content: center !important;
+}
+
+#fjisCreatePostDialog .fjis-create-dialog {
+  width: min(760px, 100vw) !important;
+  height: 100dvh !important;
+  max-height: 100dvh !important;
+  margin: 0 auto !important;
+  border-radius: 0 !important;
+  background: #ffffff !important;
+  color: #111111 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  overflow: hidden !important;
+}
+
+#fjisCreatePostDialog .fjis-create-dialog > header {
+  flex: none !important;
+  min-height: 52px !important;
+  padding: 8px 14px !important;
+  border-bottom: 1px solid #e5eae6 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  background: #ffffff !important;
+}
+
+#fjisCreatePostDialog .fjis-dashboard-creator-embed {
+  flex: 1 1 auto !important;
+  min-height: 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+}
+
+#fjisCreatePostDialog .fjis-dashboard-creator-embed[hidden] {
+  display: none !important;
+}
+
+#fjisCreatePostDialog .fjis-dashboard-creator-embed > p {
+  display: none !important;
+}
+
+#fjisDashboardCreatorFrame {
+  flex: 1 1 auto !important;
+  width: 100% !important;
+  height: 100% !important;
+  min-height: calc(100dvh - 54px) !important;
+  border: 0 !important;
+  display: block !important;
+}
+
+/* 5. PROFIL & EDIT PROFIL: MODE TERANG SAJA, TEKS HITAM (#111111), PRESS KE ATAS, FULL SCREEN PUTIH */
+#fjisOwnProfileOverlay,
+#fjisPublicProfile,
+#fjisProfileSettings,
+.fjis-own-profile-overlay,
+.fjis-public-profile-modal,
+.fjis-profile-edit-modal {
+  background: #ffffff !important;
+  color: #111111 !important;
+}
+
+/* Hapus tombol panah kembali ke dashboard di pojok kiri atas profil */
+#fjisOwnProfileBack,
+.fjis-own-profile-back {
+  display: none !important;
+}
+
+/* Press layout profil rapat ke atas */
+#fjisOwnProfileOverlay .fjis-own-profile-shell,
+#fjisOwnProfileBody {
+  padding-top: 4px !important;
+  margin-top: 0 !important;
+  background: #ffffff !important;
+  color: #111111 !important;
+}
+
+.fjis-own-profile-content,
+.fjis-own-profile-heading,
+.fjis-own-profile-identity h1,
+.fjis-own-profile-identity p,
+.fjis-own-profile-stat strong,
+.fjis-own-profile-stat span,
+.fjis-own-profile-bio,
+.fjis-own-profile-tab,
+.fjis-own-profile-fields dt,
+.fjis-own-profile-fields dd,
+.fjis-own-profile-more summary {
+  color: #111111 !important;
+}
+
+.fjis-own-profile-avatar,
+.fjis-own-profile-avatar img {
+  width: 78px !important;
+  height: 78px !important;
+  aspect-ratio: 1 / 1 !important;
+  border-radius: 50% !important;
+  object-fit: cover !important;
+}
+
+.fjis-own-profile-stats {
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  gap: 8px !important;
+  margin-top: 8px !important;
+}
+
+.fjis-own-profile-stat {
+  text-align: center !important;
+  padding: 6px 4px !important;
+  border-radius: 10px !important;
+  background: #f6f8f7 !important;
+}
+
+.fjis-own-profile-stat strong {
+  display: block !important;
+  font-size: 15px !important;
+  font-weight: 800 !important;
+  color: #111111 !important;
+}
+
+.fjis-own-profile-stat span {
+  display: block !important;
+  font-size: 11px !important;
+  color: #333333 !important;
+}
+
+/* Grid profil untuk postingan teks: tampilkan kata-kata user, bukan kotak kosong */
+.fjis-own-profile-grid {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 4px !important;
+}
+
+.fjis-own-profile-tile {
+  aspect-ratio: 1 / 1 !important;
+  position: relative !important;
+  border: 1px solid #e5ebe7 !important;
+  border-radius: 8px !important;
+  background: #f8faf9 !important;
+  color: #111111 !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+.fjis-own-profile-text-tile {
+  display: -webkit-box !important;
+  -webkit-box-orient: vertical !important;
+  -webkit-line-clamp: 5 !important;
+  overflow: hidden !important;
+  padding: 10px 8px !important;
+  font-size: 11.5px !important;
+  font-weight: 600 !important;
+  line-height: 1.38 !important;
+  color: #111111 !important;
+  text-align: left !important;
+  word-break: break-word !important;
+}
+
+/* Edit Profil Full Screen Warna Putih & Mode Terang */
+#fjisProfileSettings.open,
+#fjisProfileSettings[aria-hidden="false"] {
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100vw !important;
+  height: 100dvh !important;
+  max-width: 100vw !important;
+  max-height: 100dvh !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border-radius: 0 !important;
+  border: 0 !important;
+  background: #ffffff !important;
+  color: #111111 !important;
+  z-index: 25000 !important;
+  overflow-y: auto !important;
+  display: block !important;
+}
+
+#fjisProfileSettings * {
+  color: #111111 !important;
+}
+
+#fjisProfileSettings .fjis-profile-edit-head,
+#fjisProfileSettings header {
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 10 !important;
+  background: #ffffff !important;
+  border-bottom: 1px solid #e6ece8 !important;
+  padding: 12px 16px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+}
+
+#fjisProfileSettingsForm {
+  width: min(640px, 100%) !important;
+  margin: 0 auto !important;
+  padding: 16px 16px 40px !important;
+  background: #ffffff !important;
+  display: grid !important;
+  gap: 14px !important;
+}
+
+#fjisProfileSettingsForm label {
+  display: grid !important;
+  gap: 6px !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  color: #111111 !important;
+}
+
+#fjisProfileSettingsForm input,
+#fjisProfileSettingsForm select,
+#fjisProfileSettingsForm textarea {
+  width: 100% !important;
+  padding: 11px 13px !important;
+  border: 1px solid #cfd8d2 !important;
+  border-radius: 12px !important;
+  background: #ffffff !important;
+  color: #111111 !important;
+  font-size: 14px !important;
+}
+
+#fjisProfileSave {
+  width: 100% !important;
+  min-height: 46px !important;
+  border-radius: 12px !important;
+  border: 0 !important;
+  background: #111111 !important;
+  color: #ffffff !important;
+  font-size: 14px !important;
+  font-weight: 800 !important;
+  cursor: pointer !important;
+}
+
+/* 6. POSTINGAN TEKS RINGKAS 1 PARAGRAF + BACA SELENGKAPNYA */
+.cn-text-post-body {
+  font-size: 14.5px !important;
+  line-height: 1.65 !important;
+  color: #111111 !important;
+  white-space: pre-line !important;
+  word-break: break-word !important;
+  margin: 6px 0 !important;
+}
+
+.cn-text-toggle-btn {
+  display: inline-block !important;
+  margin-top: 4px !important;
+  padding: 2px 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  color: #315c49 !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  cursor: pointer !important;
+}
+
+.cn-post-author-trigger {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 9px !important;
+  border: 0 !important;
+  background: transparent !important;
+  padding: 0 !important;
+  cursor: pointer !important;
+  text-align: left !important;
+}
