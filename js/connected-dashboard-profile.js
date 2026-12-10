@@ -1,597 +1,73 @@
-/* ==========================================================================
-   CONNECTED — PUBLIC/PRIVATE PROFILE, TEXT GRID, READ-MORE & WHITE EDITOR
-   Path: js/connected-dashboard-profile.js
-   ========================================================================== */
+import { getApps } from "https://www.gstatic.com/firebasejs/13.0.0/firebase-app.js";
+import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.0.0/firebase-auth.js";
+import { getFirestore, collection, doc, getDoc, getDocs, getCountFromServer, query, where, limit } from "https://www.gstatic.com/firebasejs/13.0.0/firebase-firestore.js";
 
-(function () {
-  'use strict';
-
-  const LOCAL_PROFILE_KEY = 'connected_user_profile_v3';
-  const LOCAL_FOLLOWS_KEY = 'connected_user_follows_v3';
-
-  function getSavedLocalProfile() {
-    try {
-      return JSON.parse(localStorage.getItem(LOCAL_PROFILE_KEY) || 'null');
-    } catch (_) {
-      return null;
+(() => {
+  const overlay = document.getElementById("fjisOwnProfileOverlay"), body = document.getElementById("fjisOwnProfileBody");
+  if (!overlay || !body) return;
+  const app = getApps()[0], auth = app ? getAuth(app) : null, db = app ? getFirestore(app) : null;
+  let viewer = null, targetUid = null, profile = {}, ownPosts = [], ownReposts = [], activeTab = "posts", savedOverflow = "", loading = false, loadVersion = 0;
+  const el = (tag, cls = "", text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text !== undefined) n.textContent = String(text); return n; };
+  const safe = value => { try { const u = new URL(String(value || ""), location.href); return ["https:", "http:"].includes(u.protocol) ? u.href : ""; } catch { return ""; } };
+  const stamp = value => value?.toDate?.() || value || null;
+  const ms = value => { const d = stamp(value); return d ? new Date(d).getTime() || 0 : 0; };
+  const count = value => Number.isFinite(Number(value)) ? new Intl.NumberFormat("id-ID").format(Number(value)) : "—";
+  function avatar(target, url, name) { const src = safe(url); if (!src) { target.textContent = String(name || "P").trim().slice(0, 1).toUpperCase(); return; } const img = el("img"); img.src = src; img.alt = "Foto profil"; img.loading = "lazy"; img.referrerPolicy = "no-referrer"; img.onerror = () => { target.replaceChildren(document.createTextNode(String(name || "P").slice(0, 1).toUpperCase())); }; target.replaceChildren(img); }
+  function close() { loadVersion++; loading = false; overlay.classList.remove("open"); overlay.setAttribute("aria-hidden", "true"); document.body.style.overflow = savedOverflow; body.replaceChildren(); }
+  function mediaInfo(item, slide) { const s = slide && typeof slide === "object" ? slide : {}; const url = safe(typeof slide === "string" ? slide : s.url || s.mediaUrl || s.src || (slide ? "" : item.mediaUrl || item.imageUrl || item.thumbnailUrl)); const kind = String(s.mediaType || s.type || item.mediaType || "").toLowerCase(); return { url, text: kind === "text", video: ["video", "external"].includes(kind) || /\.(mp4|webm|mov|m4v)(?:[?#].*)?$/i.test(url) || /\/video\/upload\//i.test(url), poster: safe(s.thumbnailUrl || s.poster || item.thumbnailUrl || item.posterUrl || "") }; }
+  function itemsForTab() { return activeTab === "video" ? ownPosts.filter(p => ["video", "external"].includes(String(p.mediaType || "").toLowerCase())) : activeTab === "reposts" ? ownReposts : ownPosts; }
+  function renderDetail(item) {
+    body.replaceChildren(); const detail = el("article", "fjis-own-profile-detail"), back = el("button", "fjis-own-profile-detail-back", "← Kembali ke profil"); back.type = "button"; back.onclick = renderProfile;
+    const author = el("div", "fjis-own-profile-detail-author"), photo = el("span", "fjis-own-profile-avatar"); avatar(photo, profile.avatarUrl || profile.photoURL || viewer?.photoURL, profile.name); author.append(photo, el("strong", "", profile.name || "Pelajar Connected"));
+    if (String(item.mediaType || "").toLowerCase() === "text") {
+      detail.append(back, author, el("p", "fjis-own-profile-detail-caption fjis-own-profile-text-post", item.caption || ""));
+      const date = stamp(item.createdAt); if (date && !Number.isNaN(new Date(date).getTime())) detail.append(el("time", "fjis-own-profile-detail-date", new Intl.DateTimeFormat("id-ID", { dateStyle: "medium", timeStyle: "short" }).format(new Date(date))));
+      body.append(detail); return;
     }
+    const stage = el("div", "fjis-own-profile-detail-media"), slides = Array.isArray(item.slides) && item.slides.length ? item.slides : [null]; let index = 0;
+    const draw = () => { stage.replaceChildren(); const m = mediaInfo(item, slides[index]); if (!m.url) stage.append(el("p", "fjis-own-profile-empty", "Media postingan tidak memiliki pratinjau.")); else if (m.video) { const v = el("video"); v.src = m.url; v.controls = true; v.playsInline = true; v.preload = "metadata"; if (m.poster) v.poster = m.poster; stage.append(v); } else { const img = el("img"); img.src = m.url; img.alt = "Media postingan"; img.referrerPolicy = "no-referrer"; stage.append(img); }
+      if (slides.length > 1) { const pos = el("span", "fjis-own-profile-detail-position", `${index + 1} / ${slides.length}`), controls = el("div", "fjis-own-profile-detail-controls"), prev = el("button", "", "‹"), next = el("button", "", "›"); prev.type = next.type = "button"; prev.setAttribute("aria-label", "Media sebelumnya"); next.setAttribute("aria-label", "Media berikutnya"); prev.onclick = () => { index = (index - 1 + slides.length) % slides.length; draw(); }; next.onclick = () => { index = (index + 1) % slides.length; draw(); }; controls.append(prev, next); stage.append(pos, controls); }
+    }; draw();
+    detail.append(back, author, stage, el("p", "fjis-own-profile-detail-caption", item.caption || ""));
+    const date = stamp(item.createdAt); if (date && !Number.isNaN(new Date(date).getTime())) detail.append(el("time", "fjis-own-profile-detail-date", new Intl.DateTimeFormat("id-ID", { dateStyle: "medium", timeStyle: "short" }).format(new Date(date))));
+    if (item.mediaUrl || item.mediaType === "video" || item.mediaType === "carousel") { const link = el("a", "fjis-own-profile-open-reels", "Buka di Reels untuk berinteraksi ↗"); link.href = `./reels.html?video=${encodeURIComponent(item.id || "")}`; detail.append(link); }
+    body.append(detail);
   }
-
-  function saveLocalProfile(data) {
-    try {
-      localStorage.setItem(LOCAL_PROFILE_KEY, JSON.stringify(data));
-    } catch (_) {}
+  function renderProfile() {
+    body.replaceChildren(); if (!viewer) { body.append(el("p", "fjis-own-profile-message", "Masuk ke Connected untuk melihat profil.")); return; }
+    const isOwnProfile = targetUid === viewer.uid;
+    const shell = el("section", "fjis-own-profile-content"), heading = el("section", "fjis-own-profile-heading"), photo = el("div", "fjis-own-profile-avatar"); avatar(photo, profile.avatarUrl || profile.photoURL || (isOwnProfile ? viewer.photoURL : ""), profile.name || (isOwnProfile ? viewer.displayName : "Pelajar Connected"));
+    const identity = el("div", "fjis-own-profile-identity"); identity.append(el("h1", "", profile.name || (isOwnProfile ? viewer.displayName : "Pelajar Connected") || "Pelajar Connected"), el("p", "", "@" + String(profile.username || "pelajar").replace(/^@/, "")));
+    const stats = el("div", "fjis-own-profile-stats"); [[profile.postCount, "postingan"], [profile.followersCount, "pengikut"], [profile.followingCount, "mengikuti"]].forEach(([n, label]) => { const box = el("div", "fjis-own-profile-stat"); box.append(el("strong", "", count(n)), el("span", "", label)); stats.append(box); }); identity.append(stats); heading.append(photo, identity); shell.append(heading);
+    if (profile.bio) shell.append(el("p", "fjis-own-profile-bio", profile.bio));
+    if (isOwnProfile) { const controls = el("div", "fjis-own-profile-controls"), edit = el("button", "fjis-own-profile-edit", "Edit profil"), logout = el("button", "fjis-own-profile-edit fjis-own-profile-logout", "Keluar"); edit.type = logout.type = "button"; edit.onclick = () => { close(); document.getElementById("openProfileSettings")?.click(); }; logout.onclick = () => document.getElementById("logoutButton")?.click(); controls.append(edit, logout); shell.append(controls); }
+    const more = el("details", "fjis-own-profile-more"); more.append(el("summary", "", "Lainnya")); const fields = el("dl", "fjis-own-profile-fields");
+    [["Status", profile.status], ["Kelas / jenjang", profile.grade], ["Sekolah / kampus", profile.school], ["Kota", profile.city], ["Tentang saya", profile.bio], ["Minat", profile.interests]].forEach(([label, value]) => { fields.append(el("dt", "", label), el("dd", "", value || "Belum diisi")); }); more.append(fields); shell.append(more);
+    const tabs = el("nav", "fjis-own-profile-tabs"); tabs.setAttribute("aria-label", "Kategori postingan profil"); [["posts", "Postingan"], ["video", "Video / Reels"], ["reposts", "Posting ulang"]].forEach(([key, label]) => { const b = el("button", "fjis-own-profile-tab" + (activeTab === key ? " is-active" : ""), label); b.type = "button"; b.setAttribute("aria-pressed", String(activeTab === key)); b.onclick = () => { activeTab = key; renderProfile(); }; tabs.append(b); }); shell.append(tabs);
+    const grid = el("div", "fjis-own-profile-grid"), entries = itemsForTab(); if (!entries.length) grid.append(el("p", "fjis-own-profile-empty", activeTab === "reposts" ? "Belum ada postingan ulang." : "Belum ada postingan di tab ini."));
+    entries.forEach(item => { const card = el("button", "fjis-own-profile-tile"); card.type = "button"; card.setAttribute("aria-label", "Buka postingan " + String(item.caption || "Connected").slice(0, 80)); const m = mediaInfo(item, Array.isArray(item.slides) ? item.slides[0] : null); if (m.url && m.video) { const v = el("video", "fjis-own-profile-thumb"); v.src = m.url; v.muted = true; v.playsInline = true; v.preload = "metadata"; if (m.poster) v.poster = m.poster; card.append(v); card.append(el("span", "fjis-own-profile-tile-kind", "▶")); } else if (m.url) { const img = el("img", "fjis-own-profile-thumb"); img.src = m.url; img.alt = "Pratinjau postingan"; img.loading = "lazy"; img.referrerPolicy = "no-referrer"; card.append(img); } else card.append(el("span", "fjis-own-profile-text-tile", item.caption || "Postingan Connected")); if (Array.isArray(item.slides) && item.slides.length > 1) card.append(el("span", "fjis-own-profile-tile-count", item.slides.length + " foto/video")); card.onclick = () => renderDetail(item); grid.append(card); });
+    shell.append(grid); body.append(shell);
   }
-
-  function getFollowState() {
-    try {
-      return JSON.parse(localStorage.getItem(LOCAL_FOLLOWS_KEY) || '{}');
-    } catch (_) {
-      return {};
-    }
+  async function loadProfile() {
+    if (!viewer || !db || loading) return; loading = true; const requestVersion = loadVersion; body.replaceChildren(el("p", "fjis-own-profile-message", "Memuat profil dan postingan…")); const uid = targetUid || viewer.uid, isOwnProfile = uid === viewer.uid;
+    const postCountQuery = query(collection(db, "connectedVideos"), where("ownerUid", "==", uid), where("status", "==", "published")); const postQuery = query(postCountQuery, limit(120));
+    const result = await Promise.allSettled([getDoc(doc(db, "userDirectory", uid)), isOwnProfile ? getDoc(doc(db, "users", uid)) : Promise.resolve(null), getDocs(postQuery), getCountFromServer(postCountQuery), getCountFromServer(collection(db, "connectedProfiles", uid, "followers")), getCountFromServer(collection(db, "connectedProfiles", uid, "following")), getDocs(query(collection(db, "connectedProfiles", uid, "reposts"), limit(100)))]);
+    if (requestVersion !== loadVersion) return;
+    const value = i => result[i].status === "fulfilled" ? result[i].value : null, directory = value(0), privateSnap = value(1), postSnap = value(2), postCountSnap = value(3);
+    const dir = directory?.exists() ? directory.data() : {}, own = privateSnap?.exists() ? privateSnap.data() : {};
+    profile = { ...own, ...dir, name: dir.name || dir.displayName || own.name || (isOwnProfile ? viewer.displayName : "") || "Pelajar Connected", username: dir.username || own.username || (isOwnProfile ? String(viewer.email || "").split("@")[0] : "pelajar"), avatarUrl: dir.avatarUrl || dir.photoURL || own.avatarUrl || (isOwnProfile ? viewer.photoURL : "") || "", photoURL: dir.avatarUrl || dir.photoURL || own.avatarUrl || (isOwnProfile ? viewer.photoURL : "") || "", postCount: postCountSnap?.data()?.count ?? (postSnap?.size || 0), followersCount: value(4)?.data()?.count, followingCount: value(5)?.data()?.count };
+    ownPosts = postSnap ? postSnap.docs.map(row => ({ id: row.id, ...row.data() })).filter(p => p.status === "published").sort((a, b) => ms(b.createdAt) - ms(a.createdAt)) : [];
+    ownReposts = []; const repostSnap = value(6); if (repostSnap) { const resolved = await Promise.allSettled(repostSnap.docs.map(async row => { const relation = row.data(), id = String(relation.videoId || row.id), snap = await getDoc(doc(db, "connectedVideos", id)); return snap.exists() && snap.data().status === "published" ? { id, ...snap.data(), repostedAt: relation.createdAt, isRepost: true } : null; })); ownReposts = resolved.filter(x => x.status === "fulfilled" && x.value).map(x => x.value).sort((a, b) => ms(b.repostedAt) - ms(a.repostedAt)); }
+    if (requestVersion !== loadVersion) return; loading = false; if (overlay.classList.contains("open")) renderProfile();
   }
-
-  function setFollowState(map) {
-    try {
-      localStorage.setItem(LOCAL_FOLLOWS_KEY, JSON.stringify(map));
-    } catch (_) {}
-  }
-
-  function getCurrentAuthUser() {
-    const saved = getSavedLocalProfile() || {};
-    let fbUser = null;
-    try {
-      if (window.firebase && window.firebase.auth) {
-        fbUser = window.firebase.auth().currentUser;
-      }
-    } catch (_) {}
-
-    return {
-      uid: (fbUser && fbUser.uid) || saved.uid || 'local_student_user',
-      name: saved.name || (fbUser && fbUser.displayName) || 'Pelajar Connected',
-      username: saved.username || 'pelajar.connected',
-      photoURL: saved.photoURL || (fbUser && fbUser.photoURL) || 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=240&q=80',
-      status: saved.status || 'Fokus belajar',
-      city: saved.city || 'Indonesia',
-      bio: saved.bio || 'Belajar konsisten setiap hari menuju kampus impian.'
-    };
-  }
-
-  // Koleksi postingan contoh & sinkronisasi Firestore
-  function getSeedPostsForUser(user) {
-    if (user.uid && user.uid.startsWith('bot_connected_')) {
-      return [
-        {
-          id: `${user.uid}_p1`,
-          ownerUid: user.uid,
-          mediaType: 'text',
-          caption: 'Ringkasan Konsep Kunci Hari Ini: Dalam mempelajari fisika dan matematika lanjut, memahami penurunan rumus dari hukum dasar jauh lebih efektif daripada menghafal rumus jadi.\n\nKetika kita memahami dari mana suatu persamaan berasal—misalnya hubungan antara usaha, energi kinetik, dan teorema impuls-momentum—maka variasi soal HOTS sesulit apa pun dapat diuraikan langkah demi langkah secara sistematis tanpa panik.',
-          likeCount: 148,
-          viewCount: 920
-        },
-        {
-          id: `${user.uid}_p2`,
-          ownerUid: user.uid,
-          mediaType: 'image',
-          mediaUrl: 'https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?auto=format&fit=crop&w=700&q=80',
-          caption: 'Catatan visual rangkuman materi mingguan untuk persiapan ujian.',
-          likeCount: 215,
-          viewCount: 1430
-        }
-      ];
-    }
-
-    return [
-      {
-        id: 'local_text_post_1',
-        ownerUid: user.uid,
-        mediaType: 'text',
-        caption: 'Catatan Belajar Hari Ini: Konsistensi 90 menit fokus tanpa distraksi ponsel setiap malam ternyata jauh lebih berdampak dibanding belajar maraton semalam suntuk.\n\nMulai dari membedah 15 soal penalaran kuantitatif, mencatat pola jebakan soal, lalu mengulang kembali materi yang masih keliru keesokan paginya.',
-        likeCount: 42,
-        viewCount: 310
-      },
-      {
-        id: 'local_reel_post_1',
-        ownerUid: user.uid,
-        mediaType: 'video',
-        mediaUrl: 'https://assets.mixkit.co/videos/preview/mixkit-student-studying-at-the-library-4723-large.mp4',
-        caption: 'Suasana belajar sore sambil menyiapkan target tryout pekan ini.',
-        likeCount: 87,
-        viewCount: 640
-      }
-    ];
-  }
-
-  async function fetchUserPostsAndStats(targetUser) {
-    let posts = [];
-    let followersCount = targetUser.uid && targetUser.uid.startsWith('bot_') ? 1240 : 128;
-    let followingCount = targetUser.uid && targetUser.uid.startsWith('bot_') ? 14 : 96;
-
-    try {
-      const fb = window.firebase;
-      if (fb && fb.firestore && fb.auth && fb.auth().currentUser) {
-        const db = fb.firestore();
-
-        const profSnap = await db.collection('connectedProfiles').doc(targetUser.uid).get();
-        if (profSnap.exists) {
-          Object.assign(targetUser, profSnap.data());
-        }
-
-        const [followersSnap, followingSnap, videosSnap] = await Promise.all([
-          db.collection('connectedProfiles').doc(targetUser.uid).collection('followers').get(),
-          db.collection('connectedProfiles').doc(targetUser.uid).collection('following').get(),
-          db.collection('connectedVideos')
-            .where('ownerUid', '==', targetUser.uid)
-            .where('status', '==', 'published')
-            .get()
-        ]);
-
-        if (!followersSnap.empty) followersCount = followersSnap.size;
-        if (!followingSnap.empty) followingCount = followingSnap.size;
-
-        videosSnap.forEach(doc => {
-          posts.push({ id: doc.id, ...doc.data() });
-        });
-      }
-    } catch (_) {}
-
-    // Gabungkan dengan postingan lokal milik user jika ada
-    try {
-      const localPosts = JSON.parse(localStorage.getItem('connected_local_posts_v3') || '[]')
-        .filter(p => p.ownerUid === targetUser.uid);
-      posts = [...localPosts, ...posts];
-    } catch (_) {}
-
-    if (!posts.length) {
-      posts = getSeedPostsForUser(targetUser);
-    }
-
-    const totalLikes = posts.reduce((acc, p) => acc + (Number(p.likeCount) || 0), 0);
-    const videosCount = posts.filter(p => p.mediaType === 'video' || p.mediaType === 'reel').length;
-
-    return {
-      user: targetUser,
-      posts,
-      postsCount: posts.length,
-      videosCount,
-      followersCount,
-      followingCount,
-      totalLikes
-    };
-  }
-
-  // ========================================================================
-  // 1. FORMAT TEKS PANJANG: 1 PARAGRAF + "BACA SELENGKAPNYA" / "LEBIH SEDIKIT"
-  // ========================================================================
-  function createExpandableTextElement(fullText) {
-    const clean = String(fullText || '').trim();
-    const wrap = document.createElement('div');
-    wrap.className = 'cn-post-text-wrap';
-
-    const p = document.createElement('p');
-    p.className = 'cn-post-text-body';
-
-    const paragraphs = clean.split(/\n\s*\n/);
-    const firstPara = paragraphs[0] || clean;
-    const isLong = paragraphs.length > 1 || clean.length > 220;
-
-    if (!isLong) {
-      p.textContent = clean;
-      wrap.appendChild(p);
-      return wrap;
-    }
-
-    const previewText = firstPara.length > 240 ? `${firstPara.slice(0, 240).trim()}...` : firstPara;
-    let expanded = false;
-    p.textContent = previewText;
-
-    const btn = document.createElement('button');
-    btn.type = 'button';
-    btn.className = 'cn-readmore-toggle';
-    btn.textContent = 'Baca selengkapnya';
-
-    btn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      expanded = !expanded;
-      p.textContent = expanded ? clean : previewText;
-      btn.textContent = expanded ? 'Lebih sedikit' : 'Baca selengkapnya';
-    });
-
-    wrap.appendChild(p);
-    wrap.appendChild(btn);
-    return wrap;
-  }
-
-  // ========================================================================
-  // 2. RENDER PROFIL LENGKAP (PRESS KE ATAS, TANPA PANAH POJOK KIRI)
-  // ========================================================================
-  function ensureProfileSheetDOM() {
-    let sheet = document.getElementById('cnProfileSheet');
-    if (sheet) return sheet;
-
-    sheet = document.createElement('div');
-    sheet.id = 'cnProfileSheet';
-    sheet.className = 'cn-profile-sheet';
-    sheet.innerHTML = `
-      <div class="cn-profile-container">
-        <div class="cn-profile-top-bar">
-          <strong id="cnProfUsernameTop">@username</strong>
-          <button type="button" class="cn-profile-close-x" id="cnProfCloseBtn" aria-label="Tutup Profil">✕</button>
-        </div>
-
-        <div class="cn-profile-hero">
-          <img class="cn-profile-avatar-lg" id="cnProfAvatarImg" src="" alt="Foto Profil">
-          <div class="cn-profile-stats">
-            <div class="cn-stat-box">
-              <strong id="cnStatPosts">0</strong>
-              <span>Postingan</span>
-            </div>
-            <div class="cn-stat-box">
-              <strong id="cnStatFollowers">0</strong>
-              <span>Pengikut</span>
-            </div>
-            <div class="cn-stat-box">
-              <strong id="cnStatFollowing">0</strong>
-              <span>Diikuti</span>
-            </div>
-            <div class="cn-stat-box">
-              <strong id="cnStatLikes">0</strong>
-              <span>Total Like</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="cn-profile-bio-block">
-          <h2 id="cnProfDisplayName">Nama Pengguna</h2>
-          <span class="cn-profile-status-pill" id="cnProfStatusPill">Belajar</span>
-          <p id="cnProfBioText"></p>
-        </div>
-
-        <div class="cn-profile-actions" id="cnProfActionRow"></div>
-
-        <div class="cn-profile-tabs">
-          <button type="button" class="cn-profile-tab active" data-ptab="all">Semua</button>
-          <button type="button" class="cn-profile-tab" data-ptab="video">Reels / Video</button>
-          <button type="button" class="cn-profile-tab" data-ptab="text">Tulisan</button>
-        </div>
-
-        <div class="cn-profile-grid" id="cnProfileGrid"></div>
-      </div>
-    `;
-    document.body.appendChild(sheet);
-
-    document.getElementById('cnProfCloseBtn').addEventListener('click', () => {
-      sheet.classList.remove('active');
-    });
-
-    return sheet;
-  }
-
-  function renderProfileGridItems(posts, filterTab) {
-    const grid = document.getElementById('cnProfileGrid');
-    if (!grid) return;
-
-    const list = posts.filter(p => {
-      if (filterTab === 'video') return p.mediaType === 'video' || p.mediaType === 'reel';
-      if (filterTab === 'text') return p.mediaType === 'text' || !p.mediaUrl;
-      return true;
-    });
-
-    if (!list.length) {
-      grid.innerHTML = `<div style="grid-column:1/-1;padding:28px 12px;text-align:center;color:#525252;font-size:13px;">Belum ada unggahan pada kategori ini.</div>`;
-      return;
-    }
-
-    grid.innerHTML = '';
-    list.forEach(post => {
-      const tile = document.createElement('div');
-      tile.className = 'cn-grid-tile';
-
-      const isTextOnly = post.mediaType === 'text' || !post.mediaUrl;
-
-      if (isTextOnly) {
-        // Tampilkan kata-kata postingan secara langsung (bukan kotak gambar kosong)
-        const textCard = document.createElement('div');
-        textCard.className = 'cn-grid-text-tile';
-
-        const snippet = document.createElement('div');
-        snippet.className = 'cn-grid-text-snippet';
-        snippet.textContent = post.caption || '';
-
-        const footer = document.createElement('div');
-        footer.className = 'cn-grid-tile-footer';
-        footer.innerHTML = `<span>♥ ${post.likeCount || 0}</span><span>Tulisan</span>`;
-
-        textCard.appendChild(snippet);
-        textCard.appendChild(footer);
-        tile.appendChild(textCard);
-      } else if (post.mediaType === 'video' || post.mediaType === 'reel') {
-        const vid = document.createElement('video');
-        vid.src = post.mediaUrl;
-        vid.muted = true;
-        vid.preload = 'metadata';
-        tile.appendChild(vid);
-
-        const badge = document.createElement('span');
-        badge.className = 'cn-grid-media-badge';
-        badge.textContent = `▶ ${post.likeCount || 0}`;
-        tile.appendChild(badge);
-      } else {
-        const img = document.createElement('img');
-        img.src = post.mediaUrl;
-        img.alt = 'Postingan';
-        tile.appendChild(img);
-
-        const badge = document.createElement('span');
-        badge.className = 'cn-grid-media-badge';
-        badge.textContent = `♥ ${post.likeCount || 0}`;
-        tile.appendChild(badge);
-      }
-
-      tile.addEventListener('click', () => {
-        openPostDetailModal(post);
-      });
-
-      grid.appendChild(tile);
-    });
-  }
-
-  function openPostDetailModal(post) {
-    let modal = document.getElementById('cnPostReaderModal');
-    if (!modal) {
-      modal = document.createElement('div');
-      modal.id = 'cnPostReaderModal';
-      modal.style.cssText = 'position:fixed;inset:0;z-index:9950;background:rgba(0,0,0,0.65);display:flex;align-items:center;justify-content:center;padding:16px;';
-      document.body.appendChild(modal);
-    }
-
-    modal.innerHTML = `
-      <div style="width:min(520px,100%);max-height:85dvh;overflow-y:auto;background:#ffffff;color:#111111;border-radius:16px;padding:18px;box-shadow:0 20px 50px rgba(0,0,0,0.25);">
-        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
-          <strong style="font-size:15px;color:#111111;">Detail Postingan</strong>
-          <button type="button" id="cnClosePostReader" style="width:32px;height:32px;border-radius:50%;border:1px solid #d4d4d4;background:#ffffff;color:#111111;font-weight:700;cursor:pointer;">✕</button>
-        </div>
-        <div id="cnPostReaderMedia"></div>
-        <div id="cnPostReaderCaption"></div>
-        <div style="margin-top:12px;padding-top:10px;border-top:1px solid #ecece8;font-size:12px;font-weight:700;color:#111111;">
-          ♥ ${post.likeCount || 0} Suka · 👁 ${post.viewCount || 0} Tayangan
-        </div>
-      </div>
-    `;
-
-    const mediaHost = document.getElementById('cnPostReaderMedia');
-    if (post.mediaUrl) {
-      if (post.mediaType === 'video' || post.mediaType === 'reel') {
-        mediaHost.innerHTML = `<video src="${post.mediaUrl}" controls autoplay playsinline style="width:100%;max-height:360px;border-radius:12px;background:#000;margin-bottom:10px;"></video>`;
-      } else {
-        mediaHost.innerHTML = `<img src="${post.mediaUrl}" alt="Media" style="width:100%;max-height:360px;object-fit:cover;border-radius:12px;margin-bottom:10px;">`;
-      }
-    }
-
-    const capHost = document.getElementById('cnPostReaderCaption');
-    capHost.appendChild(createExpandableTextElement(post.caption || ''));
-
-    document.getElementById('cnClosePostReader').addEventListener('click', () => {
-      modal.remove();
-    });
-    modal.addEventListener('click', (e) => {
-      if (e.target === modal) modal.remove();
-    });
-  }
-
-  async function openProfile(targetUserInput) {
-    const sheet = ensureProfileSheetDOM();
-    const me = getCurrentAuthUser();
-    const targetUser = (!targetUserInput || targetUserInput.uid === me.uid)
-      ? me
-      : {
-          uid: targetUserInput.uid,
-          name: targetUserInput.name || 'Pengguna Connected',
-          username: targetUserInput.username || 'user.connected',
-          photoURL: targetUserInput.photoURL || me.photoURL,
-          status: targetUserInput.status || 'Belajar',
-          bio: targetUserInput.bio || 'Anggota komunitas belajar Connected.'
-        };
-
-    const isOwnProfile = targetUser.uid === me.uid;
-    sheet.classList.add('active');
-
-    document.getElementById('cnProfUsernameTop').textContent = `@${targetUser.username}`;
-    document.getElementById('cnProfAvatarImg').src = targetUser.photoURL;
-    document.getElementById('cnProfDisplayName').textContent = targetUser.name;
-    document.getElementById('cnProfStatusPill').textContent = `${targetUser.status || 'Belajar'}${targetUser.city ? ' · ' + targetUser.city : ''}`;
-    document.getElementById('cnProfBioText').textContent = targetUser.bio || '';
-
-    const data = await fetchUserPostsAndStats(targetUser);
-    document.getElementById('cnStatPosts').textContent = data.postsCount;
-    document.getElementById('cnStatFollowers').textContent = data.followersCount;
-    document.getElementById('cnStatFollowing').textContent = data.followingCount;
-    document.getElementById('cnStatLikes').textContent = data.totalLikes;
-
-    const actionRow = document.getElementById('cnProfActionRow');
-    if (isOwnProfile) {
-      actionRow.innerHTML = `
-        <button type="button" class="cn-btn-solid-dark" id="cnOpenEditProfileBtn">Edit Profil</button>
-        <button type="button" class="cn-btn-outline-light" id="cnShareOwnProfileBtn">Bagikan Profil</button>
-      `;
-      document.getElementById('cnOpenEditProfileBtn').addEventListener('click', openWhiteFullscreenEditor);
-      document.getElementById('cnShareOwnProfileBtn').addEventListener('click', () => {
-        if (navigator.clipboard) navigator.clipboard.writeText(window.location.href).catch(() => {});
-        alert('Tautan profil disalin!');
-      });
-    } else {
-      const followMap = getFollowState();
-      let isFollowing = Boolean(followMap[targetUser.uid]);
-      actionRow.innerHTML = `
-        <button type="button" class="${isFollowing ? 'cn-btn-outline-light' : 'cn-btn-solid-dark'}" id="cnToggleFollowBtn">
-          ${isFollowing ? 'Mengikuti ✓' : 'Ikuti'}
-        </button>
-      `;
-      document.getElementById('cnToggleFollowBtn').addEventListener('click', async (e) => {
-        isFollowing = !isFollowing;
-        followMap[targetUser.uid] = isFollowing;
-        setFollowState(followMap);
-        e.target.className = isFollowing ? 'cn-btn-outline-light' : 'cn-btn-solid-dark';
-        e.target.textContent = isFollowing ? 'Mengikuti ✓' : 'Ikuti';
-
-        const currentCount = Number(document.getElementById('cnStatFollowers').textContent) || 0;
-        document.getElementById('cnStatFollowers').textContent = Math.max(0, currentCount + (isFollowing ? 1 : -1));
-
-        try {
-          const fb = window.firebase;
-          if (fb && fb.firestore && fb.auth && fb.auth().currentUser) {
-            const db = fb.firestore();
-            const batch = db.batch();
-            const followerRef = db.collection('connectedProfiles').doc(targetUser.uid).collection('followers').doc(me.uid);
-            const followingRef = db.collection('connectedProfiles').doc(me.uid).collection('following').doc(targetUser.uid);
-            if (isFollowing) {
-              const ts = fb.firestore.FieldValue.serverTimestamp();
-              batch.set(followerRef, { uid: me.uid, createdAt: ts });
-              batch.set(followingRef, { uid: targetUser.uid, createdAt: ts });
-            } else {
-              batch.delete(followerRef);
-              batch.delete(followingRef);
-            }
-            await batch.commit();
-          }
-        } catch (_) {}
-      });
-    }
-
-    let currentTab = 'all';
-    sheet.querySelectorAll('.cn-profile-tab').forEach(tab => {
-      tab.classList.toggle('active', tab.dataset.ptab === currentTab);
-      tab.onclick = () => {
-        currentTab = tab.dataset.ptab;
-        sheet.querySelectorAll('.cn-profile-tab').forEach(t => t.classList.remove('active'));
-        tab.classList.add('active');
-        renderProfileGridItems(data.posts, currentTab);
-      };
-    });
-
-    renderProfileGridItems(data.posts, currentTab);
-  }
-
-  // ========================================================================
-  // 3. EDITOR PROFIL FULL LAYAR WARNA PUTIH & TEKS HITAM
-  // ========================================================================
-  function openWhiteFullscreenEditor() {
-    let editor = document.getElementById('cnEditProfileFullscreen');
-    const me = getCurrentAuthUser();
-
-    if (!editor) {
-      editor = document.createElement('div');
-      editor.id = 'cnEditProfileFullscreen';
-      editor.className = 'cn-edit-profile-fullscreen';
-      editor.innerHTML = `
-        <div class="cn-edit-header">
-          <button type="button" class="cn-edit-cancel" id="cnEditCancelBtn">Batal</button>
-          <h3>Edit Profil</h3>
-          <button type="button" class="cn-edit-save" id="cnEditSaveBtn">Simpan</button>
-        </div>
-        <div class="cn-edit-body">
-          <div class="cn-edit-avatar-box">
-            <img id="cnEditAvatarPreview" src="" alt="Preview Foto">
-            <label class="cn-edit-photo-btn">
-              Ganti Foto Profil
-              <input type="file" id="cnEditPhotoInput" accept="image/*" style="display:none;">
-            </label>
-          </div>
-          <div class="cn-field-group">
-            <label for="cnEditName">Nama Lengkap</label>
-            <input type="text" id="cnEditName" maxlength="80" placeholder="Masukkan nama lengkap">
-          </div>
-          <div class="cn-field-group">
-            <label for="cnEditUsername">Username</label>
-            <input type="text" id="cnEditUsername" maxlength="40" placeholder="username">
-          </div>
-          <div class="cn-field-group">
-            <label for="cnEditStatus">Status Belajar</label>
-            <select id="cnEditStatus">
-              <option value="Belajar">Belajar</option>
-              <option value="Fokus belajar">Fokus belajar</option>
-              <option value="Sedang istirahat">Sedang istirahat</option>
-              <option value="Mendengarkan musik">Mendengarkan musik</option>
-              <option value="Sibuk">Sibuk</option>
-            </select>
-          </div>
-          <div class="cn-field-group">
-            <label for="cnEditCity">Kota / Asal Sekolah</label>
-            <input type="text" id="cnEditCity" maxlength="80" placeholder="Contoh: Bandung · SMAN 3">
-          </div>
-          <div class="cn-field-group">
-            <label for="cnEditBio">Bio</label>
-            <textarea id="cnEditBio" rows="4" maxlength="500" placeholder="Tulis target belajar atau deskripsi singkat..."></textarea>
-          </div>
-        </div>
-      `;
-      document.body.appendChild(editor);
-
-      document.getElementById('cnEditCancelBtn').addEventListener('click', () => {
-        editor.classList.remove('active');
-      });
-
-      document.getElementById('cnEditPhotoInput').addEventListener('change', (e) => {
-        const file = e.target.files && e.target.files[0];
-        if (!file) return;
-        const reader = new FileReader();
-        reader.onload = () => {
-          document.getElementById('cnEditAvatarPreview').src = reader.result;
-        };
-        reader.readAsDataURL(file);
-      });
-
-      document.getElementById('cnEditSaveBtn').addEventListener('click', async () => {
-        const updated = {
-          ...getCurrentAuthUser(),
-          name: document.getElementById('cnEditName').value.trim() || 'Pelajar Connected',
-          username: document.getElementById('cnEditUsername').value.trim().replace(/^@+/, '') || 'pelajar.connected',
-          status: document.getElementById('cnEditStatus').value,
-          city: document.getElementById('cnEditCity').value.trim(),
-          bio: document.getElementById('cnEditBio').value.trim(),
-          photoURL: document.getElementById('cnEditAvatarPreview').src
-        };
-
-        saveLocalProfile(updated);
-
-        // Perbarui foto profil di header atas
-        const topAvatar = document.querySelector('#cnTopbarAvatarImg');
-        if (topAvatar) topAvatar.src = updated.photoURL;
-
-        try {
-          const fb = window.firebase;
-          if (fb && fb.firestore && fb.auth && fb.auth().currentUser) {
-            const uid = fb.auth().currentUser.uid;
-            await fb.firestore().collection('connectedProfiles').doc(uid).set({
-              uid,
-              name: updated.name,
-              username: updated.username,
-              photoURL: updated.photoURL.startsWith('http') ? updated.photoURL : '',
-              bio: updated.bio,
-              updatedAt: fb.firestore.FieldValue.serverTimestamp()
-            }, { merge: true });
-          }
-        } catch (_) {}
-
-        editor.classList.remove('active');
-        openProfile(updated);
-      });
-    }
-
-    document.getElementById('cnEditAvatarPreview').src = me.photoURL;
-    document.getElementById('cnEditName').value = me.name;
-    document.getElementById('cnEditUsername').value = me.username;
-    document.getElementById('cnEditStatus').value = me.status || 'Fokus belajar';
-    document.getElementById('cnEditCity').value = me.city || '';
-    document.getElementById('cnEditBio').value = me.bio || '';
-
-    editor.classList.add('active');
-  }
-
-  window.ConnectedProfileSystem = {
-    getCurrentAuthUser,
-    openProfile,
-    openWhiteFullscreenEditor,
-    createExpandableTextElement
-  };
+  function open(uid) { targetUid = uid || viewer?.uid || null; if (!overlay.classList.contains("open")) savedOverflow = document.body.style.overflow; loadVersion++; loading = false; overlay.classList.add("open"); overlay.setAttribute("aria-hidden", "false"); document.body.style.overflow = "hidden"; renderProfile(); loadProfile(); }
+  document.addEventListener("fjis:open-own-profile", () => { window.__fjisOpenOwnProfilePending = false; open(viewer?.uid); });
+  document.addEventListener("fjis:open-community-profile", event => { const uid = String(event.detail?.uid || ""); if (uid && viewer && uid !== viewer.uid) open(uid); else if (uid) open(viewer?.uid); });
+  if (window.__fjisOpenOwnProfilePending) open(viewer?.uid); document.getElementById("fjisOwnProfileBack")?.addEventListener("click", close);
+  overlay.addEventListener("click", event => { if (event.target === overlay) close(); }); document.addEventListener("keydown", event => { if (event.key === "Escape" && overlay.classList.contains("open")) close(); });
+  window.addEventListener("fjis:profile-updated", event => { if (!event.detail || event.detail.uid === (targetUid || viewer?.uid)) { profile = { ...profile, ...(event.detail || {}) }; if (overlay.classList.contains("open")) renderProfile(); } });
+  if (auth) onAuthStateChanged(auth, user => { viewer = user; if (user && overlay.classList.contains("open")) { if (!targetUid) targetUid = user.uid; loadVersion++; loading = false; loadProfile(); } else if (!user && overlay.classList.contains("open")) renderProfile(); });
 })();
+
+
+
