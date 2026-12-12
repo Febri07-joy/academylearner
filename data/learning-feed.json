@@ -456,6 +456,69 @@
   ],
   "items": [
     {
+      "id": "source-6c8d84ac7b50e06483ebed5f",
+      "generatedFromFeed": true,
+      "publishedAt": "2026-12-12T04:21:05.000Z",
+      "category": "Teknologi · Pembaruan",
+      "title": "Prabowo Perkuat Posisi Petani, Pangkas Mata Rantai Perdagangan Pangan",
+      "sourceName": "CNN Indonesia",
+      "url": "https://www.cnnindonesia.com/ekonomi/20261212104248-97-1438005/prabowo-perkuat-posisi-petani-pangkas-mata-rantai-perdagangan-pangan",
+      "text": "Upaya itu dilakukan melalui penguatan KDKMP, pembangunan jaringan distribusi hingga tingkat desa, serta pemanfaatan digitalisasi.",
+      "article": "Upaya itu dilakukan melalui penguatan KDKMP, pembangunan jaringan distribusi hingga tingkat desa, serta pemanfaatan digitalisasi.",
+      "sections": [],
+      "publisherId": "teknologi-untuk-semua",
+      "publisherName": "Teknologi untuk Semua",
+      "publisherUsername": "@teknologi-untuk-semua.connected",
+      "avatarUrl": "https://randomuser.me/api/portraits/women/19.jpg",
+      "imageUrl": "https://akcdn.detik.net.id/visual/2026/12/12/kementan-1797047256543_169.jpeg?w=360&q=90",
+      "imageAlt": "Foto dari artikel CNN Indonesia: Prabowo Perkuat Posisi Petani, Pangkas Mata Rantai Perdagangan Pangan",
+      "imageCredit": "CNN Indonesia",
+      "imageSourceUrl": "https://www.cnnindonesia.com/ekonomi/20261212104248-97-1438005/prabowo-perkuat-posisi-petani-pangkas-mata-rantai-perdagangan-pangan",
+      "imageFit": "cover"
+    },
+    {
+      "id": "source-d6523b147e4ba66992c72102",
+      "generatedFromFeed": true,
+      "publishedAt": "2026-12-12T03:20:25.000Z",
+      "category": "Teknologi · Pembaruan",
+      "title": "Pelatihan kehumasan berbasis AI ANTARA dorong konten berkualitas",
+      "sourceName": "ANTARA",
+      "url": "https://www.antaranews.com/berita/5916695/pelatihan-kehumasan-berbasis-ai-antara-dorong-konten-berkualitas",
+      "text": "Perum LKBN ANTARA Biro Kalbar menggelar pelatihan kehumasan berbasis AI dalam rangka mendorong praktisi humas cerdas ...",
+      "article": "Perum LKBN ANTARA Biro Kalbar menggelar pelatihan kehumasan berbasis AI dalam rangka mendorong praktisi humas cerdas ...",
+      "sections": [],
+      "publisherId": "data-dan-algoritma",
+      "publisherName": "Data dan Algoritma",
+      "publisherUsername": "@data-dan-algoritma.connected",
+      "avatarUrl": "https://randomuser.me/api/portraits/men/19.jpg",
+      "imageUrl": "https://img.antaranews.com/cache/800x533/2026/12/12/IMG-20261212-WA0020.jpg",
+      "imageAlt": "Foto dari artikel ANTARA: Pelatihan kehumasan berbasis AI ANTARA dorong konten berkualitas",
+      "imageCredit": "ANTARA",
+      "imageSourceUrl": "https://www.antaranews.com/berita/5916695/pelatihan-kehumasan-berbasis-ai-antara-dorong-konten-berkualitas",
+      "imageFit": "cover"
+    },
+    {
+      "id": "source-54235bff9515a48c785ef0bf",
+      "generatedFromFeed": true,
+      "publishedAt": "2026-12-12T01:20:45.000Z",
+      "category": "Teknologi · Pembaruan",
+      "title": "OJK Catat Transaksi Kripto RI Capai Rp251,27 T hingga Oktober 2026",
+      "sourceName": "CNN Indonesia",
+      "url": "https://www.cnnindonesia.com/ekonomi/20261211201820-78-1437897/ojk-catat-transaksi-kripto-ri-capai-rp25127-t-hingga-oktober-2026",
+      "text": "OJK mencatat nilai transaksi spot aset keuangan digital (AKD) dan aset kripto di Indonesia menembus Rp251,27 triliun hingga Oktober 2026.",
+      "article": "OJK mencatat nilai transaksi spot aset keuangan digital (AKD) dan aset kripto di Indonesia menembus Rp251,27 triliun hingga Oktober 2026.",
+      "sections": [],
+      "publisherId": "data-dan-algoritma",
+      "publisherName": "Data dan Algoritma",
+      "publisherUsername": "@data-dan-algoritma.connected",
+      "avatarUrl": "https://randomuser.me/api/portraits/men/19.jpg",
+      "imageUrl": "https://akcdn.detik.net.id/visual/2021/09/11/ilustrasi-kripto-1_169.jpeg?w=360&q=90",
+      "imageAlt": "Foto dari artikel CNN Indonesia: OJK Catat Transaksi Kripto RI Capai Rp251,27 T hingga Oktober 2026",
+      "imageCredit": "CNN Indonesia",
+      "imageSourceUrl": "https://www.cnnindonesia.com/ekonomi/20261211201820-78-1437897/ojk-catat-transaksi-kripto-ri-capai-rp25127-t-hingga-oktober-2026",
+      "imageFit": "cover"
+    },
+    {
       "id": "source-2a08685af811a647e760bf86",
       "generatedFromFeed": true,
       "publishedAt": "2026-12-11T09:26:43.000Z",
@@ -1517,5 +1580,5 @@
       "imageFit": "cover"
     }
   ],
-  "generatedAt": "2026-12-11T11:57:53.023Z"
+  "generatedAt": "2026-12-12T05:45:22.493Z"
 }
