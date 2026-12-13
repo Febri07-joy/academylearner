@@ -456,6 +456,69 @@
   ],
   "items": [
     {
+      "id": "source-ff2e32ec07fedb8a26a0bd82",
+      "generatedFromFeed": true,
+      "publishedAt": "2026-12-13T06:35:20.000Z",
+      "category": "Teknologi · Pembaruan",
+      "title": "Dario Amodei, Konglomerat AI yang Jadi Person of The Year Time 2026",
+      "sourceName": "CNN Indonesia",
+      "url": "https://www.cnnindonesia.com/ekonomi/20261213102915-92-1438232/dario-amodei-konglomerat-ai-yang-jadi-person-of-the-year-time-2026",
+      "text": "Dario Amodei adalah konglomerat AI berharta Rp531,76 triliun yang menjadi Person of The Year 2026 versi Time.",
+      "article": "Dario Amodei adalah konglomerat AI berharta Rp531,76 triliun yang menjadi Person of The Year 2026 versi Time.",
+      "sections": [],
+      "publisherId": "data-dan-algoritma",
+      "publisherName": "Data dan Algoritma",
+      "publisherUsername": "@data-dan-algoritma.connected",
+      "avatarUrl": "https://randomuser.me/api/portraits/men/19.jpg",
+      "imageUrl": "https://akcdn.detik.net.id/visual/2026/12/12/taipan-dario-amodei-1797043163569_169.jpeg?w=360&q=90",
+      "imageAlt": "Foto dari artikel CNN Indonesia: Dario Amodei, Konglomerat AI yang Jadi Person of The Year Time 2026",
+      "imageCredit": "CNN Indonesia",
+      "imageSourceUrl": "https://www.cnnindonesia.com/ekonomi/20261213102915-92-1438232/dario-amodei-konglomerat-ai-yang-jadi-person-of-the-year-time-2026",
+      "imageFit": "cover"
+    },
+    {
+      "id": "source-925637b2483805c3caf68e14",
+      "generatedFromFeed": true,
+      "publishedAt": "2026-12-13T04:30:44.000Z",
+      "category": "Teknologi · Pembaruan",
+      "title": "Gods Don't Give Gifts, Film Full AI Perdana di Bioskop AS Panen Kritik",
+      "sourceName": "CNN Indonesia",
+      "url": "https://www.cnnindonesia.com/hiburan/20261213100509-220-1438219/gods-dont-give-gifts-film-full-ai-perdana-di-bioskop-as-panen-kritik",
+      "text": "Saking buruknya, film tersebut justru dinilai bisa meredakan kekhawatiran bahwa AI bakal sepenuhnya mengambil alih pekerjaan di industri film.",
+      "article": "Saking buruknya, film tersebut justru dinilai bisa meredakan kekhawatiran bahwa AI bakal sepenuhnya mengambil alih pekerjaan di industri film.",
+      "sections": [],
+      "publisherId": "data-dan-algoritma",
+      "publisherName": "Data dan Algoritma",
+      "publisherUsername": "@data-dan-algoritma.connected",
+      "avatarUrl": "https://randomuser.me/api/portraits/men/19.jpg",
+      "imageUrl": "https://akcdn.detik.net.id/visual/2026/12/13/film-ai-gods-dont-give-gifts-1797131709360_169.png?w=360&q=90",
+      "imageAlt": "Foto dari artikel CNN Indonesia: Gods Don't Give Gifts, Film Full AI Perdana di Bioskop AS Panen Kritik",
+      "imageCredit": "CNN Indonesia",
+      "imageSourceUrl": "https://www.cnnindonesia.com/hiburan/20261213100509-220-1438219/gods-dont-give-gifts-film-full-ai-perdana-di-bioskop-as-panen-kritik",
+      "imageFit": "cover"
+    },
+    {
+      "id": "source-4adcb2a97da1d9f71697860e",
+      "generatedFromFeed": true,
+      "publishedAt": "2026-12-13T03:53:46.000Z",
+      "category": "Teknologi · Pembaruan",
+      "title": "Mengapa kacamata pintar bisa bikin pusing? Ini 4 penyebabnya",
+      "sourceName": "ANTARA Teknologi",
+      "url": "https://www.antaranews.com/berita/5917951/mengapa-kacamata-pintar-bisa-bikin-pusing-ini-4-penyebabnya",
+      "text": "Perkembangan teknologi menghadirkan berbagai perangkat yang semakin praktis untuk menunjang aktivitas sehari-hari. ...",
+      "article": "Perkembangan teknologi menghadirkan berbagai perangkat yang semakin praktis untuk menunjang aktivitas sehari-hari. ...",
+      "sections": [],
+      "publisherId": "ai-secara-jelas",
+      "publisherName": "AI Secara Jelas",
+      "publisherUsername": "@ai-secara-jelas.connected",
+      "avatarUrl": "https://randomuser.me/api/portraits/women/18.jpg",
+      "imageUrl": "https://img.antaranews.com/cache/800x533/2026/10/05/photo_member-10.jpg",
+      "imageAlt": "Foto dari artikel ANTARA Teknologi: Mengapa kacamata pintar bisa bikin pusing? Ini 4 penyebabnya",
+      "imageCredit": "ANTARA Teknologi",
+      "imageSourceUrl": "https://www.antaranews.com/berita/5917951/mengapa-kacamata-pintar-bisa-bikin-pusing-ini-4-penyebabnya",
+      "imageFit": "cover"
+    },
+    {
       "id": "source-6c8d84ac7b50e06483ebed5f",
       "generatedFromFeed": true,
       "publishedAt": "2026-12-12T04:21:05.000Z",
@@ -1580,5 +1643,5 @@
       "imageFit": "cover"
     }
   ],
-  "generatedAt": "2026-12-12T21:47:10.831Z"
+  "generatedAt": "2026-12-13T09:30:06.470Z"
 }
