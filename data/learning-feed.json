@@ -456,6 +456,27 @@
   ],
   "items": [
     {
+      "id": "source-34a78615db6b3bdd03feef86",
+      "generatedFromFeed": true,
+      "publishedAt": "2026-12-14T11:30:09.000Z",
+      "category": "Teknologi · Pembaruan",
+      "title": "Indonesia Kini Punya Teknologi Nuklir Proton untuk Terapi Kanker",
+      "sourceName": "CNN Indonesia",
+      "url": "https://www.cnnindonesia.com/gaya-hidup/20261214160109-255-1438700/indonesia-kini-punya-teknologi-nuklir-proton-untuk-terapi-kanker",
+      "text": "Teknologi proton therapy pertama di Indonesia mulai dipasang. Terapi ini berpotensi menekan paparan radiasi pada jaringan sehat di sekitar tumor.",
+      "article": "Teknologi proton therapy pertama di Indonesia mulai dipasang. Terapi ini berpotensi menekan paparan radiasi pada jaringan sehat di sekitar tumor.",
+      "sections": [],
+      "publisherId": "data-dan-algoritma",
+      "publisherName": "Data dan Algoritma",
+      "publisherUsername": "@data-dan-algoritma.connected",
+      "avatarUrl": "https://randomuser.me/api/portraits/men/19.jpg",
+      "imageUrl": "https://akcdn.detik.net.id/visual/2022/02/10/ilustrasi-leukemia_169.jpeg?w=360&q=90",
+      "imageAlt": "Foto dari artikel CNN Indonesia: Indonesia Kini Punya Teknologi Nuklir Proton untuk Terapi Kanker",
+      "imageCredit": "CNN Indonesia",
+      "imageSourceUrl": "https://www.cnnindonesia.com/gaya-hidup/20261214160109-255-1438700/indonesia-kini-punya-teknologi-nuklir-proton-untuk-terapi-kanker",
+      "imageFit": "cover"
+    },
+    {
       "id": "source-9cfe003ebc20c586643dfb51",
       "generatedFromFeed": true,
       "publishedAt": "2026-12-14T00:55:57.000Z",
@@ -1832,5 +1853,5 @@
       "imageFit": "cover"
     }
   ],
-  "generatedAt": "2026-12-14T01:38:30.930Z"
+  "generatedAt": "2026-12-14T17:00:01.883Z"
 }
