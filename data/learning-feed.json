@@ -456,6 +456,69 @@
   ],
   "items": [
     {
+      "id": "source-e74be4d6202bf37568bfbdaf",
+      "generatedFromFeed": true,
+      "publishedAt": "2026-12-15T13:09:43.000Z",
+      "category": "Teknologi · Pembaruan",
+      "title": "Empat faktor berkendara bisa mempengaruhi penghematan baterai EV",
+      "sourceName": "ANTARA",
+      "url": "https://otomotif.antaranews.com/berita/5922659/empat-faktor-berkendara-bisa-mempengaruhi-penghematan-baterai-ev",
+      "text": "Pakar otomotif dari Institut Teknologi Bandung (ITB) Yannes Martinus Pasaribu menilai terdapat empat faktor yang bisa ...",
+      "article": "Pakar otomotif dari Institut Teknologi Bandung (ITB) Yannes Martinus Pasaribu menilai terdapat empat faktor yang bisa ...",
+      "sections": [],
+      "publisherId": "ai-secara-jelas",
+      "publisherName": "AI Secara Jelas",
+      "publisherUsername": "@ai-secara-jelas.connected",
+      "avatarUrl": "https://randomuser.me/api/portraits/women/18.jpg",
+      "imageUrl": "https://img.antaranews.com/cache/800x533/2026/03/15/fasilitas-spklu-pln-di-jalur-mudik-lebaran-2026-2753058.jpg",
+      "imageAlt": "Foto dari artikel ANTARA: Empat faktor berkendara bisa mempengaruhi penghematan baterai EV",
+      "imageCredit": "ANTARA",
+      "imageSourceUrl": "https://otomotif.antaranews.com/berita/5922659/empat-faktor-berkendara-bisa-mempengaruhi-penghematan-baterai-ev",
+      "imageFit": "cover"
+    },
+    {
+      "id": "source-193f0ca0a596e3f3d75c0877",
+      "generatedFromFeed": true,
+      "publishedAt": "2026-12-15T10:55:27.000Z",
+      "category": "Teknologi · Pembaruan",
+      "title": "Sindikat Lintas Negara Bobol Fintech Jatim, Aliran Uang Rp401 Miliar",
+      "sourceName": "CNN Indonesia",
+      "url": "https://www.cnnindonesia.com/nasional/20261215163018-12-1439188/sindikat-lintas-negara-bobol-fintech-jatim-aliran-uang-rp401-miliar",
+      "text": "Polda Jatim membongkar sindikat pembobol sistem elektronik perusahaan teknologi finansial lintas negara dengan temuan aliran transaksi mencapai Rp401 miliar.",
+      "article": "Polda Jatim membongkar sindikat pembobol sistem elektronik perusahaan teknologi finansial lintas negara dengan temuan aliran transaksi mencapai Rp401 miliar.",
+      "sections": [],
+      "publisherId": "teknologi-untuk-semua",
+      "publisherName": "Teknologi untuk Semua",
+      "publisherUsername": "@teknologi-untuk-semua.connected",
+      "avatarUrl": "https://randomuser.me/api/portraits/women/19.jpg",
+      "imageUrl": "https://akcdn.detik.net.id/visual/2026/12/15/sindikat-lintas-negara-bobol-fintech-jatim-aliran-dana-rp401-miliar-1797324595112_169.jpeg?w=360&q=90",
+      "imageAlt": "Foto dari artikel CNN Indonesia: Sindikat Lintas Negara Bobol Fintech Jatim, Aliran Uang Rp401 Miliar",
+      "imageCredit": "CNN Indonesia",
+      "imageSourceUrl": "https://www.cnnindonesia.com/nasional/20261215163018-12-1439188/sindikat-lintas-negara-bobol-fintech-jatim-aliran-uang-rp401-miliar",
+      "imageFit": "cover"
+    },
+    {
+      "id": "source-023b4e39aea227532aa3a627",
+      "generatedFromFeed": true,
+      "publishedAt": "2026-12-15T10:30:00.000Z",
+      "category": "Teknologi · Pembaruan",
+      "title": "Negara-negara Ngadu ke Trump di G20, Takut Bahaya AI Semakin Liar",
+      "sourceName": "CNN Indonesia",
+      "url": "https://www.cnnindonesia.com/internasional/20261215122656-134-1439044/negara-negara-ngadu-ke-trump-di-g20-takut-bahaya-ai-semakin-liar",
+      "text": "Sejumlah pemimpin negara anggota G20 mendesak ada regulasi internasional untuk mengawasi perkembangan akal imitasi (AI) yang semakin pesat.",
+      "article": "Sejumlah pemimpin negara anggota G20 mendesak ada regulasi internasional untuk mengawasi perkembangan akal imitasi (AI) yang semakin pesat.",
+      "sections": [],
+      "publisherId": "ai-secara-jelas",
+      "publisherName": "AI Secara Jelas",
+      "publisherUsername": "@ai-secara-jelas.connected",
+      "avatarUrl": "https://randomuser.me/api/portraits/women/18.jpg",
+      "imageUrl": "https://akcdn.detik.net.id/visual/2026/12/15/g20-summit-1797313530736_169.jpeg?w=360&q=90",
+      "imageAlt": "Foto dari artikel CNN Indonesia: Negara-negara Ngadu ke Trump di G20, Takut Bahaya AI Semakin Liar",
+      "imageCredit": "CNN Indonesia",
+      "imageSourceUrl": "https://www.cnnindonesia.com/internasional/20261215122656-134-1439044/negara-negara-ngadu-ke-trump-di-g20-takut-bahaya-ai-semakin-liar",
+      "imageFit": "cover"
+    },
+    {
       "id": "source-34a78615db6b3bdd03feef86",
       "generatedFromFeed": true,
       "publishedAt": "2026-12-14T11:30:09.000Z",
@@ -1853,5 +1916,5 @@
       "imageFit": "cover"
     }
   ],
-  "generatedAt": "2026-12-14T17:00:01.883Z"
+  "generatedAt": "2026-12-15T13:16:55.447Z"
 }
