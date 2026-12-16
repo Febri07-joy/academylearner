@@ -456,6 +456,27 @@
   ],
   "items": [
     {
+      "id": "source-687d63e0c87f9127eaee0d88",
+      "generatedFromFeed": true,
+      "publishedAt": "2026-12-16T05:59:04.000Z",
+      "category": "Teknologi · Pembaruan",
+      "title": "Dari Jambi, Ricky Membangun AI Creator Labs untuk Membuka Akses Pemanfaatan AI",
+      "sourceName": "ANTARA",
+      "url": "https://www.antaranews.com/berita/5923493/dari-jambi-ricky-membangun-ai-creator-labs-untuk-membuka-akses-pemanfaatan-ai",
+      "text": "Saat banyak pendiri startup teknologi memilih berkantor di Jakarta, Ricky Candra justru membangun perusahaan rintisan ...",
+      "article": "Saat banyak pendiri startup teknologi memilih berkantor di Jakarta, Ricky Candra justru membangun perusahaan rintisan ...",
+      "sections": [],
+      "publisherId": "data-dan-algoritma",
+      "publisherName": "Data dan Algoritma",
+      "publisherUsername": "@data-dan-algoritma.connected",
+      "avatarUrl": "https://randomuser.me/api/portraits/men/19.jpg",
+      "imageUrl": "https://img.antaranews.com/cache/800x533/2026/12/16/WhatsApp-Image-2026-12-16-at-12.49.24.jpg",
+      "imageAlt": "Foto dari artikel ANTARA: Dari Jambi, Ricky Membangun AI Creator Labs untuk Membuka Akses Pemanfaatan AI",
+      "imageCredit": "ANTARA",
+      "imageSourceUrl": "https://www.antaranews.com/berita/5923493/dari-jambi-ricky-membangun-ai-creator-labs-untuk-membuka-akses-pemanfaatan-ai",
+      "imageFit": "cover"
+    },
+    {
       "id": "source-e74be4d6202bf37568bfbdaf",
       "generatedFromFeed": true,
       "publishedAt": "2026-12-15T13:09:43.000Z",
@@ -1916,5 +1937,5 @@
       "imageFit": "cover"
     }
   ],
-  "generatedAt": "2026-12-15T13:16:55.447Z"
+  "generatedAt": "2026-12-16T06:55:33.341Z"
 }
