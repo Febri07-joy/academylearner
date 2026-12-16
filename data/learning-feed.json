@@ -456,6 +456,48 @@
   ],
   "items": [
     {
+      "id": "source-f3657f68d2eac1be77bbe532",
+      "generatedFromFeed": true,
+      "publishedAt": "2026-12-16T14:58:49.000Z",
+      "category": "Teknologi · Pembaruan",
+      "title": "Pupuk Kaltim perkuat digitalisasi arsip untuk mitigasi risiko bisnis",
+      "sourceName": "ANTARA",
+      "url": "https://www.antaranews.com/berita/5924711/pupuk-kaltim-perkuat-digitalisasi-arsip-untuk-mitigasi-risiko-bisnis",
+      "text": "Anak usaha PT Pupuk Indonesia (Persero), PT Pupuk Kalimantan Timur (PKT), memperkuat digitalisasi kearsipan melalui ...",
+      "article": "Anak usaha PT Pupuk Indonesia (Persero), PT Pupuk Kalimantan Timur (PKT), memperkuat digitalisasi kearsipan melalui ...",
+      "sections": [],
+      "publisherId": "teknologi-untuk-semua",
+      "publisherName": "Teknologi untuk Semua",
+      "publisherUsername": "@teknologi-untuk-semua.connected",
+      "avatarUrl": "https://randomuser.me/api/portraits/women/19.jpg",
+      "imageUrl": "https://img.antaranews.com/cache/800x533/2026/12/16/1000248303.jpg",
+      "imageAlt": "Foto dari artikel ANTARA: Pupuk Kaltim perkuat digitalisasi arsip untuk mitigasi risiko bisnis",
+      "imageCredit": "ANTARA",
+      "imageSourceUrl": "https://www.antaranews.com/berita/5924711/pupuk-kaltim-perkuat-digitalisasi-arsip-untuk-mitigasi-risiko-bisnis",
+      "imageFit": "cover"
+    },
+    {
+      "id": "source-5e7f97ab85afefe309fa5c52",
+      "generatedFromFeed": true,
+      "publishedAt": "2026-12-16T14:40:22.000Z",
+      "category": "Teknologi · Pembaruan",
+      "title": "Lemhannas soroti ancaman perang siber di era kecerdasan buatan",
+      "sourceName": "ANTARA",
+      "url": "https://www.antaranews.com/berita/5924696/lemhannas-soroti-ancaman-perang-siber-di-era-kecerdasan-buatan",
+      "text": "Lembaga Ketahanan Nasional (Lemhannas) menilai perkembangan kecerdasan buatan dan teknologi strategis lainnya menuntut ...",
+      "article": "Lembaga Ketahanan Nasional (Lemhannas) menilai perkembangan kecerdasan buatan dan teknologi strategis lainnya menuntut ...",
+      "sections": [],
+      "publisherId": "ai-secara-jelas",
+      "publisherName": "AI Secara Jelas",
+      "publisherUsername": "@ai-secara-jelas.connected",
+      "avatarUrl": "https://randomuser.me/api/portraits/women/18.jpg",
+      "imageUrl": "https://img.antaranews.com/cache/800x533/2026/12/16/1000702565.jpg",
+      "imageAlt": "Foto dari artikel ANTARA: Lemhannas soroti ancaman perang siber di era kecerdasan buatan",
+      "imageCredit": "ANTARA",
+      "imageSourceUrl": "https://www.antaranews.com/berita/5924696/lemhannas-soroti-ancaman-perang-siber-di-era-kecerdasan-buatan",
+      "imageFit": "cover"
+    },
+    {
       "id": "source-687d63e0c87f9127eaee0d88",
       "generatedFromFeed": true,
       "publishedAt": "2026-12-16T05:59:04.000Z",
@@ -1937,5 +1979,5 @@
       "imageFit": "cover"
     }
   ],
-  "generatedAt": "2026-12-16T06:55:33.341Z"
+  "generatedAt": "2026-12-16T17:50:20.971Z"
 }
